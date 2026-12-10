@@ -5,199 +5,329 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ons Huis in Frankrijk</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4A6A8A">
+<meta name="theme-color" content="#3B5B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ons Huis">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+/* ============================== DESIGN TOKENS ============================== */
 :root{
-  --bg:#F3F6FA; --card:#fff; --ink:#1E2A33; --muted:#5B6873; --line:#E2E7EC;
-  --accent:#4A6A8A; --accent-soft:#E3ECF5; --danger:#B3261E; --ok:#2E7D32;
-  --radius:18px; --shadow:0 2px 10px rgba(20,30,40,.08);
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#E5E8EC; --line2:#EEF0F3;
+  --accent:#3B5B7A; --soft:#E7EEF5; --on-accent:#fff;
+  --ok:#2F7A4B; --ok-soft:#E5F3EA; --warn:#A16207; --warn-soft:#FEF6E0; --danger:#C0352B; --danger-soft:#FDECEA;
+  --r:22px; --r-md:16px; --r-sm:12px;
+  --sh:0 1px 2px rgba(15,23,42,.04), 0 6px 24px rgba(15,23,42,.06);
+  --sh-lg:0 12px 40px rgba(15,23,42,.18);
+  --font:"Inter","SF Pro Text",-apple-system,"Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
-body.s-lente {--bg:#F5F8F0; --accent:#5E8B4A; --accent-soft:#E6F0DE;}
-body.s-zomer {--bg:#FFF9EC; --accent:#C07F12; --accent-soft:#FCEFD2;}
-body.s-herfst{--bg:#FBF3EC; --accent:#B2552A; --accent-soft:#F6E2D6;}
-body.s-winter{--bg:#F2F6FA; --accent:#4A6A8A; --accent-soft:#E1EAF3;}
+body.s-lente {--accent:#4D7C5A; --soft:#E6EFE6; --bg:#F4F6F2}
+body.s-zomer {--accent:#B45309; --soft:#FBEEDD; --bg:#F8F5EF}
+body.s-herfst{--accent:#9A4A22; --soft:#F5E6DC; --bg:#F7F3F0}
+body.s-winter{--accent:#3B5B7A; --soft:#E5EDF5; --bg:#F3F5F8}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:19px;line-height:1.45;color:var(--ink);background:var(--bg);touch-action:manipulation}
-button,input,select,textarea{font:inherit;font-size:18px;color:inherit}
-input,select,textarea{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-textarea{min-height:110px;resize:vertical}
-label{display:block;font-weight:600;margin:16px 0 6px}
-h1,h2,h3{margin:0 0 10px;line-height:1.2}
-h2{font-size:24px} h3{font-size:20px}
+body{margin:0;font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg);touch-action:manipulation;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.015em}
 .hidden{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 20px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;font-size:19px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.sm{width:18px;height:18px}.i.xs{width:14px;height:14px}.i.lg{width:26px;height:26px}
+.muted{color:var(--muted)} .small{font-size:15px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+
+/* ============================== FORMS ============================== */
+label.lbl{display:block;font-weight:600;font-size:16px;color:var(--ink2);margin:18px 0 8px}
+.inp{width:100%;height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:18px;transition:border-color .15s, box-shadow .15s}
+textarea.inp{height:auto;min-height:112px;padding:14px 16px;resize:vertical}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:44px}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.inp[type=date]{min-width:0}
+
+/* ============================== BUTTONS ============================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 22px;border:0;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-weight:650;font-size:18px;text-decoration:none;transition:transform .08s, filter .15s, background .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)} .btn:active{transform:scale(.98)}
 .btn.block{width:100%}
-.btn.light{background:var(--accent-soft);color:var(--ink)}
-.btn.white{background:#fff;color:var(--ink);border:2px solid var(--line)}
-.btn.ok{background:var(--ok)} .btn.no{background:var(--danger)}
-.btn.wa{background:#25D366;color:#fff}
-.btn.small{min-height:44px;padding:8px 14px;font-size:16px;border-radius:12px}
-.btn:active{transform:scale(.98)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
-.muted{color:var(--muted)} .small{font-size:16px}
-.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E53935;color:#fff;font-size:13px;font-weight:800}
-.empty{padding:18px;text-align:center;color:var(--muted)}
+.btn.lg{height:64px;font-size:19px;border-radius:18px}
+.btn.tonal{background:var(--soft);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--line2);filter:none}
+.btn.ok{background:var(--ok)} .btn.danger{background:var(--danger)}
+.btn.danger-ghost{background:transparent;color:var(--danger);border:1.5px solid #F2C9C5}
+.btn.wa{background:#1FA855}
+.btn.sm{height:44px;padding:0 14px;font-size:16px;border-radius:12px;gap:8px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn-row>*{flex:1 1 140px}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:inline-grid;place-items:center;color:var(--ink2);flex:none}
 
-/* ---------- LOGIN ---------- */
-#login{min-height:100vh;display:flex;flex-direction:column;background-size:cover;background-position:center}
-#login .shade{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.55) 100%)}
-#login .box{background:rgba(255,255,255,.96);border-radius:24px;padding:22px;max-width:560px;width:100%;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-#login h1{font-size:28px;text-align:center}
-#login .sub{text-align:center;color:var(--muted);margin-bottom:16px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{border:3px solid transparent;border-radius:20px;padding:12px 6px;background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:center;font-weight:700}
-.tile svg{width:64px;height:64px;display:block;margin:0 auto 6px}
-.tile .nm{font-size:16px;line-height:1.2}
-.tile.sel{border-color:var(--accent)}
-.tiles.second{grid-template-columns:repeat(2,1fr);margin-top:12px}
-.pw{margin-top:16px}
+/* ============================== LOGIN ============================== */
+#login{min-height:100vh;min-height:100dvh;background-size:cover;background-position:center;display:flex}
+#login .veil{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,23,42,0) 30%,rgba(15,23,42,.55) 100%)}
+@media(min-width:800px){#login .veil{align-items:center}}
+.login-card{width:100%;max-width:520px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:26px 22px 22px;box-shadow:var(--sh-lg)}
+.login-card .logo{width:52px;height:52px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto 12px}
+.login-card h1{font-size:26px;text-align:center;font-weight:750}
+.login-card .sub{text-align:center;color:var(--muted);margin:4px 0 20px}
+.fam-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ftile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 14px;border-radius:20px;border:2px solid transparent;background:var(--surface);box-shadow:0 1px 3px rgba(15,23,42,.08);font-weight:650;font-size:15px;line-height:1.25;text-align:center;transition:border-color .15s, transform .1s}
+.ftile:active{transform:scale(.97)}
+.ftile.sel{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.other-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.otile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:2px solid transparent;background:var(--surface);box-shadow:0 1px 3px rgba(15,23,42,.08);font-weight:650;font-size:17px;text-align:left}
+.otile.sel{border-color:var(--accent)}
+.pw-box{margin-top:18px}
 
-/* ---------- APP ---------- */
-.hero{position:relative;color:#fff;background-size:cover;background-position:center 40%;min-height:190px}
-.hero .shade{min-height:190px;padding:calc(14px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.6));display:flex;flex-direction:column}
-.hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hero .title{font-weight:800;font-size:19px;text-shadow:0 1px 4px rgba(0,0,0,.5);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iconbtn{position:relative;background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:14px;min-height:48px;min-width:48px;padding:0 10px;font-weight:700;cursor:pointer;font-size:15px;white-space:nowrap}
-.iconbtn .badge{position:absolute;top:-6px;right:-6px}
-.hero .greet{margin-top:auto;font-size:24px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.hero .now{font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-.tabbar button{position:relative;flex:1;max-width:180px;background:none;border:0;padding:8px 4px 10px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
-.tabbar button .ic{display:block;font-size:28px;line-height:1.1}
+/* ============================== AVATARS ============================== */
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:15px;letter-spacing:.02em;flex:none}
+.av.xl{width:64px;height:64px;font-size:20px}
+.av.sm{width:32px;height:32px;font-size:12px}
+.av.sq{border-radius:14px}
+
+/* ============================== APP SHELL ============================== */
+#app{display:flex;min-height:100vh}
+.content{flex:1;min-width:0}
+.side{display:none}
+@media(min-width:1000px){
+  .side{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;width:260px;flex:none;padding:22px 14px;background:var(--surface);border-right:1px solid var(--line)}
+  .tabbar{display:none!important}
+  #logoutTop{display:none}
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:16px;line-height:1.2}.brand span{font-size:14px;color:var(--muted)}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.nav-it{display:flex;align-items:center;gap:14px;height:52px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--ink2);font-weight:600;font-size:17px;text-align:left}
+.nav-it:hover{background:var(--line2)}
+.nav-it.on{background:var(--soft);color:var(--accent)}
+.nav-it .badge{margin-left:auto}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.me{display:flex;align-items:center;gap:12px;padding:0 6px}
+.me b{display:block;font-size:16px}.me span{font-size:14px;color:var(--muted)}
+
+.hero{position:relative;margin:12px 12px 0;border-radius:28px;overflow:hidden;background-size:cover;background-position:center 42%;min-height:210px;color:#fff}
+@media(min-width:1000px){.hero{margin:20px 24px 0;min-height:240px}}
+.hero-in{position:relative;min-height:inherit;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;background:linear-gradient(180deg,rgba(15,23,42,.38) 0%,rgba(15,23,42,0) 38%,rgba(15,23,42,.62) 100%)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-title{font-weight:700;font-size:17px;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-actions{display:flex;gap:8px;flex:none}
+.glass{position:relative;height:46px;min-width:46px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
+.glass .badge{position:absolute;top:-5px;right:-5px}
+.hero-bottom{margin-top:auto;padding-top:40px}
+.greet{font-size:28px;font-weight:750;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+@media(min-width:1000px){.greet{font-size:34px}}
+.glass-chip{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);font-size:15px;font-weight:600}
+
+main{max-width:1160px;margin:0 auto;padding:18px 14px 130px}
+@media(min-width:1000px){main{padding:24px 24px 60px}}
+
+.tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(15,23,42,.06);box-shadow:var(--sh-lg);max-width:560px;margin:0 auto}
+.tabbar button{position:relative;flex:1;border:0;background:transparent;border-radius:18px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:650;color:var(--muted)}
+.tabbar button .pillic{display:grid;place-items:center;width:56px;height:32px;border-radius:999px;transition:background .15s}
 .tabbar button.on{color:var(--accent)}
-.tabbar button.on .ic{transform:scale(1.1)}
-.tabbar .badge{position:absolute;top:4px;left:calc(50% + 10px)}
+.tabbar button.on .pillic{background:var(--soft)}
+.tabbar .badge{position:absolute;top:2px;left:calc(50% + 12px)}
 
-/* agenda */
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.cal-head .m{font-size:22px;font-weight:800;text-transform:capitalize;text-align:center;flex:1}
-.cal-nav{min-width:56px;min-height:56px;border-radius:16px;border:0;background:var(--accent-soft);font-size:26px;cursor:pointer}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.cal .dh{text-align:center;font-weight:700;font-size:14px;color:var(--muted);padding:2px 0}
-.day{position:relative;min-height:74px;border-radius:10px;padding:3px;border:2px solid transparent;cursor:pointer;background:#fff;overflow:hidden}
-.day.out{opacity:.35}
-.day.today{border-color:var(--ink)}
-.day.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.day .n{font-weight:800;font-size:16px}
-.day .chg{position:absolute;top:3px;right:3px;font-size:10px;font-weight:800;padding:0 4px;border-radius:6px;background:rgba(255,255,255,.8)}
-.day .bks{display:flex;flex-direction:column;gap:2px;margin-top:2px}
-.bk{font-size:11px;font-weight:800;border-radius:6px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid rgba(0,0,0,.25)}
-.bk.optie{border-style:dashed;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:15px}
-.legend .sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
-.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:2px solid var(--line);margin-bottom:10px;cursor:pointer}
-.item .bar{width:10px;align-self:stretch;border-radius:6px}
-.item .main{flex:1;min-width:0}
-.item .t{font-weight:700}
-.status{font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px}
-.st-bevestigd{background:#E3F4E4;color:#1B5E20}.st-optie{background:#FFF3CD;color:#7A5300}
-.st-afgewezen{background:#FDE3E1;color:#8E1B14}.st-geannuleerd{background:#EEE;color:#555}
-.decide{border:3px solid #F2C94C;background:#FFFBEA}
-.grid2{display:grid;gap:16px}
-@media(min-width:960px){.grid2{grid-template-columns:1.35fr 1fr}.day{min-height:92px}.bk{font-size:12px}}
+/* ============================== COMMON UI ============================== */
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;font-size:12px;font-weight:750;font-style:normal;box-shadow:0 0 0 2px #fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:16px}
+@media(min-width:700px){.card{padding:22px}}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.sec-h h2{font-size:21px;font-weight:700}
+.sec-h h3{font-size:18px;font-weight:700}
+.sec-h .lead{display:flex;align-items:center;gap:10px}
+.ic-tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:14px;font-weight:650;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}
+.tag.nodot::before{display:none}
+.t-ok{background:var(--ok-soft);color:#1E6B3D}.t-warn{background:var(--warn-soft);color:#8A5A00}
+.t-danger{background:var(--danger-soft);color:#A12A21}.t-mute{background:#EEF0F3;color:#5B6675}
+.fam-tag{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:750;letter-spacing:.03em}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--muted);font-size:15px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 16px;text-align:center;color:var(--muted)}
+.empty .ic-tile{width:56px;height:56px;border-radius:18px}
 
-/* segment & chips */
-.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:48px;font-size:17px}
+.li{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);margin-bottom:10px;text-align:left;transition:border-color .15s, box-shadow .15s}
+button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.li .body{flex:1;min-width:0}
+.li .ttl{font-weight:650;font-size:17px;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.li .chev{color:#A3ACB8}
+.li .sub{font-size:15px;color:var(--muted);margin-top:2px}
+.li .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+.layout{display:grid;gap:16px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+
+/* ============================== AGENDA ============================== */
+.decide-card{background:linear-gradient(180deg,#FFFAEB,#FFFDF6);border:1px solid #F2DEA2}
+.decide-card .ic-tile{background:#FDEFC7;color:#8A5A00}
+.req{background:var(--surface);border:1px solid #F0E3BC;border-radius:var(--r-md);padding:16px;margin-top:12px}
+.req .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.req .dates{font-weight:700;font-size:18px}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-head .m{flex:1;min-width:0;font-size:19px;font-weight:700;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-head .btn.sm{padding:0 12px}
+@media(min-width:700px){.cal-head .m{font-size:22px}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{text-align:center;font-weight:650;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 0}
+.day{position:relative;min-height:70px;border-radius:12px;padding:5px;border:0;background:#F7F8FA;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:transform .08s}
+.day:active{transform:scale(.96)}
+.day.out{opacity:.38}
+.day .n{font-weight:700;font-size:15px;line-height:1.1;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px}
+.day.today .n{background:var(--ink);color:#fff!important}
+.day.sel{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.day .chg{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%}
+.day .bks{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.bk{display:flex;align-items:center;gap:2px;height:17px;padding:0 4px;border-radius:5px;font-size:11px;font-weight:750;background:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden}
+.bk .i{width:11px;height:11px;stroke-width:2.4}
+.bk.optie{background:transparent;border:1.5px dashed currentColor;height:17px}
+@media(min-width:1000px){.day{min-height:88px;padding:7px}.bk{font-size:12px;height:19px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{width:14px;height:14px;border-radius:4px}
+.legend .sw.opt{border:1.5px dashed var(--ink2)}
+.period-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.period-row:last-child{border-bottom:0}
+.period-row .bar{width:6px;height:38px;border-radius:4px;flex:none}
+
+/* booking form */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:17px;color:var(--ink2)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.stepper{display:flex;align-items:center;gap:12px}
-.stepper button{width:60px;height:60px;border-radius:16px;border:0;background:var(--accent-soft);font-size:30px;font-weight:800;cursor:pointer}
-.stepper .v{font-size:30px;font-weight:800;min-width:50px;text-align:center}
-.hint{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}
-.hint.ok{background:#E3F4E4}.hint.warn{background:#FFF3CD}
+.segctl{display:flex;gap:4px;padding:4px;border-radius:16px;background:#E9ECF0}
+.segctl button{flex:1;height:48px;border:0;border-radius:12px;background:transparent;font-weight:650;font-size:16px;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.segctl button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.segctl .cnt{font-size:13px;min-width:22px;height:22px;border-radius:999px;background:var(--line2);display:inline-grid;place-items:center;padding:0 6px}
+.segctl button.on .cnt{background:var(--soft);color:var(--accent)}
+.stepper{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
+.stepper button{width:52px;height:52px;border-radius:13px;border:0;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.stepper .v{font-size:26px;font-weight:750;min-width:56px;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.two>*{min-width:0}
+.inp[type=date]{display:block;min-width:0;max-width:100%;padding:0 10px;font-size:17px;-webkit-appearance:none;appearance:none}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:var(--r-md);font-size:16px;font-weight:550}
+.note .i{margin-top:2px}
+.note.ok{background:var(--ok-soft);color:#1E5B35}.note.warn{background:var(--warn-soft);color:#6E4700}
 
-/* klussen */
-.prio{font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px}
-.p-dringend{background:#FDE3E1;color:#8E1B14}.p-normaal{background:#FFF3CD;color:#7A5300}.p-later{background:#E3F4E4;color:#1B5E20}
-.chore .ic{font-size:30px}
-.chore.klaar{opacity:.65}.chore.klaar .t{text-decoration:line-through}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}
-.photos a{display:block;position:relative}
-.photos img{width:100%;height:120px;object-fit:cover;border-radius:12px;display:block}
-.files a{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;color:var(--ink);text-decoration:none;font-weight:600}
+/* ============================== KLUSSEN ============================== */
+.chore-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.li.done{opacity:.7}.li.done .ttl{text-decoration:line-through;text-decoration-color:#94A3B8}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gallery a{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line2)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.doc .ic-tile{width:38px;height:38px}
+.doc .d{margin-left:auto;font-size:14px;color:var(--muted);font-weight:500}
+.block-h{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--ink2);margin:22px 0 10px}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.up{display:flex;align-items:center;gap:10px;height:58px;padding:0 14px;border-radius:14px;border:1.5px dashed #CDD3DB;background:#FAFBFC;font-weight:600;font-size:16px;color:var(--ink2)}
+.up:hover{border-color:var(--accent);color:var(--accent)}
+.filepick{display:flex;align-items:center;gap:12px;height:58px;padding:0 16px;border-radius:var(--r-md);border:1.5px dashed #CDD3DB;background:#FAFBFC;font-weight:600;color:var(--ink2);cursor:pointer}
+.filepick input{position:absolute;width:1px;height:1px;opacity:0}
+.filepick .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* prikbord */
-.msg{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;border-left:8px solid #ccc;box-shadow:var(--shadow)}
-.msg .h{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--muted);margin-bottom:4px}
-.msg .b{white-space:pre-wrap;word-wrap:break-word}
-.msg.pinned{background:#FFFBEA}
+/* ============================== PRIKBORD ============================== */
+.composer{display:flex;gap:12px;align-items:flex-start}
+.composer .grow{flex:1}
+.post{display:flex;gap:12px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px}
+.post.pinned{background:#FFFBEF;border-color:#F2E2B3}
+.post .body{flex:1;min-width:0}
+.post .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.post .h b{font-size:16px}.post .h span{font-size:14px;color:var(--muted)}
+.post .txt{white-space:pre-wrap;word-wrap:break-word;margin-top:4px}
+.post .acts{display:flex;gap:6px;margin-top:10px}
 
-/* huis */
-details.info{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
-details.info summary{list-style:none;padding:18px;font-weight:800;font-size:20px;cursor:pointer;display:flex;gap:12px;align-items:center}
-details.info summary::-webkit-details-marker{display:none}
-details.info summary::after{content:"▾";margin-left:auto;color:var(--muted)}
-details.info[open] summary::after{content:"▴"}
-details.info .c{padding:0 18px 18px;white-space:pre-wrap;word-wrap:break-word}
-.check{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:19px}
-.check input{width:30px;height:30px;flex:none;accent-color:var(--ok)}
-.check.done span{text-decoration:line-through;color:var(--muted)}
+/* ============================== HUIS ============================== */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 16px;font-weight:650;font-size:18px;cursor:pointer}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{margin-left:auto;color:#A3ACB8;transition:transform .2s}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-word;color:var(--ink2)}
+@media(max-width:500px){details.acc .c{padding-left:18px}}
+.chk{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:18px}
+.chk:last-of-type{border-bottom:0}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .box{width:30px;height:30px;border-radius:9px;border:2px solid #C5CCD5;display:grid;place-items:center;flex:none;color:transparent;transition:all .15s}
+.chk input:checked + .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk input:focus-visible + .box{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.chk.done .t{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;border-radius:999px;background:var(--line2);overflow:hidden;margin:4px 0 8px}
+.progress i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
+.icon-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.icon-pick button{height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink2)}
+.icon-pick button.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
 
-/* modal */
-#modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-#modal .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
-@media(min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:24px}}
-.sheet .x{float:right;width:48px;height:48px;border-radius:14px;border:0;background:#fff;font-size:24px;cursor:pointer}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1E2A33;color:#fff;padding:14px 20px;border-radius:14px;z-index:60;font-weight:700;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-#toast.err{background:var(--danger)}
-#busy{position:fixed;inset:0;z-index:70;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+/* ============================== MODAL / TOAST ============================== */
+#modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .15s}
+#modal .sheet{width:100%;max-width:620px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--sh-lg);animation:up .22s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:28px;padding:22px 24px 26px}.grab{display:none}}
+.grab{width:42px;height:5px;border-radius:3px;background:#CDD3DB;margin:0 auto 12px}
+.sheet-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.sheet-h h2{flex:1;font-size:23px;font-weight:750;padding-top:6px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;box-shadow:var(--sh-lg);max-width:92%;animation:up .2s}
+#toast.err{background:var(--danger);border-radius:18px}
+@media(min-width:1000px){#toast{bottom:30px}}
+#busy{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(244,245,247,.55)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--accent);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="s-winter">
 
-<!-- ===================== INLOGSCHERM ===================== -->
 <section id="login">
-  <div class="shade">
-    <div class="box">
+  <div class="veil">
+    <div class="login-card">
+      <div class="logo" id="loginLogo"></div>
       <h1 id="loginTitle">Ons Huis in Frankrijk</h1>
       <div class="sub">Tik op wie je bent</div>
-      <div class="tiles" id="tilesFam"></div>
-      <div class="tiles second" id="tilesOther"></div>
-      <div class="pw hidden" id="pwBox">
-        <label for="pw">Wachtwoord voor <span id="pwWho"></span></label>
-        <input id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
-        <button class="btn block" style="margin-top:12px" data-act="do-login">Inloggen</button>
+      <div class="fam-tiles" id="tilesFam"></div>
+      <div class="other-tiles" id="tilesOther"></div>
+      <div class="pw-box hidden" id="pwBox">
+        <label class="lbl" for="pw">Wachtwoord voor <span id="pwWho"></span></label>
+        <input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
+        <button class="btn block lg" style="margin-top:12px" data-act="do-login" id="loginBtn">Inloggen</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== APP ===================== -->
 <section id="app" class="hidden">
-  <header class="hero" id="hero">
-    <div class="shade">
-      <div class="top">
-        <div class="title" id="appTitle">Ons Huis in Frankrijk</div>
-        <div style="display:flex;flex:none;gap:8px">
-          <button class="iconbtn" data-act="notif-open" id="bellBtn" title="Meldingen">🔔<span class="badge hidden" id="bellBadge"></span></button>
-          <button class="iconbtn" data-act="logout">Uitloggen</button>
+  <aside class="side" id="side"></aside>
+  <div class="content">
+    <header class="hero" id="hero">
+      <div class="hero-in">
+        <div class="hero-top">
+          <div class="hero-title" id="appTitle"></div>
+          <div class="hero-actions">
+            <button class="glass" data-act="notif-open" id="bellBtn" aria-label="Meldingen"></button>
+            <button class="glass" data-act="logout" id="logoutTop" aria-label="Uitloggen"></button>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <div class="greet" id="greet"></div>
+          <div class="glass-chip" id="nowLine"></div>
         </div>
       </div>
-      <div class="greet" id="greet"></div>
-      <div class="now" id="nowLine"></div>
-    </div>
-  </header>
-  <main id="main"></main>
+    </header>
+    <main id="main"></main>
+  </div>
   <nav class="tabbar" id="tabbar"></nav>
 </section>
 
 <div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
 <div id="toast" class="hidden"></div>
-<div id="busy" class="hidden">Even geduld…</div>
+<div id="busy" class="hidden"><div class="spin"></div></div>
 
 <script>
 /* =====================================================================
-   INSTELLINGEN  –  vul hier je eigen Supabase-gegevens in
+   INSTELLINGEN  –  neem hier je eigen Supabase-gegevens over uit de oude index.html
    ===================================================================== */
 const CONFIG = {
   SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
@@ -208,26 +338,85 @@ const CONFIG = {
     RP:    { email: 'rp@example.com',    label: 'Rita & Paul'  },
     CA:    { email: 'ca@example.com',    label: 'Carla & Aad'  },
     ADMIN: { email: 'admin@example.com', label: 'Beheer'       },
-    GAST:  { email: 'gast@example.com',  label: 'Gast', password: 'gast@example.com' } // gast hoeft niets in te typen
+    GAST:  { email: 'gast@example.com',  label: 'Gast', password: 'gast@example.com' }
   },
-  // standaardkleuren (in de app aan te passen via Beheer)
   COLORS: { HT:['#BFD9F2','#1F4E79'], RP:['#F6C6CF','#8A2E45'], CA:['#C8E6C2','#2F6B2A'] }
 };
 
-/* ===================================================================== */
-const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
-const S = {
-  me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[],
-  messages:[], info:[], checklist:[], tab:'agenda', calY:0, calM:0, selDay:null, choreFilter:'open', form:{}
+/* ============================== ICONEN (lijnstijl) ============================== */
+const P = {
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V13h6v9"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>', check:'<path d="M20 6 9 17l-5-5"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  luggage:'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 11v5M15 11v5M8 20v1M16 20v1"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
+  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M9 13h6M9 17h6"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+  pin:'<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15.74-6L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.74 6L3 16"/><path d="M8 16H3v5"/>',
+  palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13a1.6 1.6 0 0 1-.44-1.13 1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.56C21.96 6.01 17.46 2 12 2z"/>',
+  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  snow:'<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>',
+  flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  checkc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  list:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+  login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+  door:'<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01"/><path d="M13 4.56v16.157a.5.5 0 0 1-.6.49l-6-1.2A1 1 0 0 1 5.6 19V5.6a1 1 0 0 1 .8-.98l6-1.2a.5.5 0 0 1 .6.49Z"/>',
+  tree:'<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17ZM12 22v-3"/>',
+  sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2M20 18v2"/>',
+  roof:'<path d="M2 12 12 3l10 9"/><path d="M5 10v10h14V10"/><path d="M16 6V3h2v5"/>',
+  sparkle:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+  bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  tag:'<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  wifi:'<path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
-const CATS = [['Tuin','🌳'],['Huis binnen','🛋️'],['Dak & buiten','🏠'],['Schoonmaak','🧹'],['Techniek','🔧'],['Overig','📌']];
-const PRIO = {dringend:'🔴 Dringend', normaal:'🟡 Normaal', later:'🟢 Kan wachten'};
-const STATUS = {bevestigd:'Bevestigd', optie:'Optie – wacht op goedkeuring', afgewezen:'Afgewezen', geannuleerd:'Geannuleerd'};
+const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
+const EMOJI = {'📶':'wifi','🔑':'key','🌱':'leaf','🔥':'flame','🗑️':'trash','🛒':'cart','🚑':'phone','📌':'pin','🌳':'tree','💧':'droplet','🚗':'car','ℹ️':'info'};
+const INFO_ICONS = ['wifi','key','leaf','tree','flame','droplet','bolt','trash','cart','map','car','phone','heart','sun','snow','clock','info','home'];
+const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font-size:22px">${esc(v)}</span>`);
+
+/* ============================== STATE & CONSTANTEN ============================== */
+const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
+            tab:'agenda', calY:0, calM:0, selDay:null, choreFilter:'open', form:{}, _ask:null };
+const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
+const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
+const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
 const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const DAG = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
-const SEASON = {lente:'🌸 Lente', zomer:'☀️ Zomer', herfst:'🍂 Herfst', winter:'❄️ Winter'};
+const SEASON = { lente:['Lente','flower'], zomer:['Zomer','sun'], herfst:['Herfst','leaf'], winter:['Winter','snow'] };
 
-/* ---------- hulpjes ---------- */
+/* ============================== HULPFUNCTIES ============================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
@@ -238,23 +427,42 @@ const today = () => iso(new Date());
 const nights = (a,b) => Math.round((parse(b)-parse(a))/864e5);
 const fShort = s => { const d=parse(s); return `${DAG[d.getDay()].slice(0,2)} ${d.getDate()} ${MND[d.getMonth()].slice(0,3)}`; };
 const fLong  = s => { const d=parse(s); return `${DAG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
-const fTime  = t => { const d=new Date(t); return `${d.getDate()} ${MND[d.getMonth()].slice(0,3)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const fTime  = t => { const d=new Date(t); return `${d.getDate()} ${MND[d.getMonth()].slice(0,3)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const famName = c => c==='ADMIN' ? 'Beheer' : (S.fam[c]?.name || CONFIG.ACCOUNTS[c]?.label || c || 'Iedereen');
-const famCol  = c => S.fam[c]?.color || CONFIG.COLORS[c]?.[0] || '#E5E5E5';
-const famDark = c => S.fam[c]?.color_dark || CONFIG.COLORS[c]?.[1] || '#444';
-const famPill = c => `<span class="pill" style="background:${famCol(c)};color:${famDark(c)}">${esc(c==='ADMIN'?'Beheer':c)}</span>`;
+const famCol  = c => S.fam[c]?.color || CONFIG.COLORS[c]?.[0] || '#E5E7EB';
+const famDark = c => S.fam[c]?.color_dark || CONFIG.COLORS[c]?.[1] || '#334155';
+const famTag  = c => c ? `<span class="fam-tag" style="background:${famCol(c)};color:${famDark(c)}">${esc(c==='ADMIN'?'Beheer':c)}</span>` : `<span class="fam-tag" style="background:#EEF0F3;color:#5B6675">Iedereen</span>`;
+const tag = ([t,c]) => `<span class="tag ${c}">${esc(t)}</span>`;
+function avatar(code, cls=''){
+  if (code==='ADMIN') return `<span class="av ${cls}" style="background:#ECE8F7;color:#5B4A8B">${I('gear','sm')}</span>`;
+  if (code==='GAST')  return `<span class="av ${cls}" style="background:#FBEEDB;color:#9A5B16">${I('luggage','sm')}</span>`;
+  return `<span class="av ${cls}" style="background:${famCol(code)};color:${famDark(code)}">${esc(code||'?')}</span>`;
+}
 const isMember = () => S.me && (S.me.role==='familie' || S.me.role==='admin');
 const isAdmin  = () => S.me && S.me.role==='admin';
 const myCode   = () => S.me?.role==='admin' ? 'ADMIN' : S.me?.family;
 const appUrl   = () => location.href.split('#')[0].split('?')[0];
+const empty = (ic, txt) => `<div class="empty"><span class="ic-tile">${I(ic)}</span><div>${txt}</div></div>`;
 
-function toast(msg, err=false){ const t=$('toast'); t.textContent=msg; t.className=err?'err':''; clearTimeout(t._h); t._h=setTimeout(()=>t.className='hidden', err?5000:2600); }
+function toast(msg, err=false){ const t=$('toast'); t.innerHTML = I(err?'alert':'checkc','sm') + `<span>${esc(msg)}</span>`; t.className = err?'err':''; clearTimeout(t._h); t._h = setTimeout(()=>t.className='hidden', err?5000:2600); }
 function busy(on){ $('busy').classList.toggle('hidden', !on); }
 function fail(e){ busy(false); console.error(e); toast('Er ging iets mis: ' + (e?.message || e), true); }
-function openModal(html){ $('sheet').innerHTML = `<button class="x" data-act="close">✕</button>` + html; $('modal').classList.remove('hidden'); $('sheet').scrollTop=0; }
-function closeModal(){ $('modal').classList.add('hidden'); $('sheet').innerHTML=''; }
+function openModal(title, html){
+  $('sheet').innerHTML = `<div class="grab"></div><div class="sheet-h"><h2>${title}</h2><button class="iconbtn" data-act="close" aria-label="Sluiten">${I('x')}</button></div>${html}`;
+  $('modal').classList.remove('hidden'); $('sheet').scrollTop = 0;
+}
+function closeModal(){ $('modal').classList.add('hidden'); $('sheet').innerHTML=''; if (S._ask){ const r=S._ask; S._ask=null; r(false); } }
+function ask(title, text, okLabel='Ja', danger=false){
+  return new Promise(res => {
+    openModal(title, `<p class="muted" style="margin:6px 0 20px">${esc(text)}</p>
+      <div class="btn-row"><button class="btn ghost" data-act="ask" data-v="0">Annuleren</button>
+      <button class="btn ${danger?'danger':''}" data-act="ask" data-v="1">${esc(okLabel)}</button></div>`);
+    S._ask = res;
+  });
+}
+const filePick = (id, label, accept='image/*') => `<label class="filepick">${I('camera')}<span class="fn" data-ph="${esc(label)}">${esc(label)}</span><input id="${id}" type="file" accept="${accept}"></label>`;
 
-/* ---------- seizoenen ---------- */
+/* ============================== SEIZOEN ============================== */
 function season(){
   const o = localStorage.getItem('seizoen'); if (o && SEASON[o]) return o;
   const m = new Date().getMonth()+1;
@@ -264,39 +472,26 @@ function applySeason(){
   const s = season();
   document.body.className = 's-' + s;
   const img = `url('images/${s}.jpg')`;
-  $('login').style.backgroundImage = img;
-  $('hero').style.backgroundImage = img;
+  $('login').style.backgroundImage = img; $('hero').style.backgroundImage = img;
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--accent').trim();
 }
 
-/* ---------- SVG's voor inloggen ---------- */
-function houseSvg(fill, dark, txt){
-  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="${fill}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M4 32 32 8l28 24" fill="none" stroke="${dark}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="42" y="12" width="6" height="10" rx="1" fill="${dark}"/>
-  <text x="32" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="16" fill="${dark}">${txt}</text></svg>`;
-}
-const gearSvg = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#E8E3F5"/><path fill="#5B4A8B" d="M35.5 12h-7l-1.2 5.3a15 15 0 0 0-4 2.3l-5.1-1.7-3.5 6 4 3.6a15 15 0 0 0 0 4.6l-4 3.6 3.5 6 5.1-1.7a15 15 0 0 0 4 2.3l1.2 5.3h7l1.2-5.3a15 15 0 0 0 4-2.3l5.1 1.7 3.5-6-4-3.6a15 15 0 0 0 0-4.6l4-3.6-3.5-6-5.1 1.7a15 15 0 0 0-4-2.3zM32 25a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></svg>`;
-const guestSvg = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#FBEBD3"/><rect x="17" y="24" width="30" height="24" rx="4" fill="#C9873A"/><path d="M26 24v-5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5" fill="none" stroke="#8A5A22" stroke-width="3"/><rect x="17" y="33" width="30" height="3" fill="#8A5A22"/><circle cx="24" cy="50" r="2.5" fill="#6B4519"/><circle cx="40" cy="50" r="2.5" fill="#6B4519"/></svg>`;
-
-/* =====================================================================
-   INLOGGEN
-   ===================================================================== */
+/* ============================== INLOGGEN ============================== */
 let loginKey = null;
 function renderLogin(){
   $('loginTitle').textContent = CONFIG.APP_NAME;
-  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button class="tile" data-act="pick-login" data-key="${k}">
-     ${houseSvg(CONFIG.COLORS[k][0], CONFIG.COLORS[k][1], k)}<div class="nm">${esc(CONFIG.ACCOUNTS[k].label)}</div></button>`).join('');
-  $('tilesOther').innerHTML = `<button class="tile" data-act="pick-login" data-key="GAST">${guestSvg}<div class="nm">Gast</div></button>
-     <button class="tile" data-act="pick-login" data-key="ADMIN">${gearSvg}<div class="nm">Beheer</div></button>`;
+  $('loginLogo').innerHTML = I('houseLogo','lg');
+  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button class="ftile" data-act="pick-login" data-key="${k}">
+     <span class="av xl" style="background:${CONFIG.COLORS[k][0]};color:${CONFIG.COLORS[k][1]}">${k}</span><span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
+  $('tilesOther').innerHTML = `<button class="otile" data-act="pick-login" data-key="GAST">${avatar('GAST')}<span>Gast</span></button>
+     <button class="otile" data-act="pick-login" data-key="ADMIN">${avatar('ADMIN')}<span>Beheer</span></button>`;
 }
-async function pickLogin(key){
+function pickLogin(key){
   loginKey = key;
-  document.querySelectorAll('.tile').forEach(t => t.classList.toggle('sel', t.dataset.key===key));
+  document.querySelectorAll('.ftile,.otile').forEach(t => t.classList.toggle('sel', t.dataset.key===key));
   if (key==='GAST' && CONFIG.ACCOUNTS.GAST.password) return doLogin(CONFIG.ACCOUNTS.GAST.password);
   $('pwWho').textContent = CONFIG.ACCOUNTS[key].label;
-  $('pwBox').classList.remove('hidden');
-  $('pw').value=''; setTimeout(()=>$('pw').focus(), 50);
+  $('pwBox').classList.remove('hidden'); $('pw').value = ''; setTimeout(()=>$('pw').focus(), 50);
 }
 async function doLogin(pw){
   pw = pw ?? $('pw').value;
@@ -308,39 +503,38 @@ async function doLogin(pw){
   if (error) return toast('Wachtwoord klopt niet. Probeer het nog eens.', true);
   await start();
 }
-async function logout(){ await sb.auth.signOut(); S.me=null; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin(); }
+async function logout(){
+  if (!await ask('Uitloggen?', 'Je moet daarna opnieuw kiezen wie je bent.', 'Uitloggen')) return;
+  closeModal(); await sb.auth.signOut(); S.me = null;
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin();
+}
 
-/* =====================================================================
-   DATA LADEN
-   ===================================================================== */
+/* ============================== DATA ============================== */
 async function start(){
   busy(true);
   try{
-    const { data, error } = await sb.rpc('my_account');
-    if (error) throw error;
-    if (!data || !data.length) { busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
+    const { data, error } = await sb.rpc('my_account'); if (error) throw error;
+    if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
     S.me = data[0];
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     S.tab = S.me.role==='gast' ? 'huis' : (sessionStorage.getItem('tab') || 'agenda');
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
-    await loadAll();
-    render();
-  } catch(e){ fail(e); }
+    await loadAll(); render();
+  }catch(e){ fail(e); }
   busy(false);
 }
 async function loadAll(){
   const q = [ sb.from('families').select('*').order('sort_order'),
               sb.from('house_info').select('*').order('sort_order'),
               sb.from('checklist_items').select('*').order('sort_order') ];
-  if (isMember()) {
-    q.push(sb.from('periods').select('*').order('start_date'),
-           sb.from('bookings').select('*').gte('end_date', addDays(today(), -400)).order('start_date'),
-           sb.from('booking_approvals').select('*'),
-           sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
-           sb.from('chores').select('*').order('created_at',{ascending:false}),
-           sb.from('chore_files').select('*').order('created_at'),
-           sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200));
-  }
+  if (isMember()) q.push(
+    sb.from('periods').select('*').order('start_date'),
+    sb.from('bookings').select('*').gte('end_date', addDays(today(), -400)).order('start_date'),
+    sb.from('booking_approvals').select('*'),
+    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
+    sb.from('chores').select('*').order('created_at',{ascending:false}),
+    sb.from('chore_files').select('*').order('created_at'),
+    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200));
   const r = await Promise.all(q);
   const err = r.find(x => x.error); if (err) throw err.error;
   S.fam = {}; r[0].data.forEach(f => S.fam[f.code] = f);
@@ -348,8 +542,8 @@ async function loadAll(){
   if (isMember()) [S.periods, S.bookings, S.approvals, S.notifs, S.chores, S.files, S.messages] = r.slice(3).map(x => x.data);
 }
 async function refresh(){ try{ await loadAll(); render(); }catch(e){ fail(e); } }
+async function reload(){ await loadAll(); busy(false); render(); }
 
-/* ---------- planning-logica ---------- */
 const periodOn = d => S.periods.find(p => p.start_date <= d && p.end_date >= d);
 const activeBk = b => b.status==='bevestigd' || b.status==='optie';
 const bookingsOn = d => S.bookings.filter(b => activeBk(b) && b.start_date <= d && b.end_date > d);
@@ -359,136 +553,147 @@ function othersFor(fam, start, end){
   return [...set];
 }
 const myPending = () => S.approvals.filter(a => a.status==='wachten' && (isAdmin() || a.family===S.me.family))
-                                   .map(a => ({a, b:S.bookings.find(b => b.id===a.booking_id)})).filter(x => x.b && x.b.status==='optie');
+  .map(a => ({a, b:S.bookings.find(b => b.id===a.booking_id)})).filter(x => x.b && x.b.status==='optie');
 const unreadNotifs = () => S.notifs.filter(n => !n.is_read && (isAdmin() || n.to_family===S.me.family));
 function newMsgs(){ const seen = localStorage.getItem('prikbordGezien') || ''; return S.messages.filter(m => m.created_at > seen && m.author !== myCode()).length; }
 
-/* =====================================================================
-   RENDER
-   ===================================================================== */
+/* ============================== RENDER SHELL ============================== */
+function navTabs(){
+  if (!S.me || S.me.role==='gast') return [];
+  const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
+             ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs()], ['huis','home','Huis',0]];
+  if (isAdmin()) t.push(['beheer','sliders','Beheer',0]);
+  return t;
+}
 function render(){
   applySeason();
-  $('appTitle').textContent = CONFIG.APP_NAME;
   const h = new Date().getHours();
-  const groet = h<12 ? 'Goedemorgen' : h<18 ? 'Goedemiddag' : 'Goedenavond';
-  const wie = S.me.role==='gast' ? 'welkom!' : S.me.role==='admin' ? 'Beheer' : famName(S.me.family);
-  $('greet').textContent = `${groet}, ${wie}`;
+  const groet = h<6 ? 'Goedenacht' : h<12 ? 'Goedemorgen' : h<18 ? 'Goedemiddag' : 'Goedenavond';
+  const wie = S.me.role==='gast' ? 'welkom' : S.me.role==='admin' ? 'Beheer' : famName(S.me.family);
+  const [sl, si] = SEASON[season()];
   const p = isMember() ? periodOn(today()) : null;
-  $('nowLine').textContent = SEASON[season()] + (p ? `  ·  Nu de periode van ${famName(p.family)} (t/m ${fShort(p.end_date)})` : '');
-  $('bellBtn').classList.toggle('hidden', !isMember());
+  $('appTitle').textContent = CONFIG.APP_NAME;
+  $('greet').textContent = `${groet}, ${wie}`;
+  $('nowLine').innerHTML = I(si,'sm') + `<span>${sl}${p ? ` · periode ${esc(famName(p.family))} t/m ${fShort(p.end_date)}` : ''}</span>`;
   const un = isMember() ? unreadNotifs().length : 0;
-  $('bellBadge').textContent = un; $('bellBadge').classList.toggle('hidden', !un);
+  $('bellBtn').innerHTML = I('bell') + (un ? `<span class="badge">${un}</span>` : '');
+  $('bellBtn').classList.toggle('hidden', !isMember());
+  $('logoutTop').innerHTML = I('logout');
 
-  const tabs = S.me.role==='gast' ? [] : [['agenda','📅','Agenda', myPending().length], ['klussen','🔧','Klussen', 0],
-               ['prikbord','💬','Prikbord', S.tab==='prikbord'?0:newMsgs()], ['huis','🏡','Huis', 0]];
-  if (isAdmin()) tabs.push(['beheer','⚙️','Beheer',0]);
+  const tabs = navTabs();
+  const code = S.me.role==='gast' ? 'GAST' : myCode();
+  $('side').classList.toggle('hidden', !tabs.length);
+  $('side').innerHTML = `<div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
+    <nav class="side-nav">${tabs.map(([k,ic,l,b]) => `<button class="nav-it ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${I(ic)}<span>${l}</span>${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
+    <div class="side-foot"><div class="me">${avatar(code)}<div><b>${esc(wie)}</b><span>${S.me.role==='admin'?'Beheerder':S.me.role==='gast'?'Gast':'Familie-account'}</span></div></div>
+    <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div>`;
   $('tabbar').classList.toggle('hidden', !tabs.length);
-  $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">
-      <span class="ic">${ic}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
+  $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
+     <span class="pillic">${I(ic)}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
   const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
   $('main').innerHTML = fn();
 }
 
-/* ---------- AGENDA ---------- */
+/* ============================== AGENDA ============================== */
 function renderAgenda(){
   const pend = myPending();
   let html = '';
-  if (pend.length) {
-    html += `<div class="card decide"><h2>🔔 Te beslissen (${pend.length})</h2>
-      <p class="muted small">Iemand wil graag in jullie periode komen. Is dat goed?</p>` +
-      pend.map(({a,b}) => `<div class="card" style="margin-bottom:10px">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${famPill(b.family)} <b>${esc(famName(b.family))}</b>${isAdmin()?` <span class="muted small">→ beslissing voor ${esc(famName(a.family))}</span>`:''}</div>
-        <div style="margin:8px 0"><b>${fShort(b.start_date)} – ${fShort(b.end_date)}</b> (${nights(b.start_date,b.end_date)} nachten)<br>
-        👥 ${b.persons} personen${b.for_guests?` · gasten: ${esc(b.guest_name||'?')}`:' · zelf'}${b.note?`<br><span class="muted">“${esc(b.note)}”</span>`:''}</div>
-        <div class="row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">✓ Goedkeuren</button>
-        <button class="btn no" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">✕ Afwijzen</button></div></div>`).join('') + `</div>`;
-  }
-  html += `<button class="btn block" style="margin-bottom:16px;min-height:64px;font-size:21px" data-act="new-booking">＋ Verblijf boeken</button>`;
-  html += `<div class="grid2"><div>${renderCalendar()}</div><div>${renderLists()}</div></div>`;
+  if (pend.length) html += `<div class="card decide-card">
+    <div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass')}</span><div><h2>Te beslissen</h2><div class="small muted">Iemand wil graag in jullie periode komen</div></div></div><span class="badge">${pend.length}</span></div>
+    ${pend.map(({a,b}) => `<div class="req">
+      <div class="who">${avatar(b.family)}<div><b>${esc(famName(b.family))}</b>${isAdmin()?`<div class="small muted">beslissing voor ${esc(famName(a.family))}</div>`:''}</div></div>
+      <div class="dates">${fShort(b.start_date)} – ${fShort(b.end_date)}</div>
+      <div class="meta" style="margin:6px 0 14px"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
+        <span>${b.for_guests?I('luggage','sm')+'Gasten: '+esc(b.guest_name||'?'):I('home','sm')+'Zelf'}</span></div>
+      ${b.note?`<p class="small" style="margin:-4px 0 14px;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
+      <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
+      <button class="btn danger-ghost" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">${I('x')}Afwijzen</button></div></div>`).join('')}</div>`;
+  html += `<button class="btn block lg" style="margin-bottom:16px" data-act="new-booking">${I('plus')}Verblijf boeken</button>`;
+  html += `<div class="layout"><div>${renderCalendar()}</div><div>${renderLists()}</div></div>`;
   return html;
 }
 function renderCalendar(){
-  const y=S.calY, m=S.calM, first=new Date(y,m,1,12);
-  const startOffset = (first.getDay()+6)%7;           // maandag = 0
-  let d = addDays(iso(first), -startOffset);
+  const y=S.calY, m=S.calM, first=new Date(y,m,1,12), t=today();
+  let d = addDays(iso(first), -((first.getDay()+6)%7));
   let cells = ['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dh">${x}</div>`).join('');
-  const t = today();
   for (let i=0;i<42;i++){
     const dd = parse(d), out = dd.getMonth()!==m;
     if (i===35 && out) break;
-    const p = periodOn(d);
-    const bg = p ? famCol(p.family) : '#fff';
-    const bks = bookingsOn(d);
-    const isChange = p && p.start_date===d;
-    cells += `<div class="day ${out?'out':''} ${d===t?'today':''} ${S.selDay===d?'sel':''}" style="background:${bg}" data-act="day" data-date="${d}">
-      <div class="n" style="color:${p?famDark(p.family):'inherit'}">${dd.getDate()}</div>
-      ${isChange?`<span class="chg" style="color:${famDark(p.family)}">▶${p.family}</span>`:''}
-      <div class="bks">${bks.slice(0,3).map(b=>`<div class="bk ${b.status}" style="background-color:#fff;color:${famDark(b.family)};border-color:${famDark(b.family)}">${b.family}${b.for_guests?'🧳':''}</div>`).join('')}
-      ${bks.length>3?`<div class="bk">+${bks.length-3}</div>`:''}</div></div>`;
+    const p = periodOn(d), bks = bookingsOn(d);
+    cells += `<button class="day ${out?'out':''} ${d===t?'today':''} ${S.selDay===d?'sel':''}" style="${p?`background:${famCol(p.family)}`:''}" data-act="day" data-date="${d}" aria-label="${fLong(d)}">
+      <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${dd.getDate()}</span>
+      ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
+      <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
+      ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
     d = addDays(d,1);
   }
-  let html = `<div class="card"><div class="cal-head"><button class="cal-nav" data-act="cal" data-d="-1" aria-label="Vorige maand">‹</button>
-    <div class="m">${MND[m]} ${y}</div><button class="cal-nav" data-act="cal" data-d="1" aria-label="Volgende maand">›</button></div>
+  return `<div class="card">
+    <div class="cal-head"><div class="m">${MND[m]} ${y}</div>
+      <button class="btn tonal sm" data-act="cal" data-d="0">Vandaag</button>
+      <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
+      <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
     <div class="cal">${cells}</div>
-    <div class="legend">${['HT','RP','CA'].map(c=>`<span><span class="sw" style="background:${famCol(c)}"></span>${esc(famName(c))}</span>`).join('')}
-    <span><span class="sw" style="background:#fff;border:1.5px dashed #555"></span>optie</span><span>🧳 = gasten</span></div>
-    <div style="margin-top:10px"><button class="btn small light" data-act="cal" data-d="0">Naar vandaag</button></div></div>`;
-  if (S.selDay) html += renderDay(S.selDay);
-  return html;
+    <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
+      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
+    ${S.selDay ? renderDay(S.selDay) : ''}`;
 }
 function renderDay(d){
   const p = periodOn(d), bks = bookingsOn(d);
-  return `<div class="card"><h3 style="text-transform:capitalize">${fLong(d)}</h3>
-    <p>${p?`Periode van ${famPill(p.family)} <b>${esc(famName(p.family))}</b>`:'<span class="muted">Geen periode ingepland</span>'}</p>
-    ${bks.length ? bks.map(bookingItem).join('') : '<p class="muted">Niemand ingepland op deze nacht.</p>'}
-    <button class="btn block" data-act="new-booking" data-date="${d}">＋ Boeken vanaf deze dag</button></div>`;
+  return `<div class="card"><div class="sec-h"><div><h3 style="text-transform:capitalize">${fLong(d)}</h3>
+      <div class="small muted" style="margin-top:4px">${p?`Periode van ${esc(famName(p.family))}`:'Geen periode ingepland'}</div></div>${p?avatar(p.family,'sm'):''}</div>
+    ${bks.length ? bks.map(bookingItem).join('') : `<p class="muted small">Niemand in huis op deze nacht.</p>`}
+    <button class="btn tonal block" data-act="new-booking" data-date="${d}">${I('plus','sm')}Boeken vanaf deze dag</button></div>`;
 }
 function bookingItem(b){
-  return `<div class="item" data-act="booking" data-id="${b.id}"><div class="bar" style="background:${famCol(b.family)}"></div>
-    <div class="main"><div class="t">${esc(famName(b.family))}${b.for_guests?` – gasten: ${esc(b.guest_name||'')}`:''}</div>
-    <div class="small">${fShort(b.start_date)} – ${fShort(b.end_date)} · 👥 ${b.persons}</div>
-    <span class="status st-${b.status}">${STATUS[b.status]}</span></div><div style="font-size:24px">›</div></div>`;
+  return `<button class="li" data-act="booking" data-id="${b.id}">${avatar(b.family)}
+    <span class="body"><span class="ttl" style="display:block">${esc(famName(b.family))}${b.for_guests?` · ${esc(b.guest_name||'gasten')}`:''}</span>
+    <span class="meta" style="margin-top:2px"><span>${fShort(b.start_date)} – ${fShort(b.end_date)}</span><span>${I('users','xs')}${b.persons}</span>${b.for_guests?`<span>${I('luggage','xs')}gasten</span>`:''}</span>
+    <span class="tags">${tag(STATUS[b.status])}</span></span>${I('right','chev')}</button>`;
 }
 function renderLists(){
   const t = today();
-  const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).slice(0,10);
+  const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).slice(0,8);
   const mine = isAdmin() ? [] : S.bookings.filter(b => b.family===S.me.family && (b.status==='optie' || (b.status==='afgewezen' && b.end_date>=t)));
   const per = S.periods.filter(p => p.end_date >= t).slice(0,6);
-  return `${mine.length?`<div class="card"><h3>📨 Onze aanvragen</h3>${mine.map(bookingItem).join('')}</div>`:''}
-    <div class="card"><h3>🗓️ Komende verblijven</h3>${up.length?up.map(bookingItem).join(''):'<p class="muted">Nog niets gepland.</p>'}</div>
-    <div class="card"><h3>🔄 Wie heeft welke periode</h3>${per.length?per.map(p=>`<div class="item" style="cursor:default">
-      <div class="bar" style="background:${famCol(p.family)}"></div><div class="main"><div class="t">${esc(famName(p.family))}</div>
-      <div class="small">za ${parse(p.start_date).getDate()} ${MND[parse(p.start_date).getMonth()]} – vr ${parse(p.end_date).getDate()} ${MND[parse(p.end_date).getMonth()]} ${parse(p.end_date).getFullYear()}</div></div></div>`).join('')
-      :'<p class="muted">Er is nog geen planning. Beheer kan die maken.</p>'}</div>`;
+  return `${mine.length?`<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('send','sm')}</span><h3>Onze aanvragen</h3></div></div>${mine.map(bookingItem).join('')}</div>`:''}
+    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Komende verblijven</h3></div></div>
+      ${up.length?up.map(bookingItem).join(''):empty('calendar','Nog niets gepland')}</div>
+    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div></div>
+      ${per.length?per.map(p=>`<div class="period-row"><span class="bar" style="background:${famCol(p.family)}"></span>
+        <div style="flex:1"><b>${esc(famName(p.family))}</b><div class="small muted">za ${parse(p.start_date).getDate()} ${MND[parse(p.start_date).getMonth()]} – vr ${parse(p.end_date).getDate()} ${MND[parse(p.end_date).getMonth()]}</div></div>
+        ${p.start_date<=t?`<span class="tag t-ok">Nu</span>`:''}</div>`).join('')
+      :empty('refresh','Nog geen planning. Beheer kan die maken.')}</div>`;
 }
 
 /* ---------- boeken ---------- */
 function bookingForm(date){
   const s = date || today();
   S.form = { for_guests:false, persons:2, family: isAdmin() ? 'HT' : S.me.family };
-  openModal(`<h2>Verblijf boeken</h2>
-    ${isAdmin()?`<label>Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
-    <label>Voor wie?</label>
-    <div class="seg"><button class="chip on" data-act="chip" data-g="for_guests" data-v="0">🏡 Voor onszelf</button>
-    <button class="chip" data-act="chip" data-g="for_guests" data-v="1">🧳 Voor gasten</button></div>
-    <div id="guestBox" class="hidden"><label for="fGuest">Naam van de gasten</label><input id="fGuest" placeholder="Bijv. familie Jansen"></div>
-    <div class="row"><div><label for="fStart">Aankomst</label><input id="fStart" type="date" value="${s}"></div>
-    <div><label for="fEnd">Vertrek</label><input id="fEnd" type="date" value="${addDays(s,7)}"></div></div>
-    <label>Aantal personen</label>
-    <div class="stepper"><button data-act="step" data-d="-1" aria-label="minder">−</button><span class="v" id="fPers">2</span><button data-act="step" data-d="1" aria-label="meer">+</button></div>
-    <label for="fNote">Opmerking (mag leeg)</label><textarea id="fNote" placeholder="Bijv. we nemen de hond mee"></textarea>
-    <div id="bkHint" class="hint"></div>
-    <button class="btn block" style="margin-top:16px" data-act="save-booking">Opslaan</button>`);
+  openModal('Verblijf boeken', `
+    ${isAdmin()?`<label class="lbl">Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
+    <label class="lbl">Voor wie?</label>
+    <div class="segctl"><button class="on" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Voor onszelf</button>
+      <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Voor gasten</button></div>
+    <div id="guestBox" class="hidden"><label class="lbl" for="fGuest">Naam van de gasten</label><input class="inp" id="fGuest" placeholder="Bijv. familie Jansen"></div>
+    <div class="two"><div><label class="lbl" for="fStart">Aankomst</label><input class="inp" id="fStart" type="date" value="${s}"></div>
+      <div><label class="lbl" for="fEnd">Vertrek</label><input class="inp" id="fEnd" type="date" value="${addDays(s,7)}"></div></div>
+    <label class="lbl">Aantal personen</label>
+    <div class="stepper"><button data-act="step" data-d="-1" aria-label="Minder">${I('minus')}</button><span class="v" id="fPers">2</span><button data-act="step" data-d="1" aria-label="Meer">${I('plus')}</button></div>
+    <label class="lbl" for="fNote">Opmerking <span class="muted" style="font-weight:400">(mag leeg)</span></label>
+    <textarea class="inp" id="fNote" placeholder="Bijv. we nemen de hond mee"></textarea>
+    <div id="bkHint"></div>
+    <button class="btn block lg" style="margin-top:18px" data-act="save-booking">Opslaan</button>`);
   updateHint();
 }
 function updateHint(){
   const el = $('bkHint'); if (!el) return;
   const s = $('fStart').value, e = $('fEnd').value;
-  if (!s || !e || e <= s) { el.className='hint warn'; el.textContent='Kies een vertrekdatum ná de aankomst.'; return; }
+  if (!s || !e || e <= s){ el.innerHTML = `<div class="note warn">${I('alert')}<span>Kies een vertrekdatum ná de aankomst.</span></div>`; return; }
   const o = othersFor(S.form.family, s, e);
-  if (!o.length) { el.className='hint ok'; el.innerHTML = `✓ ${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.`; }
-  else { el.className='hint warn'; el.innerHTML = `⚠️ ${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst moeten goedkeuren.`; }
+  el.innerHTML = !o.length
+    ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
+    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`;
 }
 async function saveBooking(){
   const s=$('fStart').value, e=$('fEnd').value;
@@ -498,95 +703,103 @@ async function saveBooking(){
   const { data:id, error } = await sb.rpc('create_booking', { p_start:s, p_end:e, p_for_guests:S.form.for_guests,
       p_guest_name:$('fGuest').value, p_persons:S.form.persons, p_note:$('fNote').value, p_family: isAdmin()?S.form.family:null });
   if (error) return fail(error);
-  await loadAll(); busy(false);
+  S.selDay = null; await reload();
   const b = S.bookings.find(x => x.id===id);
-  S.selDay = null; render();
-  if (b && b.status==='optie') {
+  if (b && b.status==='optie'){
     const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
     const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een optie aangevraagd: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
-    openModal(`<h2>✓ Optie aangevraagd</h2><p>${esc(who)} krijgt een melding in de app. Je kunt ze ook even een WhatsApp sturen:</p>
-      <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Stuur WhatsApp</a>
-      <button class="btn light block" style="margin-top:10px" data-act="close">Klaar</button>`);
-  } else { closeModal(); toast('✓ Geboekt en bevestigd'); }
+    openModal('Optie aangevraagd', `<div class="note ok" style="margin-top:6px">${I('checkc')}<span>${esc(who)} krijgt een melding in de app.</span></div>
+      <p class="muted">Wil je ze ook even een berichtje sturen?</p>
+      <a class="btn wa block lg" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Stuur WhatsApp</a>
+      <button class="btn ghost block" style="margin-top:10px" data-act="close">Klaar</button>`);
+  } else toast('Geboekt en bevestigd');
 }
 function bookingDetail(id){
   const b = S.bookings.find(x=>x.id===id); if (!b) return;
   const aps = S.approvals.filter(a=>a.booking_id===id);
   const canCancel = (isAdmin() || b.family===S.me.family) && (b.status==='optie'||b.status==='bevestigd');
-  const txt = `🏡 ${famName(b.family)}${b.for_guests?` (gasten: ${b.guest_name})`:''}: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen – ${STATUS[b.status]}`;
-  openModal(`<h2>${esc(famName(b.family))}</h2>
-    <p><span class="status st-${b.status}">${STATUS[b.status]}</span></p>
-    <p>📅 <b>${fLong(b.start_date)}</b><br>tot <b>${fLong(b.end_date)}</b> (${nights(b.start_date,b.end_date)} nachten)</p>
-    <p>👥 ${b.persons} personen · ${b.for_guests?`🧳 gasten: <b>${esc(b.guest_name||'')}</b>`:'🏡 zelf'}</p>
-    ${b.note?`<p>📝 ${esc(b.note)}</p>`:''}
-    ${aps.length?`<h3>Goedkeuring</h3>${aps.map(a=>`<p>${famPill(a.family)} ${esc(famName(a.family))}: <b>${a.status}</b>${a.note?` – “${esc(a.note)}”`:''}</p>`).join('')}`:''}
-    <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Delen via WhatsApp</a>
-    ${canCancel?`<button class="btn white block" style="margin-top:10px;color:var(--danger)" data-act="cancel-booking" data-id="${b.id}">Annuleren</button>`:''}`);
+  const txt = `🏡 ${famName(b.family)}${b.for_guests?` (gasten: ${b.guest_name})`:''}: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen – ${STATUS[b.status][0]}`;
+  openModal(esc(famName(b.family)), `
+    <div style="margin:4px 0 16px">${tag(STATUS[b.status])}</div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('login','sm')}</span><span class="body"><span class="sub">Aankomst</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.start_date)}</span></span></div>
+      <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('logout','sm')}</span><span class="body"><span class="sub">Vertrek</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.end_date)}</span></span></div>
+      <div class="meta"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
+        <span>${b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
+      ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}</div>
+    ${aps.length?`<div class="block-h">${I('hourglass','sm')}Goedkeuring</div>${aps.map(a=>`<div class="li" style="cursor:default">${avatar(a.family,'sm')}<span class="body"><span class="ttl" style="display:block">${esc(famName(a.family))}</span>${a.note?`<span class="sub">“${esc(a.note)}”</span>`:''}</span>
+      ${tag(a.status==='goedgekeurd'?['Goedgekeurd','t-ok']:a.status==='afgewezen'?['Afgewezen','t-danger']:['Wacht nog','t-warn'])}</div>`).join('')}`:''}
+    <a class="btn wa block" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Delen via WhatsApp</a>
+    ${canCancel?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="cancel-booking" data-id="${b.id}">${I('x','sm')}Verblijf annuleren</button>`:''}`);
 }
-async function decide(id, fam, ok){
-  let note = null;
-  if (!ok) { note = prompt('Wil je een reden meegeven? (mag leeg)') ; if (note===null) return; }
+function rejectForm(id, fam){
+  openModal('Optie afwijzen', `<label class="lbl" for="rNote">Wil je een reden meegeven? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
+    <textarea class="inp" id="rNote" placeholder="Bijv. we zijn er zelf die week"></textarea>
+    <div class="btn-row" style="margin-top:16px"><button class="btn ghost" data-act="close">Terug</button>
+    <button class="btn danger" data-act="confirm-reject" data-id="${id}" data-fam="${fam}">Afwijzen</button></div>`);
+}
+async function decide(id, fam, ok, note=null){
   busy(true);
   const { error } = await sb.rpc('decide_booking', { p_booking:id, p_approve:ok, p_note:note, p_family: isAdmin()?fam:null });
   if (error) return fail(error);
-  await loadAll(); busy(false); render();
+  await reload();
   const b = S.bookings.find(x=>x.id===id);
   const txt = `Hoi ${famName(b.family)}! Jullie optie ${fShort(b.start_date)} t/m ${fShort(b.end_date)} is ${ok?'goedgekeurd 👍':'helaas afgewezen'}${note?` (${note})`:''}. ${appUrl()}`;
-  openModal(`<h2>${ok?'✓ Goedgekeurd':'Afgewezen'}</h2><p>${esc(famName(b.family))} ziet dit in de app. Ook even laten weten via WhatsApp?</p>
-    <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Stuur WhatsApp</a>
-    <button class="btn light block" style="margin-top:10px" data-act="close">Klaar</button>`);
+  openModal(ok?'Goedgekeurd':'Afgewezen', `<div class="note ${ok?'ok':'warn'}" style="margin-top:6px">${I(ok?'checkc':'info')}<span>${esc(famName(b.family))} ziet dit in de app.</span></div>
+    <p class="muted">Ook even laten weten via WhatsApp?</p>
+    <a class="btn wa block lg" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Stuur WhatsApp</a>
+    <button class="btn ghost block" style="margin-top:10px" data-act="close">Klaar</button>`);
 }
 async function cancelBooking(id){
-  if (!confirm('Weet je zeker dat je dit verblijf wilt annuleren?')) return;
+  if (!await ask('Verblijf annuleren?', 'Weet je zeker dat je dit verblijf wilt annuleren?', 'Annuleren', true)) return bookingDetail(id);
   busy(true); const { error } = await sb.rpc('cancel_booking', { p_booking:id }); if (error) return fail(error);
-  await loadAll(); busy(false); closeModal(); render(); toast('Geannuleerd');
+  await reload(); toast('Geannuleerd');
 }
 
 /* ---------- meldingen ---------- */
 async function openNotifs(){
   const list = S.notifs.filter(n => isAdmin() || n.to_family===S.me.family);
-  openModal(`<h2>🔔 Meldingen</h2>${list.length?list.map(n=>`<div class="msg" style="border-left-color:${n.is_read?'#ddd':'var(--accent)'}">
-    <div class="h"><span>${n.is_read?'':'<b>Nieuw</b>'}</span><span>${fTime(n.created_at)}</span></div><div class="b">${esc(n.text)}</div></div>`).join(''):'<p class="empty">Geen meldingen.</p>'}`);
+  openModal('Meldingen', list.length ? list.map(n=>`<div class="li" style="cursor:default;${n.is_read?'':'border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--soft)'}">
+      <span class="ic-tile">${I('bell','sm')}</span><span class="body"><span style="display:block">${esc(n.text)}</span><span class="sub">${fTime(n.created_at)}</span></span>
+      ${n.is_read?'':'<span class="tag t-warn nodot">Nieuw</span>'}</div>`).join('') : empty('bell','Geen meldingen'));
   const ids = unreadNotifs().map(n=>n.id);
-  if (ids.length){ await sb.from('notifications').update({is_read:true}).in('id', ids); S.notifs.forEach(n=>{ if(ids.includes(n.id)) n.is_read=true; }); render(); }
+  if (ids.length){ await sb.from('notifications').update({is_read:true}).in('id', ids); S.notifs.forEach(n=>{ if (ids.includes(n.id)) n.is_read=true; }); render(); }
 }
 
-/* ---------- KLUSSEN ---------- */
+/* ============================== KLUSSEN ============================== */
+const catIcon = c => (CATS.find(x=>x[0]===c)||CATS[5])[1];
 function renderKlussen(){
-  const f = S.choreFilter;
-  let list = S.chores.filter(c => f==='klaar' ? c.status==='klaar' : f==='ons' ? c.status==='open' && c.assigned_family===S.me.family : c.status==='open');
-  const order = {dringend:0, normaal:1, later:2};
+  const f = S.choreFilter, order = {dringend:0, normaal:1, later:2};
+  const match = (c,k) => k==='klaar' ? c.status==='klaar' : k==='ons' ? c.status==='open' && c.assigned_family===S.me.family : c.status==='open';
+  const list = S.chores.filter(c => match(c,f));
   if (f!=='klaar') list.sort((a,b)=>order[a.priority]-order[b.priority]);
-  const cnt = k => S.chores.filter(c => k==='klaar'?c.status==='klaar':k==='ons'?c.status==='open'&&c.assigned_family===S.me.family:c.status==='open').length;
-  return `<button class="btn block" style="margin-bottom:16px;min-height:64px;font-size:21px" data-act="chore-form">＋ Nieuwe klus</button>
-    <div class="seg"><button class="chip ${f==='open'?'on':''}" data-act="cfilter" data-f="open">Open (${cnt('open')})</button>
-    ${isAdmin()?'':`<button class="chip ${f==='ons'?'on':''}" data-act="cfilter" data-f="ons">Voor ons (${cnt('ons')})</button>`}
-    <button class="chip ${f==='klaar'?'on':''}" data-act="cfilter" data-f="klaar">✓ Klaar (${cnt('klaar')})</button></div>
+  const cnt = k => S.chores.filter(c => match(c,k)).length;
+  const tabs = [['open','Open'], ...(isAdmin()?[]:[['ons','Voor ons']]), ['klaar','Klaar']];
+  return `<button class="btn block lg" style="margin-bottom:16px" data-act="chore-form">${I('plus')}Nieuwe klus</button>
+    <div class="segctl" style="margin-bottom:16px">${tabs.map(([k,l])=>`<button class="${f===k?'on':''}" data-act="cfilter" data-f="${k}">${l}<span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
+    <div class="layout" style="grid-template-columns:1fr"><div>
     ${list.length ? list.map(c => {
       const fl = S.files.filter(x=>x.chore_id===c.id), ph = fl.filter(x=>x.kind.startsWith('foto')).length, bn = fl.length-ph;
-      const ic = (CATS.find(x=>x[0]===c.category)||CATS[5])[1];
-      return `<div class="item chore ${c.status}" data-act="chore" data-id="${c.id}"><div class="ic">${ic}</div>
-        <div class="main"><div class="t">${esc(c.title)}</div>
-        <div class="small" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px">
-          ${c.status==='klaar'?`<span class="status st-bevestigd">✓ klaar ${c.done_by?'door '+esc(c.done_by):''}</span>`:`<span class="prio p-${c.priority}">${PRIO[c.priority]}</span>`}
-          ${c.assigned_family?famPill(c.assigned_family):'<span class="pill" style="background:#eee">Iedereen</span>'}
-          ${c.assigned_person?`<span>👤 ${esc(c.assigned_person)}</span>`:''}
-          ${ph?`<span>📷 ${ph}</span>`:''}${bn?`<span>🧾 ${bn}</span>`:''}</div></div><div style="font-size:24px">›</div></div>`; }).join('')
-      : `<p class="empty">${f==='klaar'?'Nog niets afgevinkt.':'Geen open klussen. Mooi zo! 🎉'}</p>`}`;
+      return `<button class="li ${c.status==='klaar'?'done':''}" data-act="chore" data-id="${c.id}"><span class="chore-ic">${I(catIcon(c.category))}</span>
+        <span class="body"><span class="ttl" style="display:block">${esc(c.title)}</span>
+        <span class="tags">${c.status==='klaar'?`<span class="tag t-ok">Klaar${c.done_by?' · '+esc(c.done_by==='ADMIN'?'Beheer':c.done_by):''}</span>`:tag(PRIO[c.priority])}
+          ${famTag(c.assigned_family)}${c.assigned_person?`<span class="meta"><span>${I('user','xs')}${esc(c.assigned_person)}</span></span>`:''}
+          ${ph||bn?`<span class="meta">${ph?`<span>${I('image','xs')}${ph}</span>`:''}${bn?`<span>${I('receipt','xs')}${bn}</span>`:''}</span>`:''}</span></span>${I('right','chev')}</button>`; }).join('')
+      : empty(f==='klaar'?'list':'checkc', f==='klaar'?'Nog niets afgevinkt':'Geen open klussen. Mooi zo!')}</div></div>`;
 }
 function choreForm(id){
   const c = id ? S.chores.find(x=>x.id===id) : null;
   S.form = { category:c?.category||'Overig', priority:c?.priority||'normaal', assigned_family:c?.assigned_family||'', id:c?.id||null };
-  openModal(`<h2>${c?'Klus bewerken':'Nieuwe klus'}</h2>
-    <label for="cTitle">Wat moet er gebeuren?</label><input id="cTitle" value="${esc(c?.title||'')}" placeholder="Bijv. dakgoot schoonmaken">
-    <label for="cDesc">Omschrijving</label><textarea id="cDesc" placeholder="Meer uitleg, waar, wat is er nodig…">${esc(c?.description||'')}</textarea>
-    <label>Soort klus</label><div class="seg">${CATS.map(([k,ic])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${k}">${ic} ${k}</button>`).join('')}</div>
-    <label>Hoe dringend?</label><div class="seg">${Object.entries(PRIO).map(([k,l])=>`<button class="chip ${S.form.priority===k?'on':''}" data-act="chip" data-g="priority" data-v="${k}">${l}</button>`).join('')}</div>
-    <label>Wie pakt het op?</label><div class="seg"><button class="chip ${!S.form.assigned_family?'on':''}" data-act="chip" data-g="assigned_family" data-v="">Iedereen</button>
+  openModal(c?'Klus bewerken':'Nieuwe klus', `
+    <label class="lbl" for="cTitle">Wat moet er gebeuren?</label><input class="inp" id="cTitle" value="${esc(c?.title||'')}" placeholder="Bijv. dakgoot schoonmaken">
+    <label class="lbl" for="cDesc">Omschrijving</label><textarea class="inp" id="cDesc" placeholder="Meer uitleg, waar, wat is er nodig…">${esc(c?.description||'')}</textarea>
+    <label class="lbl">Soort klus</label><div class="seg">${CATS.map(([k,ic])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${k}">${I(ic,'sm')}${k}</button>`).join('')}</div>
+    <label class="lbl">Hoe dringend?</label><div class="segctl">${Object.entries(PRIO).map(([k,[l]])=>`<button class="${S.form.priority===k?'on':''}" data-act="chip" data-g="priority" data-v="${k}">${l}</button>`).join('')}</div>
+    <label class="lbl">Wie pakt het op?</label><div class="seg"><button class="chip ${!S.form.assigned_family?'on':''}" data-act="chip" data-g="assigned_family" data-v="">Iedereen</button>
       ${['HT','RP','CA'].map(k=>`<button class="chip ${S.form.assigned_family===k?'on':''}" data-act="chip" data-g="assigned_family" data-v="${k}">${esc(famName(k))}</button>`).join('')}</div>
-    <label for="cPerson">Naam (mag leeg)</label><input id="cPerson" value="${esc(c?.assigned_person||'')}" placeholder="Bijv. Toon of de klusjesman">
-    ${c?'':`<label>Foto van wat er moet gebeuren (mag leeg)</label><input id="cPhoto" type="file" accept="image/*">`}
-    <button class="btn block" style="margin-top:18px" data-act="save-chore">Opslaan</button>`);
+    <label class="lbl" for="cPerson">Naam <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="cPerson" value="${esc(c?.assigned_person||'')}" placeholder="Bijv. Toon of de klusjesman">
+    ${c?'':`<label class="lbl">Foto van wat er moet gebeuren <span class="muted" style="font-weight:400">(mag leeg)</span></label>${filePick('cPhoto','Foto kiezen of maken')}`}
+    <button class="btn block lg" style="margin-top:20px" data-act="save-chore">Opslaan</button>`);
 }
 async function saveChore(){
   const title = $('cTitle').value.trim(); if (!title) return toast('Vul in wat er moet gebeuren', true);
@@ -595,48 +808,50 @@ async function saveChore(){
   busy(true);
   try{
     let id = S.form.id;
-    if (id) { const {error} = await sb.from('chores').update(row).eq('id', id); if (error) throw error; }
+    if (id){ const {error} = await sb.from('chores').update(row).eq('id', id); if (error) throw error; }
     else {
       const {data, error} = await sb.from('chores').insert({...row, created_by:myCode()}).select().single(); if (error) throw error;
-      id = data.id;
-      const f = $('cPhoto')?.files?.[0]; if (f) await uploadFile(id, 'foto_todo', f);
+      id = data.id; const f = $('cPhoto')?.files?.[0]; if (f) await uploadFile(id, 'foto_todo', f);
     }
-    await loadAll(); busy(false); render(); choreDetail(id); toast('✓ Opgeslagen');
+    await reload(); await choreDetail(id); toast('Opgeslagen');
   }catch(e){ fail(e); }
 }
 async function choreDetail(id){
   const c = S.chores.find(x=>x.id===id); if (!c) return closeModal();
-  const fl = S.files.filter(x=>x.chore_id===id);
-  let urls = {};
+  const fl = S.files.filter(x=>x.chore_id===id); let urls = {};
   if (fl.length){ const {data} = await sb.storage.from('klussen').createSignedUrls(fl.map(f=>f.path), 3600); (data||[]).forEach(u=>urls[u.path]=u.signedUrl); }
-  const photos = k => { const l = fl.filter(f=>f.kind===k); return l.length ? `<div class="photos">${l.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><img src="${urls[f.path]||''}" alt="foto" loading="lazy"></a>`).join('')}</div>` : ''; };
+  const gal = k => { const l = fl.filter(f=>f.kind===k); return l.length ? `<div class="gallery">${l.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><img src="${urls[f.path]||''}" alt="Foto" loading="lazy"></a>`).join('')}</div>` : `<p class="small muted" style="margin:0">Nog geen foto.</p>`; };
   const docs = fl.filter(f=>f.kind==='bon'||f.kind==='offerte');
-  const ic = (CATS.find(x=>x[0]===c.category)||CATS[5])[1];
   const canDel = isAdmin() || c.created_by===myCode();
-  openModal(`<h2>${ic} ${esc(c.title)}</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${c.status==='klaar'?'<span class="status st-bevestigd">✓ Klaar</span>':`<span class="prio p-${c.priority}">${PRIO[c.priority]}</span>`}
-      ${c.assigned_family?famPill(c.assigned_family):'<span class="pill" style="background:#eee">Iedereen</span>'}${c.assigned_person?`<span>👤 ${esc(c.assigned_person)}</span>`:''}</div>
-    ${c.description?`<p style="white-space:pre-wrap">${esc(c.description)}</p>`:''}
-    <p class="muted small">Aangemaakt door ${esc(famName(c.created_by))} op ${fTime(c.created_at)}${c.status==='klaar'&&c.done_at?`<br>Afgevinkt door ${esc(famName(c.done_by))} op ${fTime(c.done_at)}`:''}</p>
-    ${c.done_note?`<p>📝 ${esc(c.done_note)}</p>`:''}
-    <h3>📷 Wat moet er gebeuren</h3>${photos('foto_todo')||'<p class="muted small">Nog geen foto.</p>'}
-    <h3>✨ Resultaat</h3>${photos('foto_klaar')||'<p class="muted small">Nog geen foto.</p>'}
-    <h3>🧾 Bonnetjes & offertes</h3><div class="files">${docs.length?docs.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener">${f.kind==='bon'?'🧾 Bon':'📄 Offerte'} · ${esc(f.file_name||'bestand')}<span class="muted small" style="margin-left:auto">${fTime(f.created_at)}</span></a>`).join(''):'<p class="muted small">Nog niets.</p>'}</div>
-    <div class="row" style="margin-top:12px"><button class="btn light" data-act="upload" data-id="${c.id}" data-kind="foto_todo">📷 Foto probleem</button>
-      <button class="btn light" data-act="upload" data-id="${c.id}" data-kind="foto_klaar">📷 Foto resultaat</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn light" data-act="upload" data-id="${c.id}" data-kind="bon">🧾 Bonnetje</button>
-      <button class="btn light" data-act="upload" data-id="${c.id}" data-kind="offerte">📄 Offerte</button></div>
-    ${c.status==='open'?`<button class="btn ok block" style="margin-top:16px;min-height:64px" data-act="chore-done" data-id="${c.id}">✓ Afvinken: klus is klaar</button>`
-      :`<button class="btn white block" style="margin-top:16px" data-act="chore-reopen" data-id="${c.id}">↺ Toch weer openzetten</button>`}
-    <div class="row" style="margin-top:10px"><button class="btn white" data-act="chore-form" data-id="${c.id}">✏️ Bewerken</button>
-      ${canDel?`<button class="btn white" style="color:var(--danger)" data-act="chore-del" data-id="${c.id}">🗑️ Verwijderen</button>`:''}</div>`);
+  openModal(esc(c.title), `
+    <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px">${c.status==='klaar'?'<span class="tag t-ok">Klaar</span>':tag(PRIO[c.priority])}
+      <span class="tag t-mute nodot">${I(catIcon(c.category),'xs')}${esc(c.category)}</span>${famTag(c.assigned_family)}
+      ${c.assigned_person?`<span class="tag t-mute nodot">${I('user','xs')}${esc(c.assigned_person)}</span>`:''}</div>
+    ${c.description?`<p style="white-space:pre-wrap;margin:0 0 10px;color:var(--ink2)">${esc(c.description)}</p>`:''}
+    <div class="meta"><span>${I('clock','xs')}Aangemaakt door ${esc(famName(c.created_by))}, ${fTime(c.created_at)}</span>
+      ${c.status==='klaar'&&c.done_at?`<span>${I('checkc','xs')}Afgevinkt door ${esc(famName(c.done_by))}, ${fTime(c.done_at)}</span>`:''}</div>
+    ${c.done_note?`<div class="note ok">${I('checkc')}<span>${esc(c.done_note)}</span></div>`:''}
+    <div class="block-h">${I('camera','sm')}Wat moet er gebeuren</div>${gal('foto_todo')}
+    <div class="block-h">${I('sparkle','sm')}Resultaat</div>${gal('foto_klaar')}
+    <div class="block-h">${I('receipt','sm')}Bonnetjes & offertes</div>
+    ${docs.length?docs.map(f=>`<a class="doc" href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><span class="ic-tile">${I(f.kind==='bon'?'receipt':'file','sm')}</span>
+      <span>${f.kind==='bon'?'Bon':'Offerte'}<div class="small muted" style="font-weight:400">${esc(f.file_name||'bestand')}</div></span><span class="d">${fTime(f.created_at)}</span></a>`).join(''):`<p class="small muted" style="margin:0">Nog niets toegevoegd.</p>`}
+    <div class="up-grid">
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="foto_todo">${I('camera')}Foto probleem</button>
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="foto_klaar">${I('image')}Foto resultaat</button>
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="bon">${I('receipt')}Bonnetje</button>
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="offerte">${I('file')}Offerte</button></div>
+    ${c.status==='open'?`<button class="btn ok block lg" style="margin-top:18px" data-act="chore-done" data-id="${c.id}">${I('check')}Afvinken: klus is klaar</button>`
+      :`<button class="btn ghost block" style="margin-top:18px" data-act="chore-reopen" data-id="${c.id}">${I('refresh','sm')}Toch weer openzetten</button>`}
+    <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-act="chore-form" data-id="${c.id}">${I('edit','sm')}Bewerken</button>
+      ${canDel?`<button class="btn danger-ghost" data-act="chore-del" data-id="${c.id}">${I('trash','sm')}Verwijderen</button>`:''}</div>`);
 }
 async function compress(file){
   if (!file.type.startsWith('image/') || file.type==='image/gif') return file;
   try{
     const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); });
-    const max=1600, r=Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
-    const cv=document.createElement('canvas'); cv.width=Math.round(img.naturalWidth*r); cv.height=Math.round(img.naturalHeight*r);
+    const r = Math.min(1, 1600/Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth*r); cv.height = Math.round(img.naturalHeight*r);
     cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
     const blob = await new Promise(res=>cv.toBlob(res,'image/jpeg',0.82));
     return blob ? new File([blob], file.name.replace(/\.\w+$/,'')+'.jpg', {type:'image/jpeg'}) : file;
@@ -646,22 +861,21 @@ async function uploadFile(choreId, kind, file){
   const f = await compress(file);
   const ext = (f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
   const path = `${choreId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-  const up = await sb.storage.from('klussen').upload(path, f, { contentType:f.type||undefined });
-  if (up.error) throw up.error;
-  const { error } = await sb.from('chore_files').insert({ chore_id:choreId, kind, path, file_name:file.name, uploaded_by:myCode() });
-  if (error) throw error;
+  const up = await sb.storage.from('klussen').upload(path, f, { contentType:f.type||undefined }); if (up.error) throw up.error;
+  const { error } = await sb.from('chore_files').insert({ chore_id:choreId, kind, path, file_name:file.name, uploaded_by:myCode() }); if (error) throw error;
 }
 function pickUpload(id, kind){
-  const inp = document.createElement('input'); inp.type='file';
+  const inp = document.createElement('input'); inp.type = 'file';
   inp.accept = kind.startsWith('foto') ? 'image/*' : 'image/*,application/pdf';
   inp.onchange = async () => { const f = inp.files[0]; if (!f) return; busy(true);
-    try{ await uploadFile(id, kind, f); await loadAll(); busy(false); render(); await choreDetail(id); toast('✓ Toegevoegd'); }catch(e){ fail(e); } };
+    try{ await uploadFile(id, kind, f); await reload(); await choreDetail(id); toast('Toegevoegd'); }catch(e){ fail(e); } };
   inp.click();
 }
 function choreDone(id){
-  openModal(`<h2>✓ Klus afvinken</h2><label for="dNote">Hoe ging het? (mag leeg)</label><textarea id="dNote" placeholder="Bijv. nieuwe kraan geplaatst"></textarea>
-    <label>Foto van het resultaat (mag leeg)</label><input id="dPhoto" type="file" accept="image/*">
-    <button class="btn ok block" style="margin-top:16px;min-height:64px" data-act="confirm-done" data-id="${id}">✓ Klaar!</button>`);
+  openModal('Klus afvinken', `<label class="lbl" for="dNote">Hoe ging het? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
+    <textarea class="inp" id="dNote" placeholder="Bijv. nieuwe kraan geplaatst"></textarea>
+    <label class="lbl">Foto van het resultaat <span class="muted" style="font-weight:400">(mag leeg)</span></label>${filePick('dPhoto','Foto kiezen of maken')}
+    <button class="btn ok block lg" style="margin-top:20px" data-act="confirm-done" data-id="${id}">${I('check')}Klaar!</button>`);
 }
 async function confirmDone(id){
   busy(true);
@@ -669,160 +883,169 @@ async function confirmDone(id){
     const f = $('dPhoto').files[0]; if (f) await uploadFile(id, 'foto_klaar', f);
     const {error} = await sb.from('chores').update({status:'klaar', done_by:myCode(), done_at:new Date().toISOString(), done_note:$('dNote').value.trim()||null}).eq('id', id);
     if (error) throw error;
-    await loadAll(); busy(false); closeModal(); render(); toast('🎉 Top, afgevinkt!');
+    closeModal(); await reload(); toast('Top, afgevinkt!');
   }catch(e){ fail(e); }
 }
-async function choreReopen(id){ busy(true); const {error}=await sb.from('chores').update({status:'open',done_by:null,done_at:null}).eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); choreDetail(id); }
+async function choreReopen(id){ busy(true); const {error}=await sb.from('chores').update({status:'open',done_by:null,done_at:null}).eq('id',id); if(error) return fail(error); await reload(); choreDetail(id); }
 async function choreDel(id){
-  if (!confirm('Klus en alle foto\'s verwijderen?')) return;
+  if (!await ask('Klus verwijderen?', 'De klus en alle foto\'s en bonnetjes worden verwijderd.', 'Verwijderen', true)) return choreDetail(id);
   busy(true);
   const paths = S.files.filter(f=>f.chore_id===id).map(f=>f.path);
   if (paths.length) await sb.storage.from('klussen').remove(paths);
   const {error} = await sb.from('chores').delete().eq('id', id); if (error) return fail(error);
-  await loadAll(); busy(false); closeModal(); render(); toast('Verwijderd');
+  await reload(); toast('Verwijderd');
 }
 
-/* ---------- PRIKBORD ---------- */
+/* ============================== PRIKBORD ============================== */
 function renderPrikbord(){
   localStorage.setItem('prikbordGezien', new Date().toISOString());
   const list = [...S.messages].sort((a,b)=> (b.pinned-a.pinned) || (b.created_at>a.created_at?1:-1));
-  return `<div class="card"><label for="mText" style="margin-top:0">Bericht voor iedereen</label>
-    <textarea id="mText" placeholder="Bijv. de grasmaaier doet het niet meer"></textarea>
-    <button class="btn block" style="margin-top:10px" data-act="msg-post">Plaatsen</button></div>
-    ${list.length?list.map(m=>`<div class="msg ${m.pinned?'pinned':''}" style="border-left-color:${m.author==='ADMIN'?'#9b8fc2':famCol(m.author)}">
-      <div class="h"><span>${m.pinned?'📌 ':''}<b style="color:var(--ink)">${esc(famName(m.author))}</b></span><span>${fTime(m.created_at)}</span></div>
-      <div class="b">${esc(m.text)}</div>
-      ${(isAdmin()||m.author===myCode())?`<div class="row" style="margin-top:8px;justify-content:flex-end">
-        ${isAdmin()?`<button class="btn small light" style="flex:none" data-act="msg-pin" data-id="${m.id}">${m.pinned?'Losmaken':'📌 Vastzetten'}</button>`:''}
-        <button class="btn small white" style="flex:none;color:var(--danger)" data-act="msg-del" data-id="${m.id}">Verwijderen</button></div>`:''}</div>`).join('')
-      :'<p class="empty">Nog geen berichten.</p>'}`;
+  return `<div class="card"><div class="composer">${avatar(myCode())}<div class="grow">
+      <textarea class="inp" id="mText" placeholder="Schrijf een bericht voor iedereen…" style="min-height:96px"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-act="msg-post">${I('send','sm')}Plaatsen</button></div></div></div></div>
+    ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}">${avatar(m.author)}
+      <div class="body"><div class="h"><b>${esc(famName(m.author))}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
+      <div class="txt">${esc(m.text)}</div>
+      ${(isAdmin()||m.author===myCode())?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
+        <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}</div></div>`).join('')
+      : empty('chat','Nog geen berichten')}`;
 }
 async function msgPost(){
   const t = $('mText').value.trim(); if (!t) return toast('Schrijf eerst een bericht', true);
   busy(true); const {error} = await sb.from('messages').insert({author:myCode(), text:t}); if (error) return fail(error);
-  await loadAll(); busy(false); render(); toast('✓ Geplaatst');
+  await reload(); toast('Geplaatst');
 }
-async function msgDel(id){ if(!confirm('Bericht verwijderen?')) return; busy(true); const {error}=await sb.from('messages').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); }
-async function msgPin(id){ const m=S.messages.find(x=>x.id==id); busy(true); const {error}=await sb.from('messages').update({pinned:!m.pinned}).eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); }
+async function msgDel(id){ if (!await ask('Bericht verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return; closeModal(); busy(true); const {error}=await sb.from('messages').delete().eq('id',id); if(error) return fail(error); await reload(); }
+async function msgPin(id){ const m=S.messages.find(x=>x.id==id); busy(true); const {error}=await sb.from('messages').update({pinned:!m.pinned}).eq('id',id); if(error) return fail(error); await reload(); }
 
-/* ---------- HUIS ---------- */
+/* ============================== HUIS ============================== */
 function checkState(list){ try{ return JSON.parse(localStorage.getItem('check_'+list)||'[]'); }catch{ return []; } }
-function renderChecklist(list, title){
+function renderChecklist(list, title, ic){
   const items = S.checklist.filter(i=>i.list===list), st = checkState(list);
-  return `<div class="card"><h3>${title}</h3>${items.map(i=>`<label class="check ${st.includes(i.id)?'done':''}"><input type="checkbox" data-check="${list}" value="${i.id}" ${st.includes(i.id)?'checked':''}><span>${esc(i.text)}</span></label>`).join('')||'<p class="muted">Nog leeg.</p>'}
-    <div class="row" style="margin-top:12px"><button class="btn small light" data-act="check-reset" data-list="${list}">Alles weer leegmaken</button>
-    ${isAdmin()?`<button class="btn small white" data-act="cl-edit" data-list="${list}">✏️ Lijst aanpassen</button>`:''}</div></div>`;
+  const done = items.filter(i=>st.includes(i.id)).length, pct = items.length ? Math.round(done/items.length*100) : 0;
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(ic,'sm')}</span><h3>${title}</h3></div><span class="small muted" id="cnt_${list}">${done}/${items.length}</span></div>
+    <div class="progress"><i id="bar_${list}" style="width:${pct}%"></i></div>
+    ${items.map(i=>`<label class="chk ${st.includes(i.id)?'done':''}"><input type="checkbox" data-check="${list}" value="${i.id}" ${st.includes(i.id)?'checked':''}><span class="box">${I('check','sm')}</span><span class="t">${esc(i.text)}</span></label>`).join('') || '<p class="muted">Nog leeg.</p>'}
+    <div class="btn-row" style="margin-top:14px"><button class="btn ghost sm" data-act="check-reset" data-list="${list}">${I('refresh','xs')}Opnieuw beginnen</button>
+    ${isAdmin()?`<button class="btn ghost sm" data-act="cl-edit" data-list="${list}">${I('edit','xs')}Lijst aanpassen</button>`:''}</div></div>`;
 }
 function renderHuis(){
-  return `<h2>🏡 Alles over het huis</h2>
-    ${S.info.map(i=>`<details class="info"><summary><span style="font-size:28px">${esc(i.icon)}</span>${esc(i.title)}</summary>
-      <div class="c">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>
-      ${isAdmin()?`<div style="padding:0 18px 18px"><button class="btn small light" data-act="info-edit" data-id="${i.id}">✏️ Aanpassen</button></div>`:''}</details>`).join('')}
-    ${isAdmin()?`<button class="btn white block" style="margin-bottom:16px" data-act="info-edit">＋ Onderwerp toevoegen</button>`:''}
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">${renderChecklist('aankomst','✅ Checklist bij aankomst')}${renderChecklist('vertrek','🚪 Checklist bij vertrek')}</div>`;
+  return `<div class="layout"><div>
+    <div class="sec-h" style="margin:4px 4px 14px"><h2>Alles over het huis</h2>${isAdmin()?`<button class="btn tonal sm" data-act="info-edit">${I('plus','sm')}Onderwerp</button>`:''}</div>
+    ${S.info.map(i=>`<details class="acc"><summary><span class="ic-tile">${infoIcon(i.icon)}</span>${esc(i.title)}${I('down','chev')}</summary>
+      <div class="c">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+      ${isAdmin()?`<div style="margin-top:14px"><button class="btn ghost sm" data-act="info-edit" data-id="${i.id}">${I('edit','xs')}Aanpassen</button></div>`:''}</div></details>`).join('') || empty('info','Nog geen informatie')}
+    </div><div>${renderChecklist('aankomst','Bij aankomst','login')}${renderChecklist('vertrek','Bij vertrek','door')}</div></div>`;
 }
 function infoEdit(id){
   const i = id ? S.info.find(x=>x.id==id) : null;
-  openModal(`<h2>${i?'Aanpassen':'Nieuw onderwerp'}</h2>
-    <div class="row"><div style="flex:0 0 90px"><label for="iIcon">Icoon</label><input id="iIcon" value="${esc(i?.icon||'📌')}"></div>
-    <div><label for="iTitle">Titel</label><input id="iTitle" value="${esc(i?.title||'')}"></div></div>
-    <label for="iText">Tekst</label><textarea id="iText" style="min-height:220px">${esc(i?.content||'')}</textarea>
-    <label for="iSort">Volgorde (nummer)</label><input id="iSort" type="number" value="${i?.sort_order ?? S.info.length+1}">
-    <button class="btn block" style="margin-top:16px" data-act="info-save" data-id="${i?.id||''}">Opslaan</button>
-    ${i?`<button class="btn white block" style="margin-top:10px;color:var(--danger)" data-act="info-del" data-id="${i.id}">Verwijderen</button>`:''}`);
+  S.form = { icon: i ? (P[i.icon] ? i.icon : EMOJI[i.icon] || 'info') : 'info' };
+  openModal(i?'Onderwerp aanpassen':'Nieuw onderwerp', `
+    <label class="lbl">Icoon</label><div class="icon-pick">${INFO_ICONS.map(k=>`<button class="${S.form.icon===k?'on':''}" data-act="chip" data-g="icon" data-v="${k}" aria-label="${k}">${I(k)}</button>`).join('')}</div>
+    <label class="lbl" for="iTitle">Titel</label><input class="inp" id="iTitle" value="${esc(i?.title||'')}">
+    <label class="lbl" for="iText">Tekst</label><textarea class="inp" id="iText" style="min-height:220px">${esc(i?.content||'')}</textarea>
+    <label class="lbl" for="iSort">Volgorde</label><input class="inp" id="iSort" type="number" value="${i?.sort_order ?? S.info.length+1}">
+    <button class="btn block lg" style="margin-top:18px" data-act="info-save" data-id="${i?.id||''}">Opslaan</button>
+    ${i?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="info-del" data-id="${i.id}">${I('trash','sm')}Verwijderen</button>`:''}`);
 }
 async function infoSave(id){
-  const row = { icon:$('iIcon').value.trim()||'📌', title:$('iTitle').value.trim(), content:$('iText').value, sort_order:Number($('iSort').value)||0 };
+  const row = { icon:S.form.icon||'info', title:$('iTitle').value.trim(), content:$('iText').value, sort_order:Number($('iSort').value)||0 };
   if (!row.title) return toast('Vul een titel in', true);
   busy(true); const {error} = id ? await sb.from('house_info').update(row).eq('id',id) : await sb.from('house_info').insert(row);
-  if (error) return fail(error); await loadAll(); busy(false); closeModal(); render(); toast('✓ Opgeslagen');
+  if (error) return fail(error); closeModal(); await reload(); toast('Opgeslagen');
 }
-async function infoDel(id){ if(!confirm('Verwijderen?')) return; busy(true); const {error}=await sb.from('house_info').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); closeModal(); render(); }
+async function infoDel(id){ if (!await ask('Onderwerp verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return infoEdit(id); busy(true); const {error}=await sb.from('house_info').delete().eq('id',id); if(error) return fail(error); await reload(); }
 function clEdit(list){
   const items = S.checklist.filter(i=>i.list===list);
-  openModal(`<h2>Checklist ${list}</h2>${items.map(i=>`<div class="item" style="cursor:default"><div class="main">${esc(i.text)}</div>
-    <button class="btn small white" style="flex:none;color:var(--danger)" data-act="cl-del" data-id="${i.id}" data-list="${list}">✕</button></div>`).join('')}
-    <label for="clNew">Nieuw punt</label><input id="clNew" placeholder="Bijv. vogelhuisje bijvullen">
-    <button class="btn block" style="margin-top:12px" data-act="cl-add" data-list="${list}">Toevoegen</button>`);
+  openModal(`Checklist ${list}`, `${items.map(i=>`<div class="li" style="cursor:default"><span class="body">${esc(i.text)}</span>
+    <button class="iconbtn" style="color:var(--danger)" data-act="cl-del" data-id="${i.id}" data-list="${list}" aria-label="Verwijderen">${I('trash','sm')}</button></div>`).join('')}
+    <label class="lbl" for="clNew">Nieuw punt</label><input class="inp" id="clNew" placeholder="Bijv. vogelhuisje bijvullen">
+    <button class="btn block" style="margin-top:12px" data-act="cl-add" data-list="${list}">${I('plus','sm')}Toevoegen</button>`);
 }
 async function clAdd(list){ const t=$('clNew').value.trim(); if(!t) return; busy(true);
   const {error}=await sb.from('checklist_items').insert({list, text:t, sort_order:S.checklist.filter(i=>i.list===list).length+1}); if(error) return fail(error);
-  await loadAll(); busy(false); render(); clEdit(list); }
-async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); clEdit(list); }
+  await reload(); clEdit(list); }
+async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await reload(); clEdit(list); }
 
-/* ---------- BEHEER ---------- */
+/* ============================== BEHEER ============================== */
 function renderBeheer(){
-  const y0 = new Date().getFullYear();
-  const yrs = [y0, y0+1, y0+2, y0+3];
+  const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
   const selY = Number(sessionStorage.getItem('beheerJaar')) || y0+1;
   const pers = S.periods.filter(p => parse(p.start_date).getFullYear()===selY);
   const prevJan = S.periods.find(p => parse(p.start_date).getFullYear()===selY-1 && parse(p.start_date).getMonth()===0);
-  const order = ['HT','RP','CA'];
-  const suggest = prevJan ? order[(order.indexOf(prevJan.family)+1)%3] : 'HT';
-  return `<div class="card"><h2>🔄 Planning per jaar</h2>
-    <p class="muted small">Elke periode begint op de 1e zaterdag van de maand. De families wisselen elkaar af (HT → RP → CA). Elk jaar schuift het één familie op, zodat niet steeds dezelfde familie de zomer heeft.</p>
-    <label for="gYear">Jaar</label><select id="gYear" data-change="beheer-year">${yrs.map(y=>`<option ${y===selY?'selected':''}>${y}</option>`).join('')}</select>
-    <label for="gFam">Wie begint in januari?</label><select id="gFam">${order.map(c=>`<option value="${c}" ${c===suggest?'selected':''}>${esc(famName(c))}${c===suggest?' (voorstel)':''}</option>`).join('')}</select>
+  const order = ['HT','RP','CA'], suggest = prevJan ? order[(order.indexOf(prevJan.family)+1)%3] : 'HT';
+  return `<div class="layout"><div>
+  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h2>Planning per jaar</h2></div></div>
+    <p class="small muted" style="margin:0">Elke periode begint op de 1e zaterdag van de maand. De families wisselen elkaar af (HT → RP → CA) en elk jaar schuift januari één familie op.</p>
+    <div class="two"><div><label class="lbl" for="gYear">Jaar</label><select class="inp" id="gYear" data-change="beheer-year">${yrs.map(y=>`<option ${y===selY?'selected':''}>${y}</option>`).join('')}</select></div>
+      <div><label class="lbl" for="gFam">Begint in januari</label><select class="inp" id="gFam">${order.map(c=>`<option value="${c}" ${c===suggest?'selected':''}>${esc(famName(c))}${c===suggest?' ✓':''}</option>`).join('')}</select></div></div>
     <button class="btn block" style="margin-top:14px" data-act="gen-periods">${pers.length?'Planning opnieuw maken':'Planning maken'}</button>
-    <h3 style="margin-top:20px">Periodes ${selY}</h3>
-    ${pers.length?pers.map(p=>`<div class="item" style="cursor:default"><div class="bar" style="background:${famCol(p.family)}"></div>
-      <div class="main"><div class="t">${fShort(p.start_date)} – ${fShort(p.end_date)}</div></div>
-      <select style="width:auto;flex:none" data-change="period-fam" data-id="${p.id}">${order.map(c=>`<option value="${c}" ${p.family===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('')
-      :'<p class="muted">Nog geen planning voor dit jaar.</p>'}</div>
-  <div class="card"><h2>🎨 Families</h2>${order.map(c=>`<div class="row" style="align-items:flex-end;margin-bottom:10px">
-     <div><label for="fn${c}">${c} – naam</label><input id="fn${c}" value="${esc(famName(c))}"></div>
-     <div style="flex:0 0 90px"><label for="fc${c}">Kleur</label><input id="fc${c}" type="color" value="${famCol(c)}" style="height:56px;padding:4px"></div></div>`).join('')}
-     <button class="btn block" data-act="fam-save">Opslaan</button></div>
-  <div class="card"><h2>🌸 Seizoen bekijken</h2><p class="muted small">Normaal wisselt dit automatisch. Hier kun je even een ander seizoen bekijken (alleen op dit apparaat).</p>
-     <select data-change="season"><option value="">Automatisch</option>${Object.entries(SEASON).map(([k,l])=>`<option value="${k}" ${localStorage.getItem('seizoen')===k?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="card"><h2>🔑 Wachtwoorden</h2><p class="small">Wachtwoorden wijzig je in Supabase → Authentication → Users → het account → “Reset password” / of via “Send password recovery”. De gast logt automatisch in met het wachtwoord uit de instellingen bovenin index.html.</p></div>`;
+    <div class="block-h">Periodes ${selY}</div>
+    ${pers.length?pers.map(p=>`<div class="period-row"><span class="bar" style="background:${famCol(p.family)}"></span>
+      <div style="flex:1"><b>${MND[parse(p.start_date).getMonth()]}</b><div class="small muted">${fShort(p.start_date)} – ${fShort(p.end_date)}</div></div>
+      <select class="inp" style="width:auto;height:46px" data-change="period-fam" data-id="${p.id}">${order.map(c=>`<option value="${c}" ${p.family===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('')
+      : empty('calendar','Nog geen planning voor dit jaar')}</div></div><div>
+  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('palette','sm')}</span><h2>Families</h2></div></div>
+    ${order.map(c=>`<div style="display:flex;gap:10px;align-items:flex-end">
+      <div style="flex:1"><label class="lbl" for="fn${c}">${c} · naam</label><input class="inp" id="fn${c}" value="${esc(famName(c))}"></div>
+      <div style="flex:0 0 72px"><label class="lbl" for="fc${c}">Kleur</label><input class="inp" id="fc${c}" type="color" value="${famCol(c)}" style="padding:6px"></div></div>`).join('')}
+    <button class="btn block" style="margin-top:16px" data-act="fam-save">Opslaan</button></div>
+  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(SEASON[season()][1],'sm')}</span><h2>Seizoen bekijken</h2></div></div>
+    <p class="small muted" style="margin:0 0 12px">Wisselt normaal automatisch. Hier kun je op dit apparaat even een ander seizoen bekijken.</p>
+    <div class="seg"><button class="chip ${!localStorage.getItem('seizoen')?'on':''}" data-act="season" data-v="">Automatisch</button>
+      ${Object.entries(SEASON).map(([k,[l,ic]])=>`<button class="chip ${localStorage.getItem('seizoen')===k?'on':''}" data-act="season" data-v="${k}">${I(ic,'sm')}${l}</button>`).join('')}</div></div>
+  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('key','sm')}</span><h2>Wachtwoorden</h2></div></div>
+    <p class="small" style="margin:0;color:var(--ink2)">Wijzig wachtwoorden in Supabase → Authentication → Users. De gast logt automatisch in met het wachtwoord uit de instellingen bovenin index.html.</p></div>
+  </div></div>`;
 }
 async function genPeriods(){
   const y = Number($('gYear').value), f = $('gFam').value;
-  if (!confirm(`Planning ${y} (opnieuw) maken? Bestaande periodes van ${y} worden vervangen. Boekingen blijven staan.`)) return;
-  busy(true); const {error} = await sb.rpc('generate_periods', {p_year:y, p_start_family:f}); if (error) return fail(error);
-  await loadAll(); busy(false); render(); toast('✓ Planning gemaakt');
+  if (!await ask(`Planning ${y} maken?`, `Bestaande periodes van ${y} worden vervangen. Boekingen blijven staan.`, 'Maken')) return;
+  closeModal(); busy(true); const {error} = await sb.rpc('generate_periods', {p_year:y, p_start_family:f}); if (error) return fail(error);
+  await reload(); toast('Planning gemaakt');
 }
 async function famSave(){
   busy(true);
-  try{ for (const c of ['HT','RP','CA']) {
-      const color = $('fc'+c).value, dark = darken(color);
-      const {error} = await sb.from('families').update({name:$('fn'+c).value.trim()||c, color, color_dark:dark}).eq('code',c); if (error) throw error; }
-    await loadAll(); busy(false); render(); toast('✓ Opgeslagen');
+  try{ for (const c of ['HT','RP','CA']){
+      const color = $('fc'+c).value;
+      const {error} = await sb.from('families').update({name:$('fn'+c).value.trim()||c, color, color_dark:darken(color)}).eq('code',c); if (error) throw error; }
+    await reload(); toast('Opgeslagen');
   }catch(e){ fail(e); }
 }
 function darken(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v*0.42).toString(16).padStart(2,'0'); return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255); }
 
-/* =====================================================================
-   KLIKKEN & WIJZIGEN
-   ===================================================================== */
+/* ============================== EVENTS ============================== */
 document.addEventListener('click', async e => {
   if (e.target.id==='modal') return closeModal();
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
   switch(a){
     case 'close': closeModal(); break;
+    case 'ask': { const r = S._ask; S._ask = null; $('modal').classList.add('hidden'); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
     case 'do-login': doLogin(); break;
-    case 'logout': if (confirm('Uitloggen?')) logout(); break;
-    case 'tab': S.tab = el.dataset.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo(0,0); break;
-    case 'cal': { const d=Number(el.dataset.d); if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); S.selDay=today(); }
-                  else { S.calM+=d; if(S.calM<0){S.calM=11;S.calY--;} if(S.calM>11){S.calM=0;S.calY++;} } render(); break; }
+    case 'logout': logout(); break;
+    case 'tab': S.tab = el.dataset.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo({top:0}); break;
+    case 'cal': { const d = Number(el.dataset.d);
+      if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); S.selDay=today(); }
+      else { S.calM+=d; if (S.calM<0){S.calM=11;S.calY--;} if (S.calM>11){S.calM=0;S.calY++;} } render(); break; }
     case 'day': S.selDay = S.selDay===el.dataset.date ? null : el.dataset.date; render(); break;
     case 'new-booking': bookingForm(el.dataset.date); break;
-    case 'chip': { const g=el.dataset.g; let v=el.dataset.v; if (g==='for_guests') { v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
-                   S.form[g]=v; el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===el));
-                   if (g==='family') updateHint(); break; }
+    case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
+      if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
+      S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
+      if (g==='family') updateHint(); break; }
     case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
     case 'save-booking': saveBooking(); break;
     case 'booking': bookingDetail(id); break;
-    case 'decide': decide(id, el.dataset.fam, el.dataset.v==='1'); break;
+    case 'decide': el.dataset.v==='1' ? decide(id, el.dataset.fam, true) : rejectForm(id, el.dataset.fam); break;
+    case 'confirm-reject': decide(id, el.dataset.fam, false, $('rNote').value.trim()||null); break;
     case 'cancel-booking': cancelBooking(id); break;
     case 'notif-open': openNotifs(); break;
     case 'cfilter': S.choreFilter = el.dataset.f; render(); break;
     case 'chore-form': choreForm(id); break;
     case 'save-chore': saveChore(); break;
-    case 'chore': busy(true); await choreDetail(id); busy(false); break;
+    case 'chore': busy(true); try{ await choreDetail(id); }catch(err){ fail(err); } busy(false); break;
     case 'upload': pickUpload(id, el.dataset.kind); break;
     case 'chore-done': choreDone(id); break;
     case 'confirm-done': confirmDone(id); break;
@@ -840,29 +1063,30 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
+    case 'season': if (el.dataset.v) localStorage.setItem('seizoen', el.dataset.v); else localStorage.removeItem('seizoen'); render(); break;
   }
 });
 document.addEventListener('change', async e => {
   const t = e.target;
-  if (t.dataset.check) {
-    const list=t.dataset.check, st=checkState(list), v=Number(t.value);
+  if (t.dataset.check){
+    const list = t.dataset.check, st = checkState(list), v = Number(t.value);
     const next = t.checked ? [...new Set([...st, v])] : st.filter(x=>x!==v);
-    localStorage.setItem('check_'+list, JSON.stringify(next)); t.closest('.check').classList.toggle('done', t.checked); return;
+    localStorage.setItem('check_'+list, JSON.stringify(next)); t.closest('.chk').classList.toggle('done', t.checked);
+    const tot = S.checklist.filter(i=>i.list===list).length, dn = S.checklist.filter(i=>i.list===list && next.includes(i.id)).length;
+    $('cnt_'+list).textContent = `${dn}/${tot}`; $('bar_'+list).style.width = (tot?Math.round(dn/tot*100):0)+'%';
+    if (tot && dn===tot) toast('Alles afgevinkt!');
+    return;
   }
-  if (t.id==='fStart' || t.id==='fEnd') {
-    if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7);
-    updateHint(); return;
-  }
+  if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
+  if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
   switch(t.dataset.change){
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
-    case 'period-fam': { busy(true); const {error}=await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if(error) return fail(error); await loadAll(); busy(false); render(); toast('✓ Aangepast'); break; }
-    case 'season': if (t.value) localStorage.setItem('seizoen', t.value); else localStorage.removeItem('seizoen'); render(); break;
+    case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload(); toast('Aangepast'); break; }
   }
 });
-document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')) refresh(); });
 
-/* ---------- opstarten ---------- */
 (async function init(){
   applySeason(); renderLogin();
   if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
