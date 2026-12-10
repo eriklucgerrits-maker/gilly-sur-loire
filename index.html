@@ -116,6 +116,8 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .hero-actions{display:flex;gap:8px;flex:none}
 .glass{position:relative;height:46px;min-width:46px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
 .glass .badge{position:absolute;top:-5px;right:-5px}
+.glass.weather{gap:6px;padding:0 12px 0 10px;font-size:16px;font-weight:700;cursor:default}
+.glass.weather .i{width:24px;height:24px}
 .hero-bottom{margin-top:auto;padding-top:40px}
 .greet{font-size:28px;font-weight:750;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media(min-width:1000px){.greet{font-size:34px}}
@@ -179,7 +181,17 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .day.out{opacity:.38}
 .day .n{font-weight:700;font-size:15px;line-height:1.1;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px}
 .day.today .n{background:var(--ink);color:#fff!important}
-.day.sel{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.day{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.day.inr{touch-action:none}
+.day.inr::after{content:"";position:absolute;inset:0;background:rgba(15,23,42,.22);pointer-events:none}
+.day.rs,.day.re{box-shadow:inset 0 0 0 4px var(--ink)}
+.cal-tip{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.book-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:16px;position:sticky;top:8px;z-index:20}
+.book-bar .btn{flex:1}
+.book-sel{height:auto;min-height:64px;padding:8px 18px;justify-content:flex-start;background:var(--ink);box-shadow:var(--sh-lg)}
+.bs-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left;white-space:normal}
+.bs-txt b{font-size:17px}.bs-txt small{font-size:14px;opacity:.8;font-weight:500}
+.clear-sel{width:64px;height:auto;border-radius:18px;background:var(--surface)}
 .day .chg{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%}
 .day .bks{display:flex;flex-direction:column;gap:2px;margin-top:auto}
 .bk{display:flex;align-items:center;gap:2px;height:17px;padding:0 4px;border-radius:5px;font-size:11px;font-weight:750;background:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden}
@@ -306,6 +318,7 @@ details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-wor
         <div class="hero-top">
           <div class="hero-title" id="appTitle"></div>
           <div class="hero-actions">
+            <span class="glass weather hidden" id="weather" role="img"></span>
             <button class="glass" data-act="notif-open" id="bellBtn" aria-label="Meldingen"></button>
             <button class="glass" data-act="logout" id="logoutTop" aria-label="Uitloggen"></button>
           </div>
@@ -327,12 +340,15 @@ details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-wor
 
 <script>
 /* =====================================================================
-   INSTELLINGEN  –  neem hier je eigen Supabase-gegevens over uit de oude index.html
+   INSTELLINGEN
    ===================================================================== */
 const CONFIG = {
   SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
   SUPABASE_KEY: 'sb_publishable_ijggSJrjz_WPMbHMZAQzBg_SlwEVXLm',
   APP_NAME: 'Ons Huis in Frankrijk',
+  // Locatie van het huis voor het weer. Zoek het huis op in Google Maps, klik rechts op het huis en kopieer de 2 getallen.
+  HOUSE_LAT: 46.60,
+  HOUSE_LON: 2.40,
   ACCOUNTS: {
     HT:    { email: 'ht@example.com',    label: 'Helen & Toon' },
     RP:    { email: 'rp@example.com',    label: 'Rita & Paul'  },
@@ -398,6 +414,14 @@ const P = {
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  cloudSun:'<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 12.94a4 4 0 0 0-5.93-4.37"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+  cloudMoon:'<path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z"/><path d="M10.1 9A6 6 0 0 1 16 4a4.24 4.24 0 0 0 6 6 6 6 0 0 1-3 5.197"/>',
+  cloudRain:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 14v6M8 14v6M12 16v6"/>',
+  cloudDrizzle:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 19v1M8 14v1M16 19v1M16 14v1M12 21v1M12 16v1"/>',
+  cloudSnow:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>',
+  cloudFog:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 17H7M17 21H9"/>',
+  cloudBolt:'<path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97"/><path d="m13 12-3 5h4l-3 5"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -408,12 +432,13 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 /* ============================== STATE & CONSTANTEN ============================== */
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
-            tab:'agenda', calY:0, calM:0, selDay:null, choreFilter:'open', form:{}, _ask:null };
+            tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', form:{}, _ask:null };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
 const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const DAG = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+['lente','zomer','herfst','winter'].forEach(k => { const im = new Image(); im.src = `images/${k}.jpg`; }); // vooraf laden, dan wisselt het meteen
 const SEASON = { lente:['Lente','flower'], zomer:['Zomer','sun'], herfst:['Herfst','leaf'], winter:['Winter','snow'] };
 
 /* ============================== HULPFUNCTIES ============================== */
@@ -465,15 +490,46 @@ const filePick = (id, label, accept='image/*') => `<label class="filepick">${I('
 /* ============================== SEIZOEN ============================== */
 function season(){
   const o = localStorage.getItem('seizoen'); if (o && SEASON[o]) return o;
-  const m = new Date().getMonth()+1;
+  // Op de agenda volgt het seizoen de maand die je bekijkt; elders de huidige maand
+  const m = (S.me && S.tab==='agenda' ? S.calM : new Date().getMonth()) + 1;
   return m>=3&&m<=5 ? 'lente' : m>=6&&m<=8 ? 'zomer' : m>=9&&m<=11 ? 'herfst' : 'winter';
 }
 function applySeason(){
   const s = season();
   document.body.className = 's-' + s;
+  if (applySeason._s === s) return; applySeason._s = s;
   const img = `url('images/${s}.jpg')`;
   $('login').style.backgroundImage = img; $('hero').style.backgroundImage = img;
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+}
+
+/* ============================== WEER (Open-Meteo, gratis, geen sleutel nodig) ============================== */
+function weatherInfo(code, day){
+  if (code===0)  return [day?'sun':'moon', 'Zonnig'];
+  if (code<=2)   return [day?'cloudSun':'cloudMoon', 'Half bewolkt'];
+  if (code===3)  return ['cloud', 'Bewolkt'];
+  if (code<=48)  return ['cloudFog', 'Mist'];
+  if (code<=57)  return ['cloudDrizzle', 'Motregen'];
+  if (code<=67 || (code>=80 && code<=82)) return ['cloudRain', 'Regen'];
+  if (code<=77 || code===85 || code===86) return ['cloudSnow', 'Sneeuw'];
+  return ['cloudBolt', 'Onweer'];
+}
+async function loadWeather(){
+  const el = $('weather');
+  try{
+    let w = JSON.parse(sessionStorage.getItem('weer') || 'null');
+    if (!w || Date.now() - w.t > 30*60*1000){
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.HOUSE_LAT}&longitude=${CONFIG.HOUSE_LON}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+      const r = await fetch(url); if (!r.ok) throw new Error('weer');
+      const c = (await r.json()).current;
+      w = { t:Date.now(), temp:Math.round(c.temperature_2m), code:c.weather_code, day:c.is_day===1 };
+      sessionStorage.setItem('weer', JSON.stringify(w));
+    }
+    const [ic, txt] = weatherInfo(w.code, w.day);
+    el.innerHTML = I(ic) + `<span>${w.temp}°</span>`;
+    el.title = el.ariaLabel = `Nu bij het huis: ${txt}, ${w.temp} graden`;
+    el.classList.remove('hidden');
+  }catch{ el.classList.add('hidden'); }
 }
 
 /* ============================== INLOGGEN ============================== */
@@ -519,7 +575,7 @@ async function start(){
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     S.tab = S.me.role==='gast' ? 'huis' : (sessionStorage.getItem('tab') || 'agenda');
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
-    await loadAll(); render();
+    await loadAll(); render(); loadWeather();
   }catch(e){ fail(e); }
   busy(false);
 }
@@ -609,9 +665,37 @@ function renderAgenda(){
       ${b.note?`<p class="small" style="margin:-4px 0 14px;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
       <button class="btn danger-ghost" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">${I('x')}Afwijzen</button></div></div>`).join('')}</div>`;
-  html += `<button class="btn block lg" style="margin-bottom:16px" data-act="new-booking">${I('plus')}Verblijf boeken</button>`;
+  html += `<div class="book-bar">${bookBtn()}</div>`;
   html += `<div class="layout"><div>${renderCalendar()}</div><div>${renderLists()}</div></div>`;
   return html;
+}
+/* selectie: S.selDay = eerste nacht, S.selEnd = laatste nacht (vertrek is de dag erna) */
+function selRange(){
+  if (!S.selDay) return null;
+  const e = S.selEnd || S.selDay;
+  return e < S.selDay ? [e, S.selDay] : [S.selDay, e];
+}
+function rangeTxt(a,b){
+  const A=parse(a), B=parse(b), m=x=>MND[x.getMonth()].slice(0,3);
+  return A.getMonth()===B.getMonth() ? `${A.getDate()} – ${B.getDate()} ${m(B)}` : `${A.getDate()} ${m(A)} – ${B.getDate()} ${m(B)}`;
+}
+function bookBtn(){
+  const r = selRange();
+  if (!r) return `<button class="btn block lg" id="bookBtn" data-act="new-booking">${I('plus')}Verblijf boeken</button>`;
+  const n = nights(r[0], addDays(r[1],1));
+  return `<button class="btn block lg book-sel" id="bookBtn" data-act="new-booking">${I('plus')}
+      <span class="bs-txt"><b>Boeken: ${rangeTxt(r[0], addDays(r[1],1))}</b><small>${n} ${n===1?'nacht':'nachten'} · tik om door te gaan</small></span></button>
+    <button class="iconbtn clear-sel" data-act="clear-sel" aria-label="Selectie wissen">${I('x')}</button>`;
+}
+function paintSelection(){
+  const r = selRange();
+  document.querySelectorAll('.cal .day').forEach(el => {
+    const d = el.dataset.date, inr = r && d >= r[0] && d <= r[1];
+    el.classList.toggle('inr', !!inr);
+    el.classList.toggle('rs', !!r && d===r[0]);
+    el.classList.toggle('re', !!r && d===r[1]);
+  });
+  const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
 }
 function renderCalendar(){
   const y=S.calY, m=S.calM, first=new Date(y,m,1,12), t=today();
@@ -621,7 +705,8 @@ function renderCalendar(){
     const dd = parse(d), out = dd.getMonth()!==m;
     if (i===35 && out) break;
     const p = periodOn(d), bks = bookingsOn(d);
-    cells += `<button class="day ${out?'out':''} ${d===t?'today':''} ${S.selDay===d?'sel':''}" style="${p?`background:${famCol(p.family)}`:''}" data-act="day" data-date="${d}" aria-label="${fLong(d)}">
+    const r = selRange(), inr = r && d>=r[0] && d<=r[1];
+    cells += `<button class="day ${out?'out':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
       <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${dd.getDate()}</span>
       ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
       <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
@@ -633,17 +718,17 @@ function renderCalendar(){
       <button class="btn tonal sm" data-act="cal" data-d="0">Vandaag</button>
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
-    <div class="cal">${cells}</div>
+    <div class="cal" id="cal">${cells}</div>
+    <p class="cal-tip">${I('info','xs')}Tik op je aankomstdag en sleep (of tik) naar je laatste nacht.</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
       <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
-    ${S.selDay ? renderDay(S.selDay) : ''}`;
+    ${S.selDay ? renderDay(selRange()[0]) : ''}`;
 }
 function renderDay(d){
   const p = periodOn(d), bks = bookingsOn(d);
   return `<div class="card"><div class="sec-h"><div><h3 style="text-transform:capitalize">${fLong(d)}</h3>
       <div class="small muted" style="margin-top:4px">${p?`Periode van ${esc(famName(p.family))}`:'Geen periode ingepland'}</div></div>${p?avatar(p.family,'sm'):''}</div>
-    ${bks.length ? bks.map(bookingItem).join('') : `<p class="muted small">Niemand in huis op deze nacht.</p>`}
-    <button class="btn tonal block" data-act="new-booking" data-date="${d}">${I('plus','sm')}Boeken vanaf deze dag</button></div>`;
+    ${bks.length ? bks.map(bookingItem).join('') : `<p class="muted small" style="margin:0">Niemand in huis op deze nacht.</p>`}</div>`;
 }
 function bookingItem(b){
   return `<button class="li" data-act="booking" data-id="${b.id}">${avatar(b.family)}
@@ -667,8 +752,8 @@ function renderLists(){
 }
 
 /* ---------- boeken ---------- */
-function bookingForm(date){
-  const s = date || today();
+function bookingForm(date, end){
+  const s = date || today(), e = end || addDays(s,7);
   S.form = { for_guests:false, persons:2, family: isAdmin() ? 'HT' : S.me.family };
   openModal('Verblijf boeken', `
     ${isAdmin()?`<label class="lbl">Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
@@ -677,7 +762,7 @@ function bookingForm(date){
       <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Voor gasten</button></div>
     <div id="guestBox" class="hidden"><label class="lbl" for="fGuest">Naam van de gasten</label><input class="inp" id="fGuest" placeholder="Bijv. familie Jansen"></div>
     <div class="two"><div><label class="lbl" for="fStart">Aankomst</label><input class="inp" id="fStart" type="date" value="${s}"></div>
-      <div><label class="lbl" for="fEnd">Vertrek</label><input class="inp" id="fEnd" type="date" value="${addDays(s,7)}"></div></div>
+      <div><label class="lbl" for="fEnd">Vertrek</label><input class="inp" id="fEnd" type="date" value="${e}"></div></div>
     <label class="lbl">Aantal personen</label>
     <div class="stepper"><button data-act="step" data-d="-1" aria-label="Minder">${I('minus')}</button><span class="v" id="fPers">2</span><button data-act="step" data-d="1" aria-label="Meer">${I('plus')}</button></div>
     <label class="lbl" for="fNote">Opmerking <span class="muted" style="font-weight:400">(mag leeg)</span></label>
@@ -703,7 +788,7 @@ async function saveBooking(){
   const { data:id, error } = await sb.rpc('create_booking', { p_start:s, p_end:e, p_for_guests:S.form.for_guests,
       p_guest_name:$('fGuest').value, p_persons:S.form.persons, p_note:$('fNote').value, p_family: isAdmin()?S.form.family:null });
   if (error) return fail(error);
-  S.selDay = null; await reload();
+  S.selDay = null; S.selEnd = null; await reload();
   const b = S.bookings.find(x => x.id===id);
   if (b && b.status==='optie'){
     const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
@@ -1027,10 +1112,10 @@ document.addEventListener('click', async e => {
     case 'logout': logout(); break;
     case 'tab': S.tab = el.dataset.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo({top:0}); break;
     case 'cal': { const d = Number(el.dataset.d);
-      if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); S.selDay=today(); }
+      if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); }
       else { S.calM+=d; if (S.calM<0){S.calM=11;S.calY--;} if (S.calM>11){S.calM=0;S.calY++;} } render(); break; }
-    case 'day': S.selDay = S.selDay===el.dataset.date ? null : el.dataset.date; render(); break;
-    case 'new-booking': bookingForm(el.dataset.date); break;
+    case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
+    case 'clear-sel': S.selDay = null; S.selEnd = null; render(); break;
     case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
       if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
@@ -1084,8 +1169,43 @@ document.addEventListener('change', async e => {
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload(); toast('Aangepast'); break; }
   }
 });
+/* ---------- kalender: tikken en vegen om datums te kiezen ---------- */
+const drag = { on:false, moved:false, from:null, id:null };
+const dayAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest('.cal .day'); };
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.cal .day'); if (!el || e.button>0) return;
+  drag.on = true; drag.moved = false; drag.from = el.dataset.date; drag.id = e.pointerId;
+  const r = selRange();
+  // Begin je te vegen op een geselecteerde dag (of met de muis), dan pas je de selectie aan
+  drag.extend = !!(r && el.dataset.date>=r[0] && el.dataset.date<=r[1]);
+  if (e.pointerType==='mouse' && !drag.extend){ S.selDay = el.dataset.date; S.selEnd = null; drag.extend = true; drag.fresh = true; paintSelection(); }
+  else drag.fresh = false;
+});
+document.addEventListener('pointermove', e => {
+  if (!drag.on || e.pointerId!==drag.id || !drag.extend) return;
+  const el = dayAt(e.clientX, e.clientY); if (!el) return;
+  const d = el.dataset.date;
+  if (d !== drag.from || drag.moved){
+    if (!drag.moved){ drag.moved = true; if (!drag.fresh && drag.from===S.selDay && S.selEnd){ /* sleep vanaf begin: begin verplaatsen */ drag.anchor = selRange()[1]; } else drag.anchor = S.selDay; }
+    S.selDay = drag.anchor; S.selEnd = d; paintSelection(); e.preventDefault();
+  }
+}, {passive:false});
+document.addEventListener('pointerup', e => {
+  if (!drag.on || e.pointerId!==drag.id) return;
+  drag.on = false;
+  if (drag.moved){ render(); return; }
+  if (drag.fresh){ render(); return; }
+  const d = drag.from, r = selRange();
+  if (!r) { S.selDay = d; S.selEnd = null; }                                 // eerste tik: aankomstdag
+  else if (!S.selEnd && d > S.selDay) S.selEnd = d;                          // tweede tik later: laatste nacht
+  else if (r && d===r[0] && d===r[1]) { S.selDay = null; S.selEnd = null; }  // zelfde dag nog eens: wissen
+  else { S.selDay = d; S.selEnd = null; }                                    // anders: opnieuw beginnen
+  render();
+});
+document.addEventListener('pointercancel', () => { drag.on = false; });
+
 document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')) refresh(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')){ refresh(); loadWeather(); } });
 
 (async function init(){
   applySeason(); renderLogin();
