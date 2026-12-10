@@ -182,11 +182,10 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .day:active{transform:scale(.96)}
 .day.out{opacity:.38}
 .day .n{font-weight:700;font-size:15px;line-height:1.1;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px}
-.day.today{box-shadow:inset 0 0 0 3px var(--accent)}
-.day.today .n{background:var(--accent);color:#fff!important;box-shadow:0 2px 6px rgba(15,23,42,.25)}
-.day.today::before{content:"vandaag";position:absolute;top:7px;right:5px;font-size:9px;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
-@media(max-width:420px){.day.today::before{content:"";top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}}
-.cal{touch-action:pan-y}
+.day.today{background:var(--accent)!important;box-shadow:0 3px 10px rgba(15,23,42,.22)}
+.day.today .n{color:#fff!important}
+.day.today .chg{background:#fff!important}
+.day.today .bk{background:rgba(255,255,255,.95)}
 .cal.flip{animation:flip .25s ease}
 @keyframes flip{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 .edge-hint{position:absolute;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;pointer-events:none;z-index:5;box-shadow:var(--sh-lg);white-space:nowrap}
@@ -197,6 +196,15 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .day.inr{touch-action:none}
 .day.inr::after{content:"";position:absolute;inset:0;background:rgba(15,23,42,.22);pointer-events:none}
 .day.rs,.day.re{box-shadow:inset 0 0 0 4px var(--ink)}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.dow span{text-align:center;font-weight:650;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cal-scroll{position:relative;height:calc(100dvh - 505px);min-height:320px;max-height:760px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin:0 -6px;padding:0 6px 8px;scrollbar-width:thin}
+@media(min-width:1000px){.cal-scroll{height:620px}}
+.mon{padding-bottom:10px}
+.mon-t{margin:0 -6px;padding:12px 8px 8px;background:var(--surface);font-size:17px;font-weight:750;text-transform:capitalize;letter-spacing:-.01em}
+.mon-t span{color:var(--muted);font-weight:600}
+.mon-t.cur{color:var(--accent)}
+.blank{display:block}
 .cal-tip{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 .book-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;position:sticky;top:8px;z-index:20}
 .book-bar .btn{flex:1}
@@ -478,7 +486,8 @@ const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y
 const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
 const today = () => iso(new Date());
 const nights = (a,b) => Math.round((parse(b)-parse(a))/864e5);
-const fShort = s => { const d=parse(s); return `${DAG[d.getDay()].slice(0,2)} ${d.getDate()} ${MND[d.getMonth()].slice(0,3)}`; };
+const MK = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const fShort = s => { const d=parse(s); return `${DAG[d.getDay()].slice(0,2)} ${d.getDate()} ${MK[d.getMonth()]}`; };
 const fLong  = s => { const d=parse(s); return `${DAG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
 const fTime  = t => { const d=new Date(t); return `${d.getDate()} ${MND[d.getMonth()].slice(0,3)} · ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const famName = c => c==='ADMIN' ? 'Beheer' : (S.fam[c]?.name || CONFIG.ACCOUNTS[c]?.label || c || 'Iedereen');
@@ -526,6 +535,7 @@ function applySeason(){
   const s = season();
   document.body.className = 's-' + s;
   if (applySeason._s === s) return; applySeason._s = s;
+  if (S.me && $('nowLine')) updateNowLine();
   const img = `url('images/${s}.jpg')`;
   $('login').style.backgroundImage = img; $('hero').style.backgroundImage = img;
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--accent').trim();
@@ -649,6 +659,11 @@ function navTabs(){
   if (isAdmin()) t.push(['beheer','sliders','Beheer',0]);
   return t;
 }
+function updateNowLine(){
+  const [sl, si] = SEASON[season()];
+  const p = isMember() ? periodOn(today()) : null;
+  $('nowLine').innerHTML = I(si,'sm') + `<span>${sl}${p ? ` · periode ${esc(famName(p.family))} t/m ${fShort(p.end_date)}` : ''}</span>`;
+}
 function render(){
   applySeason();
   const h = new Date().getHours();
@@ -658,7 +673,7 @@ function render(){
   const p = isMember() ? periodOn(today()) : null;
   $('appTitle').textContent = CONFIG.APP_NAME;
   $('greet').textContent = `${groet}, ${wie}`;
-  $('nowLine').innerHTML = I(si,'sm') + `<span>${sl}${p ? ` · periode ${esc(famName(p.family))} t/m ${fShort(p.end_date)}` : ''}</span>`;
+  updateNowLine();
   const un = isMember() ? unreadNotifs().length : 0;
   $('bellBtn').innerHTML = I('bell') + (un ? `<span class="badge">${un}</span>` : '');
   $('bellBtn').classList.toggle('hidden', !isMember());
@@ -676,7 +691,10 @@ function render(){
      <span class="pillic">${I(ic)}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
   const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
+  const oldSc = $('calScroll'), keep = oldSc ? oldSc.scrollTop : null;
   $('main').innerHTML = fn();
+  const sc = $('calScroll');
+  if (sc){ if (keep!==null) sc.scrollTop = keep; else scrollToMonth(S.calY, S.calM, false); }
 }
 
 /* ============================== AGENDA ============================== */
@@ -704,7 +722,7 @@ function selRange(){
   return e < S.selDay ? [e, S.selDay] : [S.selDay, e];
 }
 function rangeTxt(a,b){
-  const A=parse(a), B=parse(b), m=x=>MND[x.getMonth()].slice(0,3);
+  const A=parse(a), B=parse(b), m=x=>MK[x.getMonth()];
   return A.getMonth()===B.getMonth() ? `${A.getDate()} – ${B.getDate()} ${m(B)}` : `${A.getDate()} ${m(A)} – ${B.getDate()} ${m(B)}`;
 }
 function bookBtn(){
@@ -717,59 +735,72 @@ function bookBtn(){
 }
 function paintSelection(){
   const r = selRange();
-  document.querySelectorAll('.cal .day').forEach(el => {
+  document.querySelectorAll('#calScroll .day').forEach(el => {
     const d = el.dataset.date, inr = r && d >= r[0] && d <= r[1];
     el.classList.toggle('inr', !!inr);
     el.classList.toggle('rs', !!r && d===r[0]);
     el.classList.toggle('re', !!r && d===r[1]);
   });
   const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
+  const di = $('dayInfo'); if (di) di.innerHTML = r ? renderDay(r[0]) : '';
 }
-/* 42 vaste vakjes; lege 6e rij wordt verborgen. Zo kan de maand wisselen terwijl je veegt. */
-function calCells(){
-  const y=S.calY, m=S.calM, first=new Date(y,m,1,12), t=today(), r=selRange(), out=[];
-  let d = addDays(iso(first), -((first.getDay()+6)%7));
-  for (let i=0;i<42;i++){
-    const dd = parse(d), isOut = dd.getMonth()!==m, hide = i>=35 && parse(addDays(iso(first),-((first.getDay()+6)%7)+35)).getMonth()!==m;
-    const p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
-    out.push({ date:d, cls:`day ${isOut?'out':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''} ${hide?'hidden':''}`,
-      style: p?`background:${famCol(p.family)}`:'', label: fLong(d),
-      inner:`<span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${dd.getDate()}</span>
-      ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
-      <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
-      ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span>` });
-    d = addDays(d,1);
-  }
-  return out;
+/* ---------- Doorlopende kalender (zoals op de iPhone): maanden onder elkaar, scrollen met je vinger ---------- */
+function calMonthList(){
+  const n = new Date(), list = [];
+  for (let k=-3; k<=18; k++){ const d = new Date(n.getFullYear(), n.getMonth()+k, 1, 12); list.push([d.getFullYear(), d.getMonth()]); }
+  return list;
 }
-function updateCalGrid(){
-  const btns = document.querySelectorAll('#cal .day'); if (!btns.length) return render();
-  calCells().forEach((c,i) => { const b = btns[i]; b.className = c.cls; b.setAttribute('style', c.style); b.dataset.date = c.date; b.setAttribute('aria-label', c.label); b.innerHTML = c.inner; });
-  $('calTitle').textContent = `${MND[S.calM]} ${S.calY}`;
-  const cal = $('cal'); cal.classList.remove('flip'); void cal.offsetWidth; cal.classList.add('flip');
-  applySeason();
-  const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
+function dayCell(d){
+  const t = today(), r = selRange(), p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
+  return `<button class="day ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
+    <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${parse(d).getDate()}</span>
+    ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
+    <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
+    ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
 }
-function changeMonth(delta, inPlace){
-  if (!delta){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); }
-  else { S.calM+=delta; if (S.calM<0){S.calM=11;S.calY--;} if (S.calM>11){S.calM=0;S.calY++;} }
-  inPlace ? updateCalGrid() : render();
+function monthBlock(y, m){
+  const first = new Date(y, m, 1, 12), lead = (first.getDay()+6)%7, days = new Date(y, m+1, 0).getDate();
+  const n = new Date(), cur = y===n.getFullYear() && m===n.getMonth();
+  let h = '';
+  for (let i=0;i<lead;i++) h += '<span class="blank"></span>';
+  for (let i=1;i<=days;i++) h += dayCell(`${y}-${pad(m+1)}-${pad(i)}`);
+  return `<section class="mon" data-y="${y}" data-m="${m}"><h4 class="mon-t ${cur?'cur':''}">${MND[m]} <span>${y}</span></h4><div class="cal">${h}</div></section>`;
 }
 function renderCalendar(){
-  const y=S.calY, m=S.calM;
-  const cells = ['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dh">${x}</div>`).join('') +
-    calCells().map(c=>`<button class="${c.cls}" style="${c.style}" data-date="${c.date}" aria-label="${c.label}">${c.inner}</button>`).join('');
   return `<div class="card" style="position:relative">
-    <div class="cal-head"><div class="m" id="calTitle">${MND[m]} ${y}</div>
+    <div class="cal-head"><div class="m" id="calTitle">${MND[S.calM]} ${S.calY}</div>
       <button class="btn tonal sm" data-act="cal" data-d="0">Vandaag</button>
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
-    <div class="cal" id="cal">${cells}</div>
-    <p class="cal-tip">${I('info','xs')}Tik en sleep om datums te kiezen · veeg opzij voor een andere maand</p>
+    <div class="dow">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
+    <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
       <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
-    ${S.selDay ? renderDay(selRange()[0]) : ''}`;
+    <div id="dayInfo">${S.selDay ? renderDay(selRange()[0]) : ''}</div>`;
 }
+function scrollToMonth(y, m, smooth){
+  const sc = $('calScroll'); if (!sc) return;
+  const sec = sc.querySelector(`.mon[data-y="${y}"][data-m="${m}"]`); if (!sec) return;
+  sc.scrollTo({ top: sec.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
+  S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason();
+}
+function changeMonth(delta){
+  if (!delta){ const n = new Date(); return scrollToMonth(n.getFullYear(), n.getMonth(), true); }
+  const d = new Date(S.calY, S.calM + delta, 1, 12);
+  scrollToMonth(d.getFullYear(), d.getMonth(), true);
+}
+let calRAF = 0;
+function syncMonth(){
+  calRAF = 0;
+  const sc = $('calScroll'); if (!sc) return;
+  const top = sc.scrollTop + 60; let cur = null;
+  for (const sec of sc.querySelectorAll('.mon')){ if (sec.offsetTop <= top) cur = sec; else break; }
+  if (!cur) return;
+  const y = +cur.dataset.y, m = +cur.dataset.m;
+  if (y!==S.calY || m!==S.calM){ S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason(); }
+}
+document.addEventListener('scroll', e => { if (e.target && e.target.id==='calScroll' && !calRAF) calRAF = requestAnimationFrame(syncMonth); }, true);
 function renderDay(d){
   const p = periodOn(d), bks = bookingsOn(d);
   return `<div class="card"><div class="sec-h"><div><h3 style="text-transform:capitalize">${fLong(d)}</h3>
@@ -1243,7 +1274,7 @@ document.addEventListener('click', async e => {
     case 'period-edit': periodEdit(id); break;
     case 'period-save': periodSave(); break;
     case 'period-del': periodDel(id); break;
-    case 'clear-sel': S.selDay = null; S.selEnd = null; render(); break;
+    case 'clear-sel': S.selDay = null; S.selEnd = null; paintSelection(); break;
     case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
       if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
@@ -1297,69 +1328,61 @@ document.addEventListener('change', async e => {
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload(); toast('Aangepast'); break; }
   }
 });
-/* ---------- kalender: tikken en vegen om datums te kiezen ---------- */
-const drag = { on:false, moved:false, from:null, id:null, timer:null, dir:0 };
-function edgeHint(dir){
-  document.querySelectorAll('.edge-hint').forEach(x=>x.remove());
-  if (!dir) return;
-  const cal = $('cal'); if (!cal) return;
-  const h = document.createElement('div'); h.className = 'edge-hint';
-  h.textContent = dir>0 ? 'Volgende maand…' : 'Vorige maand…';
-  h.style[dir>0?'bottom':'top'] = dir>0 ? '-14px' : '52px';
-  cal.parentElement.appendChild(h);
+/* ---------- kalender: tikken, slepen en automatisch doorscrollen ----------
+   - Scrollen met je vinger = gewoon scrollen door de maanden (zoals iPhone-agenda)
+   - Tik = aankomstdag, tweede tik = laatste nacht
+   - Sleep vanaf een geselecteerde dag (of met de muis) = selectie aanpassen; bij de rand scrollt hij vanzelf door */
+const drag = { on:false, id:null, moved:false, extend:false, raf:0, speed:0 };
+const dayAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest('#calScroll .day'); };
+function dragUpdate(){
+  const sc = $('calScroll'); if (!sc) return;
+  const rc = sc.getBoundingClientRect();
+  const y = Math.min(Math.max(drag.ly, rc.top + 6), rc.bottom - 6);
+  const el = dayAt(drag.lx, y);
+  if (el && el.dataset.date !== S.selEnd){ S.selDay = drag.anchor; S.selEnd = el.dataset.date; paintSelection(); }
 }
-function armEdge(dir){
-  if (drag.dir===dir) return;
-  clearTimeout(drag.timer); drag.dir = dir; edgeHint(dir);
-  if (!dir) return;
-  const tick = () => { if (!drag.on || drag.dir!==dir) return;
-    changeMonth(dir, true); paintSelection(); edgeHint(dir);
-    drag.timer = setTimeout(tick, 900); };
-  drag.timer = setTimeout(tick, 650);
+function dragLoop(){
+  const sc = $('calScroll'); if (!drag.on || !sc || !drag.speed){ drag.raf = 0; return; }
+  sc.scrollTop += drag.speed; dragUpdate();
+  drag.raf = requestAnimationFrame(dragLoop);
 }
-const dayAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest('.cal .day'); };
 document.addEventListener('pointerdown', e => {
-  const el = e.target.closest('.cal .day'); if (!el || e.button>0) return;
-  drag.on = true; drag.moved = false; drag.from = el.dataset.date; drag.id = e.pointerId; drag.x0 = e.clientX; drag.y0 = e.clientY; drag.dir = 0;
-  const r = selRange();
-  // Begin je te vegen op een geselecteerde dag (of met de muis), dan pas je de selectie aan
-  drag.extend = !!(r && el.dataset.date>=r[0] && el.dataset.date<=r[1]);
-  if (e.pointerType==='mouse' && !drag.extend){ S.selDay = el.dataset.date; S.selEnd = null; drag.extend = true; drag.fresh = true; paintSelection(); }
-  else drag.fresh = false;
+  const el = e.target.closest('#calScroll .day'); if (!el || e.button>0) return;
+  const r = selRange(), d = el.dataset.date;
+  Object.assign(drag, { on:true, id:e.pointerId, x0:e.clientX, y0:e.clientY, lx:e.clientX, ly:e.clientY, from:d, moved:false, speed:0,
+    extend: !!(r && d>=r[0] && d<=r[1]) || e.pointerType==='mouse', mouseNew: e.pointerType==='mouse' && !(r && d>=r[0] && d<=r[1]) });
+  if (e.pointerType==='mouse') e.preventDefault();
 });
 document.addEventListener('pointermove', e => {
-  if (!drag.on || e.pointerId!==drag.id || !drag.extend) return;
-  // Naar de rand slepen = automatisch naar de volgende/vorige maand
-  const cb = $('cal').getBoundingClientRect(), el0 = dayAt(e.clientX, e.clientY);
-  const m0 = new Date(S.calY, S.calM, 1, 12);
-  let dir = 0;
-  if (e.clientY > cb.bottom - 4 || (el0 && el0.classList.contains('out') && el0.dataset.date > iso(m0))) dir = 1;
-  else if (e.clientY < cb.top + 22 || (el0 && el0.classList.contains('out') && el0.dataset.date < iso(m0))) dir = -1;
-  if (drag.moved || dir) armEdge(dir);
-  e.preventDefault();
-  const el = el0; if (!el) return;
-  const d = el.dataset.date;
-  if (d !== drag.from || drag.moved){
-    if (!drag.moved){ drag.moved = true; if (!drag.fresh && drag.from===S.selDay && S.selEnd){ /* sleep vanaf begin: begin verplaatsen */ drag.anchor = selRange()[1]; } else drag.anchor = S.selDay; }
-    S.selDay = drag.anchor; S.selEnd = d; paintSelection(); e.preventDefault();
+  if (!drag.on || e.pointerId!==drag.id) return;
+  drag.lx = e.clientX; drag.ly = e.clientY;
+  if (!drag.extend) return;
+  if (!drag.moved){
+    if (Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) < 8) return;
+    drag.moved = true;
+    const r = selRange();
+    drag.anchor = drag.mouseNew || !r ? drag.from : (drag.from===r[0] && r[0]!==r[1] ? r[1] : r[0]);
   }
+  e.preventDefault();
+  const rc = $('calScroll').getBoundingClientRect(), zone = 70;
+  drag.speed = e.clientY > rc.bottom - zone ? Math.min(9, (e.clientY - (rc.bottom - zone)) / 6)
+             : e.clientY < rc.top + zone   ? -Math.min(9, ((rc.top + zone) - e.clientY) / 6) : 0;
+  dragUpdate();
+  if (drag.speed && !drag.raf) drag.raf = requestAnimationFrame(dragLoop);
 }, {passive:false});
 document.addEventListener('pointerup', e => {
   if (!drag.on || e.pointerId!==drag.id) return;
-  drag.on = false; clearTimeout(drag.timer); drag.dir = 0; edgeHint(0);
-  // Snel opzij vegen (niet aan het selecteren) = andere maand
-  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-  if (!drag.moved && !drag.fresh && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.4){ changeMonth(dx<0?1:-1); return; }
-  if (drag.moved){ render(); return; }
-  if (drag.fresh){ render(); return; }
+  drag.on = false; drag.speed = 0;
+  if (drag.moved){ paintSelection(); return; }
+  if (Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) > 10) return;   // was scrollen, geen tik
   const d = drag.from, r = selRange();
   if (!r) { S.selDay = d; S.selEnd = null; }                                 // eerste tik: aankomstdag
   else if (!S.selEnd && d > S.selDay) S.selEnd = d;                          // tweede tik later: laatste nacht
-  else if (r && d===r[0] && d===r[1]) { S.selDay = null; S.selEnd = null; }  // zelfde dag nog eens: wissen
+  else if (d===r[0] && d===r[1]) { S.selDay = null; S.selEnd = null; }       // zelfde dag nog eens: wissen
   else { S.selDay = d; S.selEnd = null; }                                    // anders: opnieuw beginnen
-  render();
+  paintSelection();
 });
-document.addEventListener('pointercancel', () => { drag.on = false; clearTimeout(drag.timer); drag.dir = 0; edgeHint(0); });
+document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')){ refresh(); loadWeather(); } });
