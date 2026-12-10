@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ons Huis in Frankrijk</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4A6A8A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ons Huis">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#F3F6FA; --card:#fff; --ink:#1E2A33; --muted:#5B6873; --line:#E2E7EC;
+  --accent:#4A6A8A; --accent-soft:#E3ECF5; --danger:#B3261E; --ok:#2E7D32;
+  --radius:18px; --shadow:0 2px 10px rgba(20,30,40,.08);
+}
+body.s-lente {--bg:#F5F8F0; --accent:#5E8B4A; --accent-soft:#E6F0DE;}
+body.s-zomer {--bg:#FFF9EC; --accent:#C07F12; --accent-soft:#FCEFD2;}
+body.s-herfst{--bg:#FBF3EC; --accent:#B2552A; --accent-soft:#F6E2D6;}
+body.s-winter{--bg:#F2F6FA; --accent:#4A6A8A; --accent-soft:#E1EAF3;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:19px;line-height:1.45;color:var(--ink);background:var(--bg);touch-action:manipulation}
+button,input,select,textarea{font:inherit;font-size:18px;color:inherit}
+input,select,textarea{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;margin:16px 0 6px}
+h1,h2,h3{margin:0 0 10px;line-height:1.2}
+h2{font-size:24px} h3{font-size:20px}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 20px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;font-size:19px}
+.btn.block{width:100%}
+.btn.light{background:var(--accent-soft);color:var(--ink)}
+.btn.white{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.ok{background:var(--ok)} .btn.no{background:var(--danger)}
+.btn.wa{background:#25D366;color:#fff}
+.btn.small{min-height:44px;padding:8px 14px;font-size:16px;border-radius:12px}
+.btn:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.muted{color:var(--muted)} .small{font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#E53935;color:#fff;font-size:13px;font-weight:800}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:flex;flex-direction:column;background-size:cover;background-position:center}
+#login .shade{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.55) 100%)}
+#login .box{background:rgba(255,255,255,.96);border-radius:24px;padding:22px;max-width:560px;width:100%;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#login h1{font-size:28px;text-align:center}
+#login .sub{text-align:center;color:var(--muted);margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:3px solid transparent;border-radius:20px;padding:12px 6px;background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:center;font-weight:700}
+.tile svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.tile .nm{font-size:16px;line-height:1.2}
+.tile.sel{border-color:var(--accent)}
+.tiles.second{grid-template-columns:repeat(2,1fr);margin-top:12px}
+.pw{margin-top:16px}
+
+/* ---------- APP ---------- */
+.hero{position:relative;color:#fff;background-size:cover;background-position:center 40%;min-height:190px}
+.hero .shade{min-height:190px;padding:calc(14px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.6));display:flex;flex-direction:column}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero .title{font-weight:800;font-size:19px;text-shadow:0 1px 4px rgba(0,0,0,.5);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{position:relative;background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:14px;min-height:48px;min-width:48px;padding:0 10px;font-weight:700;cursor:pointer;font-size:15px;white-space:nowrap}
+.iconbtn .badge{position:absolute;top:-6px;right:-6px}
+.hero .greet{margin-top:auto;font-size:24px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hero .now{font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+.tabbar button{position:relative;flex:1;max-width:180px;background:none;border:0;padding:8px 4px 10px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabbar button .ic{display:block;font-size:28px;line-height:1.1}
+.tabbar button.on{color:var(--accent)}
+.tabbar button.on .ic{transform:scale(1.1)}
+.tabbar .badge{position:absolute;top:4px;left:calc(50% + 10px)}
+
+/* agenda */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-head .m{font-size:22px;font-weight:800;text-transform:capitalize;text-align:center;flex:1}
+.cal-nav{min-width:56px;min-height:56px;border-radius:16px;border:0;background:var(--accent-soft);font-size:26px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .dh{text-align:center;font-weight:700;font-size:14px;color:var(--muted);padding:2px 0}
+.day{position:relative;min-height:74px;border-radius:10px;padding:3px;border:2px solid transparent;cursor:pointer;background:#fff;overflow:hidden}
+.day.out{opacity:.35}
+.day.today{border-color:var(--ink)}
+.day.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.day .n{font-weight:800;font-size:16px}
+.day .chg{position:absolute;top:3px;right:3px;font-size:10px;font-weight:800;padding:0 4px;border-radius:6px;background:rgba(255,255,255,.8)}
+.day .bks{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.bk{font-size:11px;font-weight:800;border-radius:6px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid rgba(0,0,0,.25)}
+.bk.optie{border-style:dashed;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:15px}
+.legend .sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
+.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:2px solid var(--line);margin-bottom:10px;cursor:pointer}
+.item .bar{width:10px;align-self:stretch;border-radius:6px}
+.item .main{flex:1;min-width:0}
+.item .t{font-weight:700}
+.status{font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px}
+.st-bevestigd{background:#E3F4E4;color:#1B5E20}.st-optie{background:#FFF3CD;color:#7A5300}
+.st-afgewezen{background:#FDE3E1;color:#8E1B14}.st-geannuleerd{background:#EEE;color:#555}
+.decide{border:3px solid #F2C94C;background:#FFFBEA}
+.grid2{display:grid;gap:16px}
+@media(min-width:960px){.grid2{grid-template-columns:1.35fr 1fr}.day{min-height:92px}.bk{font-size:12px}}
+
+/* segment & chips */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:48px;font-size:17px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:60px;height:60px;border-radius:16px;border:0;background:var(--accent-soft);font-size:30px;font-weight:800;cursor:pointer}
+.stepper .v{font-size:30px;font-weight:800;min-width:50px;text-align:center}
+.hint{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}
+.hint.ok{background:#E3F4E4}.hint.warn{background:#FFF3CD}
+
+/* klussen */
+.prio{font-size:14px;font-weight:800;padding:2px 10px;border-radius:999px}
+.p-dringend{background:#FDE3E1;color:#8E1B14}.p-normaal{background:#FFF3CD;color:#7A5300}.p-later{background:#E3F4E4;color:#1B5E20}
+.chore .ic{font-size:30px}
+.chore.klaar{opacity:.65}.chore.klaar .t{text-decoration:line-through}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}
+.photos a{display:block;position:relative}
+.photos img{width:100%;height:120px;object-fit:cover;border-radius:12px;display:block}
+.files a{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px;color:var(--ink);text-decoration:none;font-weight:600}
+
+/* prikbord */
+.msg{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;border-left:8px solid #ccc;box-shadow:var(--shadow)}
+.msg .h{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--muted);margin-bottom:4px}
+.msg .b{white-space:pre-wrap;word-wrap:break-word}
+.msg.pinned{background:#FFFBEA}
+
+/* huis */
+details.info{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+details.info summary{list-style:none;padding:18px;font-weight:800;font-size:20px;cursor:pointer;display:flex;gap:12px;align-items:center}
+details.info summary::-webkit-details-marker{display:none}
+details.info summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+details.info[open] summary::after{content:"▴"}
+details.info .c{padding:0 18px 18px;white-space:pre-wrap;word-wrap:break-word}
+.check{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:19px}
+.check input{width:30px;height:30px;flex:none;accent-color:var(--ok)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:24px}}
+.sheet .x{float:right;width:48px;height:48px;border-radius:14px;border:0;background:#fff;font-size:24px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1E2A33;color:#fff;padding:14px 20px;border-radius:14px;z-index:60;font-weight:700;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.err{background:var(--danger)}
+#busy{position:fixed;inset:0;z-index:70;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+</style>
+</head>
+<body class="s-winter">
+
+<!-- ===================== INLOGSCHERM ===================== -->
+<section id="login">
+  <div class="shade">
+    <div class="box">
+      <h1 id="loginTitle">Ons Huis in Frankrijk</h1>
+      <div class="sub">Tik op wie je bent</div>
+      <div class="tiles" id="tilesFam"></div>
+      <div class="tiles second" id="tilesOther"></div>
+      <div class="pw hidden" id="pwBox">
+        <label for="pw">Wachtwoord voor <span id="pwWho"></span></label>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
+        <button class="btn block" style="margin-top:12px" data-act="do-login">Inloggen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<section id="app" class="hidden">
+  <header class="hero" id="hero">
+    <div class="shade">
+      <div class="top">
+        <div class="title" id="appTitle">Ons Huis in Frankrijk</div>
+        <div style="display:flex;flex:none;gap:8px">
+          <button class="iconbtn" data-act="notif-open" id="bellBtn" title="Meldingen">🔔<span class="badge hidden" id="bellBadge"></span></button>
+          <button class="iconbtn" data-act="logout">Uitloggen</button>
+        </div>
+      </div>
+      <div class="greet" id="greet"></div>
+      <div class="now" id="nowLine"></div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</section>
+
+<div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="hidden"></div>
+<div id="busy" class="hidden">Even geduld…</div>
+
+<script>
+/* =====================================================================
+   INSTELLINGEN  –  vul hier je eigen Supabase-gegevens in
+   ===================================================================== */
+const CONFIG = {
+  SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_ijggSJrjz_WPMbHMZAQzBg_SlwEVXLm',
+  APP_NAME: 'Ons Huis in Frankrijk',
+  ACCOUNTS: {
+    HT:    { email: 'ht@example.com',    label: 'Helen & Toon' },
+    RP:    { email: 'rp@example.com',    label: 'Rita & Paul'  },
+    CA:    { email: 'ca@example.com',    label: 'Carla & Aad'  },
+    ADMIN: { email: 'admin@example.com', label: 'Beheer'       },
+    GAST:  { email: 'gast@example.com',  label: 'Gast', password: 'gast@example.com' } // gast hoeft niets in te typen
+  },
+  // standaardkleuren (in de app aan te passen via Beheer)
+  COLORS: { HT:['#BFD9F2','#1F4E79'], RP:['#F6C6CF','#8A2E45'], CA:['#C8E6C2','#2F6B2A'] }
+};
+
+/* ===================================================================== */
+const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+const S = {
+  me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[],
+  messages:[], info:[], checklist:[], tab:'agenda', calY:0, calM:0, selDay:null, choreFilter:'open', form:{}
+};
+const CATS = [['Tuin','🌳'],['Huis binnen','🛋️'],['Dak & buiten','🏠'],['Schoonmaak','🧹'],['Techniek','🔧'],['Overig','📌']];
+const PRIO = {dringend:'🔴 Dringend', normaal:'🟡 Normaal', later:'🟢 Kan wachten'};
+const STATUS = {bevestigd:'Bevestigd', optie:'Optie – wacht op goedkeuring', afgewezen:'Afgewezen', geannuleerd:'Geannuleerd'};
+const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const DAG = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const SEASON = {lente:'🌸 Lente', zomer:'☀️ Zomer', herfst:'🍂 Herfst', winter:'❄️ Winter'};
+
+/* ---------- hulpjes ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12); };
+const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const today = () => iso(new Date());
+const nights = (a,b) => Math.round((parse(b)-parse(a))/864e5);
+const fShort = s => { const d=parse(s); return `${DAG[d.getDay()].slice(0,2)} ${d.getDate()} ${MND[d.getMonth()].slice(0,3)}`; };
+const fLong  = s => { const d=parse(s); return `${DAG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
+const fTime  = t => { const d=new Date(t); return `${d.getDate()} ${MND[d.getMonth()].slice(0,3)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const famName = c => c==='ADMIN' ? 'Beheer' : (S.fam[c]?.name || CONFIG.ACCOUNTS[c]?.label || c || 'Iedereen');
+const famCol  = c => S.fam[c]?.color || CONFIG.COLORS[c]?.[0] || '#E5E5E5';
+const famDark = c => S.fam[c]?.color_dark || CONFIG.COLORS[c]?.[1] || '#444';
+const famPill = c => `<span class="pill" style="background:${famCol(c)};color:${famDark(c)}">${esc(c==='ADMIN'?'Beheer':c)}</span>`;
+const isMember = () => S.me && (S.me.role==='familie' || S.me.role==='admin');
+const isAdmin  = () => S.me && S.me.role==='admin';
+const myCode   = () => S.me?.role==='admin' ? 'ADMIN' : S.me?.family;
+const appUrl   = () => location.href.split('#')[0].split('?')[0];
+
+function toast(msg, err=false){ const t=$('toast'); t.textContent=msg; t.className=err?'err':''; clearTimeout(t._h); t._h=setTimeout(()=>t.className='hidden', err?5000:2600); }
+function busy(on){ $('busy').classList.toggle('hidden', !on); }
+function fail(e){ busy(false); console.error(e); toast('Er ging iets mis: ' + (e?.message || e), true); }
+function openModal(html){ $('sheet').innerHTML = `<button class="x" data-act="close">✕</button>` + html; $('modal').classList.remove('hidden'); $('sheet').scrollTop=0; }
+function closeModal(){ $('modal').classList.add('hidden'); $('sheet').innerHTML=''; }
+
+/* ---------- seizoenen ---------- */
+function season(){
+  const o = localStorage.getItem('seizoen'); if (o && SEASON[o]) return o;
+  const m = new Date().getMonth()+1;
+  return m>=3&&m<=5 ? 'lente' : m>=6&&m<=8 ? 'zomer' : m>=9&&m<=11 ? 'herfst' : 'winter';
+}
+function applySeason(){
+  const s = season();
+  document.body.className = 's-' + s;
+  const img = `url('images/${s}.jpg')`;
+  $('login').style.backgroundImage = img;
+  $('hero').style.backgroundImage = img;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+}
+
+/* ---------- SVG's voor inloggen ---------- */
+function houseSvg(fill, dark, txt){
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="${fill}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M4 32 32 8l28 24" fill="none" stroke="${dark}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="12" width="6" height="10" rx="1" fill="${dark}"/>
+  <text x="32" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="800" font-size="16" fill="${dark}">${txt}</text></svg>`;
+}
+const gearSvg = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#E8E3F5"/><path fill="#5B4A8B" d="M35.5 12h-7l-1.2 5.3a15 15 0 0 0-4 2.3l-5.1-1.7-3.5 6 4 3.6a15 15 0 0 0 0 4.6l-4 3.6 3.5 6 5.1-1.7a15 15 0 0 0 4 2.3l1.2 5.3h7l1.2-5.3a15 15 0 0 0 4-2.3l5.1 1.7 3.5-6-4-3.6a15 15 0 0 0 0-4.6l4-3.6-3.5-6-5.1 1.7a15 15 0 0 0-4-2.3zM32 25a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></svg>`;
+const guestSvg = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#FBEBD3"/><rect x="17" y="24" width="30" height="24" rx="4" fill="#C9873A"/><path d="M26 24v-5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5" fill="none" stroke="#8A5A22" stroke-width="3"/><rect x="17" y="33" width="30" height="3" fill="#8A5A22"/><circle cx="24" cy="50" r="2.5" fill="#6B4519"/><circle cx="40" cy="50" r="2.5" fill="#6B4519"/></svg>`;
+
+/* =====================================================================
+   INLOGGEN
+   ===================================================================== */
+let loginKey = null;
+function renderLogin(){
+  $('loginTitle').textContent = CONFIG.APP_NAME;
+  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button class="tile" data-act="pick-login" data-key="${k}">
+     ${houseSvg(CONFIG.COLORS[k][0], CONFIG.COLORS[k][1], k)}<div class="nm">${esc(CONFIG.ACCOUNTS[k].label)}</div></button>`).join('');
+  $('tilesOther').innerHTML = `<button class="tile" data-act="pick-login" data-key="GAST">${guestSvg}<div class="nm">Gast</div></button>
+     <button class="tile" data-act="pick-login" data-key="ADMIN">${gearSvg}<div class="nm">Beheer</div></button>`;
+}
+async function pickLogin(key){
+  loginKey = key;
+  document.querySelectorAll('.tile').forEach(t => t.classList.toggle('sel', t.dataset.key===key));
+  if (key==='GAST' && CONFIG.ACCOUNTS.GAST.password) return doLogin(CONFIG.ACCOUNTS.GAST.password);
+  $('pwWho').textContent = CONFIG.ACCOUNTS[key].label;
+  $('pwBox').classList.remove('hidden');
+  $('pw').value=''; setTimeout(()=>$('pw').focus(), 50);
+}
+async function doLogin(pw){
+  pw = pw ?? $('pw').value;
+  if (!loginKey) return toast('Tik eerst op wie je bent', true);
+  if (!pw) return toast('Vul het wachtwoord in', true);
+  busy(true);
+  const { error } = await sb.auth.signInWithPassword({ email: CONFIG.ACCOUNTS[loginKey].email, password: pw });
+  busy(false);
+  if (error) return toast('Wachtwoord klopt niet. Probeer het nog eens.', true);
+  await start();
+}
+async function logout(){ await sb.auth.signOut(); S.me=null; $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin(); }
+
+/* =====================================================================
+   DATA LADEN
+   ===================================================================== */
+async function start(){
+  busy(true);
+  try{
+    const { data, error } = await sb.rpc('my_account');
+    if (error) throw error;
+    if (!data || !data.length) { busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
+    S.me = data[0];
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    S.tab = S.me.role==='gast' ? 'huis' : (sessionStorage.getItem('tab') || 'agenda');
+    const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
+    await loadAll();
+    render();
+  } catch(e){ fail(e); }
+  busy(false);
+}
+async function loadAll(){
+  const q = [ sb.from('families').select('*').order('sort_order'),
+              sb.from('house_info').select('*').order('sort_order'),
+              sb.from('checklist_items').select('*').order('sort_order') ];
+  if (isMember()) {
+    q.push(sb.from('periods').select('*').order('start_date'),
+           sb.from('bookings').select('*').gte('end_date', addDays(today(), -400)).order('start_date'),
+           sb.from('booking_approvals').select('*'),
+           sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
+           sb.from('chores').select('*').order('created_at',{ascending:false}),
+           sb.from('chore_files').select('*').order('created_at'),
+           sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200));
+  }
+  const r = await Promise.all(q);
+  const err = r.find(x => x.error); if (err) throw err.error;
+  S.fam = {}; r[0].data.forEach(f => S.fam[f.code] = f);
+  S.info = r[1].data; S.checklist = r[2].data;
+  if (isMember()) [S.periods, S.bookings, S.approvals, S.notifs, S.chores, S.files, S.messages] = r.slice(3).map(x => x.data);
+}
+async function refresh(){ try{ await loadAll(); render(); }catch(e){ fail(e); } }
+
+/* ---------- planning-logica ---------- */
+const periodOn = d => S.periods.find(p => p.start_date <= d && p.end_date >= d);
+const activeBk = b => b.status==='bevestigd' || b.status==='optie';
+const bookingsOn = d => S.bookings.filter(b => activeBk(b) && b.start_date <= d && b.end_date > d);
+function othersFor(fam, start, end){
+  const last = addDays(end, -1), set = new Set();
+  S.periods.forEach(p => { if (p.start_date <= last && p.end_date >= start && p.family !== fam) set.add(p.family); });
+  return [...set];
+}
+const myPending = () => S.approvals.filter(a => a.status==='wachten' && (isAdmin() || a.family===S.me.family))
+                                   .map(a => ({a, b:S.bookings.find(b => b.id===a.booking_id)})).filter(x => x.b && x.b.status==='optie');
+const unreadNotifs = () => S.notifs.filter(n => !n.is_read && (isAdmin() || n.to_family===S.me.family));
+function newMsgs(){ const seen = localStorage.getItem('prikbordGezien') || ''; return S.messages.filter(m => m.created_at > seen && m.author !== myCode()).length; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function render(){
+  applySeason();
+  $('appTitle').textContent = CONFIG.APP_NAME;
+  const h = new Date().getHours();
+  const groet = h<12 ? 'Goedemorgen' : h<18 ? 'Goedemiddag' : 'Goedenavond';
+  const wie = S.me.role==='gast' ? 'welkom!' : S.me.role==='admin' ? 'Beheer' : famName(S.me.family);
+  $('greet').textContent = `${groet}, ${wie}`;
+  const p = isMember() ? periodOn(today()) : null;
+  $('nowLine').textContent = SEASON[season()] + (p ? `  ·  Nu de periode van ${famName(p.family)} (t/m ${fShort(p.end_date)})` : '');
+  $('bellBtn').classList.toggle('hidden', !isMember());
+  const un = isMember() ? unreadNotifs().length : 0;
+  $('bellBadge').textContent = un; $('bellBadge').classList.toggle('hidden', !un);
+
+  const tabs = S.me.role==='gast' ? [] : [['agenda','📅','Agenda', myPending().length], ['klussen','🔧','Klussen', 0],
+               ['prikbord','💬','Prikbord', S.tab==='prikbord'?0:newMsgs()], ['huis','🏡','Huis', 0]];
+  if (isAdmin()) tabs.push(['beheer','⚙️','Beheer',0]);
+  $('tabbar').classList.toggle('hidden', !tabs.length);
+  $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">
+      <span class="ic">${ic}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
+
+  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
+  $('main').innerHTML = fn();
+}
+
+/* ---------- AGENDA ---------- */
+function renderAgenda(){
+  const pend = myPending();
+  let html = '';
+  if (pend.length) {
+    html += `<div class="card decide"><h2>🔔 Te beslissen (${pend.length})</h2>
+      <p class="muted small">Iemand wil graag in jullie periode komen. Is dat goed?</p>` +
+      pend.map(({a,b}) => `<div class="card" style="margin-bottom:10px">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${famPill(b.family)} <b>${esc(famName(b.family))}</b>${isAdmin()?` <span class="muted small">→ beslissing voor ${esc(famName(a.family))}</span>`:''}</div>
+        <div style="margin:8px 0"><b>${fShort(b.start_date)} – ${fShort(b.end_date)}</b> (${nights(b.start_date,b.end_date)} nachten)<br>
+        👥 ${b.persons} personen${b.for_guests?` · gasten: ${esc(b.guest_name||'?')}`:' · zelf'}${b.note?`<br><span class="muted">“${esc(b.note)}”</span>`:''}</div>
+        <div class="row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">✓ Goedkeuren</button>
+        <button class="btn no" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">✕ Afwijzen</button></div></div>`).join('') + `</div>`;
+  }
+  html += `<button class="btn block" style="margin-bottom:16px;min-height:64px;font-size:21px" data-act="new-booking">＋ Verblijf boeken</button>`;
+  html += `<div class="grid2"><div>${renderCalendar()}</div><div>${renderLists()}</div></div>`;
+  return html;
+}
+function renderCalendar(){
+  const y=S.calY, m=S.calM, first=new Date(y,m,1,12);
+  const startOffset = (first.getDay()+6)%7;           // maandag = 0
+  let d = addDays(iso(first), -startOffset);
+  let cells = ['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dh">${x}</div>`).join('');
+  const t = today();
+  for (let i=0;i<42;i++){
+    const dd = parse(d), out = dd.getMonth()!==m;
+    if (i===35 && out) break;
+    const p = periodOn(d);
+    const bg = p ? famCol(p.family) : '#fff';
+    const bks = bookingsOn(d);
+    const isChange = p && p.start_date===d;
+    cells += `<div class="day ${out?'out':''} ${d===t?'today':''} ${S.selDay===d?'sel':''}" style="background:${bg}" data-act="day" data-date="${d}">
+      <div class="n" style="color:${p?famDark(p.family):'inherit'}">${dd.getDate()}</div>
+      ${isChange?`<span class="chg" style="color:${famDark(p.family)}">▶${p.family}</span>`:''}
+      <div class="bks">${bks.slice(0,3).map(b=>`<div class="bk ${b.status}" style="background-color:#fff;color:${famDark(b.family)};border-color:${famDark(b.family)}">${b.family}${b.for_guests?'🧳':''}</div>`).join('')}
+      ${bks.length>3?`<div class="bk">+${bks.length-3}</div>`:''}</div></div>`;
+    d = addDays(d,1);
+  }
+  let html = `<div class="card"><div class="cal-head"><button class="cal-nav" data-act="cal" data-d="-1" aria-label="Vorige maand">‹</button>
+    <div class="m">${MND[m]} ${y}</div><button class="cal-nav" data-act="cal" data-d="1" aria-label="Volgende maand">›</button></div>
+    <div class="cal">${cells}</div>
+    <div class="legend">${['HT','RP','CA'].map(c=>`<span><span class="sw" style="background:${famCol(c)}"></span>${esc(famName(c))}</span>`).join('')}
+    <span><span class="sw" style="background:#fff;border:1.5px dashed #555"></span>optie</span><span>🧳 = gasten</span></div>
+    <div style="margin-top:10px"><button class="btn small light" data-act="cal" data-d="0">Naar vandaag</button></div></div>`;
+  if (S.selDay) html += renderDay(S.selDay);
+  return html;
+}
+function renderDay(d){
+  const p = periodOn(d), bks = bookingsOn(d);
+  return `<div class="card"><h3 style="text-transform:capitalize">${fLong(d)}</h3>
+    <p>${p?`Periode van ${famPill(p.family)} <b>${esc(famName(p.family))}</b>`:'<span class="muted">Geen periode ingepland</span>'}</p>
+    ${bks.length ? bks.map(bookingItem).join('') : '<p class="muted">Niemand ingepland op deze nacht.</p>'}
+    <button class="btn block" data-act="new-booking" data-date="${d}">＋ Boeken vanaf deze dag</button></div>`;
+}
+function bookingItem(b){
+  return `<div class="item" data-act="booking" data-id="${b.id}"><div class="bar" style="background:${famCol(b.family)}"></div>
+    <div class="main"><div class="t">${esc(famName(b.family))}${b.for_guests?` – gasten: ${esc(b.guest_name||'')}`:''}</div>
+    <div class="small">${fShort(b.start_date)} – ${fShort(b.end_date)} · 👥 ${b.persons}</div>
+    <span class="status st-${b.status}">${STATUS[b.status]}</span></div><div style="font-size:24px">›</div></div>`;
+}
+function renderLists(){
+  const t = today();
+  const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).slice(0,10);
+  const mine = isAdmin() ? [] : S.bookings.filter(b => b.family===S.me.family && (b.status==='optie' || (b.status==='afgewezen' && b.end_date>=t)));
+  const per = S.periods.filter(p => p.end_date >= t).slice(0,6);
+  return `${mine.length?`<div class="card"><h3>📨 Onze aanvragen</h3>${mine.map(bookingItem).join('')}</div>`:''}
+    <div class="card"><h3>🗓️ Komende verblijven</h3>${up.length?up.map(bookingItem).join(''):'<p class="muted">Nog niets gepland.</p>'}</div>
+    <div class="card"><h3>🔄 Wie heeft welke periode</h3>${per.length?per.map(p=>`<div class="item" style="cursor:default">
+      <div class="bar" style="background:${famCol(p.family)}"></div><div class="main"><div class="t">${esc(famName(p.family))}</div>
+      <div class="small">za ${parse(p.start_date).getDate()} ${MND[parse(p.start_date).getMonth()]} – vr ${parse(p.end_date).getDate()} ${MND[parse(p.end_date).getMonth()]} ${parse(p.end_date).getFullYear()}</div></div></div>`).join('')
+      :'<p class="muted">Er is nog geen planning. Beheer kan die maken.</p>'}</div>`;
+}
+
+/* ---------- boeken ---------- */
+function bookingForm(date){
+  const s = date || today();
+  S.form = { for_guests:false, persons:2, family: isAdmin() ? 'HT' : S.me.family };
+  openModal(`<h2>Verblijf boeken</h2>
+    ${isAdmin()?`<label>Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
+    <label>Voor wie?</label>
+    <div class="seg"><button class="chip on" data-act="chip" data-g="for_guests" data-v="0">🏡 Voor onszelf</button>
+    <button class="chip" data-act="chip" data-g="for_guests" data-v="1">🧳 Voor gasten</button></div>
+    <div id="guestBox" class="hidden"><label for="fGuest">Naam van de gasten</label><input id="fGuest" placeholder="Bijv. familie Jansen"></div>
+    <div class="row"><div><label for="fStart">Aankomst</label><input id="fStart" type="date" value="${s}"></div>
+    <div><label for="fEnd">Vertrek</label><input id="fEnd" type="date" value="${addDays(s,7)}"></div></div>
+    <label>Aantal personen</label>
+    <div class="stepper"><button data-act="step" data-d="-1" aria-label="minder">−</button><span class="v" id="fPers">2</span><button data-act="step" data-d="1" aria-label="meer">+</button></div>
+    <label for="fNote">Opmerking (mag leeg)</label><textarea id="fNote" placeholder="Bijv. we nemen de hond mee"></textarea>
+    <div id="bkHint" class="hint"></div>
+    <button class="btn block" style="margin-top:16px" data-act="save-booking">Opslaan</button>`);
+  updateHint();
+}
+function updateHint(){
+  const el = $('bkHint'); if (!el) return;
+  const s = $('fStart').value, e = $('fEnd').value;
+  if (!s || !e || e <= s) { el.className='hint warn'; el.textContent='Kies een vertrekdatum ná de aankomst.'; return; }
+  const o = othersFor(S.form.family, s, e);
+  if (!o.length) { el.className='hint ok'; el.innerHTML = `✓ ${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.`; }
+  else { el.className='hint warn'; el.innerHTML = `⚠️ ${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst moeten goedkeuren.`; }
+}
+async function saveBooking(){
+  const s=$('fStart').value, e=$('fEnd').value;
+  if (!s || !e || e<=s) return toast('Kies een vertrekdatum ná de aankomst', true);
+  if (S.form.for_guests && !$('fGuest').value.trim()) return toast('Vul de naam van de gasten in', true);
+  busy(true);
+  const { data:id, error } = await sb.rpc('create_booking', { p_start:s, p_end:e, p_for_guests:S.form.for_guests,
+      p_guest_name:$('fGuest').value, p_persons:S.form.persons, p_note:$('fNote').value, p_family: isAdmin()?S.form.family:null });
+  if (error) return fail(error);
+  await loadAll(); busy(false);
+  const b = S.bookings.find(x => x.id===id);
+  S.selDay = null; render();
+  if (b && b.status==='optie') {
+    const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
+    const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een optie aangevraagd: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
+    openModal(`<h2>✓ Optie aangevraagd</h2><p>${esc(who)} krijgt een melding in de app. Je kunt ze ook even een WhatsApp sturen:</p>
+      <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Stuur WhatsApp</a>
+      <button class="btn light block" style="margin-top:10px" data-act="close">Klaar</button>`);
+  } else { closeModal(); toast('✓ Geboekt en bevestigd'); }
+}
+function bookingDetail(id){
+  const b = S.bookings.find(x=>x.id===id); if (!b) return;
+  const aps = S.approvals.filter(a=>a.booking_id===id);
+  const canCancel = (isAdmin() || b.family===S.me.family) && (b.status==='optie'||b.status==='bevestigd');
+  const txt = `🏡 ${famName(b.family)}${b.for_guests?` (gasten: ${b.guest_name})`:''}: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen – ${STATUS[b.status]}`;
+  openModal(`<h2>${esc(famName(b.family))}</h2>
+    <p><span class="status st-${b.status}">${STATUS[b.status]}</span></p>
+    <p>📅 <b>${fLong(b.start_date)}</b><br>tot <b>${fLong(b.end_date)}</b> (${nights(b.start_date,b.end_date)} nachten)</p>
+    <p>👥 ${b.persons} personen · ${b.for_guests?`🧳 gasten: <b>${esc(b.guest_name||'')}</b>`:'🏡 zelf'}</p>
+    ${b.note?`<p>📝 ${esc(b.note)}</p>`:''}
+    ${aps.length?`<h3>Goedkeuring</h3>${aps.map(a=>`<p>${famPill(a.family)} ${esc(famName(a.family))}: <b>${a.status}</b>${a.note?` – “${esc(a.note)}”`:''}</p>`).join('')}`:''}
+    <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Delen via WhatsApp</a>
+    ${canCancel?`<button class="btn white block" style="margin-top:10px;color:var(--danger)" data-act="cancel-booking" data-id="${b.id}">Annuleren</button>`:''}`);
+}
+async function decide(id, fam, ok){
+  let note = null;
+  if (!ok) { note = prompt('Wil je een reden meegeven? (mag leeg)') ; if (note===null) return; }
+  busy(true);
+  const { error } = await sb.rpc('decide_booking', { p_booking:id, p_approve:ok, p_note:note, p_family: isAdmin()?fam:null });
+  if (error) return fail(error);
+  await loadAll(); busy(false); render();
+  const b = S.bookings.find(x=>x.id===id);
+  const txt = `Hoi ${famName(b.family)}! Jullie optie ${fShort(b.start_date)} t/m ${fShort(b.end_date)} is ${ok?'goedgekeurd 👍':'helaas afgewezen'}${note?` (${note})`:''}. ${appUrl()}`;
+  openModal(`<h2>${ok?'✓ Goedgekeurd':'Afgewezen'}</h2><p>${esc(famName(b.family))} ziet dit in de app. Ook even laten weten via WhatsApp?</p>
+    <a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Stuur WhatsApp</a>
+    <button class="btn light block" style="margin-top:10px" data-act="close">Klaar</button>`);
+}
+async function cancelBooking(id){
+  if (!confirm('Weet je zeker dat je dit verblijf wilt annuleren?')) return;
+  busy(true); const { error } = await sb.rpc('cancel_booking', { p_booking:id }); if (error) return fail(error);
+  await loadAll(); busy(false); closeModal(); render(); toast('Geannuleerd');
+}
+
+/* ---------- meldingen ---------- */
+async function openNotifs(){
+  const list = S.notifs.filter(n => isAdmin() || n.to_family===S.me.family);
+  openModal(`<h2>🔔 Meldingen</h2>${list.length?list.map(n=>`<div class="msg" style="border-left-color:${n.is_read?'#ddd':'var(--accent)'}">
+    <div class="h"><span>${n.is_read?'':'<b>Nieuw</b>'}</span><span>${fTime(n.created_at)}</span></div><div class="b">${esc(n.text)}</div></div>`).join(''):'<p class="empty">Geen meldingen.</p>'}`);
+  const ids = unreadNotifs().map(n=>n.id);
+  if (ids.length){ await sb.from('notifications').update({is_read:true}).in('id', ids); S.notifs.forEach(n=>{ if(ids.includes(n.id)) n.is_read=true; }); render(); }
+}
+
+/* ---------- KLUSSEN ---------- */
+function renderKlussen(){
+  const f = S.choreFilter;
+  let list = S.chores.filter(c => f==='klaar' ? c.status==='klaar' : f==='ons' ? c.status==='open' && c.assigned_family===S.me.family : c.status==='open');
+  const order = {dringend:0, normaal:1, later:2};
+  if (f!=='klaar') list.sort((a,b)=>order[a.priority]-order[b.priority]);
+  const cnt = k => S.chores.filter(c => k==='klaar'?c.status==='klaar':k==='ons'?c.status==='open'&&c.assigned_family===S.me.family:c.status==='open').length;
+  return `<button class="btn block" style="margin-bottom:16px;min-height:64px;font-size:21px" data-act="chore-form">＋ Nieuwe klus</button>
+    <div class="seg"><button class="chip ${f==='open'?'on':''}" data-act="cfilter" data-f="open">Open (${cnt('open')})</button>
+    ${isAdmin()?'':`<button class="chip ${f==='ons'?'on':''}" data-act="cfilter" data-f="ons">Voor ons (${cnt('ons')})</button>`}
+    <button class="chip ${f==='klaar'?'on':''}" data-act="cfilter" data-f="klaar">✓ Klaar (${cnt('klaar')})</button></div>
+    ${list.length ? list.map(c => {
+      const fl = S.files.filter(x=>x.chore_id===c.id), ph = fl.filter(x=>x.kind.startsWith('foto')).length, bn = fl.length-ph;
+      const ic = (CATS.find(x=>x[0]===c.category)||CATS[5])[1];
+      return `<div class="item chore ${c.status}" data-act="chore" data-id="${c.id}"><div class="ic">${ic}</div>
+        <div class="main"><div class="t">${esc(c.title)}</div>
+        <div class="small" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          ${c.status==='klaar'?`<span class="status st-bevestigd">✓ klaar ${c.done_by?'door '+esc(c.done_by):''}</span>`:`<span class="prio p-${c.priority}">${PRIO[c.priority]}</span>`}
+          ${c.assigned_family?famPill(c.assigned_family):'<span class="pill" style="background:#eee">Iedereen</span>'}
+          ${c.assigned_person?`<span>👤 ${esc(c.assigned_person)}</span>`:''}
+          ${ph?`<span>📷 ${ph}</span>`:''}${bn?`<span>🧾 ${bn}</span>`:''}</div></div><div style="font-size:24px">›</div></div>`; }).join('')
+      : `<p class="empty">${f==='klaar'?'Nog niets afgevinkt.':'Geen open klussen. Mooi zo! 🎉'}</p>`}`;
+}
+function choreForm(id){
+  const c = id ? S.chores.find(x=>x.id===id) : null;
+  S.form = { category:c?.category||'Overig', priority:c?.priority||'normaal', assigned_family:c?.assigned_family||'', id:c?.id||null };
+  openModal(`<h2>${c?'Klus bewerken':'Nieuwe klus'}</h2>
+    <label for="cTitle">Wat moet er gebeuren?</label><input id="cTitle" value="${esc(c?.title||'')}" placeholder="Bijv. dakgoot schoonmaken">
+    <label for="cDesc">Omschrijving</label><textarea id="cDesc" placeholder="Meer uitleg, waar, wat is er nodig…">${esc(c?.description||'')}</textarea>
+    <label>Soort klus</label><div class="seg">${CATS.map(([k,ic])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${k}">${ic} ${k}</button>`).join('')}</div>
+    <label>Hoe dringend?</label><div class="seg">${Object.entries(PRIO).map(([k,l])=>`<button class="chip ${S.form.priority===k?'on':''}" data-act="chip" data-g="priority" data-v="${k}">${l}</button>`).join('')}</div>
+    <label>Wie pakt het op?</label><div class="seg"><button class="chip ${!S.form.assigned_family?'on':''}" data-act="chip" data-g="assigned_family" data-v="">Iedereen</button>
+      ${['HT','RP','CA'].map(k=>`<button class="chip ${S.form.assigned_family===k?'on':''}" data-act="chip" data-g="assigned_family" data-v="${k}">${esc(famName(k))}</button>`).join('')}</div>
+    <label for="cPerson">Naam (mag leeg)</label><input id="cPerson" value="${esc(c?.assigned_person||'')}" placeholder="Bijv. Toon of de klusjesman">
+    ${c?'':`<label>Foto van wat er moet gebeuren (mag leeg)</label><input id="cPhoto" type="file" accept="image/*">`}
+    <button class="btn block" style="margin-top:18px" data-act="save-chore">Opslaan</button>`);
+}
+async function saveChore(){
+  const title = $('cTitle').value.trim(); if (!title) return toast('Vul in wat er moet gebeuren', true);
+  const row = { title, description:$('cDesc').value.trim()||null, category:S.form.category, priority:S.form.priority,
+                assigned_family:S.form.assigned_family||null, assigned_person:$('cPerson').value.trim()||null };
+  busy(true);
+  try{
+    let id = S.form.id;
+    if (id) { const {error} = await sb.from('chores').update(row).eq('id', id); if (error) throw error; }
+    else {
+      const {data, error} = await sb.from('chores').insert({...row, created_by:myCode()}).select().single(); if (error) throw error;
+      id = data.id;
+      const f = $('cPhoto')?.files?.[0]; if (f) await uploadFile(id, 'foto_todo', f);
+    }
+    await loadAll(); busy(false); render(); choreDetail(id); toast('✓ Opgeslagen');
+  }catch(e){ fail(e); }
+}
+async function choreDetail(id){
+  const c = S.chores.find(x=>x.id===id); if (!c) return closeModal();
+  const fl = S.files.filter(x=>x.chore_id===id);
+  let urls = {};
+  if (fl.length){ const {data} = await sb.storage.from('klussen').createSignedUrls(fl.map(f=>f.path), 3600); (data||[]).forEach(u=>urls[u.path]=u.signedUrl); }
+  const photos = k => { const l = fl.filter(f=>f.kind===k); return l.length ? `<div class="photos">${l.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><img src="${urls[f.path]||''}" alt="foto" loading="lazy"></a>`).join('')}</div>` : ''; };
+  const docs = fl.filter(f=>f.kind==='bon'||f.kind==='offerte');
+  const ic = (CATS.find(x=>x[0]===c.category)||CATS[5])[1];
+  const canDel = isAdmin() || c.created_by===myCode();
+  openModal(`<h2>${ic} ${esc(c.title)}</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${c.status==='klaar'?'<span class="status st-bevestigd">✓ Klaar</span>':`<span class="prio p-${c.priority}">${PRIO[c.priority]}</span>`}
+      ${c.assigned_family?famPill(c.assigned_family):'<span class="pill" style="background:#eee">Iedereen</span>'}${c.assigned_person?`<span>👤 ${esc(c.assigned_person)}</span>`:''}</div>
+    ${c.description?`<p style="white-space:pre-wrap">${esc(c.description)}</p>`:''}
+    <p class="muted small">Aangemaakt door ${esc(famName(c.created_by))} op ${fTime(c.created_at)}${c.status==='klaar'&&c.done_at?`<br>Afgevinkt door ${esc(famName(c.done_by))} op ${fTime(c.done_at)}`:''}</p>
+    ${c.done_note?`<p>📝 ${esc(c.done_note)}</p>`:''}
+    <h3>📷 Wat moet er gebeuren</h3>${photos('foto_todo')||'<p class="muted small">Nog geen foto.</p>'}
+    <h3>✨ Resultaat</h3>${photos('foto_klaar')||'<p class="muted small">Nog geen foto.</p>'}
+    <h3>🧾 Bonnetjes & offertes</h3><div class="files">${docs.length?docs.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener">${f.kind==='bon'?'🧾 Bon':'📄 Offerte'} · ${esc(f.file_name||'bestand')}<span class="muted small" style="margin-left:auto">${fTime(f.created_at)}</span></a>`).join(''):'<p class="muted small">Nog niets.</p>'}</div>
+    <div class="row" style="margin-top:12px"><button class="btn light" data-act="upload" data-id="${c.id}" data-kind="foto_todo">📷 Foto probleem</button>
+      <button class="btn light" data-act="upload" data-id="${c.id}" data-kind="foto_klaar">📷 Foto resultaat</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn light" data-act="upload" data-id="${c.id}" data-kind="bon">🧾 Bonnetje</button>
+      <button class="btn light" data-act="upload" data-id="${c.id}" data-kind="offerte">📄 Offerte</button></div>
+    ${c.status==='open'?`<button class="btn ok block" style="margin-top:16px;min-height:64px" data-act="chore-done" data-id="${c.id}">✓ Afvinken: klus is klaar</button>`
+      :`<button class="btn white block" style="margin-top:16px" data-act="chore-reopen" data-id="${c.id}">↺ Toch weer openzetten</button>`}
+    <div class="row" style="margin-top:10px"><button class="btn white" data-act="chore-form" data-id="${c.id}">✏️ Bewerken</button>
+      ${canDel?`<button class="btn white" style="color:var(--danger)" data-act="chore-del" data-id="${c.id}">🗑️ Verwijderen</button>`:''}</div>`);
+}
+async function compress(file){
+  if (!file.type.startsWith('image/') || file.type==='image/gif') return file;
+  try{
+    const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); });
+    const max=1600, r=Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+    const cv=document.createElement('canvas'); cv.width=Math.round(img.naturalWidth*r); cv.height=Math.round(img.naturalHeight*r);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    const blob = await new Promise(res=>cv.toBlob(res,'image/jpeg',0.82));
+    return blob ? new File([blob], file.name.replace(/\.\w+$/,'')+'.jpg', {type:'image/jpeg'}) : file;
+  }catch{ return file; }
+}
+async function uploadFile(choreId, kind, file){
+  const f = await compress(file);
+  const ext = (f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const path = `${choreId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const up = await sb.storage.from('klussen').upload(path, f, { contentType:f.type||undefined });
+  if (up.error) throw up.error;
+  const { error } = await sb.from('chore_files').insert({ chore_id:choreId, kind, path, file_name:file.name, uploaded_by:myCode() });
+  if (error) throw error;
+}
+function pickUpload(id, kind){
+  const inp = document.createElement('input'); inp.type='file';
+  inp.accept = kind.startsWith('foto') ? 'image/*' : 'image/*,application/pdf';
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; busy(true);
+    try{ await uploadFile(id, kind, f); await loadAll(); busy(false); render(); await choreDetail(id); toast('✓ Toegevoegd'); }catch(e){ fail(e); } };
+  inp.click();
+}
+function choreDone(id){
+  openModal(`<h2>✓ Klus afvinken</h2><label for="dNote">Hoe ging het? (mag leeg)</label><textarea id="dNote" placeholder="Bijv. nieuwe kraan geplaatst"></textarea>
+    <label>Foto van het resultaat (mag leeg)</label><input id="dPhoto" type="file" accept="image/*">
+    <button class="btn ok block" style="margin-top:16px;min-height:64px" data-act="confirm-done" data-id="${id}">✓ Klaar!</button>`);
+}
+async function confirmDone(id){
+  busy(true);
+  try{
+    const f = $('dPhoto').files[0]; if (f) await uploadFile(id, 'foto_klaar', f);
+    const {error} = await sb.from('chores').update({status:'klaar', done_by:myCode(), done_at:new Date().toISOString(), done_note:$('dNote').value.trim()||null}).eq('id', id);
+    if (error) throw error;
+    await loadAll(); busy(false); closeModal(); render(); toast('🎉 Top, afgevinkt!');
+  }catch(e){ fail(e); }
+}
+async function choreReopen(id){ busy(true); const {error}=await sb.from('chores').update({status:'open',done_by:null,done_at:null}).eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); choreDetail(id); }
+async function choreDel(id){
+  if (!confirm('Klus en alle foto\'s verwijderen?')) return;
+  busy(true);
+  const paths = S.files.filter(f=>f.chore_id===id).map(f=>f.path);
+  if (paths.length) await sb.storage.from('klussen').remove(paths);
+  const {error} = await sb.from('chores').delete().eq('id', id); if (error) return fail(error);
+  await loadAll(); busy(false); closeModal(); render(); toast('Verwijderd');
+}
+
+/* ---------- PRIKBORD ---------- */
+function renderPrikbord(){
+  localStorage.setItem('prikbordGezien', new Date().toISOString());
+  const list = [...S.messages].sort((a,b)=> (b.pinned-a.pinned) || (b.created_at>a.created_at?1:-1));
+  return `<div class="card"><label for="mText" style="margin-top:0">Bericht voor iedereen</label>
+    <textarea id="mText" placeholder="Bijv. de grasmaaier doet het niet meer"></textarea>
+    <button class="btn block" style="margin-top:10px" data-act="msg-post">Plaatsen</button></div>
+    ${list.length?list.map(m=>`<div class="msg ${m.pinned?'pinned':''}" style="border-left-color:${m.author==='ADMIN'?'#9b8fc2':famCol(m.author)}">
+      <div class="h"><span>${m.pinned?'📌 ':''}<b style="color:var(--ink)">${esc(famName(m.author))}</b></span><span>${fTime(m.created_at)}</span></div>
+      <div class="b">${esc(m.text)}</div>
+      ${(isAdmin()||m.author===myCode())?`<div class="row" style="margin-top:8px;justify-content:flex-end">
+        ${isAdmin()?`<button class="btn small light" style="flex:none" data-act="msg-pin" data-id="${m.id}">${m.pinned?'Losmaken':'📌 Vastzetten'}</button>`:''}
+        <button class="btn small white" style="flex:none;color:var(--danger)" data-act="msg-del" data-id="${m.id}">Verwijderen</button></div>`:''}</div>`).join('')
+      :'<p class="empty">Nog geen berichten.</p>'}`;
+}
+async function msgPost(){
+  const t = $('mText').value.trim(); if (!t) return toast('Schrijf eerst een bericht', true);
+  busy(true); const {error} = await sb.from('messages').insert({author:myCode(), text:t}); if (error) return fail(error);
+  await loadAll(); busy(false); render(); toast('✓ Geplaatst');
+}
+async function msgDel(id){ if(!confirm('Bericht verwijderen?')) return; busy(true); const {error}=await sb.from('messages').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); }
+async function msgPin(id){ const m=S.messages.find(x=>x.id==id); busy(true); const {error}=await sb.from('messages').update({pinned:!m.pinned}).eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); }
+
+/* ---------- HUIS ---------- */
+function checkState(list){ try{ return JSON.parse(localStorage.getItem('check_'+list)||'[]'); }catch{ return []; } }
+function renderChecklist(list, title){
+  const items = S.checklist.filter(i=>i.list===list), st = checkState(list);
+  return `<div class="card"><h3>${title}</h3>${items.map(i=>`<label class="check ${st.includes(i.id)?'done':''}"><input type="checkbox" data-check="${list}" value="${i.id}" ${st.includes(i.id)?'checked':''}><span>${esc(i.text)}</span></label>`).join('')||'<p class="muted">Nog leeg.</p>'}
+    <div class="row" style="margin-top:12px"><button class="btn small light" data-act="check-reset" data-list="${list}">Alles weer leegmaken</button>
+    ${isAdmin()?`<button class="btn small white" data-act="cl-edit" data-list="${list}">✏️ Lijst aanpassen</button>`:''}</div></div>`;
+}
+function renderHuis(){
+  return `<h2>🏡 Alles over het huis</h2>
+    ${S.info.map(i=>`<details class="info"><summary><span style="font-size:28px">${esc(i.icon)}</span>${esc(i.title)}</summary>
+      <div class="c">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>
+      ${isAdmin()?`<div style="padding:0 18px 18px"><button class="btn small light" data-act="info-edit" data-id="${i.id}">✏️ Aanpassen</button></div>`:''}</details>`).join('')}
+    ${isAdmin()?`<button class="btn white block" style="margin-bottom:16px" data-act="info-edit">＋ Onderwerp toevoegen</button>`:''}
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">${renderChecklist('aankomst','✅ Checklist bij aankomst')}${renderChecklist('vertrek','🚪 Checklist bij vertrek')}</div>`;
+}
+function infoEdit(id){
+  const i = id ? S.info.find(x=>x.id==id) : null;
+  openModal(`<h2>${i?'Aanpassen':'Nieuw onderwerp'}</h2>
+    <div class="row"><div style="flex:0 0 90px"><label for="iIcon">Icoon</label><input id="iIcon" value="${esc(i?.icon||'📌')}"></div>
+    <div><label for="iTitle">Titel</label><input id="iTitle" value="${esc(i?.title||'')}"></div></div>
+    <label for="iText">Tekst</label><textarea id="iText" style="min-height:220px">${esc(i?.content||'')}</textarea>
+    <label for="iSort">Volgorde (nummer)</label><input id="iSort" type="number" value="${i?.sort_order ?? S.info.length+1}">
+    <button class="btn block" style="margin-top:16px" data-act="info-save" data-id="${i?.id||''}">Opslaan</button>
+    ${i?`<button class="btn white block" style="margin-top:10px;color:var(--danger)" data-act="info-del" data-id="${i.id}">Verwijderen</button>`:''}`);
+}
+async function infoSave(id){
+  const row = { icon:$('iIcon').value.trim()||'📌', title:$('iTitle').value.trim(), content:$('iText').value, sort_order:Number($('iSort').value)||0 };
+  if (!row.title) return toast('Vul een titel in', true);
+  busy(true); const {error} = id ? await sb.from('house_info').update(row).eq('id',id) : await sb.from('house_info').insert(row);
+  if (error) return fail(error); await loadAll(); busy(false); closeModal(); render(); toast('✓ Opgeslagen');
+}
+async function infoDel(id){ if(!confirm('Verwijderen?')) return; busy(true); const {error}=await sb.from('house_info').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); closeModal(); render(); }
+function clEdit(list){
+  const items = S.checklist.filter(i=>i.list===list);
+  openModal(`<h2>Checklist ${list}</h2>${items.map(i=>`<div class="item" style="cursor:default"><div class="main">${esc(i.text)}</div>
+    <button class="btn small white" style="flex:none;color:var(--danger)" data-act="cl-del" data-id="${i.id}" data-list="${list}">✕</button></div>`).join('')}
+    <label for="clNew">Nieuw punt</label><input id="clNew" placeholder="Bijv. vogelhuisje bijvullen">
+    <button class="btn block" style="margin-top:12px" data-act="cl-add" data-list="${list}">Toevoegen</button>`);
+}
+async function clAdd(list){ const t=$('clNew').value.trim(); if(!t) return; busy(true);
+  const {error}=await sb.from('checklist_items').insert({list, text:t, sort_order:S.checklist.filter(i=>i.list===list).length+1}); if(error) return fail(error);
+  await loadAll(); busy(false); render(); clEdit(list); }
+async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await loadAll(); busy(false); render(); clEdit(list); }
+
+/* ---------- BEHEER ---------- */
+function renderBeheer(){
+  const y0 = new Date().getFullYear();
+  const yrs = [y0, y0+1, y0+2, y0+3];
+  const selY = Number(sessionStorage.getItem('beheerJaar')) || y0+1;
+  const pers = S.periods.filter(p => parse(p.start_date).getFullYear()===selY);
+  const prevJan = S.periods.find(p => parse(p.start_date).getFullYear()===selY-1 && parse(p.start_date).getMonth()===0);
+  const order = ['HT','RP','CA'];
+  const suggest = prevJan ? order[(order.indexOf(prevJan.family)+1)%3] : 'HT';
+  return `<div class="card"><h2>🔄 Planning per jaar</h2>
+    <p class="muted small">Elke periode begint op de 1e zaterdag van de maand. De families wisselen elkaar af (HT → RP → CA). Elk jaar schuift het één familie op, zodat niet steeds dezelfde familie de zomer heeft.</p>
+    <label for="gYear">Jaar</label><select id="gYear" data-change="beheer-year">${yrs.map(y=>`<option ${y===selY?'selected':''}>${y}</option>`).join('')}</select>
+    <label for="gFam">Wie begint in januari?</label><select id="gFam">${order.map(c=>`<option value="${c}" ${c===suggest?'selected':''}>${esc(famName(c))}${c===suggest?' (voorstel)':''}</option>`).join('')}</select>
+    <button class="btn block" style="margin-top:14px" data-act="gen-periods">${pers.length?'Planning opnieuw maken':'Planning maken'}</button>
+    <h3 style="margin-top:20px">Periodes ${selY}</h3>
+    ${pers.length?pers.map(p=>`<div class="item" style="cursor:default"><div class="bar" style="background:${famCol(p.family)}"></div>
+      <div class="main"><div class="t">${fShort(p.start_date)} – ${fShort(p.end_date)}</div></div>
+      <select style="width:auto;flex:none" data-change="period-fam" data-id="${p.id}">${order.map(c=>`<option value="${c}" ${p.family===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('')
+      :'<p class="muted">Nog geen planning voor dit jaar.</p>'}</div>
+  <div class="card"><h2>🎨 Families</h2>${order.map(c=>`<div class="row" style="align-items:flex-end;margin-bottom:10px">
+     <div><label for="fn${c}">${c} – naam</label><input id="fn${c}" value="${esc(famName(c))}"></div>
+     <div style="flex:0 0 90px"><label for="fc${c}">Kleur</label><input id="fc${c}" type="color" value="${famCol(c)}" style="height:56px;padding:4px"></div></div>`).join('')}
+     <button class="btn block" data-act="fam-save">Opslaan</button></div>
+  <div class="card"><h2>🌸 Seizoen bekijken</h2><p class="muted small">Normaal wisselt dit automatisch. Hier kun je even een ander seizoen bekijken (alleen op dit apparaat).</p>
+     <select data-change="season"><option value="">Automatisch</option>${Object.entries(SEASON).map(([k,l])=>`<option value="${k}" ${localStorage.getItem('seizoen')===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="card"><h2>🔑 Wachtwoorden</h2><p class="small">Wachtwoorden wijzig je in Supabase → Authentication → Users → het account → “Reset password” / of via “Send password recovery”. De gast logt automatisch in met het wachtwoord uit de instellingen bovenin index.html.</p></div>`;
+}
+async function genPeriods(){
+  const y = Number($('gYear').value), f = $('gFam').value;
+  if (!confirm(`Planning ${y} (opnieuw) maken? Bestaande periodes van ${y} worden vervangen. Boekingen blijven staan.`)) return;
+  busy(true); const {error} = await sb.rpc('generate_periods', {p_year:y, p_start_family:f}); if (error) return fail(error);
+  await loadAll(); busy(false); render(); toast('✓ Planning gemaakt');
+}
+async function famSave(){
+  busy(true);
+  try{ for (const c of ['HT','RP','CA']) {
+      const color = $('fc'+c).value, dark = darken(color);
+      const {error} = await sb.from('families').update({name:$('fn'+c).value.trim()||c, color, color_dark:dark}).eq('code',c); if (error) throw error; }
+    await loadAll(); busy(false); render(); toast('✓ Opgeslagen');
+  }catch(e){ fail(e); }
+}
+function darken(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v*0.42).toString(16).padStart(2,'0'); return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255); }
+
+/* =====================================================================
+   KLIKKEN & WIJZIGEN
+   ===================================================================== */
+document.addEventListener('click', async e => {
+  if (e.target.id==='modal') return closeModal();
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  switch(a){
+    case 'close': closeModal(); break;
+    case 'pick-login': pickLogin(el.dataset.key); break;
+    case 'do-login': doLogin(); break;
+    case 'logout': if (confirm('Uitloggen?')) logout(); break;
+    case 'tab': S.tab = el.dataset.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo(0,0); break;
+    case 'cal': { const d=Number(el.dataset.d); if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); S.selDay=today(); }
+                  else { S.calM+=d; if(S.calM<0){S.calM=11;S.calY--;} if(S.calM>11){S.calM=0;S.calY++;} } render(); break; }
+    case 'day': S.selDay = S.selDay===el.dataset.date ? null : el.dataset.date; render(); break;
+    case 'new-booking': bookingForm(el.dataset.date); break;
+    case 'chip': { const g=el.dataset.g; let v=el.dataset.v; if (g==='for_guests') { v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
+                   S.form[g]=v; el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c===el));
+                   if (g==='family') updateHint(); break; }
+    case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
+    case 'save-booking': saveBooking(); break;
+    case 'booking': bookingDetail(id); break;
+    case 'decide': decide(id, el.dataset.fam, el.dataset.v==='1'); break;
+    case 'cancel-booking': cancelBooking(id); break;
+    case 'notif-open': openNotifs(); break;
+    case 'cfilter': S.choreFilter = el.dataset.f; render(); break;
+    case 'chore-form': choreForm(id); break;
+    case 'save-chore': saveChore(); break;
+    case 'chore': busy(true); await choreDetail(id); busy(false); break;
+    case 'upload': pickUpload(id, el.dataset.kind); break;
+    case 'chore-done': choreDone(id); break;
+    case 'confirm-done': confirmDone(id); break;
+    case 'chore-reopen': choreReopen(id); break;
+    case 'chore-del': choreDel(id); break;
+    case 'msg-post': msgPost(); break;
+    case 'msg-del': msgDel(id); break;
+    case 'msg-pin': msgPin(id); break;
+    case 'check-reset': localStorage.removeItem('check_'+el.dataset.list); render(); break;
+    case 'info-edit': infoEdit(id); break;
+    case 'info-save': infoSave(id); break;
+    case 'info-del': infoDel(id); break;
+    case 'cl-edit': clEdit(el.dataset.list); break;
+    case 'cl-add': clAdd(el.dataset.list); break;
+    case 'cl-del': clDel(id, el.dataset.list); break;
+    case 'gen-periods': genPeriods(); break;
+    case 'fam-save': famSave(); break;
+  }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.check) {
+    const list=t.dataset.check, st=checkState(list), v=Number(t.value);
+    const next = t.checked ? [...new Set([...st, v])] : st.filter(x=>x!==v);
+    localStorage.setItem('check_'+list, JSON.stringify(next)); t.closest('.check').classList.toggle('done', t.checked); return;
+  }
+  if (t.id==='fStart' || t.id==='fEnd') {
+    if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7);
+    updateHint(); return;
+  }
+  switch(t.dataset.change){
+    case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
+    case 'period-fam': { busy(true); const {error}=await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if(error) return fail(error); await loadAll(); busy(false); render(); toast('✓ Aangepast'); break; }
+    case 'season': if (t.value) localStorage.setItem('seizoen', t.value); else localStorage.removeItem('seizoen'); render(); break;
+  }
+});
+document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape') closeModal(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')) refresh(); });
+
+/* ---------- opstarten ---------- */
+(async function init(){
+  applySeason(); renderLogin();
+  if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const { data } = await sb.auth.getSession();
+  if (data.session) start();
+})();
+</script>
+</body>
+</html>
