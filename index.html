@@ -130,7 +130,7 @@ main{max-width:1160px;margin:0 auto;padding:18px 14px 130px}
 
 .tabbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;border-radius:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(15,23,42,.06);box-shadow:var(--sh-lg);max-width:560px;margin:0 auto}
 .tabbar button{position:relative;flex:1;border:0;background:transparent;border-radius:18px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:650;color:var(--muted)}
-.tabbar button .pillic{display:grid;place-items:center;width:56px;height:32px;border-radius:999px;transition:background .15s}
+.tabbar button .pillic{display:grid;place-items:center;width:100%;max-width:56px;height:32px;border-radius:999px;transition:background .15s}
 .tabbar button.on{background:var(--accent);color:#fff}
 .tabbar button.on .pillic{background:transparent}
 .tabbar .badge{position:absolute;top:2px;left:calc(50% + 12px)}
@@ -253,9 +253,10 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .gallery a{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line2)}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.doc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;text-align:left}
+.doc:hover{border-color:#D3D8DF}
 .doc .ic-tile{width:38px;height:38px}
-.doc .d{margin-left:auto;font-size:14px;color:var(--muted);font-weight:500}
+.doc .d{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
 .block-h{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--ink2);margin:22px 0 10px}
 .up-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
 .up{display:flex;align-items:center;gap:10px;height:58px;padding:0 14px;border-radius:14px;border:1.5px dashed #CDD3DB;background:#FAFBFC;font-weight:600;font-size:16px;color:var(--ink2)}
@@ -312,6 +313,63 @@ details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-wor
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--soft);border-top-color:var(--accent);animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ============================== FOTO-VIEWER (blijft in de app) ============================== */
+.gallery .gi{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line2);border:0;padding:0;cursor:zoom-in}
+.gallery .gi .by{position:absolute;left:6px;bottom:6px;pointer-events:none}
+.gallery .gi .by .fam-tag{height:22px;font-size:11px;padding:0 7px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#lb{position:fixed;inset:0;z-index:58;background:rgba(8,12,20,.95);display:flex;flex-direction:column;animation:fade .15s}
+#lb .lb-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff}
+#lb .lb-cap{flex:1;min-width:0;line-height:1.3}
+#lb .lb-cap b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lb .lb-cap small{display:block;font-size:14px;color:rgba(255,255,255,.72)}
+#lb .lb-btn{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
+#lb .lb-stage{position:relative;flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+#lb .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;cursor:zoom-in}
+#lb .lb-stage.zoom{display:block}
+#lb .lb-stage.zoom img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+#lb .lb-stage iframe{width:100%;height:100%;border:0;background:#fff}
+#lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+#lb .lb-nav.prev{left:10px}#lb .lb-nav.next{right:10px}
+#lb .lb-foot{text-align:center;color:rgba(255,255,255,.7);font-size:14px;padding:8px 12px calc(12px + env(safe-area-inset-bottom));min-height:20px}
+/* ============================== PERIODES (scrollbaar + filter) ============================== */
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}
+.fchips button{height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:650;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.fchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fchips .dot{width:9px;height:9px;border-radius:50%}
+.per-scroll{position:relative;max-height:340px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px;scrollbar-width:thin}
+.per-yr{position:sticky;top:0;z-index:1;background:var(--surface);padding:8px 0 4px;font-size:13px;font-weight:750;color:var(--muted);letter-spacing:.06em;border-bottom:1px solid var(--line2)}
+.period-row.past{opacity:.5}
+/* ============================== PRIKBORD (borden) ============================== */
+.board-info{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 2px 12px}
+.post .h .gtag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:#FBEEDB;color:#9A5B16;font-size:12px;font-weight:700}
+.segctl .cnt.new{background:#E5484D;color:#fff}
+/* ============================== INZICHT ============================== */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh);padding:14px}
+.stat .ic-tile{width:34px;height:34px;border-radius:10px;margin-bottom:8px}
+.stat .v{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat .v small{font-size:15px;font-weight:650;color:var(--muted);margin-left:4px}
+.stat .l{font-size:14px;color:var(--ink2);font-weight:650;margin-top:2px}
+.stat .s{font-size:13px;color:var(--muted);margin-top:2px}
+.hb{margin:12px 0}
+.hb .top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.hb .top b{font-size:16px}.hb .top .me-t{font-size:12px;font-weight:750;color:var(--accent);background:var(--soft);padding:2px 8px;border-radius:999px}
+.hb .top .num{margin-left:auto;font-weight:800;font-size:18px}
+.hb .track{height:14px;border-radius:999px;background:var(--line2);overflow:hidden;display:flex}
+.hb .track i{display:block;height:100%}
+.hb .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.chart{width:100%;height:auto;display:block}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut-leg{display:flex;flex-direction:column;gap:8px;font-size:15px;flex:1;min-width:170px}
+.donut-leg span{display:flex;align-items:center;gap:8px}
+.donut-leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.donut-leg b{margin-left:auto}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini3 div{background:var(--line2);border-radius:14px;padding:12px 10px;text-align:center}
+.mini3 b{display:block;font-size:24px;font-weight:800}
+.mini3 span{font-size:13px;color:var(--muted);font-weight:600}
+.tabbar.many button{font-size:11.5px}
 /* ---------- compacte telefoonweergave: kalender in één scherm ---------- */
 @media(max-width:999px){
   .hero{margin:8px 8px 0;min-height:150px;border-radius:24px}
@@ -461,6 +519,7 @@ const P = {
   cloudSnow:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>',
   cloudFog:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 17H7M17 21H9"/>',
   cloudBolt:'<path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97"/><path d="m13 12-3 5h4l-3 5"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -471,7 +530,8 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 /* ============================== STATE & CONSTANTEN ============================== */
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
-            tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', form:{}, _ask:null };
+            tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', form:{}, _ask:null,
+            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{} };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -602,7 +662,7 @@ async function doLogin(pw){
 }
 async function logout(){
   if (!await ask('Uitloggen?', 'Je moet daarna opnieuw kiezen wie je bent.', 'Uitloggen')) return;
-  closeModal(); await sb.auth.signOut(); S.me = null;
+  closeModal(); lbClose(); await sb.auth.signOut(); S.me = null;
   $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin();
 }
 
@@ -614,7 +674,8 @@ async function start(){
     if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
     S.me = data[0];
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-    S.tab = S.me.role==='gast' ? 'huis' : (sessionStorage.getItem('tab') || 'agenda');
+    const saved = sessionStorage.getItem('tab');
+    S.tab = S.me.role==='gast' ? (['huis','prikbord'].includes(saved) ? saved : 'huis') : (saved || 'agenda');
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
     await loadAll(); render(); loadWeather();
   }catch(e){ fail(e); }
@@ -626,17 +687,19 @@ async function loadAll(){
               sb.from('checklist_items').select('*').order('sort_order') ];
   if (isMember()) q.push(
     sb.from('periods').select('*').order('start_date'),
-    sb.from('bookings').select('*').gte('end_date', addDays(today(), -400)).order('start_date'),
+    sb.from('bookings').select('*').gte('end_date', `${new Date().getFullYear()-1}-01-01`).order('start_date'),
     sb.from('booking_approvals').select('*'),
     sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
     sb.from('chores').select('*').order('created_at',{ascending:false}),
     sb.from('chore_files').select('*').order('created_at'),
-    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(200));
+    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(300));
+  else q.push(sb.from('messages').select('*').eq('board','gasten').order('created_at',{ascending:false}).limit(200));
   const r = await Promise.all(q);
   const err = r.find(x => x.error); if (err) throw err.error;
   S.fam = {}; r[0].data.forEach(f => S.fam[f.code] = f);
   S.info = r[1].data; S.checklist = r[2].data;
   if (isMember()) [S.periods, S.bookings, S.approvals, S.notifs, S.chores, S.files, S.messages] = r.slice(3).map(x => x.data);
+  else S.messages = r[3].data || [];
 }
 async function refresh(){ try{ await loadAll(); render(); }catch(e){ fail(e); } }
 async function reload(){ await loadAll(); busy(false); render(); }
@@ -652,13 +715,19 @@ function othersFor(fam, start, end){
 const myPending = () => S.approvals.filter(a => a.status==='wachten' && (isAdmin() || a.family===S.me.family))
   .map(a => ({a, b:S.bookings.find(b => b.id===a.booking_id)})).filter(x => x.b && x.b.status==='optie');
 const unreadNotifs = () => S.notifs.filter(n => !n.is_read && (isAdmin() || n.to_family===S.me.family));
-function newMsgs(){ const seen = localStorage.getItem('prikbordGezien') || ''; return S.messages.filter(m => m.created_at > seen && m.author !== myCode()).length; }
+const msgBoard = m => m.board || 'familie';
+function newMsgs(board){
+  const seen = localStorage.getItem('prikbordGezien_'+board) || localStorage.getItem('prikbordGezien') || '';
+  const guest = S.me?.role==='gast';
+  return S.messages.filter(m => msgBoard(m)===board && m.created_at > seen && (guest || m.author !== myCode())).length;
+}
 
 /* ============================== RENDER SHELL ============================== */
 function navTabs(){
-  if (!S.me || S.me.role==='gast') return [];
+  if (!S.me) return [];
+  if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
-             ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs()], ['huis','home','Huis',0]];
+             ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0], ['huis','home','Huis',0]];
   if (isAdmin()) t.push(['beheer','sliders','Beheer',0]);
   return t;
 }
@@ -683,6 +752,7 @@ function render(){
   $('logoutTop').innerHTML = I('logout');
 
   const tabs = navTabs();
+  if (tabs.length && !tabs.some(t => t[0]===S.tab)) S.tab = tabs[0][0];
   const code = S.me.role==='gast' ? 'GAST' : myCode();
   $('side').classList.toggle('hidden', !tabs.length);
   $('side').innerHTML = `<div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
@@ -690,14 +760,18 @@ function render(){
     <div class="side-foot"><div class="me">${avatar(code)}<div><b>${esc(wie)}</b><span>${S.me.role==='admin'?'Beheerder':S.me.role==='gast'?'Gast':'Familie-account'}</span></div></div>
     <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div>`;
   $('tabbar').classList.toggle('hidden', !tabs.length);
+  $('tabbar').classList.toggle('many', tabs.length > 5);
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
      <span class="pillic">${I(ic)}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
-  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
+  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderInzicht, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
   const oldSc = $('calScroll'), keep = oldSc ? oldSc.scrollTop : null;
+  const oldPs = $('perScroll'), keepPs = oldPs && !S._perReset ? oldPs.scrollTop : null; S._perReset = false;
   $('main').innerHTML = fn();
   const sc = $('calScroll');
   if (sc){ if (keep!==null) sc.scrollTop = keep; else scrollToMonth(S.calY, S.calM, false); }
+  const ps = $('perScroll');
+  if (ps){ if (keepPs!==null) ps.scrollTop = keepPs; else { const cur = ps.querySelector('.cur-p'); if (cur) ps.scrollTop = Math.max(0, cur.offsetTop - 34); } }
 }
 
 /* ============================== AGENDA ============================== */
@@ -827,11 +901,27 @@ function renderLists(){
       ${mine.map(bookingItem).join('')}</div>`:''}
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Komende verblijven</h3></div></div>
       ${up.length?up.map(bookingItem).join(''):empty('calendar','Nog niets gepland')}</div>
-    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div></div>
-      ${per.length?per.map(p=>`<div class="period-row ${isAdmin()?'click':''}" ${isAdmin()?`data-act="period-edit" data-id="${p.id}"`:''}><span class="bar" style="background:${famCol(p.family)}"></span>
-        <div style="flex:1"><b>${esc(famName(p.family))}</b><div class="small muted">za ${parse(p.start_date).getDate()} ${MND[parse(p.start_date).getMonth()]} – vr ${parse(p.end_date).getDate()} ${MND[parse(p.end_date).getMonth()]}</div></div>
-        ${p.start_date<=t?`<span class="tag t-ok">Nu</span>`:''}${isAdmin()?I('edit','sm'):''}</div>`).join('')
-      :empty('refresh','Nog geen planning. Beheer kan die maken.')}</div>`;
+    ${renderPeriodList()}`;
+}
+function renderPeriodList(){
+  const t = today(), f = S.perFilter, mine = isAdmin() ? null : S.me.family;
+  const opts = [['alle','Alle',null]];
+  if (mine) opts.push(['eigen','Eigen',mine]);
+  ['HT','RP','CA'].filter(c => c!==mine).forEach(c => opts.push([c, famName(c), c]));
+  const list = S.periods.filter(p => f==='alle' ? true : f==='eigen' ? p.family===mine : p.family===f);
+  const cur = list.find(p => p.end_date >= t);
+  let yr = null, rows = '';
+  list.forEach(p => {
+    const y = parse(p.start_date).getFullYear();
+    if (y!==yr){ yr = y; rows += `<div class="per-yr">${y}</div>`; }
+    const past = p.end_date < t, now = p.start_date<=t && p.end_date>=t;
+    rows += `<div class="period-row ${isAdmin()?'click':''} ${past?'past':''} ${p===cur?'cur-p':''}" ${isAdmin()?`data-act="period-edit" data-id="${p.id}"`:''}><span class="bar" style="background:${famCol(p.family)}"></span>
+      <div style="flex:1;min-width:0"><b>${esc(famName(p.family))}</b>${p.family===mine?' <span class="small muted">(jullie)</span>':''}<div class="small muted">${fShort(p.start_date)} – ${fShort(p.end_date)} · ${nights(p.start_date, addDays(p.end_date,1))} dagen</div></div>
+      ${now?`<span class="tag t-ok">Nu</span>`:''}${isAdmin()?I('edit','sm'):''}</div>`;
+  });
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div><span class="small muted">${list.length}</span></div>
+    <div class="fchips">${opts.map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="pfilter" data-v="${k}">${c?`<i class="dot" style="background:${famDark(c)}"></i>`:''}${esc(l)}</button>`).join('')}</div>
+    ${list.length ? `<div class="per-scroll" id="perScroll">${rows}</div>` : empty('refresh', S.periods.length ? 'Geen periodes voor dit filter' : 'Nog geen planning. Beheer kan die maken.')}</div>`;
 }
 
 /* ---------- boeken ---------- */
@@ -1064,8 +1154,13 @@ async function choreDetail(id){
   const c = S.chores.find(x=>x.id===id); if (!c) return closeModal();
   const fl = S.files.filter(x=>x.chore_id===id); let urls = {};
   if (fl.length){ const {data} = await sb.storage.from('klussen').createSignedUrls(fl.map(f=>f.path), 3600); (data||[]).forEach(u=>urls[u.path]=u.signedUrl); }
-  const gal = k => { const l = fl.filter(f=>f.kind===k); return l.length ? `<div class="gallery">${l.map(f=>`<a href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><img src="${urls[f.path]||''}" alt="Foto" loading="lazy"></a>`).join('')}</div>` : `<p class="small muted" style="margin:0">Nog geen foto.</p>`; };
-  const docs = fl.filter(f=>f.kind==='bon'||f.kind==='offerte');
+  const by = f => f.uploaded_by ? `Geplaatst door ${famName(f.uploaded_by)} · ${fTime(f.created_at)}` : fTime(f.created_at);
+  const KL = {foto_todo:'Foto probleem', foto_klaar:'Foto resultaat', offerte:'Offerte', bon:'Bonnetje'};
+  const docs = fl.filter(f=>f.kind==='offerte').concat(fl.filter(f=>f.kind==='bon'));   // offertes eerst, dan bonnetjes
+  S._lbSets = {};
+  ['foto_todo','foto_klaar'].forEach(k => S._lbSets[k] = fl.filter(f=>f.kind===k).map(f=>({url:urls[f.path]||'', title:KL[k], sub:by(f), name:f.file_name||f.path})));
+  S._lbSets.docs = docs.map(f=>({url:urls[f.path]||'', title:`${KL[f.kind]} · ${f.file_name||'bestand'}`, sub:by(f), name:f.file_name||f.path, path:f.path}));
+  const gal = k => { const l = fl.filter(f=>f.kind===k); return l.length ? `<div class="gallery">${l.map((f,i)=>`<button type="button" class="gi" data-act="lb-open" data-set="${k}" data-i="${i}" aria-label="Foto bekijken"><img src="${urls[f.path]||''}" alt="${KL[k]}" loading="lazy">${f.uploaded_by?`<span class="by">${famTag(f.uploaded_by)}</span>`:''}</button>`).join('')}</div>` : `<p class="small muted" style="margin:0">Nog geen foto.</p>`; };
   const canDel = isAdmin() || c.created_by===myCode();
   openModal(esc(c.title), `
     <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px">${c.status==='klaar'?'<span class="tag t-ok">Klaar</span>':tag(PRIO[c.priority])}
@@ -1077,19 +1172,51 @@ async function choreDetail(id){
     ${c.done_note?`<div class="note ok">${I('checkc')}<span>${esc(c.done_note)}</span></div>`:''}
     <div class="block-h">${I('camera','sm')}Wat moet er gebeuren</div>${gal('foto_todo')}
     <div class="block-h">${I('sparkle','sm')}Resultaat</div>${gal('foto_klaar')}
-    <div class="block-h">${I('receipt','sm')}Bonnetjes & offertes</div>
-    ${docs.length?docs.map(f=>`<a class="doc" href="${urls[f.path]||'#'}" target="_blank" rel="noopener"><span class="ic-tile">${I(f.kind==='bon'?'receipt':'file','sm')}</span>
-      <span>${f.kind==='bon'?'Bon':'Offerte'}<div class="small muted" style="font-weight:400">${esc(f.file_name||'bestand')}</div></span><span class="d">${fTime(f.created_at)}</span></a>`).join(''):`<p class="small muted" style="margin:0">Nog niets toegevoegd.</p>`}
+    <div class="block-h">${I('file','sm')}Offertes & bonnetjes</div>
+    ${docs.length?docs.map((f,i)=>`<button type="button" class="doc" data-act="lb-open" data-set="docs" data-i="${i}"><span class="ic-tile">${I(f.kind==='bon'?'receipt':'file','sm')}</span>
+      <span style="min-width:0;flex:1">${f.kind==='bon'?'Bonnetje':'Offerte'}<div class="small muted" style="font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.file_name||'bestand')}</div></span>
+      <span class="d">${f.uploaded_by?famTag(f.uploaded_by):''}<span>${fTime(f.created_at)}</span></span></button>`).join(''):`<p class="small muted" style="margin:0">Nog niets toegevoegd.</p>`}
     <div class="up-grid">
       <button class="up" data-act="upload" data-id="${c.id}" data-kind="foto_todo">${I('camera')}Foto probleem</button>
       <button class="up" data-act="upload" data-id="${c.id}" data-kind="foto_klaar">${I('image')}Foto resultaat</button>
-      <button class="up" data-act="upload" data-id="${c.id}" data-kind="bon">${I('receipt')}Bonnetje</button>
-      <button class="up" data-act="upload" data-id="${c.id}" data-kind="offerte">${I('file')}Offerte</button></div>
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="offerte">${I('file')}Offerte</button>
+      <button class="up" data-act="upload" data-id="${c.id}" data-kind="bon">${I('receipt')}Bonnetje</button></div>
     ${c.status==='open'?`<button class="btn ok block lg" style="margin-top:18px" data-act="chore-done" data-id="${c.id}">${I('check')}Afvinken: klus is klaar</button>`
       :`<button class="btn ghost block" style="margin-top:18px" data-act="chore-reopen" data-id="${c.id}">${I('refresh','sm')}Toch weer openzetten</button>`}
     <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-act="chore-form" data-id="${c.id}">${I('edit','sm')}Bewerken</button>
       ${canDel?`<button class="btn danger-ghost" data-act="chore-del" data-id="${c.id}">${I('trash','sm')}Verwijderen</button>`:''}</div>`);
 }
+/* ---------- foto-viewer: openen binnen de app, geen nieuw tabblad ---------- */
+const LB = { items:[], i:0 };
+function lbOpen(items, i){ if (!items || !items.length) return; LB.items = items; LB.i = Math.max(0, Math.min(items.length-1, i||0)); lbShow(); }
+function lbShow(){
+  let el = $('lb'); if (!el){ el = document.createElement('div'); el.id = 'lb'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); document.body.appendChild(el); }
+  const it = LB.items[LB.i], n = LB.items.length;
+  const pdf = /\.pdf$/i.test(it.name||'') || /\.pdf$/i.test(it.path||'');
+  el.innerHTML = `<div class="lb-top"><div class="lb-cap"><b>${esc(it.title)}</b><small>${esc(it.sub||'')}</small></div>
+      <button type="button" class="lb-btn" data-act="lb-close" aria-label="Sluiten">${I('x')}</button></div>
+    <div class="lb-stage" id="lbStage">${pdf ? `<iframe src="${it.url}" title="${esc(it.title)}"></iframe>` : `<img src="${it.url}" alt="${esc(it.title)}" data-act="lb-zoom" draggable="false">`}</div>
+    ${n>1?`<button type="button" class="lb-btn lb-nav prev" data-act="lb-nav" data-d="-1" aria-label="Vorige">${I('left')}</button>
+      <button type="button" class="lb-btn lb-nav next" data-act="lb-nav" data-d="1" aria-label="Volgende">${I('right')}</button>`:''}
+    <div class="lb-foot">${n>1?`${LB.i+1} van ${n} · `:''}${pdf?'Sluit met het kruisje':'Tik op de foto om in te zoomen'}</div>`;
+  document.body.style.overflow = 'hidden';
+}
+function lbClose(){ const el = $('lb'); if (el) el.remove(); document.body.style.overflow = ''; }
+function lbNav(d){ if (LB.items.length < 2) return; LB.i = (LB.i + d + LB.items.length) % LB.items.length; lbShow(); }
+function lbZoom(img, e){
+  const st = $('lbStage'), r = img.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  const on = st.classList.toggle('zoom');
+  if (on) requestAnimationFrame(() => { st.scrollLeft = fx*st.scrollWidth - st.clientWidth/2; st.scrollTop = fy*st.scrollHeight - st.clientHeight/2; });
+}
+const lbTouch = { x:0, y:0 };
+document.addEventListener('touchstart', e => { if (!e.target.closest('#lb')) return; lbTouch.x = e.touches[0].clientX; lbTouch.y = e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', e => {
+  if (!e.target.closest('#lb') || $('lbStage')?.classList.contains('zoom')) return;
+  const dx = e.changedTouches[0].clientX - lbTouch.x, dy = e.changedTouches[0].clientY - lbTouch.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.5) lbNav(dx < 0 ? 1 : -1);
+  else if (dy > 110 && Math.abs(dy) > Math.abs(dx)*1.5) lbClose();   // naar beneden vegen = sluiten
+}, {passive:true});
 async function compress(file){
   if (!file.type.startsWith('image/') || file.type==='image/gif') return file;
   try{
@@ -1142,25 +1269,126 @@ async function choreDel(id){
 
 /* ============================== PRIKBORD ============================== */
 function renderPrikbord(){
-  localStorage.setItem('prikbordGezien', new Date().toISOString());
-  const list = [...S.messages].sort((a,b)=> (b.pinned-a.pinned) || (b.created_at>a.created_at?1:-1));
-  return `<div class="card"><div class="composer">${avatar(myCode())}<div class="grow">
-      <textarea class="inp" id="mText" placeholder="Schrijf een bericht voor iedereen…" style="min-height:96px"></textarea>
+  const guest = S.me.role==='gast';
+  const board = guest ? 'gasten' : S.board;
+  const nF = newMsgs('familie'), nG = newMsgs('gasten');
+  localStorage.setItem('prikbordGezien_'+board, new Date().toISOString());
+  const list = S.messages.filter(m => msgBoard(m)===board).sort((a,b)=> (b.pinned-a.pinned) || (b.created_at>a.created_at?1:-1));
+  const cnt = (b,n) => board!==b && n ? `<span class="cnt new">${n}</span>` : '';
+  const seg = guest ? '' : `<div class="segctl" style="margin-bottom:12px">
+      <button class="${board==='familie'?'on':''}" data-act="board" data-v="familie">${I('home','sm')}Families${cnt('familie',nF)}</button>
+      <button class="${board==='gasten'?'on':''}" data-act="board" data-v="gasten">${I('luggage','sm')}Gasten${cnt('gasten',nG)}</button></div>`;
+  const info = board==='familie'
+    ? `${I('home','xs')}Alleen de families zien dit bord.`
+    : guest ? `${I('users','xs')}Berichten hier zijn zichtbaar voor de families en alle gasten.` : `${I('users','xs')}Dit bord ziet iedereen, ook de gasten.`;
+  const who = m => m.author==='GAST' ? `${esc(m.author_name||'Gast')} <span class="gtag">${I('luggage','xs')}gast</span>` : esc(famName(m.author));
+  const canDel = m => isAdmin() || (!guest && m.author===myCode());
+  return `${seg}<div class="board-info">${info}</div>
+    <div class="card"><div class="composer">${avatar(guest?'GAST':myCode())}<div class="grow">
+      ${guest?`<input class="inp" id="mName" placeholder="Je naam (bijv. familie Jansen)" value="${esc(localStorage.getItem('gastNaam')||'')}" style="margin-bottom:10px">`:''}
+      <textarea class="inp" id="mText" placeholder="${board==='familie'?'Schrijf een bericht voor de families…':'Schrijf een bericht voor iedereen…'}" style="min-height:96px"></textarea>
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-act="msg-post">${I('send','sm')}Plaatsen</button></div></div></div></div>
     ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}">${avatar(m.author)}
-      <div class="body"><div class="h"><b>${esc(famName(m.author))}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
+      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
       <div class="txt">${esc(m.text)}</div>
-      ${(isAdmin()||m.author===myCode())?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
+      ${(isAdmin()||canDel(m))?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
         <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}</div></div>`).join('')
-      : empty('chat','Nog geen berichten')}`;
+      : empty('chat', board==='familie' ? 'Nog geen berichten op het familiebord' : 'Nog geen berichten op het gastenbord')}`;
 }
 async function msgPost(){
   const t = $('mText').value.trim(); if (!t) return toast('Schrijf eerst een bericht', true);
-  busy(true); const {error} = await sb.from('messages').insert({author:myCode(), text:t}); if (error) return fail(error);
+  const guest = S.me.role==='gast';
+  const row = { author: guest ? 'GAST' : myCode(), text:t, board: guest ? 'gasten' : S.board };
+  if (guest){ const nm = ($('mName')?.value||'').trim(); if (nm){ row.author_name = nm; localStorage.setItem('gastNaam', nm); } }
+  busy(true); const {error} = await sb.from('messages').insert(row); if (error) return fail(error);
   await reload(); toast('Geplaatst');
 }
 async function msgDel(id){ if (!await ask('Bericht verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return; closeModal(); busy(true); const {error}=await sb.from('messages').delete().eq('id',id); if(error) return fail(error); await reload(); }
 async function msgPin(id){ const m=S.messages.find(x=>x.id==id); busy(true); const {error}=await sb.from('messages').update({pinned:!m.pinned}).eq('id',id); if(error) return fail(error); await reload(); }
+
+/* ============================== INZICHT (persoonlijke familiepagina) ============================== */
+function nightsIn(b, A, Z){ const s = b.start_date > A ? b.start_date : A, e = b.end_date < Z ? b.end_date : Z; return e > s ? nights(s, e) : 0; }
+function eachNight(b, A, Z, fn){ let d = b.start_date > A ? b.start_date : A; const e = b.end_date < Z ? b.end_date : Z; while (d < e){ fn(d); d = addDays(d, 1); } }
+function renderInzicht(){
+  const y0 = new Date().getFullYear(), Y = S.insYear || y0;
+  const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family;
+  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, t = today(), F = ['HT','RP','CA'];
+  const inYear = b => b.start_date < Z && b.end_date > A;
+  const conf = S.bookings.filter(b => b.status==='bevestigd' && inYear(b));
+  const opt  = S.bookings.filter(b => b.status==='optie' && inYear(b));
+  const per = {}; F.forEach(c => per[c] = {n:0, g:0, st:0, pn:0, opt:0});
+  const months = Array.from({length:12}, () => ({HT:0, RP:0, CA:0}));
+  const occ = new Set();
+  conf.forEach(b => { const o = per[b.family]; if (!o) return; const n = nightsIn(b,A,Z);
+    o.n += n; o.st++; o.pn += n*(b.persons||0); if (b.for_guests) o.g += n;
+    eachNight(b, A, Z, d => { months[parse(d).getMonth()][b.family]++; occ.add(d); }); });
+  opt.forEach(b => { if (per[b.family]) per[b.family].opt += nightsIn(b,A,Z); });
+  const total = F.reduce((s,c) => s + per[c].n, 0), yearDays = nights(A, Z), me = per[fam];
+  const occPct = Math.round(occ.size / yearDays * 100);
+  // eigen periodes: hoeveel dagen gebruikt door ons / door anderen / leeg
+  let pDays = 0, pUs = 0, pOth = 0;
+  S.periods.filter(p => p.family===fam && p.start_date < Z && p.end_date >= A).forEach(p => {
+    let d = p.start_date > A ? p.start_date : A; const last = p.end_date < Z ? p.end_date : addDays(Z,-1);
+    while (d <= last){ pDays++; const bs = conf.filter(b => b.start_date<=d && b.end_date>d);
+      if (bs.some(b => b.family===fam)) pUs++; else if (bs.length) pOth++; d = addDays(d,1); } });
+  let inOther = 0; conf.filter(b => b.family===fam).forEach(b => eachNight(b, A, Z, d => { const p = periodOn(d); if (p && p.family!==fam) inOther++; }));
+  // volgende verblijf
+  const nxt = S.bookings.filter(b => b.family===fam && activeBk(b) && b.end_date > t).sort((a,b) => a.start_date > b.start_date ? 1 : -1)[0];
+  const nxtV = !nxt ? '–' : nxt.start_date <= t ? 'Nu' : nights(t, nxt.start_date);
+  const nxtS = !nxt ? 'nog niets gepland' : nxt.start_date <= t ? `in huis t/m ${fShort(nxt.end_date)}` : `dagen tot ${fShort(nxt.start_date)}${nxt.status==='optie'?' (optie)':''}`;
+  // klussen
+  const inY = s => s && s.slice(0,4)===String(Y);
+  const kOpen = S.chores.filter(c => c.status==='open' && c.assigned_family===fam).length;
+  const kDone = S.chores.filter(c => c.status==='klaar' && c.done_by===fam && inY(c.done_at)).length;
+  const kMade = S.chores.filter(c => c.created_by===fam && inY(c.created_at)).length;
+  const stays = S.bookings.filter(b => b.family===fam && activeBk(b) && inYear(b));
+
+  const stat = (ic, v, unit, l, s) => `<div class="stat"><span class="ic-tile">${I(ic,'sm')}</span><div class="v">${v}${unit?`<small>${unit}</small>`:''}</div><div class="l">${l}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
+  const maxN = Math.max(1, ...F.map(c => per[c].n + per[c].opt));
+  const bars = F.map(c => { const o = per[c];
+    return `<div class="hb"><div class="top"><b>${esc(famName(c))}</b>${c===fam?'<span class="me-t">jullie</span>':''}<span class="num">${o.n} <span class="small muted" style="font-weight:600">dagen</span></span></div>
+      <div class="track"><i style="width:${o.n/maxN*100}%;background:${famDark(c)}"></i><i style="width:${o.opt/maxN*100}%;background:${famCol(c)}"></i></div>
+      <div class="sub">${total?Math.round(o.n/total*100):0}% van alle dagen · ${o.st} ${o.st===1?'verblijf':'verblijven'} · ${o.g} met gasten${o.opt?` · ${o.opt} in optie`:''}</div></div>`; }).join('');
+  // maandgrafiek (gestapeld)
+  const mMax = Math.max(1, ...months.map(m => m.HT+m.RP+m.CA)), W = 360, H = 170, ch = 120, top = 18, bw = 18, step = (W-20)/12;
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Geboekte dagen per maand">`;
+  [0, .5, 1].forEach(f => { const y = top + ch - f*ch; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
+  months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2; let y = top + ch;
+    F.forEach(c => { const h = m[c]/mMax*ch; if (h > 0){ y -= h; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${famDark(c)}"${c===fam?'':' opacity=".55"'}><title>${famName(c)}: ${m[c]} dagen</title></rect>`; } });
+    const tot = m.HT+m.RP+m.CA; if (tot) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink2)">${tot}</text>`;
+    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
+  svg += `</svg>`;
+  // donut eigen periodes
+  const pEmpty = Math.max(0, pDays - pUs - pOth), R = 42, C = 2*Math.PI*R;
+  const segs = [[pUs, famDark(fam), 'Zelf gebruikt'], [pOth, '#94A3B8', 'Door anderen gebruikt'], [pEmpty, 'var(--line2)', 'Leeg']];
+  let off = 0, donut = `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Gebruik eigen periodes"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line2)" stroke-width="16"/>`;
+  if (pDays) segs.forEach(([v,col]) => { if (!v) return; const len = v/pDays*C; donut += `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off += len; });
+  donut += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pDays?Math.round(pUs/pDays*100):0}%</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">zelf benut</text></svg>`;
+
+  return `<div class="card"><div class="sec-h"><div class="lead">${avatar(fam)}<div><h2>Inzicht ${esc(famName(fam))}</h2><div class="small muted">Jullie verblijven, de verdeling en klussen in ${Y}</div></div></div></div>
+      ${isAdmin()?`<div class="fchips" style="margin:0 0 8px">${F.map(c=>`<button class="${c===fam?'on':''}" data-act="ins-fam" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i>${esc(famName(c))}</button>`).join('')}</div>`:''}
+      <div class="fchips" style="margin:0">${[y0-1, y0, y0+1].map(y=>`<button class="${y===Y?'on':''}" data-act="ins-year" data-v="${y}">${y}</button>`).join('')}</div></div>
+    <div class="stats">
+      ${stat('calendar', me.n, 'dagen', `Geboekt in ${Y}`, `${me.st} ${me.st===1?'verblijf':'verblijven'}${me.opt?` · ${me.opt} in optie`:''}`)}
+      ${stat('luggage', me.g, 'dagen', 'Met gasten', `${me.n?Math.round(me.g/me.n*100):0}% van jullie dagen`)}
+      ${stat('users', me.pn, '', 'Persoonsnachten', me.st?`gem. ${(me.pn/Math.max(1,me.n)).toFixed(1)} personen`:'')}
+      ${stat('hourglass', nxtV, '', 'Volgend verblijf', nxtS)}</div>
+    <div class="layout"><div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Geboekte dagen per familie</h3><div class="small muted">${total} dagen in ${Y} · huis ${occPct}% van het jaar in gebruik</div></div></div></div>
+        ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>In optie</span></div></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Dagen per maand</h3></div></div>${svg}
+        <div class="legend">${F.map(c=>`<span><i class="sw" style="background:${famDark(c)};${c===fam?'':'opacity:.55'}"></i>${esc(famName(c))}</span>`).join('')}</div></div>
+    </div><div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><div><h3>Jullie eigen periodes</h3><div class="small muted">${pDays} dagen in ${Y}</div></div></div></div>
+        <div class="donut-wrap">${donut}<div class="donut-leg">${segs.map(([v,col,l])=>`<span><i style="background:${col}"></i>${l}<b>${v}</b></span>`).join('')}
+          <span><i style="background:transparent;border:1.5px dashed var(--muted)"></i>Wij in periode van anderen<b>${inOther}</b></span></div></div></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('wrench','sm')}</span><h3>Klussen</h3></div></div>
+        <div class="mini3"><div><b>${kOpen}</b><span>open voor jullie</span></div><div><b>${kDone}</b><span>afgevinkt in ${Y}</span></div><div><b>${kMade}</b><span>aangemaakt in ${Y}</span></div></div></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('home','sm')}</span><h3>Jullie verblijven in ${Y}</h3></div><span class="small muted">${stays.length}</span></div>
+        ${stays.length ? stays.map(bookingItem).join('') : empty('calendar','Nog geen verblijven in dit jaar')}</div>
+    </div></div>
+    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Eén dag = één overnachting. Alleen bevestigde verblijven tellen mee in de totalen; opties staan er apart bij.</p>`;
+}
 
 /* ============================== HUIS ============================== */
 function checkState(list){ try{ return JSON.parse(localStorage.getItem('check_'+list)||'[]'); }catch{ return []; } }
@@ -1261,6 +1489,7 @@ function darken(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v
 
 /* ============================== EVENTS ============================== */
 document.addEventListener('click', async e => {
+  if (e.target.id==='lbStage') return lbClose();
   if (e.target.id==='modal') return closeModal();
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
@@ -1303,6 +1532,14 @@ document.addEventListener('click', async e => {
     case 'msg-post': msgPost(); break;
     case 'msg-del': msgDel(id); break;
     case 'msg-pin': msgPin(id); break;
+    case 'board': S.board = el.dataset.v; render(); break;
+    case 'pfilter': S.perFilter = el.dataset.v; S._perReset = true; render(); break;
+    case 'ins-fam': S.insFam = el.dataset.v; render(); break;
+    case 'ins-year': S.insYear = Number(el.dataset.v); render(); break;
+    case 'lb-open': lbOpen(S._lbSets[el.dataset.set], Number(el.dataset.i)); break;
+    case 'lb-close': lbClose(); break;
+    case 'lb-nav': lbNav(Number(el.dataset.d)); break;
+    case 'lb-zoom': lbZoom(el, e); break;
     case 'check-reset': localStorage.removeItem('check_'+el.dataset.list); render(); break;
     case 'info-edit': infoEdit(id); break;
     case 'info-save': infoSave(id); break;
@@ -1389,7 +1626,9 @@ document.addEventListener('pointerup', e => {
 });
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
-document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
+document.addEventListener('keydown', e => {
+  if ($('lb')){ if (e.key==='Escape') lbClose(); else if (e.key==='ArrowRight') lbNav(1); else if (e.key==='ArrowLeft') lbNav(-1); return; }
+  if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')){ refresh(); loadWeather(); } });
 
 (async function init(){
