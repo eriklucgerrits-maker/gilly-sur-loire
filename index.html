@@ -422,8 +422,9 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 /* ============================== AFSPRAKEN ============================== */
 .ev-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#7C3AED;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 .ev-dot.n2{width:auto;height:14px;padding:0 4px;border-radius:7px;font-size:9.5px;font-weight:800;color:#fff;line-height:14px;top:4px;right:4px}
-.ev-btn{flex:0 0 auto!important;width:auto;padding:0 16px;background:var(--surface);color:#6D28D9;border:1.5px solid #DDD6FE;box-shadow:var(--sh)}
-.ev-btn:hover{background:#F5F3FF}
+.i.xl{width:28px;height:28px;stroke-width:1.9}
+.book-bar .ev-btn{flex:0 0 64px;width:64px;height:64px;padding:0;border-radius:18px;background:var(--soft);color:var(--accent);box-shadow:var(--sh)}
+.book-bar .ev-btn:hover{filter:brightness(.97)}
 .ev{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--line);border-left:5px solid #7C3AED;border-radius:14px;background:var(--surface);margin-bottom:8px;text-align:left;color:var(--ink)}
 .ev .when{flex:none;width:52px;text-align:center;line-height:1.1}
 .ev .when b{display:block;font-size:20px;font-weight:800}
@@ -531,6 +532,7 @@ const P = {
   sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  bookStay:'<path d="M3 11.2 12 3.6l9 7.6"/><path d="M5.5 9.6V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.6"/><path d="M12 12.2v5M9.5 14.7h5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
   left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>', check:'<path d="M20 6 9 17l-5-5"/>',
@@ -921,8 +923,8 @@ function rangeTxt(a,b){
 }
 function bookBtn(){
   const r = selRange();
-  if (!r) return `<button class="btn block lg" id="bookBtn" data-act="new-booking">${I('plus')}Verblijf boeken</button>
-    <button class="btn lg ev-btn" data-act="ev-new" aria-label="Afspraak inplannen">${I('event')}<span>Afspraak</span></button>`;
+  if (!r) return `<button class="btn block lg" id="bookBtn" data-act="new-booking">${I('bookStay','xl')}Verblijf boeken</button>
+    <button class="btn ev-btn" data-act="ev-new" aria-label="Afspraak inplannen" title="Afspraak inplannen">${I('event','xl')}</button>`;
   const n = nights(r[0], addDays(r[1],1));
   return `<button class="btn block lg book-sel" id="bookBtn" data-act="new-booking">${I('plus')}
       <span class="bs-txt"><b>Boeken: ${rangeTxt(r[0], addDays(r[1],1))}</b><small>${n} ${n===1?'nacht':'nachten'} · tik om door te gaan</small></span></button>
