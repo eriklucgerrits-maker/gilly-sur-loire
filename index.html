@@ -200,18 +200,14 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .dow span{text-align:center;font-weight:650;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .cal-scroll{position:relative;height:calc(100dvh - 505px);min-height:320px;max-height:760px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin:0 -6px;padding:0 6px 8px;scrollbar-width:thin}
 @media(min-width:1000px){.cal-scroll{height:620px}}
-.mon{padding-bottom:10px}
-.mon-t{margin:0 -6px;padding:12px 8px 8px;background:var(--surface);font-size:17px;font-weight:750;text-transform:capitalize;letter-spacing:-.01em}
+.mon{padding-top:3px}
+.mon:first-child{padding-top:6px}
+.mon-lead{display:flex;align-items:center;padding-left:4px;min-width:0}
+.mon-lead.full{grid-column:1 / -1;padding:6px 4px 2px}
+.mon-t{margin:0;font-size:17px;font-weight:750;text-transform:capitalize;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mon-t span{color:var(--muted);font-weight:600}
 .mon-t.cur{color:var(--accent)}
 .blank{display:block}
-#calScroll .cal{padding-top:6px}
-#calScroll .day:not([style*="background"]):not(.today){background:#F7F8FA}
-#calScroll .day.alt:not([style*="background"]):not(.today){background:#EEF0F4}
-.day.first{box-shadow:inset 3px 0 0 var(--ink2)}
-.day.first.today{box-shadow:0 3px 10px rgba(15,23,42,.22)}
-.mlab{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;margin-top:1px;opacity:.85}
-.day.today .mlab{color:#fff}
 .cal-tip{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 .book-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;position:sticky;top:8px;z-index:20}
 .book-bar .btn{flex:1}
@@ -765,27 +761,15 @@ function dayCell(d){
     <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
     ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
 }
-function continuousGrid(){
-  const list = calMonthList(), [y0,m0] = list[0], [y1,m1] = list[list.length-1];
-  const first = new Date(y0, m0, 1, 12), last = new Date(y1, m1+1, 0, 12);
-  let d = addDays(iso(first), -((first.getDay()+6)%7));
-  const end = addDays(iso(last), (7 - ((last.getDay()+6)%7) - 1));
-  let h = '';
-  while (d <= end){
-    const dd = parse(d), m = dd.getMonth();
-    h += dayCell(d).replace('class="day ', `class="day ${m%2?'alt':''} ${dd.getDate()===1?'first':''} `)
-                   .replace(/<span class="n"([^>]*)>(\d+)<\/span>/, (x,a,n) => dd.getDate()===1 ? `<span class="n"${a}>${n}</span><span class="mlab">${MK[m]}</span>` : x);
-    d = addDays(d,1);
-  }
-  return `<div class="cal">${h}</div>`;
-}
 function monthBlock(y, m){
   const first = new Date(y, m, 1, 12), lead = (first.getDay()+6)%7, days = new Date(y, m+1, 0).getDate();
   const n = new Date(), cur = y===n.getFullYear() && m===n.getMonth();
+  const title = `<h4 class="mon-t ${cur?'cur':''}">${MND[m]} <span>${y}</span></h4>`;
   let h = '';
-  for (let i=0;i<lead;i++) h += '<span class="blank"></span>';
+  if (lead >= 2) h += `<div class="mon-lead" style="grid-column:span ${lead}">${title}</div>`;   // titel in de lege vakjes
+  else { h += `<div class="mon-lead full">${title}</div>`; for (let i=0;i<lead;i++) h += '<span class="blank"></span>'; }
   for (let i=1;i<=days;i++) h += dayCell(`${y}-${pad(m+1)}-${pad(i)}`);
-  return `<section class="mon" data-y="${y}" data-m="${m}"><h4 class="mon-t ${cur?'cur':''}">${MND[m]} <span>${y}</span></h4><div class="cal">${h}</div></section>`;
+  return `<section class="mon" data-y="${y}" data-m="${m}"><div class="cal">${h}</div></section>`;
 }
 function renderCalendar(){
   return `<div class="card" style="position:relative">
@@ -794,7 +778,7 @@ function renderCalendar(){
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
     <div class="dow">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="cal-scroll" id="calScroll">${continuousGrid()}</div>
+    <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
     <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
       <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
@@ -802,8 +786,8 @@ function renderCalendar(){
 }
 function scrollToMonth(y, m, smooth){
   const sc = $('calScroll'); if (!sc) return;
-  const sec = sc.querySelector(`.day[data-date="${y}-${pad(m+1)}-01"]`); if (!sec) return;
-  sc.scrollTo({ top: Math.max(0, sec.offsetTop - 6), behavior: smooth ? 'smooth' : 'auto' });
+  const sec = sc.querySelector(`.mon[data-y="${y}"][data-m="${m}"]`); if (!sec) return;
+  sc.scrollTo({ top: sec.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
   S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason();
 }
 function changeMonth(delta){
@@ -815,10 +799,10 @@ let calRAF = 0;
 function syncMonth(){
   calRAF = 0;
   const sc = $('calScroll'); if (!sc) return;
-  const rc = sc.getBoundingClientRect();
-  const el = dayAt(rc.right - 20, rc.top + Math.min(140, rc.height/3));   // dag in de bovenste rijen, rechts
-  if (!el) return;
-  const dd = parse(el.dataset.date), y = dd.getFullYear(), m = dd.getMonth();
+  const top = sc.scrollTop + 60; let cur = null;
+  for (const sec of sc.querySelectorAll('.mon')){ if (sec.offsetTop <= top) cur = sec; else break; }
+  if (!cur) return;
+  const y = +cur.dataset.y, m = +cur.dataset.m;
   if (y!==S.calY || m!==S.calM){ S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason(); }
 }
 document.addEventListener('scroll', e => { if (e.target && e.target.id==='calScroll' && !calRAF) calRAF = requestAnimationFrame(syncMonth); }, true);
