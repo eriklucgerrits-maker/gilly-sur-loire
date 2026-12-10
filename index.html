@@ -205,6 +205,13 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .mon-t span{color:var(--muted);font-weight:600}
 .mon-t.cur{color:var(--accent)}
 .blank{display:block}
+#calScroll .cal{padding-top:6px}
+#calScroll .day:not([style*="background"]):not(.today){background:#F7F8FA}
+#calScroll .day.alt:not([style*="background"]):not(.today){background:#EEF0F4}
+.day.first{box-shadow:inset 3px 0 0 var(--ink2)}
+.day.first.today{box-shadow:0 3px 10px rgba(15,23,42,.22)}
+.mlab{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1;margin-top:1px;opacity:.85}
+.day.today .mlab{color:#fff}
 .cal-tip{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 .book-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;position:sticky;top:8px;z-index:20}
 .book-bar .btn{flex:1}
@@ -758,6 +765,20 @@ function dayCell(d){
     <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
     ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
 }
+function continuousGrid(){
+  const list = calMonthList(), [y0,m0] = list[0], [y1,m1] = list[list.length-1];
+  const first = new Date(y0, m0, 1, 12), last = new Date(y1, m1+1, 0, 12);
+  let d = addDays(iso(first), -((first.getDay()+6)%7));
+  const end = addDays(iso(last), (7 - ((last.getDay()+6)%7) - 1));
+  let h = '';
+  while (d <= end){
+    const dd = parse(d), m = dd.getMonth();
+    h += dayCell(d).replace('class="day ', `class="day ${m%2?'alt':''} ${dd.getDate()===1?'first':''} `)
+                   .replace(/<span class="n"([^>]*)>(\d+)<\/span>/, (x,a,n) => dd.getDate()===1 ? `<span class="n"${a}>${n}</span><span class="mlab">${MK[m]}</span>` : x);
+    d = addDays(d,1);
+  }
+  return `<div class="cal">${h}</div>`;
+}
 function monthBlock(y, m){
   const first = new Date(y, m, 1, 12), lead = (first.getDay()+6)%7, days = new Date(y, m+1, 0).getDate();
   const n = new Date(), cur = y===n.getFullYear() && m===n.getMonth();
@@ -773,7 +794,7 @@ function renderCalendar(){
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
     <div class="dow">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
+    <div class="cal-scroll" id="calScroll">${continuousGrid()}</div>
     <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
       <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
@@ -781,8 +802,8 @@ function renderCalendar(){
 }
 function scrollToMonth(y, m, smooth){
   const sc = $('calScroll'); if (!sc) return;
-  const sec = sc.querySelector(`.mon[data-y="${y}"][data-m="${m}"]`); if (!sec) return;
-  sc.scrollTo({ top: sec.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
+  const sec = sc.querySelector(`.day[data-date="${y}-${pad(m+1)}-01"]`); if (!sec) return;
+  sc.scrollTo({ top: Math.max(0, sec.offsetTop - 6), behavior: smooth ? 'smooth' : 'auto' });
   S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason();
 }
 function changeMonth(delta){
@@ -794,10 +815,10 @@ let calRAF = 0;
 function syncMonth(){
   calRAF = 0;
   const sc = $('calScroll'); if (!sc) return;
-  const top = sc.scrollTop + 60; let cur = null;
-  for (const sec of sc.querySelectorAll('.mon')){ if (sec.offsetTop <= top) cur = sec; else break; }
-  if (!cur) return;
-  const y = +cur.dataset.y, m = +cur.dataset.m;
+  const rc = sc.getBoundingClientRect();
+  const el = dayAt(rc.right - 20, rc.top + Math.min(140, rc.height/3));   // dag in de bovenste rijen, rechts
+  if (!el) return;
+  const dd = parse(el.dataset.date), y = dd.getFullYear(), m = dd.getMonth();
   if (y!==S.calY || m!==S.calM){ S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason(); }
 }
 document.addEventListener('scroll', e => { if (e.target && e.target.id==='calScroll' && !calRAF) calRAF = requestAnimationFrame(syncMonth); }, true);
@@ -819,7 +840,7 @@ function renderLists(){
   const mine = isAdmin() ? [] : S.bookings.filter(b => b.family===S.me.family && b.end_date>=t && b.status!=='geannuleerd');
   const per = S.periods.filter(p => p.end_date >= t).slice(0,6);
   return `${mine.length?`<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('home','sm')}</span><h3>Onze verblijven & aanvragen</h3></div></div>
-      ${mine.map(b=>bookingItem(b) + (activeBk(b)?`<div class="mine-row"><button class="btn danger-ghost sm" style="flex:1" data-act="cancel-booking" data-id="${b.id}">${I('x','xs')}${b.status==='optie'?'Aanvraag intrekken':'Verblijf annuleren'}</button></div>`:'')).join('')}</div>`:''}
+      ${mine.map(bookingItem).join('')}</div>`:''}
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Komende verblijven</h3></div></div>
       ${up.length?up.map(bookingItem).join(''):empty('calendar','Nog niets gepland')}</div>
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div></div>
