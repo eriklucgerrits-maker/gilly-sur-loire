@@ -182,10 +182,17 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .day:active{transform:scale(.96)}
 .day.out{opacity:.38}
 .day .n{font-weight:700;font-size:15px;line-height:1.1;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px}
-.day.today{box-shadow:inset 0 0 0 3px #E5484D}
-.day.today .n{background:#E5484D;color:#fff!important;box-shadow:0 2px 6px rgba(229,72,77,.45)}
-.day.today::before{content:"vandaag";position:absolute;top:7px;right:5px;font-size:9px;font-weight:800;letter-spacing:.02em;color:#C62F35;text-transform:uppercase}
-@media(max-width:420px){.day.today::before{content:"";top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:#E5484D}}
+.day.today{box-shadow:inset 0 0 0 3px var(--accent)}
+.day.today .n{background:var(--accent);color:#fff!important;box-shadow:0 2px 6px rgba(15,23,42,.25)}
+.day.today::before{content:"vandaag";position:absolute;top:7px;right:5px;font-size:9px;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
+@media(max-width:420px){.day.today::before{content:"";top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}}
+.cal{touch-action:pan-y}
+.cal.flip{animation:flip .25s ease}
+@keyframes flip{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.edge-hint{position:absolute;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;pointer-events:none;z-index:5;box-shadow:var(--sh-lg);white-space:nowrap}
+.mine-row{display:flex;gap:8px;margin:-4px 0 12px}
+.period-row.click{cursor:pointer;border-radius:12px}
+.period-row.click:hover{background:var(--line2)}
 .day{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .day.inr{touch-action:none}
 .day.inr::after{content:"";position:absolute;inset:0;background:rgba(15,23,42,.22);pointer-events:none}
@@ -718,29 +725,47 @@ function paintSelection(){
   });
   const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
 }
-function renderCalendar(){
-  const y=S.calY, m=S.calM, first=new Date(y,m,1,12), t=today();
+/* 42 vaste vakjes; lege 6e rij wordt verborgen. Zo kan de maand wisselen terwijl je veegt. */
+function calCells(){
+  const y=S.calY, m=S.calM, first=new Date(y,m,1,12), t=today(), r=selRange(), out=[];
   let d = addDays(iso(first), -((first.getDay()+6)%7));
-  let cells = ['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dh">${x}</div>`).join('');
   for (let i=0;i<42;i++){
-    const dd = parse(d), out = dd.getMonth()!==m;
-    if (i===35 && out) break;
-    const p = periodOn(d), bks = bookingsOn(d);
-    const r = selRange(), inr = r && d>=r[0] && d<=r[1];
-    cells += `<button class="day ${out?'out':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
-      <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${dd.getDate()}</span>
+    const dd = parse(d), isOut = dd.getMonth()!==m, hide = i>=35 && parse(addDays(iso(first),-((first.getDay()+6)%7)+35)).getMonth()!==m;
+    const p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
+    out.push({ date:d, cls:`day ${isOut?'out':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''} ${hide?'hidden':''}`,
+      style: p?`background:${famCol(p.family)}`:'', label: fLong(d),
+      inner:`<span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${dd.getDate()}</span>
       ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
       <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
-      ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
+      ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span>` });
     d = addDays(d,1);
   }
-  return `<div class="card">
-    <div class="cal-head"><div class="m">${MND[m]} ${y}</div>
+  return out;
+}
+function updateCalGrid(){
+  const btns = document.querySelectorAll('#cal .day'); if (!btns.length) return render();
+  calCells().forEach((c,i) => { const b = btns[i]; b.className = c.cls; b.setAttribute('style', c.style); b.dataset.date = c.date; b.setAttribute('aria-label', c.label); b.innerHTML = c.inner; });
+  $('calTitle').textContent = `${MND[S.calM]} ${S.calY}`;
+  const cal = $('cal'); cal.classList.remove('flip'); void cal.offsetWidth; cal.classList.add('flip');
+  applySeason();
+  const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
+}
+function changeMonth(delta, inPlace){
+  if (!delta){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); }
+  else { S.calM+=delta; if (S.calM<0){S.calM=11;S.calY--;} if (S.calM>11){S.calM=0;S.calY++;} }
+  inPlace ? updateCalGrid() : render();
+}
+function renderCalendar(){
+  const y=S.calY, m=S.calM;
+  const cells = ['ma','di','wo','do','vr','za','zo'].map(x=>`<div class="dh">${x}</div>`).join('') +
+    calCells().map(c=>`<button class="${c.cls}" style="${c.style}" data-date="${c.date}" aria-label="${c.label}">${c.inner}</button>`).join('');
+  return `<div class="card" style="position:relative">
+    <div class="cal-head"><div class="m" id="calTitle">${MND[m]} ${y}</div>
       <button class="btn tonal sm" data-act="cal" data-d="0">Vandaag</button>
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
     <div class="cal" id="cal">${cells}</div>
-    <p class="cal-tip">${I('info','xs')}Tik en sleep om je datums te kiezen</p>
+    <p class="cal-tip">${I('info','xs')}Tik en sleep om datums te kiezen · veeg opzij voor een andere maand</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
       <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span></div></div>
     ${S.selDay ? renderDay(selRange()[0]) : ''}`;
@@ -760,15 +785,16 @@ function bookingItem(b){
 function renderLists(){
   const t = today();
   const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).slice(0,8);
-  const mine = isAdmin() ? [] : S.bookings.filter(b => b.family===S.me.family && (b.status==='optie' || (b.status==='afgewezen' && b.end_date>=t)));
+  const mine = isAdmin() ? [] : S.bookings.filter(b => b.family===S.me.family && b.end_date>=t && b.status!=='geannuleerd');
   const per = S.periods.filter(p => p.end_date >= t).slice(0,6);
-  return `${mine.length?`<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('send','sm')}</span><h3>Onze aanvragen</h3></div></div>${mine.map(bookingItem).join('')}</div>`:''}
+  return `${mine.length?`<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('home','sm')}</span><h3>Onze verblijven & aanvragen</h3></div></div>
+      ${mine.map(b=>bookingItem(b) + (activeBk(b)?`<div class="mine-row"><button class="btn danger-ghost sm" style="flex:1" data-act="cancel-booking" data-id="${b.id}">${I('x','xs')}${b.status==='optie'?'Aanvraag intrekken':'Verblijf annuleren'}</button></div>`:'')).join('')}</div>`:''}
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Komende verblijven</h3></div></div>
       ${up.length?up.map(bookingItem).join(''):empty('calendar','Nog niets gepland')}</div>
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div></div>
-      ${per.length?per.map(p=>`<div class="period-row"><span class="bar" style="background:${famCol(p.family)}"></span>
+      ${per.length?per.map(p=>`<div class="period-row ${isAdmin()?'click':''}" ${isAdmin()?`data-act="period-edit" data-id="${p.id}"`:''}><span class="bar" style="background:${famCol(p.family)}"></span>
         <div style="flex:1"><b>${esc(famName(p.family))}</b><div class="small muted">za ${parse(p.start_date).getDate()} ${MND[parse(p.start_date).getMonth()]} – vr ${parse(p.end_date).getDate()} ${MND[parse(p.end_date).getMonth()]}</div></div>
-        ${p.start_date<=t?`<span class="tag t-ok">Nu</span>`:''}</div>`).join('')
+        ${p.start_date<=t?`<span class="tag t-ok">Nu</span>`:''}${isAdmin()?I('edit','sm'):''}</div>`).join('')
       :empty('refresh','Nog geen planning. Beheer kan die maken.')}</div>`;
 }
 
@@ -836,8 +862,83 @@ function bookingDetail(id){
     ${aps.length?`<div class="block-h">${I('hourglass','sm')}Goedkeuring</div>${aps.map(a=>`<div class="li" style="cursor:default">${avatar(a.family,'sm')}<span class="body"><span class="ttl" style="display:block">${esc(famName(a.family))}</span>${a.note?`<span class="sub">“${esc(a.note)}”</span>`:''}</span>
       ${tag(a.status==='goedgekeurd'?['Goedgekeurd','t-ok']:a.status==='afgewezen'?['Afgewezen','t-danger']:['Wacht nog','t-warn'])}</div>`).join('')}`:''}
     <a class="btn wa block" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Delen via WhatsApp</a>
-    ${canCancel?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="cancel-booking" data-id="${b.id}">${I('x','sm')}Verblijf annuleren</button>`:''}`);
+    ${isAdmin()?`<button class="btn block" style="margin-top:10px" data-act="booking-edit" data-id="${b.id}">${I('edit','sm')}Verblijf wijzigen</button>`:''}
+    ${canCancel?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="cancel-booking" data-id="${b.id}">${I('x','sm')}${b.status==='optie'?'Aanvraag intrekken':'Verblijf annuleren'}</button>`:''}
+    ${isAdmin()?`<button class="btn ghost block" style="margin-top:10px;color:var(--danger)" data-act="booking-del" data-id="${b.id}">${I('trash','sm')}Definitief verwijderen</button>`:''}`);
 }
+/* ---------- beheer: verblijf wijzigen ---------- */
+function bookingEdit(id){
+  const b = S.bookings.find(x=>x.id===id); if (!b) return;
+  S.form = { family:b.family, for_guests:!!b.for_guests, persons:b.persons, status:b.status, id };
+  openModal('Verblijf wijzigen', `
+    <label class="lbl">Familie</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${b.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
+    <label class="lbl">Voor wie?</label>
+    <div class="segctl"><button class="${b.for_guests?'':'on'}" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Zelf</button>
+      <button class="${b.for_guests?'on':''}" data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button></div>
+    <div id="guestBox" class="${b.for_guests?'':'hidden'}"><label class="lbl" for="fGuest">Naam van de gasten</label><input class="inp" id="fGuest" value="${esc(b.guest_name||'')}"></div>
+    <div class="two"><div><label class="lbl" for="eStart">Aankomst</label><input class="inp" id="eStart" type="date" value="${b.start_date}"></div>
+      <div><label class="lbl" for="eEnd">Vertrek</label><input class="inp" id="eEnd" type="date" value="${b.end_date}"></div></div>
+    <label class="lbl">Aantal personen</label>
+    <div class="stepper"><button data-act="step" data-d="-1" aria-label="Minder">${I('minus')}</button><span class="v" id="fPers">${b.persons}</span><button data-act="step" data-d="1" aria-label="Meer">${I('plus')}</button></div>
+    <label class="lbl" for="fNote">Opmerking</label><textarea class="inp" id="fNote">${esc(b.note||'')}</textarea>
+    <label class="lbl">Status</label><div class="seg">${Object.entries(STATUS).map(([k,[l]])=>`<button class="chip ${b.status===k?'on':''}" data-act="chip" data-g="status" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="note warn">${I('info')}<span>De familie krijgt een melding dat Beheer het verblijf heeft aangepast.</span></div>
+    <button class="btn block lg" style="margin-top:18px" data-act="booking-save" data-id="${id}">Wijzigingen opslaan</button>`);
+}
+async function bookingSave(id){
+  const s=$('eStart').value, e=$('eEnd').value;
+  if (!s || !e || e<=s) return toast('Vertrek moet na aankomst zijn', true);
+  busy(true);
+  const { error } = await sb.rpc('admin_update_booking', { p_booking:id, p_family:S.form.family, p_start:s, p_end:e, p_persons:S.form.persons,
+    p_for_guests:S.form.for_guests, p_guest_name:$('fGuest').value, p_note:$('fNote').value, p_status:S.form.status });
+  if (error) return fail(error);
+  closeModal(); await reload(); toast('Verblijf aangepast'); bookingDetail(id);
+}
+async function bookingDel(id){
+  if (!await ask('Definitief verwijderen?', 'Het verblijf verdwijnt helemaal, ook uit de geschiedenis. Liever annuleren? Dan blijft het zichtbaar als geannuleerd.', 'Verwijderen', true)) return bookingDetail(id);
+  busy(true); const {error} = await sb.from('bookings').delete().eq('id', id); if (error) return fail(error);
+  await reload(); toast('Verwijderd');
+}
+
+/* ---------- beheer: periode aanpassen ---------- */
+function periodEdit(id){
+  const p = id ? S.periods.find(x=>x.id==id) : null;
+  const s0 = p ? p.start_date : today(), e0 = p ? p.end_date : addDays(today(), 27);
+  S.form = { family: p ? p.family : 'HT', id: p ? p.id : null };
+  openModal(p ? 'Periode aanpassen' : 'Periode toevoegen', `
+    <label class="lbl">Van welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${S.form.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
+    <div class="two"><div><label class="lbl" for="pStart">Eerste dag</label><input class="inp" id="pStart" type="date" value="${s0}"></div>
+      <div><label class="lbl" for="pEnd">Laatste dag</label><input class="inp" id="pEnd" type="date" value="${e0}"></div></div>
+    ${p?`<label class="chk" style="margin-top:12px;border:0"><input type="checkbox" id="pShift" checked><span class="box">${I('check','sm')}</span><span class="t">Aansluitende periodes meeschuiven, zodat er geen gat of overlap komt</span></label>`:''}
+    <div class="note warn">${I('info')}<span>Boekingen die al bestaan blijven staan zoals ze zijn.</span></div>
+    <button class="btn block lg" style="margin-top:18px" data-act="period-save">Opslaan</button>
+    ${p?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="period-del" data-id="${p.id}">${I('trash','sm')}Periode verwijderen</button>`:''}`);
+}
+async function periodSave(){
+  const s=$('pStart').value, e=$('pEnd').value, id=S.form.id, fam=S.form.family;
+  if (!s || !e || e<s) return toast('De laatste dag moet na de eerste dag zijn', true);
+  const old = id ? S.periods.find(x=>x.id==id) : null;
+  const shift = old && $('pShift')?.checked;
+  const prev = shift ? S.periods.find(x=>x.id!=id && x.end_date===addDays(old.start_date,-1)) : null;
+  const next = shift ? S.periods.find(x=>x.id!=id && x.start_date===addDays(old.end_date,1)) : null;
+  const overlap = S.periods.filter(x => x.id!=id && x!==prev && x!==next && x.start_date<=e && x.end_date>=s);
+  if (overlap.length && !await ask('Overlap met andere periode', `Deze periode overlapt met ${overlap.map(x=>famName(x.family)+' ('+fShort(x.start_date)+' – '+fShort(x.end_date)+')').join(', ')}. Toch opslaan?`, 'Toch opslaan')) return periodEdit(id);
+  busy(true);
+  try{
+    if (prev){ const ne = addDays(s,-1); if (ne < prev.start_date) throw new Error('De vorige periode zou dan geen dagen meer hebben'); const r = await sb.from('periods').update({end_date:ne}).eq('id',prev.id); if (r.error) throw r.error; }
+    if (next){ const ns = addDays(e,1); if (ns > next.end_date) throw new Error('De volgende periode zou dan geen dagen meer hebben'); const r = await sb.from('periods').update({start_date:ns}).eq('id',next.id); if (r.error) throw r.error; }
+    const row = { family:fam, start_date:s, end_date:e };
+    const r = id ? await sb.from('periods').update(row).eq('id',id) : await sb.from('periods').insert(row);
+    if (r.error) throw r.error;
+    closeModal(); await reload(); toast('Periode opgeslagen');
+  }catch(err){ fail(err); }
+}
+async function periodDel(id){
+  if (!await ask('Periode verwijderen?', 'Die dagen horen daarna bij niemand. Boekingen blijven staan.', 'Verwijderen', true)) return periodEdit(id);
+  busy(true); const {error} = await sb.from('periods').delete().eq('id', id); if (error) return fail(error);
+  await reload(); toast('Verwijderd');
+}
+
 function rejectForm(id, fam){
   openModal('Optie afwijzen', `<label class="lbl" for="rNote">Wil je een reden meegeven? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
     <textarea class="inp" id="rNote" placeholder="Bijv. we zijn er zelf die week"></textarea>
@@ -857,7 +958,8 @@ async function decide(id, fam, ok, note=null){
     <button class="btn ghost block" style="margin-top:10px" data-act="close">Klaar</button>`);
 }
 async function cancelBooking(id){
-  if (!await ask('Verblijf annuleren?', 'Weet je zeker dat je dit verblijf wilt annuleren?', 'Annuleren', true)) return bookingDetail(id);
+  const b = S.bookings.find(x=>x.id===id); const opt = b && b.status==='optie';
+  if (!await ask(opt?'Aanvraag intrekken?':'Verblijf annuleren?', `${b?fShort(b.start_date)+' – '+fShort(b.end_date)+'. ':''}Weet je het zeker? De andere families zien dat het niet doorgaat.`, opt?'Intrekken':'Annuleren', true)) return;
   busy(true); const { error } = await sb.rpc('cancel_booking', { p_booking:id }); if (error) return fail(error);
   await reload(); toast('Geannuleerd');
 }
@@ -1087,10 +1189,11 @@ function renderBeheer(){
       <div><label class="lbl" for="gFam">Begint in januari</label><select class="inp" id="gFam">${order.map(c=>`<option value="${c}" ${c===suggest?'selected':''}>${esc(famName(c))}${c===suggest?' ✓':''}</option>`).join('')}</select></div></div>
     <button class="btn block" style="margin-top:14px" data-act="gen-periods">${pers.length?'Planning opnieuw maken':'Planning maken'}</button>
     <div class="block-h">Periodes ${selY}</div>
-    ${pers.length?pers.map(p=>`<div class="period-row"><span class="bar" style="background:${famCol(p.family)}"></span>
-      <div style="flex:1"><b>${MND[parse(p.start_date).getMonth()]}</b><div class="small muted">${fShort(p.start_date)} – ${fShort(p.end_date)}</div></div>
-      <select class="inp" style="width:auto;height:46px" data-change="period-fam" data-id="${p.id}">${order.map(c=>`<option value="${c}" ${p.family===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('')
-      : empty('calendar','Nog geen planning voor dit jaar')}</div></div><div>
+    ${pers.length?pers.map(p=>`<div class="period-row click" data-act="period-edit" data-id="${p.id}"><span class="bar" style="background:${famCol(p.family)}"></span>
+      <div style="flex:1"><b style="text-transform:capitalize">${MND[parse(p.start_date).getMonth()]}</b> ${famTag(p.family)}<div class="small muted">${fShort(p.start_date)} – ${fShort(p.end_date)} · ${nights(p.start_date, addDays(p.end_date,1))} dagen</div></div>
+      <span class="btn ghost sm" style="flex:none">${I('edit','xs')}Aanpassen</span></div>`).join('')
+      : empty('calendar','Nog geen planning voor dit jaar')}
+    <button class="btn tonal block" style="margin-top:12px" data-act="period-edit">${I('plus','sm')}Periode toevoegen</button></div></div><div>
   <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('palette','sm')}</span><h2>Families</h2></div></div>
     ${order.map(c=>`<div style="display:flex;gap:10px;align-items:flex-end">
       <div style="flex:1"><label class="lbl" for="fn${c}">${c} · naam</label><input class="inp" id="fn${c}" value="${esc(famName(c))}"></div>
@@ -1132,15 +1235,19 @@ document.addEventListener('click', async e => {
     case 'do-login': doLogin(); break;
     case 'logout': logout(); break;
     case 'tab': S.tab = el.dataset.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo({top:0}); break;
-    case 'cal': { const d = Number(el.dataset.d);
-      if (!d){ const n=new Date(); S.calY=n.getFullYear(); S.calM=n.getMonth(); }
-      else { S.calM+=d; if (S.calM<0){S.calM=11;S.calY--;} if (S.calM>11){S.calM=0;S.calY++;} } render(); break; }
+    case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
+    case 'booking-edit': bookingEdit(id); break;
+    case 'booking-save': bookingSave(id); break;
+    case 'booking-del': bookingDel(id); break;
+    case 'period-edit': periodEdit(id); break;
+    case 'period-save': periodSave(); break;
+    case 'period-del': periodDel(id); break;
     case 'clear-sel': S.selDay = null; S.selEnd = null; render(); break;
     case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
       if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
-      if (g==='family') updateHint(); break; }
+      if (g==='family' && $('bkHint')) updateHint(); break; }
     case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
     case 'save-booking': saveBooking(); break;
     case 'booking': bookingDetail(id); break;
@@ -1191,11 +1298,29 @@ document.addEventListener('change', async e => {
   }
 });
 /* ---------- kalender: tikken en vegen om datums te kiezen ---------- */
-const drag = { on:false, moved:false, from:null, id:null };
+const drag = { on:false, moved:false, from:null, id:null, timer:null, dir:0 };
+function edgeHint(dir){
+  document.querySelectorAll('.edge-hint').forEach(x=>x.remove());
+  if (!dir) return;
+  const cal = $('cal'); if (!cal) return;
+  const h = document.createElement('div'); h.className = 'edge-hint';
+  h.textContent = dir>0 ? 'Volgende maand…' : 'Vorige maand…';
+  h.style[dir>0?'bottom':'top'] = dir>0 ? '-14px' : '52px';
+  cal.parentElement.appendChild(h);
+}
+function armEdge(dir){
+  if (drag.dir===dir) return;
+  clearTimeout(drag.timer); drag.dir = dir; edgeHint(dir);
+  if (!dir) return;
+  const tick = () => { if (!drag.on || drag.dir!==dir) return;
+    changeMonth(dir, true); paintSelection(); edgeHint(dir);
+    drag.timer = setTimeout(tick, 900); };
+  drag.timer = setTimeout(tick, 650);
+}
 const dayAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest('.cal .day'); };
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest('.cal .day'); if (!el || e.button>0) return;
-  drag.on = true; drag.moved = false; drag.from = el.dataset.date; drag.id = e.pointerId;
+  drag.on = true; drag.moved = false; drag.from = el.dataset.date; drag.id = e.pointerId; drag.x0 = e.clientX; drag.y0 = e.clientY; drag.dir = 0;
   const r = selRange();
   // Begin je te vegen op een geselecteerde dag (of met de muis), dan pas je de selectie aan
   drag.extend = !!(r && el.dataset.date>=r[0] && el.dataset.date<=r[1]);
@@ -1204,7 +1329,15 @@ document.addEventListener('pointerdown', e => {
 });
 document.addEventListener('pointermove', e => {
   if (!drag.on || e.pointerId!==drag.id || !drag.extend) return;
-  const el = dayAt(e.clientX, e.clientY); if (!el) return;
+  // Naar de rand slepen = automatisch naar de volgende/vorige maand
+  const cb = $('cal').getBoundingClientRect(), el0 = dayAt(e.clientX, e.clientY);
+  const m0 = new Date(S.calY, S.calM, 1, 12);
+  let dir = 0;
+  if (e.clientY > cb.bottom - 4 || (el0 && el0.classList.contains('out') && el0.dataset.date > iso(m0))) dir = 1;
+  else if (e.clientY < cb.top + 22 || (el0 && el0.classList.contains('out') && el0.dataset.date < iso(m0))) dir = -1;
+  if (drag.moved || dir) armEdge(dir);
+  e.preventDefault();
+  const el = el0; if (!el) return;
   const d = el.dataset.date;
   if (d !== drag.from || drag.moved){
     if (!drag.moved){ drag.moved = true; if (!drag.fresh && drag.from===S.selDay && S.selEnd){ /* sleep vanaf begin: begin verplaatsen */ drag.anchor = selRange()[1]; } else drag.anchor = S.selDay; }
@@ -1213,7 +1346,10 @@ document.addEventListener('pointermove', e => {
 }, {passive:false});
 document.addEventListener('pointerup', e => {
   if (!drag.on || e.pointerId!==drag.id) return;
-  drag.on = false;
+  drag.on = false; clearTimeout(drag.timer); drag.dir = 0; edgeHint(0);
+  // Snel opzij vegen (niet aan het selecteren) = andere maand
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  if (!drag.moved && !drag.fresh && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.4){ changeMonth(dx<0?1:-1); return; }
   if (drag.moved){ render(); return; }
   if (drag.fresh){ render(); return; }
   const d = drag.from, r = selRange();
@@ -1223,7 +1359,7 @@ document.addEventListener('pointerup', e => {
   else { S.selDay = d; S.selEnd = null; }                                    // anders: opnieuw beginnen
   render();
 });
-document.addEventListener('pointercancel', () => { drag.on = false; });
+document.addEventListener('pointercancel', () => { drag.on = false; clearTimeout(drag.timer); drag.dir = 0; edgeHint(0); });
 
 document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden')){ refresh(); loadWeather(); } });
