@@ -120,7 +120,11 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .hero-actions{display:flex;gap:8px;flex:none}
 .glass{position:relative;height:46px;min-width:46px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
 .glass .badge{position:absolute;top:-5px;right:-5px}
-.glass.weather{gap:6px;padding:0 12px 0 10px;font-size:16px;font-weight:700;cursor:pointer}
+.glass.weather{gap:6px;padding:0 8px 0 10px;font-size:16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(15,23,42,.22);transition:transform .08s,background .15s}
+.glass.weather .chev{width:16px;height:16px;opacity:.85;margin-left:-1px}
+.glass.weather:hover{background:rgba(255,255,255,.4)}
+.glass.weather:active{transform:scale(.95)}
+.glass.weather:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .glass.weather .i{width:24px;height:24px}
 .hero-bottom{margin-top:auto;padding-top:40px}
 .greet{font-size:28px;font-weight:750;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -227,7 +231,7 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .bk.dep{background:rgba(255,255,255,.6)}
 .bk.mv{justify-content:center}
 .bk.ph .i.lug{display:none}
-@media(max-width:999px){.bk.ph .code{display:none}}
+
 @media(min-width:1000px){.bk .mav{width:17px;height:17px}}
 .bk.optie{background:transparent;border:1.5px dashed currentColor;height:17px}
 @media(min-width:1000px){.day{min-height:84px;padding:7px}.bk{font-size:12px;height:19px}}
@@ -799,7 +803,7 @@ async function loadWeather(){
     }
     S.weather = w;
     const [ic, txt] = weatherInfo(w.code, w.day);
-    el.innerHTML = I(ic) + `<span>${w.temp}°</span>`;
+    el.innerHTML = I(ic) + `<span>${w.temp}°</span>` + I('down','chev');
     el.title = `Nu bij het huis: ${txt}, ${w.temp} graden. Tik voor de verwachting.`; el.setAttribute('aria-label', el.title);
     el.classList.remove('hidden');
   }catch{ el.classList.add('hidden'); }
@@ -1109,9 +1113,7 @@ function calMonthList(){
 function chipHtml({b, k}){
   const ph = k!=='stay' && S.photos?.[b.family];
   const mav = ph ? `<span class="mav"><img src="${S.photos[b.family]}" alt=""></span>` : '';
-  const ic = k==='arr' ? I('login') : k==='dep' ? I('logout') : '';
-  const tt = k==='arr' ? 'Aankomst' : k==='dep' ? 'Vertrek' : '';
-  return `<span class="bk ${b.status} ${k} ${ph?'ph':''}" style="color:${famDark(b.family)}" ${tt?`title="${tt} ${esc(famName(b.family))}"`:''}>${mav}<span class="code">${b.family}</span>${ic}${b.for_guests&&k!=='dep'?`<span style="display:contents">${I('luggage').replace('class="i ','class="i lug ')}</span>`:''}</span>`;
+  return `<span class="bk ${b.status} ${k} ${ph?'ph':''}" style="color:${famDark(b.family)}">${mav}<span class="code">${b.family}</span>${b.for_guests&&k!=='dep'?`<span style="display:contents">${I('luggage').replace('class="i ','class="i lug ')}</span>`:''}</span>`;
 }
 function dayCell(d){
   const t = today(), r = selRange(), p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
@@ -1145,7 +1147,7 @@ function renderCalendar(){
     <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
     <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
-      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span>${I('login','xs')}Aankomst</span><span>${I('logout','xs')}Vertrek</span><span><i class="ev-b" style="position:static;background:var(--ink2);box-shadow:none;min-width:18px;height:18px">${I('cal2')}</i>Afspraak</span></div></div>
+      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span><i class="ev-b" style="position:static;background:var(--ink2);box-shadow:none;min-width:18px;height:18px">${I('cal2')}</i>Afspraak</span></div></div>
     <div id="dayInfo">${S.selDay ? renderDay(selRange()[0]) : ''}</div>`;
 }
 function scrollToMonth(y, m, smooth){
@@ -1280,7 +1282,7 @@ function renderLists(){
       return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('event','sm')}</span><h3>Komende afspraken</h3></div>
         <button class="btn ghost sm" data-act="ev-new">${I('plus','xs')}Nieuw</button></div>
         ${ev.length ? ev.map(evItem).join('') : empty('event','Nog geen afspraken ingepland')}</div>`; })()}
-    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Komende verblijven</h3></div></div>
+    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('bookStay','sm')}</span><h3>Komende verblijven</h3></div></div>
       ${up.length?up.map(bookingItem).join(''):empty('calendar','Nog niets gepland')}</div>
     ${renderPeriodList()}`;
 }
