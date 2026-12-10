@@ -370,6 +370,54 @@ details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-wor
 .mini3 b{display:block;font-size:24px;font-weight:800}
 .mini3 span{font-size:13px;color:var(--muted);font-weight:600}
 .tabbar.many button{font-size:11.5px}
+/* ============================== PROFIEL ============================== */
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av.xl{width:84px;height:84px;font-size:24px}
+.prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:520px){.prof>.btn{width:100%}}
+.prof .ph{position:relative;flex:none}
+.prof .ph .cam{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:#fff;display:grid;place-items:center;padding:0}
+.prof h2{font-size:22px;font-weight:750;margin:0}
+.prof .about{white-space:pre-wrap;color:var(--ink2);margin-top:4px;font-size:15px}
+.pfields{display:grid;grid-template-columns:1fr;gap:0;margin-top:14px}
+@media(min-width:700px){.pfields{grid-template-columns:1fr 1fr;column-gap:20px}}
+.pf{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)}
+.pf .ic-tile{width:32px;height:32px;border-radius:10px;flex:none}
+.pf small{display:block;font-size:12.5px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.pf span{white-space:pre-wrap;word-break:break-word}
+.pf a{color:var(--accent);text-decoration:none;font-weight:600}
+.fam-cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:800px){.fam-cards{grid-template-columns:1fr 1fr 1fr}}
+.fc{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:6px}
+.fc .t{display:flex;align-items:center;gap:10px}
+.fc .ln{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2)}
+.fc .ln a{color:var(--accent);text-decoration:none;font-weight:600}
+textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-size:17px}
+.pform .lbl{margin-top:14px}
+/* ============================== DRAADJES ============================== */
+.thread{margin-top:10px;border-left:3px solid var(--line);padding-left:12px}
+.reply{display:flex;gap:10px;padding:8px 0}
+.reply .av{width:32px;height:32px;font-size:12px}
+.reply .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.reply .h b{font-size:15px}.reply .h span{font-size:13px;color:var(--muted)}
+.reply .txt{white-space:pre-wrap;word-wrap:break-word;font-size:15.5px}
+.reply{position:relative}.reply .h{padding-right:28px}
+.reply .del{position:absolute;right:0;top:6px;border:0;background:none;color:var(--muted);padding:4px}
+.rbox{display:flex;gap:8px;margin-top:8px;align-items:flex-end}
+.rbox textarea{flex:1;min-height:46px;height:46px;padding:11px 14px;font-size:16px;border-radius:14px}
+.rbox .btn{height:46px;width:46px;padding:0;flex:none}
+.tlink{border:0;background:none;color:var(--accent);font-weight:700;font-size:14.5px;padding:6px 0;display:inline-flex;align-items:center;gap:6px}
+.tlink .nw{background:#E5484D;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px}
+/* ============================== METERS HOOFDPAGINA ============================== */
+.meters{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 0 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.meters::-webkit-scrollbar{display:none}
+.meter{flex:1 0 150px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh);padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.meter .k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.meter .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.meter .v small{font-size:14px;color:var(--muted);font-weight:650;margin-left:3px}
+.meter .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter .bar{height:6px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:6px;display:flex}
+.meter .bar i{display:block;height:100%}
 /* ---------- compacte telefoonweergave: kalender in één scherm ---------- */
 @media(max-width:999px){
   .hero{margin:8px 8px 0;min-height:150px;border-radius:24px}
@@ -519,6 +567,11 @@ const P = {
   cloudSnow:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>',
   cloudFog:'<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24M16 17H7M17 21H9"/>',
   cloudBolt:'<path d="M6 16.33A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97"/><path d="m13 12-3 5h4l-3 5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v5"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
@@ -531,7 +584,7 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', form:{}, _ask:null,
-            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{} };
+            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{} };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -561,6 +614,7 @@ const tag = ([t,c]) => `<span class="tag ${c}">${esc(t)}</span>`;
 function avatar(code, cls=''){
   if (code==='ADMIN') return `<span class="av ${cls}" style="background:#ECE8F7;color:#5B4A8B">${I('gear','sm')}</span>`;
   if (code==='GAST')  return `<span class="av ${cls}" style="background:#FBEEDB;color:#9A5B16">${I('luggage','sm')}</span>`;
+  if (S.photos?.[code]) return `<span class="av ${cls}" style="background:${famCol(code)}"><img src="${S.photos[code]}" alt="${esc(famName(code))}"></span>`;
   return `<span class="av ${cls}" style="background:${famCol(code)};color:${famDark(code)}">${esc(code||'?')}</span>`;
 }
 const isMember = () => S.me && (S.me.role==='familie' || S.me.role==='admin');
@@ -692,14 +746,21 @@ async function loadAll(){
     sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
     sb.from('chores').select('*').order('created_at',{ascending:false}),
     sb.from('chore_files').select('*').order('created_at'),
-    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(300));
+    sb.from('messages').select('*').order('created_at',{ascending:false}).limit(400),
+    sb.from('profiles').select('*'));
   else q.push(sb.from('messages').select('*').eq('board','gasten').order('created_at',{ascending:false}).limit(200));
   const r = await Promise.all(q);
   const err = r.find(x => x.error); if (err) throw err.error;
   S.fam = {}; r[0].data.forEach(f => S.fam[f.code] = f);
   S.info = r[1].data; S.checklist = r[2].data;
-  if (isMember()) [S.periods, S.bookings, S.approvals, S.notifs, S.chores, S.files, S.messages] = r.slice(3).map(x => x.data);
-  else S.messages = r[3].data || [];
+  if (isMember()){
+    let pr; [S.periods, S.bookings, S.approvals, S.notifs, S.chores, S.files, S.messages, pr] = r.slice(3).map(x => x.data);
+    S.profiles = {}; (pr||[]).forEach(p => S.profiles[p.family] = p);
+    const paths = Object.values(S.profiles).map(p => p.photo_path).filter(Boolean);
+    S.photos = {};
+    if (paths.length){ const {data} = await sb.storage.from('profielen').createSignedUrls(paths, 3600);
+      (data||[]).forEach(u => { const p = Object.values(S.profiles).find(x => x.photo_path===u.path); if (p && u.signedUrl) S.photos[p.family] = u.signedUrl; }); }
+  } else S.messages = r[3].data || [];
 }
 async function refresh(){ try{ await loadAll(); render(); }catch(e){ fail(e); } }
 async function reload(){ await loadAll(); busy(false); render(); }
@@ -788,9 +849,42 @@ function renderAgenda(){
       ${b.note?`<p class="small" style="margin:-4px 0 14px;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
       <button class="btn danger-ghost" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">${I('x')}Afwijzen</button></div></div>`).join('')}</div>`;
-  let html = `<div class="book-bar">${bookBtn()}</div>`;
+  let html = renderMeters() + `<div class="book-bar">${bookBtn()}</div>`;
   html += `<div class="layout"><div>${renderCalendar()}</div><div>${dec}${renderLists()}</div></div>`;
   return html;
+}
+function renderMeters(){
+  const t = today(), Y = new Date().getFullYear(), A = `${Y}-01-01`, Z = `${Y+1}-01-01`, F = ['HT','RP','CA'];
+  const fam = isAdmin() ? null : S.me.family;
+  const conf = S.bookings.filter(b => b.status==='bevestigd' && b.start_date < Z && b.end_date > A);
+  const per = {HT:0, RP:0, CA:0}, occ = new Set();
+  conf.forEach(b => { if (per[b.family]===undefined) return; per[b.family] += nightsIn(b,A,Z); eachNight(b,A,Z,d => occ.add(d)); });
+  const total = F.reduce((s,c)=>s+per[c],0);
+  // nu in huis / eerstvolgende
+  const now = S.bookings.find(b => activeBk(b) && b.start_date <= t && b.end_date > t);
+  const nextAny = S.bookings.filter(b => activeBk(b) && b.start_date > t).sort((a,b)=>a.start_date>b.start_date?1:-1)[0];
+  // eigen volgend verblijf
+  const mineNext = fam ? S.bookings.filter(b => b.family===fam && activeBk(b) && b.end_date > t).sort((a,b)=>a.start_date>b.start_date?1:-1)[0] : null;
+  // huidige periode
+  const p = periodOn(t);
+  const pLeft = p ? nights(t, p.end_date) : null;
+  const openK = S.chores.filter(c => c.status==='open').length, urgK = S.chores.filter(c => c.status==='open' && c.priority==='dringend').length;
+  const yearDays = nights(A, Z), dayNo = nights(A, t) + 1;
+  const m = (k, ic, v, unit, s, extra='', act='tab', tab='inzicht') => `<button type="button" class="meter" data-act="${act}" data-tab="${tab}"><span class="k">${I(ic,'xs')}${k}</span><span class="v">${v}${unit?`<small>${unit}</small>`:''}</span><span class="s">${s}</span>${extra}</button>`;
+  const famBar = `<div class="bar">${F.map(c=>`<i style="width:${total?per[c]/total*100:0}%;background:${famDark(c)}"></i>`).join('')}</div>`;
+  const out = [];
+  if (fam){
+    out.push(m('Jullie dagen '+Y, 'calendar', per[fam], 'dagen', `${total?Math.round(per[fam]/total*100):0}% van alle geboekte dagen`, famBar));
+    out.push(m('Volgend verblijf', 'hourglass', !mineNext ? '–' : mineNext.start_date <= t ? 'Nu' : nights(t, mineNext.start_date), mineNext && mineNext.start_date > t ? 'dagen' : '',
+      !mineNext ? 'nog niets gepland' : mineNext.start_date <= t ? `t/m ${fShort(mineNext.end_date)}` : fShort(mineNext.start_date)));
+  } else {
+    out.push(m('Geboekt '+Y, 'calendar', total, 'dagen', F.map(c=>`${c} ${per[c]}`).join(' · '), famBar));
+  }
+  out.push(m('Nu in het huis', 'home', now ? esc(now.family) : 'Leeg', '', now ? `${esc(famName(now.family))} t/m ${fShort(now.end_date)}` : nextAny ? `volgende: ${esc(nextAny.family)} op ${fShort(nextAny.start_date)}` : 'niets gepland', '', 'tab', 'agenda'));
+  if (p) out.push(m('Periode', 'refresh', esc(p.family), '', `${esc(famName(p.family))} · nog ${pLeft} ${pLeft===1?'dag':'dagen'}`, '', 'tab', 'agenda'));
+  out.push(m('Huis in gebruik', 'chart', Math.round(occ.size/yearDays*100), '%', `${occ.size} van ${yearDays} dagen in ${Y}`, `<div class="bar"><i style="width:${dayNo/yearDays*100}%;background:#CBD5E1"></i></div>`));
+  out.push(m('Open klussen', 'wrench', openK, '', urgK ? `${urgK} dringend` : 'niets dringends', '', 'tab', 'klussen'));
+  return `<div class="meters">${out.join('')}</div>`;
 }
 /* selectie: S.selDay = eerste nacht, S.selEnd = laatste nacht (vertrek is de dag erna) */
 function selRange(){
@@ -1272,8 +1366,13 @@ function renderPrikbord(){
   const guest = S.me.role==='gast';
   const board = guest ? 'gasten' : S.board;
   const nF = newMsgs('familie'), nG = newMsgs('gasten');
-  localStorage.setItem('prikbordGezien_'+board, new Date().toISOString());
-  const list = S.messages.filter(m => msgBoard(m)===board).sort((a,b)=> (b.pinned-a.pinned) || (b.created_at>a.created_at?1:-1));
+  const seenKey = 'prikbordGezien_'+board, seenBefore = localStorage.getItem(seenKey) || '';
+  localStorage.setItem(seenKey, new Date().toISOString());
+  const all = S.messages.filter(m => msgBoard(m)===board);
+  const kids = {}; all.filter(m => m.parent_id).forEach(m => (kids[m.parent_id] ||= []).push(m));
+  Object.values(kids).forEach(l => l.sort((a,b)=> a.created_at > b.created_at ? 1 : -1));
+  const lastAct = m => { const k = kids[m.id]; return k && k.length ? k[k.length-1].created_at : m.created_at; };
+  const list = all.filter(m => !m.parent_id).sort((a,b)=> (b.pinned-a.pinned) || (lastAct(b) > lastAct(a) ? 1 : -1));
   const cnt = (b,n) => board!==b && n ? `<span class="cnt new">${n}</span>` : '';
   const seg = guest ? '' : `<div class="segctl" style="margin-bottom:12px">
       <button class="${board==='familie'?'on':''}" data-act="board" data-v="familie">${I('home','sm')}Families${cnt('familie',nF)}</button>
@@ -1283,6 +1382,17 @@ function renderPrikbord(){
     : guest ? `${I('users','xs')}Berichten hier zijn zichtbaar voor de families en alle gasten.` : `${I('users','xs')}Dit bord ziet iedereen, ook de gasten.`;
   const who = m => m.author==='GAST' ? `${esc(m.author_name||'Gast')} <span class="gtag">${I('luggage','xs')}gast</span>` : esc(famName(m.author));
   const canDel = m => isAdmin() || (!guest && m.author===myCode());
+  const thread = m => {
+    const k = kids[m.id] || [], open = S.open[m.id], nNew = k.filter(r => r.created_at > seenBefore && r.author !== myCode()).length;
+    const shown = open ? k : k.slice(-2);
+    return `<div class="thread">
+      ${k.length > 2 && !open ? `<button class="tlink" data-act="t-open" data-id="${m.id}">${I('chat','xs')}Alle ${k.length} reacties tonen${nNew?` <span class="nw">${nNew} nieuw</span>`:''}</button>` : ''}
+      ${shown.map(r => `<div class="reply">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}</span>
+        ${canDel(r)?`<button class="del" data-act="msg-del" data-id="${r.id}" aria-label="Reactie verwijderen">${I('trash','xs')}</button>`:''}</div><div class="txt">${esc(r.text)}</div></div></div>`).join('')}
+      ${open==='r' ? `<div class="rbox"><textarea class="inp" id="r_${m.id}" placeholder="Schrijf een reactie…"></textarea><button class="btn" data-act="t-send" data-id="${m.id}" aria-label="Reactie plaatsen">${I('send','sm')}</button></div>`
+        : `<button class="tlink" data-act="t-reply" data-id="${m.id}">${I('reply','xs')}Reageren${k.length && k.length<=2 ? ` · ${k.length} ${k.length===1?'reactie':'reacties'}`:''}</button>`}
+    </div>`;
+  };
   return `${seg}<div class="board-info">${info}</div>
     <div class="card"><div class="composer">${avatar(guest?'GAST':myCode())}<div class="grow">
       ${guest?`<input class="inp" id="mName" placeholder="Je naam (bijv. familie Jansen)" value="${esc(localStorage.getItem('gastNaam')||'')}" style="margin-bottom:10px">`:''}
@@ -1292,8 +1402,18 @@ function renderPrikbord(){
       <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
       <div class="txt">${esc(m.text)}</div>
       ${(isAdmin()||canDel(m))?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
-        <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}</div></div>`).join('')
+        <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}
+      ${thread(m)}</div></div>`).join('')
       : empty('chat', board==='familie' ? 'Nog geen berichten op het familiebord' : 'Nog geen berichten op het gastenbord')}`;
+}
+async function msgReply(pid){
+  const ta = $('r_'+pid), t = (ta?.value||'').trim(); if (!t) return toast('Schrijf eerst een reactie', true);
+  const parent = S.messages.find(m => m.id==pid); if (!parent) return;
+  const guest = S.me.role==='gast';
+  const row = { author: guest ? 'GAST' : myCode(), text:t, board: msgBoard(parent), parent_id: parent.id };
+  if (guest){ const nm = ($('mName')?.value||'').trim() || localStorage.getItem('gastNaam'); if (nm){ row.author_name = nm; localStorage.setItem('gastNaam', nm); } }
+  busy(true); const {error} = await sb.from('messages').insert(row); if (error) return fail(error);
+  S.open[pid] = true; await reload(); toast('Reactie geplaatst');
 }
 async function msgPost(){
   const t = $('mText').value.trim(); if (!t) return toast('Schrijf eerst een bericht', true);
@@ -1365,7 +1485,7 @@ function renderInzicht(){
   if (pDays) segs.forEach(([v,col]) => { if (!v) return; const len = v/pDays*C; donut += `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off += len; });
   donut += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pDays?Math.round(pUs/pDays*100):0}%</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">zelf benut</text></svg>`;
 
-  return `<div class="card"><div class="sec-h"><div class="lead">${avatar(fam)}<div><h2>Inzicht ${esc(famName(fam))}</h2><div class="small muted">Jullie verblijven, de verdeling en klussen in ${Y}</div></div></div></div>
+  return `${renderProfile(fam)}<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h2>Inzicht ${esc(famName(fam))}</h2><div class="small muted">Jullie verblijven, de verdeling en klussen in ${Y}</div></div></div></div>
       ${isAdmin()?`<div class="fchips" style="margin:0 0 8px">${F.map(c=>`<button class="${c===fam?'on':''}" data-act="ins-fam" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i>${esc(famName(c))}</button>`).join('')}</div>`:''}
       <div class="fchips" style="margin:0">${[y0-1, y0, y0+1].map(y=>`<button class="${y===Y?'on':''}" data-act="ins-year" data-v="${y}">${y}</button>`).join('')}</div></div>
     <div class="stats">
@@ -1387,7 +1507,73 @@ function renderInzicht(){
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('home','sm')}</span><h3>Jullie verblijven in ${Y}</h3></div><span class="small muted">${stays.length}</span></div>
         ${stays.length ? stays.map(bookingItem).join('') : empty('calendar','Nog geen verblijven in dit jaar')}</div>
     </div></div>
+    ${renderFamCards(fam)}
     <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Eén dag = één overnachting. Alleen bevestigde verblijven tellen mee in de totalen; opties staan er apart bij.</p>`;
+}
+
+/* ---------- profiel ---------- */
+const PF = [ ['members','users','Wie zijn wij', 'Namen van gezinsleden, kinderen, kleinkinderen…', 'ta'],
+             ['phone','phone','Telefoon', '06-…', 'tel'],
+             ['email','mail','E-mail', 'naam@voorbeeld.nl', 'email'],
+             ['emergency','alert','Noodcontact', 'Naam en telefoonnummer', 'text'],
+             ['car','car','Auto / kenteken', 'Bijv. grijze Volvo, XX-123-X', 'text'],
+             ['notes','heart','Goed om te weten', 'Allergieën, huisdieren, vaste kamer, wensen…', 'ta'] ];
+const canEditProf = fam => isAdmin() || S.me.family===fam;
+function pVal(k, v){
+  if (!v) return '';
+  if (k==='phone') return `<a href="tel:${esc(v.replace(/[^+\d]/g,''))}">${esc(v)}</a>`;
+  if (k==='email') return `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
+  return esc(v);
+}
+function renderProfile(fam){
+  const p = S.profiles[fam] || {}, ed = canEditProf(fam);
+  const filled = PF.filter(([k]) => p[k]);
+  return `<div class="card"><div class="prof"><div class="ph">${avatar(fam,'xl')}
+      ${ed?`<button type="button" class="cam" data-act="prof-photo" data-v="${fam}" aria-label="Foto wijzigen">${I('camera','xs')}</button>`:''}</div>
+      <div style="flex:1;min-width:0"><h2>${esc(p.display_name || famName(fam))}</h2>
+        ${p.about?`<div class="about">${esc(p.about)}</div>`:`<div class="small muted">${ed?'Vertel iets over jullie zelf en vul handige gegevens in.':'Nog geen profiel ingevuld.'}</div>`}</div>
+      ${ed?`<button class="btn ghost sm" data-act="prof-edit" data-v="${fam}">${I('edit','sm')}Bewerken</button>`:''}</div>
+    ${filled.length?`<div class="pfields">${filled.map(([k,ic,l])=>`<div class="pf"><span class="ic-tile">${I(ic,'xs')}</span><div style="min-width:0"><small>${l}</small><span>${pVal(k,p[k])}</span></div></div>`).join('')}</div>`:''}
+    ${p.updated_at?`<div class="small muted" style="margin-top:10px">Laatst bijgewerkt ${fTime(p.updated_at)}</div>`:''}</div>`;
+}
+function renderFamCards(fam){
+  const others = ['HT','RP','CA'].filter(c => c!==fam);
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><h3>De andere families</h3></div></div>
+    <div class="fam-cards">${others.map(c => { const p = S.profiles[c] || {};
+      return `<div class="fc"><div class="t">${avatar(c)}<b>${esc(p.display_name || famName(c))}</b></div>
+        ${p.members?`<div class="ln">${I('users','xs')}<span>${esc(p.members)}</span></div>`:''}
+        ${p.phone?`<div class="ln">${I('phone','xs')}${pVal('phone',p.phone)}</div>`:''}
+        ${p.email?`<div class="ln">${I('mail','xs')}${pVal('email',p.email)}</div>`:''}
+        ${!p.members && !p.phone && !p.email ? `<div class="small muted">Nog geen gegevens ingevuld.</div>`:''}</div>`; }).join('')}</div></div>`;
+}
+function profEdit(fam){
+  const p = S.profiles[fam] || {};
+  openModal('Profiel bewerken', `<div class="pform">
+    <label class="lbl" for="pf_display_name">Naam</label><input class="inp" id="pf_display_name" value="${esc(p.display_name||famName(fam))}">
+    <label class="lbl" for="pf_about">Over ons</label><textarea class="inp" id="pf_about" placeholder="Een paar zinnen over jullie">${esc(p.about||'')}</textarea>
+    ${PF.map(([k,,l,ph,tp])=>`<label class="lbl" for="pf_${k}">${l}</label>${tp==='ta'
+      ? `<textarea class="inp" id="pf_${k}" placeholder="${esc(ph)}">${esc(p[k]||'')}</textarea>`
+      : `<input class="inp" id="pf_${k}" type="${tp}" placeholder="${esc(ph)}" value="${esc(p[k]||'')}">`}`).join('')}
+    <button class="btn block lg" style="margin-top:20px" data-act="prof-save" data-v="${fam}">${I('check')}Opslaan</button></div>`);
+}
+async function profSave(fam){
+  const row = { family:fam, updated_at:new Date().toISOString() };
+  ['display_name','about', ...PF.map(f=>f[0])].forEach(k => row[k] = ($('pf_'+k)?.value || '').trim() || null);
+  busy(true); const {error} = await sb.from('profiles').upsert(row, {onConflict:'family'}); if (error) return fail(error);
+  closeModal(); await reload(); toast('Profiel opgeslagen');
+}
+function profPhoto(fam){
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async () => { const file = inp.files[0]; if (!file) return; busy(true);
+    try{
+      const f = await compress(file), path = `${fam}/${Date.now()}.jpg`;
+      const up = await sb.storage.from('profielen').upload(path, f, {contentType:'image/jpeg'}); if (up.error) throw up.error;
+      const old = S.profiles[fam]?.photo_path;
+      const {error} = await sb.from('profiles').upsert({family:fam, photo_path:path, updated_at:new Date().toISOString()}, {onConflict:'family'}); if (error) throw error;
+      if (old) await sb.storage.from('profielen').remove([old]);
+      await reload(); toast('Foto bijgewerkt');
+    }catch(e){ fail(e); } };
+  inp.click();
 }
 
 /* ============================== HUIS ============================== */
@@ -1533,6 +1719,12 @@ document.addEventListener('click', async e => {
     case 'msg-del': msgDel(id); break;
     case 'msg-pin': msgPin(id); break;
     case 'board': S.board = el.dataset.v; render(); break;
+    case 't-open': S.open[id] = true; render(); break;
+    case 't-reply': S.open[id] = 'r'; render(); setTimeout(()=>$('r_'+id)?.focus(), 30); break;
+    case 't-send': msgReply(id); break;
+    case 'prof-edit': profEdit(el.dataset.v); break;
+    case 'prof-save': profSave(el.dataset.v); break;
+    case 'prof-photo': profPhoto(el.dataset.v); break;
     case 'pfilter': S.perFilter = el.dataset.v; S._perReset = true; render(); break;
     case 'ins-fam': S.insFam = el.dataset.v; render(); break;
     case 'ins-year': S.insYear = Number(el.dataset.v); render(); break;
