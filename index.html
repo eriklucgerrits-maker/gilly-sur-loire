@@ -437,6 +437,28 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 .time-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sw-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-md)}
 .sw-row input{width:22px;height:22px;accent-color:var(--accent)}
+/* ============================== AFSPRAAK-BADGE IN KALENDER ============================== */
+.day.hasev{overflow:visible}
+.ev-b{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:1px;box-shadow:0 0 0 2px #fff;z-index:3}
+.ev-b .i{width:11px;height:11px;stroke-width:2.4}
+.ev-b.n{padding:0;width:18px}
+.day .ev-b{display:inline-flex}
+.ev-b b{font-size:10.5px;font-weight:800;line-height:1}
+.day .ev-t{display:none}
+@media(min-width:1000px){
+  .day .ev-b{display:none}
+  .day .ev-t{display:block;max-width:100%;margin-top:3px;padding:2px 6px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* ============================== KLUSSEN: sorteren, datum, eigen soort ============================== */
+.sortbar{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.sortbar::-webkit-scrollbar{display:none}
+.sortbar>span{font-size:13.5px;color:var(--muted);font-weight:700;flex:none}
+.sortbar button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:650;color:var(--ink2)}
+.sortbar button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.li .meta .dt{display:inline-flex;align-items:center;gap:4px}
+.tag.t-due{background:#E7EEF5;color:#2F4B66}
+.tag.t-late{background:#FFF1D6;color:#8A5A00}
+.hint{font-size:14px;color:var(--muted);margin:6px 2px 0}
 /* ---------- compacte telefoonweergave: kalender in één scherm ---------- */
 @media(max-width:999px){
   .hero{margin:8px 8px 0;min-height:150px;border-radius:24px}
@@ -593,6 +615,7 @@ const P = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   event:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M12 13.5v4M10 15.5h4"/>',
+  cal2:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v5"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
@@ -605,7 +628,7 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 /* ============================== STATE & CONSTANTEN ============================== */
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
-            tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', form:{}, _ask:null,
+            tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
             board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[] };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
@@ -949,7 +972,7 @@ function calMonthList(){
 }
 function dayCell(d){
   const t = today(), r = selRange(), p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
-  return `<button class="day ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
+  return `<button class="day ${eventsOn(d).length?'hasev':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
     <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${parse(d).getDate()}</span>
     ${evDot(d)}
     ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
@@ -976,7 +999,7 @@ function renderCalendar(){
     <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
     <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
-      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span><i class="sw" style="background:#7C3AED;border-radius:50%;width:10px;height:10px"></i>Afspraak</span></div></div>
+      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span><i class="ev-b" style="position:static;background:var(--ink2);box-shadow:none;min-width:18px;height:18px">${I('cal2')}</i>Afspraak</span></div></div>
     <div id="dayInfo">${S.selDay ? renderDay(selRange()[0]) : ''}</div>`;
 }
 function scrollToMonth(y, m, smooth){
@@ -1013,11 +1036,20 @@ function renderDay(d){
 /* ---------- afspraken ---------- */
 const EVCAT = { onderhoud:['Onderhoud','#FEF3C7','#92400E'], bezoek:['Bezoek','#DBEAFE','#1E40AF'], feest:['Feest','#FCE7F3','#9D174D'],
                 vergadering:['Overleg','#E0E7FF','#3730A3'], overig:['Overig','#EDE9FE','#5B21B6'] };
+const EVPAL = [['#DCFCE7','#166534'],['#FFEDD5','#9A3412'],['#CFFAFE','#155E75'],['#FEE2E2','#991B1B'],['#F3E8FF','#6B21A8'],['#ECFCCB','#3F6212']];
+function evCat(k){
+  if (EVCAT[k]) return EVCAT[k];
+  let h = 0; String(k||'').split('').forEach(ch => h = (h*31 + ch.charCodeAt(0)) >>> 0);
+  const p = EVPAL[h % EVPAL.length]; return [k||'Overig', p[0], p[1]];
+}
+const customEvCats = () => [...new Set(S.events.map(e=>e.category).filter(c => c && !EVCAT[c]))].sort((a,b)=>a.localeCompare(b,'nl'));
 const evEnd = e => e.end_date || e.event_date;
 const eventsOn = d => S.events.filter(e => e.event_date <= d && evEnd(e) >= d);
 function evDot(d){
-  const n = eventsOn(d).length; if (!n) return '';
-  return n === 1 ? `<span class="ev-dot" title="Afspraak"></span>` : `<span class="ev-dot n2">${n}</span>`;
+  const l = eventsOn(d); if (!l.length) return '';
+  const c = evCat(l[0].category), names = l.map(e=>e.title).join(', ');
+  return `<span class="ev-b ${l.length>1?'n':''}" style="background:${c[2]}" title="${esc(names)}">${l.length>1?`<b>${l.length}</b>`:I('cal2')}</span>
+    <span class="ev-t" style="background:${c[1]};color:${c[2]}">${esc(l[0].title)}${l.length>1?` +${l.length-1}`:''}</span>`;
 }
 const hm = t => t ? String(t).slice(0,5) : '';
 function evWhen(e){
@@ -1026,7 +1058,7 @@ function evWhen(e){
   return multi ? `${fShort(e.event_date)} – ${fShort(e.end_date)}${e.start_time?` · ${tm}`:''}` : tm;
 }
 function evItem(e){
-  const c = EVCAT[e.category] || EVCAT.overig, D = parse(e.event_date);
+  const c = evCat(e.category), D = parse(e.event_date);
   return `<button class="ev" style="border-left-color:${c[2]}" data-act="ev-open" data-id="${e.id}">
     <span class="when"><b>${D.getDate()}</b><small>${MK[D.getMonth()]}</small></span>
     <span class="bd"><b>${esc(e.title)}</b><span class="meta"><span>${I('clock','xs')}${evWhen(e)}</span>${e.location?`<span>${I('home','xs')}${esc(e.location)}</span>`:''}</span></span>
@@ -1035,7 +1067,7 @@ function evItem(e){
 function evCanEdit(e){ return isAdmin() || e.created_by === S.me.family; }
 function evOpen(id){
   const e = S.events.find(x => x.id == id); if (!e) return;
-  const c = EVCAT[e.category] || EVCAT.overig;
+  const c = evCat(e.category);
   openModal(esc(e.title), `
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px"><span class="ev-cat" style="background:${c[1]};color:${c[2]}">${c[0]}</span></div>
     <div class="pf" style="border-top:0"><span class="ic-tile">${I('calendar','xs')}</span><div><small>Wanneer</small><span style="text-transform:capitalize">${fLong(e.event_date)}${e.end_date && e.end_date!==e.event_date ? ` t/m ${fLong(e.end_date)}`:''}</span></div></div>
@@ -1052,7 +1084,7 @@ function evForm(id, date){
   S.form = { category: e?.category || 'overig' };
   openModal(e ? 'Afspraak bewerken' : 'Afspraak inplannen', `<div class="pform">
     <label class="lbl" for="ev_title">Wat</label><input class="inp" id="ev_title" placeholder="Bijv. schoorsteenveger, buren op bezoek" value="${esc(e?.title||'')}">
-    <label class="lbl">Soort</label><div class="seg">${Object.entries(EVCAT).map(([k,c])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${k}">${c[0]}</button>`).join('')}</div>
+    <label class="lbl">Soort</label><div class="seg">${[...Object.entries(EVCAT).map(([k,c])=>[k,c[0]]), ...customEvCats().map(k=>[k,k])].map(([k,l])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${esc(k)}">${esc(l)}</button>`).join('')}${ownChip()}</div>${ownBox()}
     <div class="time-row"><div><label class="lbl" for="ev_date">Datum</label><input class="inp" type="date" id="ev_date" value="${d0}"></div>
       <div><label class="lbl" for="ev_end">Tot en met <span class="muted">(optioneel)</span></label><input class="inp" type="date" id="ev_end" value="${e?.end_date && e.end_date!==e.event_date ? e.end_date : ''}"></div></div>
     <label class="sw-row"><span>Hele dag</span><input type="checkbox" id="ev_allday" ${!e || !e.start_time ? 'checked' : ''}></label>
@@ -1071,7 +1103,9 @@ async function evSave(id){
   if (end && end < d) return toast('"Tot en met" ligt vóór de datum', true);
   const st = allday ? null : ($('ev_st').value || null), et = allday ? null : ($('ev_et').value || null);
   if (st && et && et <= st && (!end || end===d)) return toast('Eindtijd ligt vóór de begintijd', true);
-  const row = { title, category:S.form.category||'overig', event_date:d, end_date: end && end!==d ? end : null,
+  let cat = pickedCat(); if (!cat) return toast('Vul een naam in voor je eigen soort', true);
+  const lc = cat.toLowerCase(), hit = Object.entries(EVCAT).find(([k,c]) => k===lc || c[0].toLowerCase()===lc); if (hit) cat = hit[0];
+  const row = { title, category:cat, event_date:d, end_date: end && end!==d ? end : null,
                 start_time:st, end_time:et, location:$('ev_loc').value.trim()||null, note:$('ev_note').value.trim()||null };
   busy(true);
   const res = id ? await sb.from('events').update(row).eq('id', id)
@@ -1302,23 +1336,50 @@ async function openNotifs(){
 }
 
 /* ============================== KLUSSEN ============================== */
+const customChoreCats = () => [...new Set(S.chores.map(c=>c.category).filter(c => c && !CATS.some(x=>x[0]===c)))].sort((a,b)=>a.localeCompare(b,'nl'));
+const ownChip = () => `<button type="button" class="chip" id="catOwnChip" data-act="cat-own">${I('plus','sm')}Eigen soort</button>`;
+const ownBox = () => `<div id="catOwnWrap" class="hidden" style="margin-top:10px"><input class="inp" id="catOwn" maxlength="24" placeholder="Bijv. Zwembad, Verzekering, Boot…"></div>`;
+function pickedCat(){
+  if (S.form.category !== '__own') return S.form.category;
+  return ($('catOwn')?.value || '').trim();
+}
+const dShort = iso => iso ? fShort(String(iso).slice(0,10)) : '';
+function dueInfo(c){
+  if (!c.due_date) return null;
+  const t = today(), diff = nights(t, c.due_date);
+  if (c.status==='klaar') return {cls:'t-due', txt:`Gepland voor ${dShort(c.due_date)}`};
+  if (diff < 0)  return {cls:'t-late', txt:`Was gepland voor ${dShort(c.due_date)}`};
+  if (diff === 0) return {cls:'t-late', txt:'Graag vandaag'};
+  if (diff <= 7) return {cls:'t-due', txt:`Graag klaar over ${diff} ${diff===1?'dag':'dagen'}`};
+  return {cls:'t-due', txt:`Graag klaar rond ${dShort(c.due_date)}`};
+}
 const catIcon = c => (CATS.find(x=>x[0]===c)||CATS[5])[1];
 function renderKlussen(){
   const f = S.choreFilter, order = {dringend:0, normaal:1, later:2};
   const match = (c,k) => k==='klaar' ? c.status==='klaar' : k==='ons' ? c.status==='open' && c.assigned_family===S.me.family : c.status==='open';
-  const list = S.chores.filter(c => match(c,f));
-  if (f!=='klaar') list.sort((a,b)=>order[a.priority]-order[b.priority]);
+  const list = S.chores.filter(c => match(c,f)), so = S.choreSort;
+  const byNew = (a,b) => a.created_at < b.created_at ? 1 : -1;
+  if (so==='nieuw') list.sort(byNew);
+  else if (so==='oud') list.sort((a,b) => -byNew(a,b));
+  else if (so==='datum') list.sort((a,b) => (a.due_date||'9999') < (b.due_date||'9999') ? -1 : (a.due_date||'9999') > (b.due_date||'9999') ? 1 : byNew(a,b));
+  else if (f==='klaar') list.sort((a,b) => (a.done_at||'') < (b.done_at||'') ? 1 : -1);
+  else list.sort((a,b)=> order[a.priority]-order[b.priority] || byNew(a,b));
+  const SORTS = [['prio', f==='klaar'?'Laatst afgevinkt':'Dringendheid'], ['nieuw','Nieuwste'], ['oud','Oudste'], ['datum','Streefdatum']];
   const cnt = k => S.chores.filter(c => match(c,k)).length;
   const tabs = [['open','Open'], ...(isAdmin()?[]:[['ons','Voor ons']]), ['klaar','Klaar']];
   return `<button class="btn block lg" style="margin-bottom:16px" data-act="chore-form">${I('plus')}Nieuwe klus</button>
     <div class="segctl" style="margin-bottom:16px">${tabs.map(([k,l])=>`<button class="${f===k?'on':''}" data-act="cfilter" data-f="${k}">${l}<span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
+    <div class="sortbar"><span>${I('clock','xs')} Sorteren:</span>${SORTS.map(([k,l])=>`<button class="${so===k?'on':''}" data-act="csort" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="layout" style="grid-template-columns:1fr"><div>
     ${list.length ? list.map(c => {
+      const di = dueInfo(c);
       const fl = S.files.filter(x=>x.chore_id===c.id), ph = fl.filter(x=>x.kind.startsWith('foto')).length, bn = fl.length-ph;
       return `<button class="li ${c.status==='klaar'?'done':''}" data-act="chore" data-id="${c.id}"><span class="chore-ic">${I(catIcon(c.category))}</span>
         <span class="body"><span class="ttl" style="display:block">${esc(c.title)}</span>
         <span class="tags">${c.status==='klaar'?`<span class="tag t-ok">Klaar${c.done_by?' · '+esc(c.done_by==='ADMIN'?'Beheer':c.done_by):''}</span>`:tag(PRIO[c.priority])}
+          ${di?`<span class="tag ${di.cls} nodot">${I('calendar','xs')}${di.txt}</span>`:''}
           ${famTag(c.assigned_family)}${c.assigned_person?`<span class="meta"><span>${I('user','xs')}${esc(c.assigned_person)}</span></span>`:''}
+          <span class="meta"><span class="dt">${I('clock','xs')}${c.status==='klaar'&&c.done_at?`Klaar ${dShort(c.done_at)} · `:''}Ingevoerd ${dShort(c.created_at)}</span></span>
           ${ph||bn?`<span class="meta">${ph?`<span>${I('image','xs')}${ph}</span>`:''}${bn?`<span>${I('receipt','xs')}${bn}</span>`:''}</span>`:''}</span></span>${I('right','chev')}</button>`; }).join('')
       : empty(f==='klaar'?'list':'checkc', f==='klaar'?'Nog niets afgevinkt':'Geen open klussen. Mooi zo!')}</div></div>`;
 }
@@ -1328,7 +1389,10 @@ function choreForm(id){
   openModal(c?'Klus bewerken':'Nieuwe klus', `
     <label class="lbl" for="cTitle">Wat moet er gebeuren?</label><input class="inp" id="cTitle" value="${esc(c?.title||'')}" placeholder="Bijv. dakgoot schoonmaken">
     <label class="lbl" for="cDesc">Omschrijving</label><textarea class="inp" id="cDesc" placeholder="Meer uitleg, waar, wat is er nodig…">${esc(c?.description||'')}</textarea>
-    <label class="lbl">Soort klus</label><div class="seg">${CATS.map(([k,ic])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${k}">${I(ic,'sm')}${k}</button>`).join('')}</div>
+    <label class="lbl">Soort klus</label><div class="seg">${[...CATS, ...customChoreCats().map(k=>[k,'tag'])].map(([k,ic])=>`<button class="chip ${S.form.category===k?'on':''}" data-act="chip" data-g="category" data-v="${esc(k)}">${I(ic,'sm')}${esc(k)}</button>`).join('')}${ownChip()}</div>${ownBox()}
+    <label class="lbl" for="cDue">Wanneer zou het fijn zijn als het klaar is? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
+    <input class="inp" type="date" id="cDue" value="${esc(c?.due_date||'')}">
+    <div class="hint">Een richtdatum, geen harde deadline. Zo weten de anderen waar ze ongeveer op kunnen rekenen.</div>
     <label class="lbl">Hoe dringend?</label><div class="segctl">${Object.entries(PRIO).map(([k,[l]])=>`<button class="${S.form.priority===k?'on':''}" data-act="chip" data-g="priority" data-v="${k}">${l}</button>`).join('')}</div>
     <label class="lbl">Wie pakt het op?</label><div class="seg"><button class="chip ${!S.form.assigned_family?'on':''}" data-act="chip" data-g="assigned_family" data-v="">Iedereen</button>
       ${['HT','RP','CA'].map(k=>`<button class="chip ${S.form.assigned_family===k?'on':''}" data-act="chip" data-g="assigned_family" data-v="${k}">${esc(famName(k))}</button>`).join('')}</div>
@@ -1338,17 +1402,18 @@ function choreForm(id){
 }
 async function saveChore(){
   const title = $('cTitle').value.trim(); if (!title) return toast('Vul in wat er moet gebeuren', true);
-  const row = { title, description:$('cDesc').value.trim()||null, category:S.form.category, priority:S.form.priority,
-                assigned_family:S.form.assigned_family||null, assigned_person:$('cPerson').value.trim()||null };
+  const cat = pickedCat(); if (!cat) return toast('Vul een naam in voor je eigen soort', true);
+  const row = { title, description:$('cDesc').value.trim()||null, category:cat, priority:S.form.priority,
+                assigned_family:S.form.assigned_family||null, assigned_person:$('cPerson').value.trim()||null, due_date:$('cDue').value||null };
   busy(true);
   try{
-    let id = S.form.id;
-    if (id){ const {error} = await sb.from('chores').update(row).eq('id', id); if (error) throw error; }
-    else {
-      const {data, error} = await sb.from('chores').insert({...row, created_by:myCode()}).select().single(); if (error) throw error;
-      id = data.id; const f = $('cPhoto')?.files?.[0]; if (f) await uploadFile(id, 'foto_todo', f);
-    }
-    await reload(); await choreDetail(id); toast('Opgeslagen');
+    let id = S.form.id, noDue = false;
+    const run = r => id ? sb.from('chores').update(r).eq('id', id) : sb.from('chores').insert({...r, created_by:myCode()}).select().single();
+    let res = await run(row);
+    if (res.error && /due_date/.test(res.error.message||'')){ noDue = true; const {due_date, ...rest} = row; res = await run(rest); }
+    if (res.error) throw res.error;
+    if (!id){ id = res.data.id; const f = $('cPhoto')?.files?.[0]; if (f) await uploadFile(id, 'foto_todo', f); }
+    await reload(); await choreDetail(id); toast(noDue && row.due_date ? 'Opgeslagen, maar de datum niet: voer eerst de SQL uit' : 'Opgeslagen');
   }catch(e){ fail(e); }
 }
 async function choreDetail(id){
@@ -1368,7 +1433,8 @@ async function choreDetail(id){
       <span class="tag t-mute nodot">${I(catIcon(c.category),'xs')}${esc(c.category)}</span>${famTag(c.assigned_family)}
       ${c.assigned_person?`<span class="tag t-mute nodot">${I('user','xs')}${esc(c.assigned_person)}</span>`:''}</div>
     ${c.description?`<p style="white-space:pre-wrap;margin:0 0 10px;color:var(--ink2)">${esc(c.description)}</p>`:''}
-    <div class="meta"><span>${I('clock','xs')}Aangemaakt door ${esc(famName(c.created_by))}, ${fTime(c.created_at)}</span>
+    ${(() => { const di = dueInfo(c); return di ? `<div class="tags" style="margin:0 0 8px"><span class="tag ${di.cls} nodot">${I('calendar','xs')}${di.txt}</span></div>` : ''; })()}
+    <div class="meta"><span>${I('clock','xs')}Ingevoerd door ${esc(famName(c.created_by))}, ${fTime(c.created_at)}</span>
       ${c.status==='klaar'&&c.done_at?`<span>${I('checkc','xs')}Afgevinkt door ${esc(famName(c.done_by))}, ${fTime(c.done_at)}</span>`:''}</div>
     ${c.done_note?`<div class="note ok">${I('checkc')}<span>${esc(c.done_note)}</span></div>`:''}
     <div class="block-h">${I('camera','sm')}Wat moet er gebeuren</div>${gal('foto_todo')}
@@ -1805,6 +1871,7 @@ document.addEventListener('click', async e => {
     case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
       if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
+      if (g==='category') $('catOwnWrap')?.classList.add('hidden');
       if (g==='family' && $('bkHint')) updateHint(); break; }
     case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
     case 'save-booking': saveBooking(); break;
@@ -1826,6 +1893,9 @@ document.addEventListener('click', async e => {
     case 'msg-del': msgDel(id); break;
     case 'msg-pin': msgPin(id); break;
     case 'board': S.board = el.dataset.v; render(); break;
+    case 'csort': S.choreSort = el.dataset.v; render(); break;
+    case 'cat-own': S.form.category = '__own'; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
+      $('catOwnWrap').classList.remove('hidden'); $('catOwn').focus(); break;
     case 'ev-new': evForm(null, el.dataset.date); break;
     case 'ev-open': evOpen(id); break;
     case 'ev-edit': evForm(id); break;
