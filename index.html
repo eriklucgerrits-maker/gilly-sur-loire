@@ -218,7 +218,15 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .day .chg{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%}
 .day .bks{display:flex;flex-direction:column;gap:2px;margin-top:auto}
 .bk{display:flex;align-items:center;gap:2px;height:17px;padding:0 4px;border-radius:5px;font-size:11px;font-weight:750;background:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden}
-.bk .i{width:11px;height:11px;stroke-width:2.4}
+.bk .i{width:11px;height:11px;stroke-width:2.4;flex:none}
+.bk .mav{width:15px;height:15px;border-radius:50%;overflow:hidden;flex:none;margin-left:-2px;box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+.bk .mav img{width:100%;height:100%;object-fit:cover;display:block}
+.bk.ph{padding:0 4px 0 3px;gap:3px}
+.bk.dep{background:rgba(255,255,255,.6)}
+.bk.mv{justify-content:center}
+.bk.ph .i.lug{display:none}
+@media(max-width:999px){.bk.ph .code{display:none}}
+@media(min-width:1000px){.bk .mav{width:17px;height:17px}}
 .bk.optie{background:transparent;border:1.5px dashed currentColor;height:17px}
 @media(min-width:1000px){.day{min-height:84px;padding:7px}.bk{font-size:12px;height:19px}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:var(--ink2)}
@@ -970,14 +978,24 @@ function calMonthList(){
   for (let k=-3; k<=18; k++){ const d = new Date(n.getFullYear(), n.getMonth()+k, 1, 12); list.push([d.getFullYear(), d.getMonth()]); }
   return list;
 }
+function chipHtml({b, k}){
+  const ph = k!=='stay' && S.photos?.[b.family];
+  const mav = ph ? `<span class="mav"><img src="${S.photos[b.family]}" alt=""></span>` : '';
+  const ic = k==='arr' ? I('login') : k==='dep' ? I('logout') : '';
+  const tt = k==='arr' ? 'Aankomst' : k==='dep' ? 'Vertrek' : '';
+  return `<span class="bk ${b.status} ${k} ${ph?'ph':''}" style="color:${famDark(b.family)}" ${tt?`title="${tt} ${esc(famName(b.family))}"`:''}>${mav}<span class="code">${b.family}</span>${ic}${b.for_guests&&k!=='dep'?`<span style="display:contents">${I('luggage').replace('class="i ','class="i lug ')}</span>`:''}</span>`;
+}
 function dayCell(d){
   const t = today(), r = selRange(), p = periodOn(d), bks = bookingsOn(d), inr = r && d>=r[0] && d<=r[1];
+  // vertrek eerst, dan aankomst/verblijf; foto + pijltje bij begin en eind van komende verblijven
+  const deps = S.bookings.filter(b => activeBk(b) && b.end_date === d && b.end_date >= t).map(b => ({b, k:'dep'}));
+  const chips = [...deps, ...bks.map(b => ({b, k: b.start_date===d && b.end_date>=t ? 'arr' : 'stay'}))];
   return `<button class="day ${eventsOn(d).length?'hasev':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
     <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${parse(d).getDate()}</span>
     ${evDot(d)}
     ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
-    <span class="bks">${bks.slice(0,2).map(b=>`<span class="bk ${b.status}" style="color:${famDark(b.family)}">${b.family}${b.for_guests?I('luggage'):''}</span>`).join('')}
-    ${bks.length>2?`<span class="bk" style="color:var(--muted)">+${bks.length-2}</span>`:''}</span></button>`;
+    <span class="bks">${chips.slice(0,2).map(chipHtml).join('')}
+    ${chips.length>2?`<span class="bk" style="color:var(--muted)">+${chips.length-2}</span>`:''}</span></button>`;
 }
 function monthBlock(y, m){
   const first = new Date(y, m, 1, 12), lead = (first.getDay()+6)%7, days = new Date(y, m+1, 0).getDate();
@@ -999,7 +1017,7 @@ function renderCalendar(){
     <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
     <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
     <div class="legend">${['HT','RP','CA'].map(c=>`<span><i class="sw" style="background:${famCol(c)}"></i>${esc(famName(c))}</span>`).join('')}
-      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span><i class="ev-b" style="position:static;background:var(--ink2);box-shadow:none;min-width:18px;height:18px">${I('cal2')}</i>Afspraak</span></div></div>
+      <span><i class="sw opt"></i>Optie</span><span>${I('luggage','xs')}Gasten</span><span>${I('login','xs')}Aankomst</span><span>${I('logout','xs')}Vertrek</span><span><i class="ev-b" style="position:static;background:var(--ink2);box-shadow:none;min-width:18px;height:18px">${I('cal2')}</i>Afspraak</span></div></div>
     <div id="dayInfo">${S.selDay ? renderDay(selRange()[0]) : ''}</div>`;
 }
 function scrollToMonth(y, m, smooth){
