@@ -1985,22 +1985,47 @@ async function rxToggle(id, k){
 function nightsIn(b, A, Z){ const s = b.start_date > A ? b.start_date : A, e = b.end_date < Z ? b.end_date : Z; return e > s ? nights(s, e) : 0; }
 function eachNight(b, A, Z, fn){ let d = b.start_date > A ? b.start_date : A; const e = b.end_date < Z ? b.end_date : Z; while (d < e){ fn(d); d = addDays(d, 1); } }
 
-function renderCosts(fam, Y, A, Z, conf, opt){
-  const F = ['HT','RP','CA'], c = {};
-  F.forEach(k => c[k] = { own:0, ownN:0, gst:0, gstN:0, exp:0 });
-  conf.forEach(b => { const o = c[b.family]; if (!o) return; const r = bookingCost(b, A, Z); if (b.for_guests){ o.gst += r.total; o.gstN += r.n; } else { o.own += r.total; o.ownN += r.n; } });
-  opt.forEach(b => { const o = c[b.family]; if (o) o.exp += bookingCost(b, A, Z).total; });
-  const tot = k => c[k].own + c[k].gst, all = F.reduce((x,k) => x + tot(k), 0), me = c[fam], mx = Math.max(1, ...F.map(tot));
-  const d = rateDefault(), special = S.rates.filter(x => x.start_date && x.start_date < Z && x.end_date >= A).length;
-  const bars = F.map(k => `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur(tot(k))}</span></div>
-      <div class="track"><i style="width:${tot(k)/mx*100}%;background:${famDark(k)}"></i></div>
-      <div class="sub">${c[k].ownN} ${c[k].ownN===1?'dag':'dagen'} eigen verblijf · ${c[k].gstN} ${c[k].gstN===1?'dag':'dagen'} gasten${c[k].exp ? ` · ${eur(c[k].exp)} in optie` : ''}</div></div>`).join('');
+const FAMS = ['HT','RP','CA'];
+// kosten van één familie in één jaar: bevestigd, gereserveerd (optie), eigen/gasten
+function costYear(fam, Y){
+  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, o = { conf:0, opt:0, own:0, gst:0, ownN:0, gstN:0, nConf:0, nOpt:0 };
+  S.bookings.filter(b => b.family===fam && activeBk(b) && b.start_date < Z && b.end_date > A).forEach(b => {
+    const r = bookingCost(b, A, Z), isOpt = b.status==='optie';
+    if (isOpt){ o.opt += r.total; o.nOpt += r.n; } else { o.conf += r.total; o.nConf += r.n; }
+    if (b.for_guests){ o.gst += r.total; o.gstN += r.n; } else { o.own += r.total; o.ownN += r.n; }
+  });
+  o.total = o.conf + o.opt;
+  return o;
+}
+function renderCosts(fam, Y){
+  const y0 = new Date().getFullYear(), d = rateDefault();
+  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`;
+  const c = {}; FAMS.forEach(k => c[k] = costYear(k, Y));
+  const me = c[fam], all = FAMS.reduce((x,k) => x + c[k].total, 0), allOpt = FAMS.reduce((x,k) => x + c[k].opt, 0);
+  const mx = Math.max(1, ...FAMS.map(k => c[k].total));
+  const special = S.rates.filter(x => x.start_date && x.start_date < Z && x.end_date >= A).length;
+  // jaren: alles waarin boekingen zitten + vorig/huidig/volgend jaar
+  const ys = new Set([y0-1, y0, y0+1, Y]);
+  S.bookings.filter(b => b.family===fam && activeBk(b)).forEach(b => { for (let y = +b.start_date.slice(0,4); y <= +addDays(b.end_date,-1).slice(0,4); y++) ys.add(y); });
+  const years = [...ys].sort(), yr = years.map(y => [y, costYear(fam, y)]), sumAll = yr.reduce((x,[,o]) => x + o.total, 0);
+  const chips = (arr, act, cur, lbl) => `<div class="fchips" style="margin:0 0 8px">${arr.map(v => `<button class="${v===cur?'on':''}" data-act="${act}" data-v="${v}">${lbl(v)}</button>`).join('')}</div>`;
+  const bars = FAMS.map(k => `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur(c[k].total)}</span></div>
+      <div class="track"><i style="width:${c[k].conf/mx*100}%;background:${famDark(k)}"></i><i style="width:${c[k].opt/mx*100}%;background:${famCol(k)}"></i></div>
+      <div class="sub">${eur(c[k].conf)} bevestigd${c[k].opt ? ` · ${eur(c[k].opt)} gereserveerd` : ''} · ${c[k].ownN} ${c[k].ownN===1?'dag':'dagen'} eigen · ${c[k].gstN} ${c[k].gstN===1?'dag':'dagen'} gasten</div></div>`).join('');
+  const rows = yr.map(([y,o]) => `<button type="button" class="period-row click" style="width:100%;text-align:left;border:0;background:${y===Y?'var(--soft)':'transparent'};color:inherit;font:inherit;padding:10px" data-act="ins-year" data-v="${y}">
+      <b style="min-width:54px;font-size:16px">${y}</b>
+      <span style="flex:1;min-width:0"><span class="small muted" style="display:block">${o.total ? `${eur(o.conf)} bevestigd${o.opt ? ` · ${eur(o.opt)} gereserveerd` : ''}` : 'geen verblijven'}</span></span>
+      <b style="font-size:16px">${eur(o.total)}</b></button>`).join('');
   return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Kosten ${Y}</h2><div class="small muted">${eur(d.fam)} per dag voor de familie · ${eur(d.guest)} per dag voor gasten${special ? ` · afwijkend in ${special} ${special===1?'periode':'periodes'}` : ''}</div></div></div></div>
-    <div class="cost-big">${eur(tot(fam))}<small>voor ${esc(famName(fam))}</small></div>
+    ${isAdmin() ? chips(FAMS, 'ins-fam', fam, v => `<i class="dot" style="background:${famDark(v)}"></i>${esc(famName(v))}`) : ''}
+    ${chips([y0-1, y0, y0+1], 'ins-year', Y, v => v)}
+    <div class="cost-big">${eur(me.total)}<small>${esc(famName(fam))}, incl. gereserveerd</small></div>
+    <p class="small muted" style="margin:6px 0 0">${eur(me.conf)} bevestigd${me.opt ? ` + ${eur(me.opt)} gereserveerd (optie, nog niet goedgekeurd)` : ' · geen gereserveerde dagen'}</p>
     <div class="mini3 cost" style="margin-top:12px"><div><b>${eur(me.own)}</b><span>eigen verblijf · ${me.ownN} dgn</span></div><div><b>${eur(me.gst)}</b><span>gasten · ${me.gstN} dgn</span></div><div><b>${eur(all)}</b><span>alle families</span></div></div>
-    ${me.exp ? `<p class="hint">Daarnaast ${eur(me.exp)} voor verblijven die nog in optie staan (nog niet meegeteld).</p>` : ''}
-    <div class="block-h">${I('users','sm')}Per familie</div>${bars}
-    <p class="hint">De kosten zijn voor de familie die boekt. Bij gasten regelt die familie zelf dat ze het geld van de gasten krijgt. Alleen bevestigde verblijven tellen mee.</p></div>`;
+    <div class="block-h">${I('users','sm')}Per familie in ${Y}</div>${bars}
+    <div class="block-h">${I('calendar','sm')}Per jaar · ${esc(famName(fam))}</div>${rows}
+    <div class="period-row" style="border-top:1px solid var(--line);border-bottom:0"><b style="flex:1">Totaal alle jaren</b><b style="font-size:16px">${eur(sumAll)}</b></div>
+    <p class="hint">Inclusief gereserveerde dagen (opties); gereserveerd wordt lichter getekend. De kosten zijn voor de familie die boekt. Bij gasten regelt die familie zelf dat ze het geld van de gasten krijgt.</p></div>`;
 }
 function renderInzicht(){
   const y0 = new Date().getFullYear(), Y = S.insYear || y0;
@@ -2066,7 +2091,7 @@ function renderInzicht(){
       ${stat('luggage', me.g, 'dagen', 'Met gasten', `${me.n?Math.round(me.g/me.n*100):0}% van jullie dagen`)}
       ${stat('users', me.pn, '', 'Persoonsnachten', me.st?`gem. ${(me.pn/Math.max(1,me.n)).toFixed(1)} personen`:'')}
       ${stat('hourglass', nxtV, '', 'Volgend verblijf', nxtS)}</div>
-    ${renderCosts(fam, Y, A, Z, conf, opt)}
+    ${renderCosts(fam, Y)}
     <div class="layout"><div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Geboekte dagen per familie</h3><div class="small muted">${total} dagen in ${Y} · huis ${occPct}% van het jaar in gebruik</div></div></div></div>
         ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>In optie</span></div></div>
