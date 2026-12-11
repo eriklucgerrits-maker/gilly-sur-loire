@@ -553,7 +553,6 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 .newc .i{width:15px;height:15px}
 .hd-r{display:flex;align-items:center;gap:8px}
 .new-st{display:inline-flex;color:var(--ok)}.new-st.o{color:var(--warn)}
-/* ---------- telefoon: kalender lager + vrije strook rechts om de pagina te kunnen scrollen ---------- */
 @media(max-width:999px){
   .cal-scroll{height:min(300px, calc(100dvh - 520px));min-height:230px;max-height:340px;margin:0 18px 0 -6px}
   .dow{margin-right:24px}
@@ -562,6 +561,15 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
   .rowfix{padding:0 8px;gap:6px}
   .abbr{min-width:36px;height:36px;font-size:13px}
 }
+
+/* ============================== KOSTEN / TARIEVEN ============================== */
+.costline{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border-radius:var(--r-sm);background:var(--soft);color:var(--ink2);font-size:15px;font-weight:600}
+.costline .i{color:var(--accent);margin-top:2px}
+.costline b{color:var(--accent);font-size:17px}
+.note.cost{background:var(--soft);color:var(--ink2)}
+.mini3.cost b{font-size:19px}
+.cost-big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.cost-big small{font-size:15px;font-weight:650;color:var(--muted);margin-left:6px}
 </style>
 </head>
 <body class="s-winter">
@@ -717,7 +725,7 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
-            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
+            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -951,6 +959,7 @@ async function signUrls(bucket, paths, ttl=3600){
 }
 /* ---------- data laden: alles, of alleen de tabellen die net veranderd zijn ---------- */
 const TBL = {
+  rates:     () => sb.from('rates').select('*').order('id'),
   periods:   () => sb.from('periods').select('*').order('start_date'),
   bookings:  () => sb.from('bookings').select('*').gte('end_date', `${new Date().getFullYear()-1}-01-01`).order('start_date'),
   approvals: () => sb.from('booking_approvals').select('*'),
@@ -963,7 +972,7 @@ const TBL = {
   profiles:  () => sb.from('profiles').select('*'),
   events:    () => sb.from('events').select('*').gte('event_date', `${new Date().getFullYear()-1}-01-01`).order('event_date').order('start_time', {nullsFirst:true})
 };
-const OPTIONAL = new Set(['profiles','events','reactions']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -1009,7 +1018,7 @@ const myPending = () => S.approvals.filter(a => a.status==='wachten' && (isAdmin
 const unreadNotifs = () => S.notifs.filter(n => !n.is_read && (isAdmin() || n.to_family===S.me.family));
 const msgBoard = m => m.board || 'familie';
 
-/* ---------- "nieuw" bij het belletje: per soort, verdwijnt zodra je het gezien hebt ---------- */
+/* ---------- "nieuw" bij het belletje ---------- */
 const meKey = () => S.me.role==='gast' ? 'GAST' : myCode();
 const NEWK = {
   post:     { ic:'chat',     l:'prikbord',   all:() => S.messages, mine:m => m.author===meKey() },
@@ -1028,7 +1037,7 @@ function getNew(k){
   S._nw = S._nw || {};
   if (S._nw[k]) return S._nw[k];
   const d = NEWK[k], raw = localStorage.getItem(seenKey(k));
-  if (raw === null){ markSeen(k, true); return S._nw[k] = []; }      // eerste keer: alles wat er al is telt als gezien
+  if (raw === null){ markSeen(k, true); return S._nw[k] = []; }
   let seen; try{ seen = new Set(JSON.parse(raw)); }catch{ seen = new Set(); }
   return S._nw[k] = d.all().filter(x => !seen.has(String(x.id)) && !d.mine(x) && (!d.live || d.live(x)));
 }
@@ -1050,7 +1059,7 @@ function newOpen(k){
   else if (k==='taak') body = sorted.map(c => `<button class="li" data-act="chore" data-id="${c.id}"><span class="chore-ic">${I(catIcon(c.category))}</span><span class="body"><span class="ttl" style="display:block">${esc(c.title)}</span><span class="sub">${esc(famName(c.created_by))} · ${tag(PRIO[c.priority]||PRIO.normaal)}</span></span>${I('right','chev')}</button>`).join('');
   else {
     const first = sorted.slice().sort((a,b) => a.created_at < b.created_at ? 1 : -1)[0];
-    body = sorted.sort((a,b) => a.created_at < b.created_at ? 1 : -1).slice(0,20).map(m => `<div class="li" style="cursor:default">${avatar(m.author)}<span class="body"><span class="ttl" style="display:block">${m.author==='GAST' ? esc(m.author_name||'Gast') : esc(famName(m.author))}${m.parent_id?' <span class="small muted">(reactie)</span>':''}</span><span class="sub">${esc((m.text||(m.photo_path?'Foto':'')).slice(0,110))}</span></span></div>`).join('')
+    body = sorted.sort((a,b) => a.created_at < b.created_at ? 1 : -1).slice(0,20).map(m => `<div class="li" style="cursor:default">${avatar(m.author)}<span class="body"><span class="ttl" style="display:block">${m.author==='GAST' ? esc(m.author_name||'Gast') : esc(famName(m.author))}${m.parent_id?' <span class="small muted">(reactie)</span>':''}</span><span class="sub">${esc((m.text||'').slice(0,110))}</span></span></div>`).join('')
       + `<button class="btn block" style="margin-top:6px" data-act="new-post-go" data-board="${first ? msgBoard(first) : ''}">${I('chat','sm')}Naar het prikbord</button>`;
   }
   openModal(`Nieuw bij ${d.l} (${list.length})`, body);
@@ -1361,6 +1370,37 @@ async function evDel(id){
   if (!await ask('Afspraak verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return;
   closeModal(); busy(true); const {error} = await sb.from('events').delete().eq('id', id); if (error) return fail(error); await reload('events'); toast('Afspraak verwijderd');
 }
+
+/* ============================== KOSTEN ============================== */
+const RATE_DEFAULT = { fam:5, guest:7.5 };
+const num = v => { const n = parseFloat(String(v ?? '').trim().replace(',', '.')); return isFinite(n) ? n : NaN; };
+const eur = v => { v = Math.round((Number(v)||0)*100)/100; return '€' + v.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
+function rateDefault(){
+  const r = S.rates.find(x => !x.start_date);
+  return r ? { fam:Number(r.rate_family), guest:Number(r.rate_guest) } : { ...RATE_DEFAULT };
+}
+// tarief op een bepaalde dag: een afwijkend tarief voor die periode, anders het standaardtarief
+function rateOn(d){
+  const hits = S.rates.filter(x => x.start_date && x.start_date <= d && x.end_date >= d)
+    .sort((a,b) => nights(a.start_date, a.end_date) - nights(b.start_date, b.end_date) || b.id - a.id);
+  return hits.length ? { fam:Number(hits[0].rate_family), guest:Number(hits[0].rate_guest), special:true } : { ...rateDefault(), special:false };
+}
+function costFor(guests, start, end){   // start t/m de nacht vóór vertrek
+  let total = 0, n = 0, d = start; const seen = new Set();
+  while (d < end){ const r = rateOn(d), v = guests ? r.guest : r.fam; total += v; n++; seen.add(v); d = addDays(d, 1); }
+  return { total, n, uniform: seen.size <= 1, rate: [...seen][0] };
+}
+const bookingCost = (b, A, Z) => {
+  const s = A && b.start_date < A ? A : b.start_date, e = Z && b.end_date > Z ? Z : b.end_date;
+  return e > s ? costFor(!!b.for_guests, s, e) : { total:0, n:0, uniform:true, rate:0 };
+};
+function costLine(b){
+  if (b.status==='geannuleerd' || b.status==='afgewezen') return '';
+  const c = bookingCost(b);
+  const calc = c.uniform ? ` (${c.n} × ${eur(c.rate)})` : ' (tarief verschilt per periode)';
+  return `<div class="costline">${I('tag','sm')}<span>Kosten voor ${esc(famName(b.family))}: <b>${eur(c.total)}</b>${calc}${b.status==='optie' ? ' · onder voorbehoud van goedkeuring' : ''}
+    ${b.for_guests ? `<div class="small muted" style="font-weight:500;margin-top:2px">Dit zijn gasten: ${esc(famName(b.family))} betaalt dit en regelt zelf met de gasten dat het geld terugkomt.</div>` : ''}</span></div>`;
+}
 function bookingItem(b){
   return `<button class="li" data-act="booking" data-id="${b.id}">${avatar(b.family)}
     <span class="body"><span class="ttl" style="display:block">${esc(famName(b.family))}${b.for_guests?` · ${esc(b.guest_name||'gasten')}`:''}</span>
@@ -1383,7 +1423,7 @@ function evRow(e){
     <span class="l">${famBlock(e.created_by)}<span class="t"><b>${esc(e.title)}</b><small>${esc(e.location || c[0])}</small></span></span>
     <span class="r"><span class="tx"><b>${fD(e.event_date)}${e.end_date && e.end_date!==e.event_date ? ' – '+fD(e.end_date) : ''}</b><small>${e.start_time ? hm(e.start_time) + (e.end_time ? '–'+hm(e.end_time) : '') : 'hele dag'}</small></span>${isNew('agenda', e.id) ? newIcon() : ''}</span></button>`;
 }
-const listBox = (arr, fn, more) => `<div class="list-scroll ls2">${arr.map(fn).join('')}</div>${arr.length>2 ? `<div class="list-more">${I('down','xs')}Scroll voor meer (${arr.length})</div>` : ''}`;
+const listBox = (arr, fn) => `<div class="list-scroll ls2">${arr.map(fn).join('')}</div>${arr.length>2 ? `<div class="list-more">${I('down','xs')}Scroll voor meer (${arr.length})</div>` : ''}`;
 function renderLists(){
   const t = today();
   const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).sort((a,b) => a.start_date > b.start_date ? 1 : a.start_date < b.start_date ? -1 : 0).slice(0,40);
@@ -1445,9 +1485,12 @@ function updateHint(){
   const s = $('fStart').value, e = $('fEnd').value;
   if (!s || !e || e <= s){ el.innerHTML = `<div class="note warn">${I('alert')}<span>Kies een vertrekdatum ná de aankomst.</span></div>`; return; }
   const o = othersFor(S.form.family, s, e);
-  el.innerHTML = !o.length
+  const c = costFor(!!S.form.for_guests, s, e);
+  const calc = c.uniform ? ` (${c.n} × ${eur(c.rate)} per dag)` : ' (tarief verschilt per periode)';
+  const cost = `<div class="note cost">${I('tag')}<span>Kosten: <b>${eur(c.total)}</b>${calc}. ${S.form.for_guests ? `Dit tarief geldt voor gasten. De kosten zijn voor ${esc(famName(S.form.family))}; regel met de gasten dat jullie het geld van hen krijgen.` : `De kosten zijn voor ${esc(famName(S.form.family))}.`}</span></div>`;
+  el.innerHTML = (!o.length
     ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
-    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`;
+    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`) + cost;
 }
 async function saveBooking(){
   const s=$('fStart').value, e=$('fEnd').value;
@@ -1480,7 +1523,8 @@ function bookingDetail(id){
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('logout','sm')}</span><span class="body"><span class="sub">Vertrek</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.end_date)}</span></span></div>
       <div class="meta"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
         <span>${b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
-      ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}</div>
+      ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
+      ${costLine(b)}</div>
     ${aps.length?`<div class="block-h">${I('hourglass','sm')}Goedkeuring</div>${aps.map(a=>`<div class="li" style="cursor:default">${avatar(a.family,'sm')}<span class="body"><span class="ttl" style="display:block">${esc(famName(a.family))}</span>${a.note?`<span class="sub">“${esc(a.note)}”</span>`:''}</span>
       ${tag(a.status==='goedgekeurd'?['Goedgekeurd','t-ok']:a.status==='afgewezen'?['Afgewezen','t-danger']:['Wacht nog','t-warn'])}</div>`).join('')}`:''}
     <a class="btn wa block" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Delen via WhatsApp</a>
@@ -1764,20 +1808,20 @@ async function compress(file, o = {}){
       return new Promise(res => cv.toBlob(res, 'image/jpeg', q));
     };
     let blob = await draw(max, q0);
-    if (o.target){   // streef naar een maximaal bestandsformaat: eerst kwaliteit omlaag, dan formaat omlaag
+    if (o.target){
       for (const [m, q] of [[max,.72],[max,.64],[Math.round(max*.82),.62],[Math.round(max*.68),.58],[Math.round(max*.55),.55]]){
         if (blob && blob.size <= o.target) break;
         const b = await draw(m, q); if (b && (!blob || b.size < blob.size)) blob = b;
       }
     }
     if (!blob) return file;
-    if (o.target && file.type==='image/jpeg' && file.size <= blob.size) return file;   // al klein genoeg: nooit groter maken
+    if (o.target && file.type==='image/jpeg' && file.size <= blob.size) return file;
     return new File([blob], file.name.replace(/\.\w+$/,'')+'.jpg', {type:'image/jpeg'});
   }catch{ return file; }
   finally{ if (url) URL.revokeObjectURL(url); }
 }
 async function uploadFile(choreId, kind, file){
-  const f = await compress(file, {max:1280, q:0.76, target:220*1024});   // ±150–220 kB per foto
+  const f = await compress(file, {max:1280, q:0.76, target:220*1024});
   const ext = (f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
   const path = `${choreId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   const up = await sb.storage.from('klussen').upload(path, f, { contentType:f.type||undefined }); if (up.error) throw up.error;
@@ -1887,7 +1931,7 @@ async function msgReply(pid){
   S.messages.unshift(data); S.open[pid] = true; busy(false); render(); toast('Reactie geplaatst');
 }
 async function msgPost(){
-  const t = ($('mText').value||'').trim(), photo = null;   // geen foto's op het prikbord (bespaart opslag)
+  const t = ($('mText').value||'').trim(), photo = null;
   if (!t) return toast('Schrijf eerst een bericht', true);
   const guest = S.me.role==='gast';
   const row = { author: guest ? 'GAST' : myCode(), text:t, board: guest ? 'gasten' : S.board };
@@ -1940,6 +1984,24 @@ async function rxToggle(id, k){
 /* ============================== INZICHT (persoonlijke familiepagina) ============================== */
 function nightsIn(b, A, Z){ const s = b.start_date > A ? b.start_date : A, e = b.end_date < Z ? b.end_date : Z; return e > s ? nights(s, e) : 0; }
 function eachNight(b, A, Z, fn){ let d = b.start_date > A ? b.start_date : A; const e = b.end_date < Z ? b.end_date : Z; while (d < e){ fn(d); d = addDays(d, 1); } }
+
+function renderCosts(fam, Y, A, Z, conf, opt){
+  const F = ['HT','RP','CA'], c = {};
+  F.forEach(k => c[k] = { own:0, ownN:0, gst:0, gstN:0, exp:0 });
+  conf.forEach(b => { const o = c[b.family]; if (!o) return; const r = bookingCost(b, A, Z); if (b.for_guests){ o.gst += r.total; o.gstN += r.n; } else { o.own += r.total; o.ownN += r.n; } });
+  opt.forEach(b => { const o = c[b.family]; if (o) o.exp += bookingCost(b, A, Z).total; });
+  const tot = k => c[k].own + c[k].gst, all = F.reduce((x,k) => x + tot(k), 0), me = c[fam], mx = Math.max(1, ...F.map(tot));
+  const d = rateDefault(), special = S.rates.filter(x => x.start_date && x.start_date < Z && x.end_date >= A).length;
+  const bars = F.map(k => `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur(tot(k))}</span></div>
+      <div class="track"><i style="width:${tot(k)/mx*100}%;background:${famDark(k)}"></i></div>
+      <div class="sub">${c[k].ownN} ${c[k].ownN===1?'dag':'dagen'} eigen verblijf · ${c[k].gstN} ${c[k].gstN===1?'dag':'dagen'} gasten${c[k].exp ? ` · ${eur(c[k].exp)} in optie` : ''}</div></div>`).join('');
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Kosten ${Y}</h2><div class="small muted">${eur(d.fam)} per dag voor de familie · ${eur(d.guest)} per dag voor gasten${special ? ` · afwijkend in ${special} ${special===1?'periode':'periodes'}` : ''}</div></div></div></div>
+    <div class="cost-big">${eur(tot(fam))}<small>voor ${esc(famName(fam))}</small></div>
+    <div class="mini3 cost" style="margin-top:12px"><div><b>${eur(me.own)}</b><span>eigen verblijf · ${me.ownN} dgn</span></div><div><b>${eur(me.gst)}</b><span>gasten · ${me.gstN} dgn</span></div><div><b>${eur(all)}</b><span>alle families</span></div></div>
+    ${me.exp ? `<p class="hint">Daarnaast ${eur(me.exp)} voor verblijven die nog in optie staan (nog niet meegeteld).</p>` : ''}
+    <div class="block-h">${I('users','sm')}Per familie</div>${bars}
+    <p class="hint">De kosten zijn voor de familie die boekt. Bij gasten regelt die familie zelf dat ze het geld van de gasten krijgt. Alleen bevestigde verblijven tellen mee.</p></div>`;
+}
 function renderInzicht(){
   const y0 = new Date().getFullYear(), Y = S.insYear || y0;
   const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family;
@@ -2004,6 +2066,7 @@ function renderInzicht(){
       ${stat('luggage', me.g, 'dagen', 'Met gasten', `${me.n?Math.round(me.g/me.n*100):0}% van jullie dagen`)}
       ${stat('users', me.pn, '', 'Persoonsnachten', me.st?`gem. ${(me.pn/Math.max(1,me.n)).toFixed(1)} personen`:'')}
       ${stat('hourglass', nxtV, '', 'Volgend verblijf', nxtS)}</div>
+    ${renderCosts(fam, Y, A, Z, conf, opt)}
     <div class="layout"><div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Geboekte dagen per familie</h3><div class="small muted">${total} dagen in ${Y} · huis ${occPct}% van het jaar in gebruik</div></div></div></div>
         ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>In optie</span></div></div>
@@ -2145,6 +2208,60 @@ async function clAdd(list){ const t=$('clNew').value.trim(); if(!t) return; busy
 async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await reload('base'); clEdit(list); }
 
 /* ============================== BEHEER ============================== */
+
+function renderRates(){
+  const d = rateDefault(), rows = S.rates.filter(x => x.start_date).sort((a,b) => a.start_date > b.start_date ? 1 : -1);
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Tarieven</h2><div class="small muted">Prijs per dag. De kosten zijn voor de familie die boekt.</div></div></div></div>
+    <div class="two"><div><label class="lbl" for="rateFam">Familie, per dag (€)</label><input class="inp" id="rateFam" type="number" inputmode="decimal" step="0.5" min="0" value="${d.fam}"></div>
+      <div><label class="lbl" for="rateGuest">Gasten, per dag (€)</label><input class="inp" id="rateGuest" type="number" inputmode="decimal" step="0.5" min="0" value="${d.guest}"></div></div>
+    <button class="btn block" style="margin-top:14px" data-act="rate-default-save">Standaardtarief opslaan</button>
+    <div class="block-h">${I('calendar','sm')}Afwijkend tarief per periode</div>
+    ${rows.length ? rows.map(r => `<div class="period-row click" data-act="rate-edit" data-id="${r.id}"><span class="bar" style="background:var(--accent)"></span>
+      <div style="flex:1;min-width:0"><b>${esc(r.note || 'Afwijkend tarief')}</b><div class="small muted">${fShort(r.start_date)} – ${fShort(r.end_date)} · familie ${eur(r.rate_family)} · gasten ${eur(r.rate_guest)}</div></div>${I('edit','sm')}</div>`).join('')
+      : `<p class="small muted" style="margin:0">Geen afwijkende tarieven. Overal geldt het standaardtarief.</p>`}
+    <button class="btn tonal block" style="margin-top:12px" data-act="rate-edit">${I('plus','sm')}Tarief voor een periode toevoegen</button></div>`;
+}
+const rateErr = e => /rates/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst tarieven.sql uit in Supabase.') : e;
+async function rateDefaultSave(){
+  const f = num($('rateFam').value), g = num($('rateGuest').value);
+  if (!(f >= 0) || !(g >= 0)) return toast('Vul geldige bedragen in', true);
+  busy(true);
+  const ex = S.rates.find(x => !x.start_date), row = { rate_family:f, rate_guest:g };
+  const res = ex ? await sb.from('rates').update(row).eq('id', ex.id) : await sb.from('rates').insert({ ...row, start_date:null, end_date:null, note:'Standaard' });
+  if (res.error) return fail(rateErr(res.error));
+  await reload('rates'); toast('Standaardtarief opgeslagen');
+}
+function rateEdit(id){
+  const r = id ? S.rates.find(x => x.id == id) : null, d = rateDefault();
+  const per = S.periods.filter(p => p.end_date >= addDays(today(), -31)).sort((a,b) => a.start_date > b.start_date ? 1 : -1);
+  openModal(r ? 'Tarief aanpassen' : 'Tarief voor een periode', `
+    <label class="lbl" for="rPer">Kies een periode <span class="muted" style="font-weight:400">(vult de data in)</span></label>
+    <select class="inp" id="rPer" data-change="rate-period"><option value="">— zelf data kiezen —</option>${per.map(p => `<option value="${p.id}">${esc(famName(p.family))} · ${fShort(p.start_date)} – ${fShort(p.end_date)}</option>`).join('')}</select>
+    <div class="two"><div><label class="lbl" for="rStart">Van</label><input class="inp" type="date" id="rStart" value="${r?.start_date || ''}"></div>
+      <div><label class="lbl" for="rEnd">Tot en met</label><input class="inp" type="date" id="rEnd" value="${r?.end_date || ''}"></div></div>
+    <label class="lbl" for="rNote">Omschrijving <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="rNote" placeholder="Bijv. hoogseizoen" value="${esc(r?.note || '')}">
+    <div class="two"><div><label class="lbl" for="rFam">Familie, per dag (€)</label><input class="inp" id="rFam" type="number" inputmode="decimal" step="0.5" min="0" value="${r ? r.rate_family : d.fam}"></div>
+      <div><label class="lbl" for="rGuest">Gasten, per dag (€)</label><input class="inp" id="rGuest" type="number" inputmode="decimal" step="0.5" min="0" value="${r ? r.rate_guest : d.guest}"></div></div>
+    <div class="note warn">${I('info')}<span>Dit tarief geldt voor elke dag in deze periode. Buiten deze periode geldt het standaardtarief.</span></div>
+    <button class="btn block lg" style="margin-top:18px" data-act="rate-save" data-id="${r?.id || ''}">${I('check')}Opslaan</button>
+    ${r ? `<button class="btn danger-ghost block" style="margin-top:10px" data-act="rate-del" data-id="${r.id}">${I('trash','sm')}Verwijderen</button>` : ''}`);
+}
+async function rateSave(id){
+  const a = $('rStart').value, b = $('rEnd').value, f = num($('rFam').value), g = num($('rGuest').value);
+  if (!a || !b) return toast('Kies een begin- en einddatum', true);
+  if (b < a) return toast('"Tot en met" ligt vóór "Van"', true);
+  if (!(f >= 0) || !(g >= 0)) return toast('Vul geldige bedragen in', true);
+  const row = { start_date:a, end_date:b, rate_family:f, rate_guest:g, note:$('rNote').value.trim() || null };
+  busy(true);
+  const res = id ? await sb.from('rates').update(row).eq('id', id) : await sb.from('rates').insert(row);
+  if (res.error) return fail(rateErr(res.error));
+  closeModal(); await reload('rates'); toast('Tarief opgeslagen');
+}
+async function rateDel(id){
+  if (!await ask('Tarief verwijderen?', 'Voor die periode geldt dan weer het standaardtarief.', 'Verwijderen', true)) return rateEdit(id);
+  busy(true); const { error } = await sb.from('rates').delete().eq('id', id); if (error) return fail(rateErr(error));
+  closeModal(); await reload('rates'); toast('Verwijderd');
+}
 function renderBeheer(){
   const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
   const selY = Number(sessionStorage.getItem('beheerJaar')) || y0+1;
@@ -2167,6 +2284,7 @@ function renderBeheer(){
       <span class="btn ghost sm" style="flex:none">${I('edit','xs')}Aanpassen</span></div>`).join('')
       : empty('calendar','Nog geen planning voor dit jaar')}
     <button class="btn tonal block" style="margin-top:12px" data-act="period-edit">${I('plus','sm')}Periode toevoegen</button></div></div><div>
+  ${renderRates()}
   <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('palette','sm')}</span><h2>Families</h2></div></div>
     ${order.map(c=>`<div style="display:flex;gap:10px;align-items:flex-end">
       <div style="flex:1"><label class="lbl" for="fn${c}">${c} · naam</label><input class="inp" id="fn${c}" value="${esc(famName(c))}"></div>
@@ -2211,6 +2329,10 @@ document.addEventListener('click', async e => {
     case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); window.scrollTo({top:0}); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
+    case 'rate-default-save': rateDefaultSave(); break;
+    case 'rate-edit': rateEdit(id); break;
+    case 'rate-save': rateSave(id); break;
+    case 'rate-del': rateDel(id); break;
     case 'new-post-go': { const bd = el.dataset.board; closeModal(); setTimeout(() => { if (bd && isMember()) S.board = bd; S.tab = 'prikbord'; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} render(); window.scrollTo({top:0}); }, 150); break; }
     case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
     case 'booking-edit': bookingEdit(id); break;
@@ -2224,7 +2346,7 @@ document.addEventListener('click', async e => {
       if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
       if (g==='category') $('catOwnWrap')?.classList.add('hidden');
-      if (g==='family' && $('bkHint')) updateHint(); break; }
+      if ((g==='family' || g==='for_guests') && $('bkHint')) updateHint(); break; }
     case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
     case 'save-booking': saveBooking(); break;
     case 'booking': bookingDetail(id); break;
@@ -2297,6 +2419,7 @@ document.addEventListener('change', async e => {
   if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
   if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
   switch(t.dataset.change){
+    case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload('periods'); toast('Aangepast'); break; }
   }
