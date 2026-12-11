@@ -3,7 +3,7 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Ons Huis in Frankrijk</title>
+<title>Gilly-sur-Loire</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3B5B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -69,20 +69,63 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 
 /* ============================== LOGIN ============================== */
 #login{min-height:100vh;min-height:100dvh;background-size:cover;background-position:center;display:flex}
-#login .veil{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,23,42,0) 30%,rgba(15,23,42,.55) 100%)}
-@media(min-width:800px){#login .veil{align-items:center}}
-.login-card{width:100%;max-width:520px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:26px 22px 22px;box-shadow:var(--sh-lg)}
-.login-card .logo{width:52px;height:52px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto 12px}
-.login-card h1{font-size:26px;text-align:center;font-weight:750}
-.login-card .sub{text-align:center;color:var(--muted);margin:4px 0 20px}
-.fam-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ftile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 14px;border-radius:20px;border:2px solid transparent;background:var(--surface);box-shadow:0 1px 3px rgba(15,23,42,.08);font-weight:650;font-size:15px;line-height:1.25;text-align:center;transition:border-color .15s, transform .1s}
+#login .veil{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 14px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,23,42,.04) 0%,rgba(15,23,42,.30) 48%,rgba(15,23,42,.68) 100%)}
+@media(min-width:800px){#login .veil{justify-content:center}}
+.lx-wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.login-card{background:rgba(255,255,255,.80);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:24px 16px 16px;box-shadow:0 24px 60px rgba(15,23,42,.30),inset 0 1px 0 rgba(255,255,255,.85)}
+.lx-head{text-align:center;margin-bottom:18px}
+.login-card .logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 68%,#000));color:#fff;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 38%,transparent)}
+.lx-eyebrow{font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.login-card h1{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:5px 0 6px;color:var(--ink);text-align:center}
+.login-card .sub{color:var(--muted);font-size:16px;margin:0;text-align:center}
+.fam-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ftile{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 13px;border-radius:22px;border:2px solid transparent;background:rgba(255,255,255,.93);box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px rgba(15,23,42,.07);font-weight:700;font-size:14.5px;line-height:1.2;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+.ftile .av{width:76px;height:76px;font-size:23px;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ring,transparent)}
+.ftile:hover{transform:translateY(-2px)}
 .ftile:active{transform:scale(.97)}
-.ftile.sel{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.ftile.sel{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent),0 10px 22px rgba(15,23,42,.07)}
+.ftile.sel::after{content:"";position:absolute;top:8px;right:8px;width:19px;height:19px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
 .other-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.otile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:2px solid transparent;background:var(--surface);box-shadow:0 1px 3px rgba(15,23,42,.08);font-weight:650;font-size:17px;text-align:left}
+.otile{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;border:2px solid transparent;background:rgba(255,255,255,.93);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 18px rgba(15,23,42,.06);font-weight:700;font-size:16px;text-align:left;transition:transform .15s,border-color .15s}
+.otile .av{width:40px;height:40px}
+.otile:active{transform:scale(.97)}
 .otile.sel{border-color:var(--accent)}
-.pw-box{margin-top:18px}
+.pw-box{margin-top:16px;padding-top:16px;border-top:1px solid rgba(15,23,42,.08);animation:lxIn .25s ease}
+@keyframes lxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* live-informatie onder de inlog */
+.lx-live{display:flex;align-items:center;gap:8px;padding:0 6px;color:#fff;font-size:13px;font-weight:650;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.lx-live .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:lxPulse 2s infinite}
+@keyframes lxPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.lx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lx-tile{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 14px;border-radius:22px;background:rgba(15,23,42,.52);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.lx-tile:only-child,.lx-tile:last-child:nth-child(odd){grid-column:1/-1}
+.lx-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.88;min-height:22px}
+.lx-k .sp{flex:1}
+.lx-k button{width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff;display:inline-grid;place-items:center;padding:0}
+.lx-k button:active{background:rgba(255,255,255,.3)}
+.lx-tile .i{width:22px;height:22px;flex:none}
+.lx-tile .lx-k .i{width:15px;height:15px}
+.lx-wnow{display:flex;align-items:center;gap:10px}
+.lx-wnow .i{width:36px;height:36px;stroke-width:1.6}
+.lx-wnow b{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1}
+.lx-sub{font-size:13px;opacity:.85;line-height:1.3}
+.lx-rows{display:flex;flex-direction:column;gap:6px}
+.lx-rows>div{display:flex;align-items:center;gap:9px;min-width:0}
+.lx-rows b{font-size:19px;font-weight:750;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.lx-src{font-size:11.5px;opacity:.6;margin-top:-3px}
+.lx-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lx-two>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lx-two b{font-size:21px;font-weight:750;letter-spacing:-.01em;line-height:1.15}
+.lx-two small{font-size:12.5px;opacity:.8}
+.lx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
+.lx-days>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px}
+.lx-days .i{width:24px;height:24px}
+.lx-days b{font-size:15px}
+.lx-days span{opacity:.75}
+.lx-sk{height:16px;width:60%;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.3),rgba(255,255,255,.12));background-size:200% 100%;animation:lxSh 1.3s infinite}
+@keyframes lxSh{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.lx-live .dot,.lx-sk,.pw-box{animation:none}}
+@media(max-width:380px){.ftile{font-size:13px}.ftile .av{width:64px;height:64px}.login-card h1{font-size:28px}}
 
 /* ============================== AVATARS ============================== */
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:15px;letter-spacing:.02em;flex:none}
@@ -632,17 +675,23 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 
 <section id="login">
   <div class="veil">
-    <div class="login-card">
-      <div class="logo" id="loginLogo"></div>
-      <h1 id="loginTitle">Ons Huis in Frankrijk</h1>
-      <div class="sub">Tik op wie je bent</div>
-      <div class="fam-tiles" id="tilesFam"></div>
-      <div class="other-tiles" id="tilesOther"></div>
-      <div class="pw-box hidden" id="pwBox">
-        <label class="lbl" for="pw">Wachtwoord voor <span id="pwWho"></span></label>
-        <input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
-        <button class="btn block lg" style="margin-top:12px" data-act="do-login" id="loginBtn">Inloggen</button>
+    <div class="lx-wrap">
+      <div class="login-card">
+        <div class="lx-head">
+          <div class="logo" id="loginLogo"></div>
+          <div class="lx-eyebrow" id="loginEyebrow"></div>
+          <h1 id="loginTitle">Gilly-sur-Loire</h1>
+          <div class="sub">Tik op wie je bent</div>
+        </div>
+        <div class="fam-tiles" id="tilesFam"></div>
+        <div class="other-tiles" id="tilesOther"></div>
+        <div class="pw-box hidden" id="pwBox">
+          <label class="lbl" for="pw">Wachtwoord voor <span id="pwWho"></span></label>
+          <input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
+          <button class="btn block lg" style="margin-top:12px" data-act="do-login" id="loginBtn">Inloggen</button>
+        </div>
       </div>
+      <div id="loginInfo"></div>
     </div>
   </div>
 </section>
@@ -683,10 +732,13 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 const CONFIG = {
   SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
   SUPABASE_KEY: 'sb_publishable_ijggSJrjz_WPMbHMZAQzBg_SlwEVXLm',
-  APP_NAME: 'Ons Huis in Frankrijk',
+  APP_NAME: 'Gilly-sur-Loire',
+  TAGLINE: 'Ons huis in Frankrijk',
   // Locatie van het huis voor het weer. Zoek het huis op in Google Maps, klik rechts op het huis en kopieer de 2 getallen.
-  HOUSE_LAT: 46.60,
-  HOUSE_LON: 2.40,
+  HOUSE_LAT: 46.54,      // Gilly-sur-Loire (71160)
+  HOUSE_LON: 3.78,
+  // Reistijd: vanaf de locatie van het IP-adres; is die niet te bepalen, dan vanaf Haarlem
+  ORIGIN: { name:'Haarlem', lat:52.39, lon:4.65 },
   ACCOUNTS: {
     HT:    { email: 'ht@example.com',    label: 'Helen & Toon' },
     RP:    { email: 'rp@example.com',    label: 'Rita & Paul'  },
@@ -770,6 +822,11 @@ const P = {
   cal2:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v5"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  sunrise:'<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  sunset:'<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  locate:'<path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>',
   down:'<path d="m6 9 6 6 6-6"/>', upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
@@ -950,14 +1007,138 @@ function weatherOpen(){
 
 /* ============================== INLOGGEN ============================== */
 let loginKey = null;
+/* profielfoto's voor het inlogscherm: voor het inloggen kan de app ze niet ophalen,
+   daarom bewaart elk apparaat een klein kopietje (±5 kB) na de eerste keer inloggen */
+const LP_KEY = 'loginFotos';
+const loginPhotos = () => { try{ return JSON.parse(localStorage.getItem(LP_KEY) || '{}'); }catch{ return {}; } };
+async function cacheLoginPhotos(){
+  const cur = loginPhotos(); let changed = false;
+  for (const code of ['HT','RP','CA','ADMIN']){
+    const p = S.profiles?.[code], url = S.photos?.[code];
+    if (!p) continue;
+    if (!p.photo_path){ if (cur[code]){ delete cur[code]; changed = true; } continue; }
+    if (!url || (cur[code] && cur[code].p === p.photo_path)) continue;
+    try{
+      const bmp = await createImageBitmap(await (await fetch(url)).blob()), m = Math.min(bmp.width, bmp.height);
+      const cv = document.createElement('canvas'); cv.width = cv.height = 160;
+      cv.getContext('2d').drawImage(bmp, (bmp.width-m)/2, (bmp.height-m)/2, m, m, 0, 0, 160, 160);
+      cur[code] = { p:p.photo_path, d:cv.toDataURL('image/jpeg', .72) }; changed = true;
+    }catch(e){ console.warn('loginfoto', e); }
+  }
+  if (changed){ try{ localStorage.setItem(LP_KEY, JSON.stringify(cur)); }catch{} }
+}
+function loginAv(k){
+  const lp = loginPhotos();
+  if (k==='GAST') return avatar('GAST');
+  if (k==='ADMIN') return `<span class="av" style="background:#ECE8F7"><img src="${lp.ADMIN?.d || ADMIN_PHOTO}" alt=""></span>`;
+  const c = CONFIG.COLORS[k];
+  return lp[k] ? `<span class="av xl" style="background:${c[0]}"><img src="${lp[k].d}" alt=""></span>`
+               : `<span class="av xl" style="background:${c[0]};color:${c[1]}">${k}</span>`;
+}
 function renderLogin(){
   $('loginTitle').textContent = CONFIG.APP_NAME;
+  $('loginEyebrow').textContent = CONFIG.TAGLINE || '';
   $('loginLogo').innerHTML = I('houseLogo','lg');
-  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button class="ftile" data-act="pick-login" data-key="${k}">
-     <span class="av xl" style="background:${CONFIG.COLORS[k][0]};color:${CONFIG.COLORS[k][1]}">${k}</span><span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
-  $('tilesOther').innerHTML = `<button class="otile" data-act="pick-login" data-key="GAST">${avatar('GAST')}<span>Gast</span></button>
-     <button class="otile" data-act="pick-login" data-key="ADMIN">${avatar('ADMIN')}<span>Beheer</span></button>`;
+  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
+     ${loginAv(k)}<span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
+  $('tilesOther').innerHTML = `<button type="button" class="otile" data-act="pick-login" data-key="GAST">${loginAv('GAST')}<span>Gast</span></button>
+     <button type="button" class="otile" data-act="pick-login" data-key="ADMIN">${loginAv('ADMIN')}<span>Beheer</span></button>`;
 }
+
+/* ---------- live informatie onder de inlog: weer, reistijd, zon en verwachting ---------- */
+const LI = { w:null, tr:null, timer:0 };
+const HOUSE = () => ({ lat:CONFIG.HOUSE_LAT, lon:CONFIG.HOUSE_LON });
+const haversine = (a, b) => { const r = x => x*Math.PI/180, R = 6371, dLa = r(b.lat-a.lat), dLo = r(b.lon-a.lon);
+  const h = Math.sin(dLa/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const fDur = min => { min = Math.max(5, Math.round(min/5)*5); const h = Math.floor(min/60), m = min % 60; return h ? `${h} u${m ? `, ${m} m` : ''}` : `${m} m`; };
+const fKm = km => Math.round(km/10)*10 >= 1000 ? (Math.round(km/10)*10).toLocaleString('nl-NL') : String(Math.round(km/10)*10);
+const IP_TTL = 6*3600*1000;
+const okLL = (la, lo) => isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && !(la === 0 && lo === 0);
+async function fetchJson(url, ms){ const ac = new AbortController(), to = setTimeout(() => ac.abort(), ms || 4500); try{ const r = await fetch(url, { signal:ac.signal }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); } finally{ clearTimeout(to); } }
+async function ipLocation(){      // plaats van het IP-adres (grof, op stadsniveau); 6 uur bewaard zodat er niet bij elk bezoek gevraagd wordt
+  try{ const c = JSON.parse(localStorage.getItem('ipLoc') || 'null'); if (c && Date.now() - c.t < IP_TTL && okLL(c.lat, c.lon)) return c; }catch{}
+  const bronnen = [
+    async () => { const j = await fetchJson('https://get.geojs.io/v1/ip/geo.json'); return { lat:parseFloat(j.latitude), lon:parseFloat(j.longitude), name:j.city || j.country || '' }; },
+    async () => { const j = await fetchJson('https://ipwho.is/'); if (j.success === false) throw new Error('ipwho'); return { lat:parseFloat(j.latitude), lon:parseFloat(j.longitude), name:j.city || j.country || '' }; }
+  ];
+  for (const bron of bronnen){
+    try{
+      const o = await bron();
+      if (okLL(o.lat, o.lon)){ const r = { t:Date.now(), lat:+o.lat.toFixed(2), lon:+o.lon.toFixed(2), name:o.name || 'jouw omgeving' };
+        try{ localStorage.setItem('ipLoc', JSON.stringify(r)); }catch{} return r; }
+    }catch(e){ console.warn('ip-locatie', e); }
+  }
+  return null;
+}
+async function resolveOrigin(){
+  try{ const g = JSON.parse(sessionStorage.getItem('herkomst') || 'null'); if (g && okLL(g.lat, g.lon)) return { ...g, src:'gps' }; }catch{}
+  const ip = await ipLocation();
+  if (ip) return { name:ip.name, lat:ip.lat, lon:ip.lon, src:'ip' };
+  return { ...CONFIG.ORIGIN, src:'fallback' };
+}
+async function getTrip(o){
+  const h = HOUSE(), air = haversine(o, h), out = { air, flight: air/800*60 + 30, car:null, road:null, est:true };
+  const key = `reis_${o.lat.toFixed(2)}_${o.lon.toFixed(2)}`;
+  try{ const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 14*864e5){ out.car = c.min; out.road = c.km; out.est = false; return out; } }catch{}
+  try{
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 7000);
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${o.lon},${o.lat};${h.lon},${h.lat}?overview=false`, { signal:ac.signal }); clearTimeout(to);
+    const rt = (await r.json()).routes?.[0]; if (!rt) throw new Error('geen route');
+    out.car = rt.duration/60; out.road = rt.distance/1000; out.est = false;
+    try{ localStorage.setItem(key, JSON.stringify({ t:Date.now(), min:out.car, km:out.road })); }catch{}
+  }catch{ out.road = air*1.35; out.car = out.road/90*60; }      // geen route-dienst bereikbaar: schatting
+  return out;
+}
+async function loadTrip(){ const n = LI.n = (LI.n || 0) + 1; LI.tr = null; renderLoginInfo(); const o = await resolveOrigin(); const t = await getTrip(o); if (n !== LI.n) return; LI.tr = { o, ...t }; renderLoginInfo(); }
+async function loadLoginWeather(force){
+  try{
+    let w = JSON.parse(sessionStorage.getItem('weerLogin') || 'null');
+    if (!force && w && Date.now() - w.t < 10*60*1000){ LI.w = w; return renderLoginInfo(); }
+    const h = HOUSE();
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${h.lat}&longitude=${h.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=4&timezone=auto&wind_speed_unit=kmh`);
+    if (!r.ok) throw new Error('weer'); const j = await r.json(), c = j.current, d = j.daily;
+    w = { t:Date.now(), temp:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), code:c.weather_code, day:c.is_day===1, wind:Math.round(c.wind_speed_10m),
+          sunrise:d.sunrise[0], sunset:d.sunset[0], days:d.time.map((t,i) => ({ d:t, code:d.weather_code[i], max:Math.round(d.temperature_2m_max[i]), min:Math.round(d.temperature_2m_min[i]) })) };
+    sessionStorage.setItem('weerLogin', JSON.stringify(w)); LI.w = w;
+  }catch(e){ console.warn('loginweer', e); }
+  renderLoginInfo();
+}
+function renderLoginInfo(){
+  const el = $('loginInfo'); if (!el) return;
+  const w = LI.w, t = LI.tr, tiles = [];
+  if (w){
+    const [ic, txt] = weatherInfo(w.code, w.day);
+    tiles.push(`<div class="lx-tile"><div class="lx-k">Weer</div><div class="lx-wnow">${I(ic)}<b>${w.temp}°C</b></div><div class="lx-sub">${txt} · voelt als ${w.feel}° · wind ${w.wind} km/u</div></div>`);
+  }
+  if (t){
+    tiles.push(`<div class="lx-tile"><div class="lx-k">Heen<span class="sp"></span>${t.o.src==='gps' ? `<button type="button" data-act="trip-reset" title="Terug naar de locatie via mijn IP-adres" aria-label="Terug naar de locatie via mijn IP-adres">${I('refresh')}</button>` : ''}<button type="button" data-act="trip-locate" title="Nauwkeuriger: gebruik de GPS van dit apparaat" aria-label="Gebruik de GPS van dit apparaat">${I('locate')}</button></div>
+      <div class="lx-rows" style="${t.air < 5 ? 'display:none' : ''}"><div title="Vliegen (alleen de vlucht, hemelsbreed)">${I('plane')}<b>${fDur(t.flight)}</b></div><div title="Rijden${t.est ? ' (schatting)' : ' (zonder pauzes)'}">${I('car')}<b>${t.est ? '≈ ' : ''}${fDur(t.car)}</b></div></div>
+      <div class="lx-sub">${t.air < 5 ? 'Je bent al bij het huis' : `van ${esc(t.o.name)} · <span style="white-space:nowrap">${t.est ? '≈ ' : ''}${fKm(t.road)} km</span>`}</div>
+      <div class="lx-src">${t.o.src==='ip' ? 'locatie via je IP-adres' : t.o.src==='gps' ? 'locatie via GPS' : 'standaardlocatie, je locatie is onbekend'}</div></div>`);
+  } else tiles.push(`<div class="lx-tile"><div class="lx-k">Heen</div><div class="lx-sk"></div><div class="lx-sk" style="width:40%"></div></div>`);
+  if (w){
+    const m = Math.round((new Date(w.sunset) - new Date(w.sunrise))/60000);
+    tiles.push(`<div class="lx-tile"><div class="lx-k">Zon</div><div class="lx-two"><div>${I('sunrise')}<b>${w.sunrise.slice(11,16)}</b><small>op</small></div><div>${I('sunset')}<b>${w.sunset.slice(11,16)}</b><small>onder</small></div></div><div class="lx-sub">${fDur(m)} daglicht</div></div>`);
+    tiles.push(`<div class="lx-tile"><div class="lx-k">Komende dagen</div><div class="lx-days">${w.days.slice(1,4).map(x => `<div><span>${DAG[parse(x.d).getDay()].slice(0,2)}</span>${I(weatherInfo(x.code, true)[0])}<b>${x.max}°</b><span>${x.min}°</span></div>`).join('')}</div></div>`);
+  }
+  const hh = w ? `${pad(new Date(w.t).getHours())}:${pad(new Date(w.t).getMinutes())}` : '';
+  el.innerHTML = (w ? `<div class="lx-live"><i class="dot"></i>Live in ${esc(CONFIG.APP_NAME)} · bijgewerkt ${hh}</div>` : '') + `<div class="lx-grid" style="${w ? 'margin-top:8px' : ''}">${tiles.join('')}</div>`;
+}
+function tripLocate(quiet){
+  if (!navigator.geolocation) return quiet || toast('Je apparaat kan geen locatie geven', true);
+  navigator.geolocation.getCurrentPosition(p => {
+    const o = { name:'jouw locatie', lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2) };   // afgerond op ± 1 km, alleen op dit apparaat bewaard
+    try{ sessionStorage.setItem('herkomst', JSON.stringify(o)); }catch{}
+    loadTrip(); if (!quiet) toast('Reistijd vanaf de GPS van dit apparaat');
+  }, () => { if (!quiet) toast('Geen toegang tot je locatie. Sta locatie toe in je browser en probeer opnieuw.', true); }, { timeout:9000, maximumAge:600000 });
+}
+function tripReset(){ try{ sessionStorage.removeItem('herkomst'); }catch{} loadTrip(); toast('Reistijd vanaf de locatie van je IP-adres'); }
+function loginInfoStart(){
+  renderLoginInfo(); loadLoginWeather(); loadTrip();
+  clearInterval(LI.timer);
+  LI.timer = setInterval(() => { if ($('login').classList.contains('hidden')) clearInterval(LI.timer); else loadLoginWeather(true); }, 10*60*1000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && !$('login').classList.contains('hidden')) loadLoginWeather(); });
 function pickLogin(key){
   loginKey = key;
   document.querySelectorAll('.ftile,.otile').forEach(t => t.classList.toggle('sel', t.dataset.key===key));
@@ -978,7 +1159,7 @@ async function doLogin(pw){
 async function logout(){
   if (!await ask('Uitloggen?', 'Je moet daarna opnieuw kiezen wie je bent.', 'Uitloggen')) return;
   closeModal(); lbClose(); await sb.auth.signOut(); S.me = null;
-  $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin();
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin(); loginInfoStart();
 }
 
 /* ============================== DATA ============================== */
@@ -1057,6 +1238,7 @@ async function loadPhotos(){
   const ps = Object.values(S.profiles).filter(p => p.photo_path);
   const urls = ps.length ? await signUrls('profielen', ps.map(p => p.photo_path)) : {};
   S.photos = {}; ps.forEach(p => { if (urls[p.photo_path]) S.photos[p.family] = urls[p.photo_path]; });
+  cacheLoginPhotos().catch(() => {});
 }
 async function loadMsgPhotos(){
   const paths = S.messages.map(m => m.photo_path).filter(Boolean);
@@ -2749,6 +2931,8 @@ document.addEventListener('click', async e => {
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
     case 'inbox-open': inboxOpen(); break;
+    case 'trip-locate': tripLocate(); break;
+    case 'trip-reset': tripReset(); break;
     case 'ins-tab': S.insTab = el.dataset.v; render(); window.scrollTo({top:0}); break;
     case 'jar-year': S.jarYear = Number(el.dataset.v); render(); break;
     case 'imp-save': impSave(); break;
@@ -2917,7 +3101,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
   applySeason(); renderLogin();
   if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
   const { data } = await sb.auth.getSession();
-  if (data.session) start();
+  if (data.session) start(); else loginInfoStart();
 })();
 </script>
 </body>
