@@ -371,12 +371,14 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 
 /* ============================== HUIS ============================== */
 details.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden}
-details.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 16px;font-weight:650;font-size:18px;cursor:pointer}
+details.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 16px;font-weight:650;font-size:18px;cursor:pointer;min-width:0}
+details.acc summary>.ic-tile{flex:none}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary .chev{margin-left:auto;color:#A3ACB8;transition:transform .2s}
 details.acc[open] summary .chev{transform:rotate(180deg)}
-details.acc .c{padding:0 18px 18px 72px;white-space:pre-wrap;word-wrap:break-word;color:var(--ink2)}
-@media(max-width:500px){details.acc .c{padding-left:18px}}
+details.acc .c{display:block;width:100%;padding:0 20px 18px 74px;overflow-wrap:anywhere;color:var(--ink2);font-size:17px;line-height:1.55}
+details.acc .ct{white-space:pre-wrap}
+@media(max-width:500px){details.acc .c{padding:2px 18px 18px 18px}}
 .chk{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line2);cursor:pointer;font-size:18px}
 .chk:last-of-type{border-bottom:0}
 .chk input{position:absolute;opacity:0;width:1px;height:1px}
@@ -673,16 +675,16 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 .cmp .r{text-align:right;font-weight:700;white-space:nowrap}
 .cmp .t{font-weight:800;font-size:16px;border-top:2px solid var(--line);border-bottom:0}
 .cmp .m{color:var(--muted);font-size:13.5px;border-bottom:0}
-.acc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:6px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
-.acc.head{font-size:12px;font-weight:750;color:var(--muted);padding:0 0 6px}
-.acc .al{min-width:0;overflow-wrap:anywhere}
-.acc .al b{display:block;font-size:14.5px;line-height:1.25}
-.acc .al small{display:block;color:var(--muted);font-size:12px;line-height:1.25;margin-top:1px}
-.acc .ar{text-align:right;white-space:nowrap}
-.acc .ar.neg{color:var(--danger);font-weight:700}.acc .ar.pos{color:var(--ok);font-weight:700}
-.acc .mbar{display:block;height:4px;border-radius:4px;background:var(--line2);margin-top:5px;overflow:hidden}
-.acc .mbar i{display:block;height:100%}
-.acc.tot{border-top:2px solid var(--line);border-bottom:0;font-size:15px}
+.yacc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:6px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.yacc.head{font-size:12px;font-weight:750;color:var(--muted);padding:0 0 6px}
+.yacc .al{min-width:0;overflow-wrap:anywhere}
+.yacc .al b{display:block;font-size:14.5px;line-height:1.25}
+.yacc .al small{display:block;color:var(--muted);font-size:12px;line-height:1.25;margin-top:1px}
+.yacc .ar{text-align:right;white-space:nowrap}
+.yacc .ar.neg{color:var(--danger);font-weight:700}.yacc .ar.pos{color:var(--ok);font-weight:700}
+.yacc .mbar{display:block;height:4px;border-radius:4px;background:var(--line2);margin-top:5px;overflow:hidden}
+.yacc .mbar i{display:block;height:100%}
+.yacc.tot{border-top:2px solid var(--line);border-bottom:0;font-size:15px}
 .costline{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border-radius:var(--r-sm);background:var(--soft);color:var(--ink2);font-size:15px;font-weight:600}
 .costline .i{color:var(--accent);margin-top:2px;flex:none}
 .costline b{color:var(--accent);font-size:17px}
@@ -913,12 +915,26 @@ label.lbl{font-weight:650;letter-spacing:-.005em;padding-left:4px}
 .cal-head .btn.sm{height:40px;padding:0 12px;font-size:15px}
 .cal-head .iconbtn{width:40px;height:40px}
 select.inp{padding-left:18px;padding-right:40px;font-size:17px}
-.ychips{padding:6px 6px 14px;margin:-4px -6px 0}
+.ychips{position:relative;padding:6px 6px 14px;margin:-4px -6px 0}
 .sortbar{padding:6px 6px 14px;margin:-8px -6px 0}
 .meters{padding:6px 6px 16px}
 .filepick{min-width:0}
 .composer .grow,.composer>div{min-width:0}
 .filepick .fn{min-width:0}
+
+/* ---------- datum- en tijdvelden: eigen weergave, native kiezer eronder ---------- */
+.dfield{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:0 14px 0 18px;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none}
+.dfield .dv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:560;color:var(--ink);text-align:left}
+.dfield .dv.ph{color:#94A3B8;font-weight:500}
+.dfield>.i{flex:none;width:20px;height:20px;color:var(--accent);opacity:.9}
+.dfield input{position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;background:transparent;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;cursor:pointer;z-index:1}
+.dfield input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dfield input::-webkit-date-and-time-value{text-align:left}
+.dfield:focus-within{background:rgba(255,255,255,.94);border-color:#fff;box-shadow:inset 0 2px 5px rgba(20,30,60,.07),0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent)}
+.dfield .dclr{position:relative;z-index:2;flex:none;width:28px;height:28px;margin-right:-4px;border-radius:50%;border:0;padding:0;display:inline-grid;place-items:center;color:var(--muted);background:rgba(120,135,160,.16)}
+.dfield .dclr .i{width:14px;height:14px;stroke-width:2.4}
+.dfield .dclr:active{background:rgba(120,135,160,.3)}
+.time-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.time-row>*{min-width:0}
 </style>
 </head>
 <body class="s-winter">
@@ -1582,7 +1598,7 @@ function newOpen(k){
   openModal(`Nieuw bij ${d.l} (${list.length})`, body);
   markSeen(k); render();
 }
-function leaveTab(old){ if (old==='agenda' && S.me && isMember()){ markSeen('agenda', true); markSeen('verblijf', true); } }
+function leaveTab(old){ if (old==='inzicht'){ S.insYear = null; S.jarYear = null; S.insFam = null; } if (old==='agenda' && S.me && isMember()){ markSeen('agenda', true); markSeen('verblijf', true); } }
 function newMsgs(board){
   const seen = localStorage.getItem('prikbordGezien_'+board) || localStorage.getItem('prikbordGezien') || '';
   const guest = S.me?.role==='gast';
@@ -2589,7 +2605,7 @@ function expectCosts(Y){
     : hasBudget ? 'de begroting die je hebt ingeladen' : (base.length ? `gemiddelde van ${bs}` : 'geen gegevens');
   return { rows, total:r2(sumK(rows,'exp')), budget: cur.length ? r2(sumK(cur,'budget')) : null, method, hasData: cur.length > 0, hasBudget };
 }
-const centerChips = () => setTimeout(() => document.querySelectorAll('.ychips').forEach(c => { const on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - c.clientWidth/2 + on.offsetWidth/2; }), 30);
+const centerChips = () => { const go = () => document.querySelectorAll('.ychips').forEach(c => { const on = c.querySelector('.on'); if (!on) return; const cb = c.getBoundingClientRect(), ob = on.getBoundingClientRect(); c.scrollLeft += (ob.left + ob.width/2) - (cb.left + cb.width/2); }); requestAnimationFrame(() => { go(); setTimeout(go, 120); }); };
 
 /* ============================== INZICHT: tabbladen ============================== */
 function renderInzicht(){
@@ -2663,7 +2679,7 @@ function renderKosten(){
 /* ---------- tabblad Jaaroverzicht ---------- */
 function renderJaren(){
   const y0 = new Date().getFullYear(), data = S.yearacc || [], have = [...new Set(data.map(r => r.year))].sort((a,b) => a-b), yrs = yearList();
-  const Yj = S.jarYear || (have.includes(y0) ? y0 : (have[have.length-1] || y0));
+  const Yj = S.jarYear || y0;
   const rows = data.filter(r => r.year===Yj);
   const K = rows.filter(r => r.kind==='kosten').sort((a,b) => a.account-b.account), O = rows.filter(r => r.kind==='opbrengst').sort((a,b) => a.account-b.account), B = rows.find(r => r.kind==='balans');
   const tK = sumK(K,'actual'), tO = sumK(O,'actual'), bK = sumK(K,'budget'), bO = sumK(O,'budget'), res = tO - tK;
@@ -2671,10 +2687,10 @@ function renderJaren(){
   const diffTxt = d => d==null ? '' : (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
   const accRows = (list, good) => list.map(r => { const b = r.budget==null ? null : Number(r.budget), a = Number(r.actual)||0, d = b==null ? null : a - b;
     const bad = d != null && (good ? d < -0.5 : d > 0.5), w = b > 0 ? Math.min(100, a/b*100) : 0;
-    return `<div class="acc"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
+    return `<div class="yacc"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
       <span class="ar">${b==null ? '–' : eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${d==null ? '' : bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; }).join('');
-  const head = `<div class="acc head"><span></span><span class="ar">Begroting</span><span class="ar">Werkelijk</span><span class="ar">Verschil</span></div>`;
-  const tot = (l, b, a, d, good) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="acc tot"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
+  const head = `<div class="yacc head"><span></span><span class="ar">Begroting</span><span class="ar">Werkelijk</span><span class="ar">Verschil</span></div>`;
+  const tot = (l, b, a, d, good) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="yacc tot"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
   // verwachte kosten huis
   const e0 = expectCosts(y0), e1 = expectCosts(y0+1);
   const expCard = e0 || e1 ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Verwachte kosten van het huis</h3><div class="small muted">Huidig jaar en komend jaar, per categorie</div></div></div></div>
@@ -3103,7 +3119,7 @@ function renderHuis(){
   return `<div class="layout"><div>
     <div class="sec-h" style="margin:4px 4px 14px"><h2>Alles over het huis</h2>${isAdmin()?`<button class="btn tonal sm" data-act="info-edit">${I('plus','sm')}Onderwerp</button>`:''}</div>
     ${S.info.map(i=>`<details class="acc"><summary><span class="ic-tile">${infoIcon(i.icon)}</span>${esc(i.title)}${I('down','chev')}</summary>
-      <div class="c">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+      <div class="c"><div class="ct">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>
       ${isAdmin()?`<div style="margin-top:14px"><button class="btn ghost sm" data-act="info-edit" data-id="${i.id}">${I('edit','xs')}Aanpassen</button></div>`:''}</div></details>`).join('') || empty('info','Nog geen informatie')}
     </div><div>${renderChecklist('aankomst','Bij aankomst','login')}${renderChecklist('vertrek','Bij vertrek','door')}</div></div>`;
 }
@@ -3371,6 +3387,47 @@ document.addEventListener('keydown', e => {
   if ($('lb')){ if (e.key==='Escape') lbClose(); else if (e.key==='ArrowRight') lbNav(1); else if (e.key==='ArrowLeft') lbNav(-1); return; }
   if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden') && !$('lb') && Date.now() - S._last > 20000){ refresh(); loadWeather(); } });
+
+/* ---------- datum- en tijdvelden netjes weergeven (ook op iPhone) ---------- */
+const DF_SEL = 'input[type=date]:not([data-df]),input[type=time]:not([data-df])';
+function dfText(el){
+  const v = el.value; if (!v) return '';
+  if (el.type === 'time') return v.slice(0,5);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return v;
+  return `${+m[3]} ${MK[+m[2]-1]} ${m[1]}`;
+}
+function dfSync(el){
+  const w = el.closest('.dfield'); if (!w) return;
+  const dv = w.querySelector('.dv'), t = dfText(el);
+  dv.textContent = t || (el.type === 'time' ? 'Kies tijd' : 'Kies datum'); dv.classList.toggle('ph', !t);
+  const c = w.querySelector('.dclr'); if (c) c.classList.toggle('hidden', !t);
+}
+function dfEnhance(root){
+  (root || document).querySelectorAll(DF_SEL).forEach(el => {
+    el.setAttribute('data-df', '1');
+    const lab = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
+    const optional = /optioneel|mag leeg/i.test(lab?.textContent || '') || el.id === 'ev_et';
+    const w = document.createElement('span'); w.className = 'inp dfield';
+    el.parentNode.insertBefore(w, el); w.appendChild(el);
+    el.classList.remove('inp'); el.setAttribute('aria-label', (lab?.textContent || '').replace(/\(.*?\)/g, '').trim() || (el.type === 'time' ? 'Tijd' : 'Datum'));
+    const dv = document.createElement('span'); dv.className = 'dv'; w.insertBefore(dv, el);
+    w.insertAdjacentHTML('beforeend', I(el.type === 'time' ? 'clock' : 'calendar'));
+    if (optional){
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dclr'; b.setAttribute('aria-label', 'Leegmaken'); b.innerHTML = I('x');
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); el.value = ''; el.dispatchEvent(new Event('input', { bubbles:true })); el.dispatchEvent(new Event('change', { bubbles:true })); });
+      w.insertBefore(b, el);
+    }
+    el._df = true; dfSync(el);
+  });
+}
+(() => {   // value= via code (bijv. "kies een periode") ververst ook de weergave
+  const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (d && d.set) Object.defineProperty(HTMLInputElement.prototype, 'value', { get(){ return d.get.call(this); }, set(v){ d.set.call(this, v); if (this._df) dfSync(this); }, configurable:true });
+  ['input','change'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t && t._df) dfSync(t); }, true));
+  document.addEventListener('click', e => { const t = e.target; if (t && t._df && matchMedia('(pointer:fine)').matches){ try{ t.showPicker && t.showPicker(); }catch{} } }, true);
+  new MutationObserver(() => { if (document.querySelector(DF_SEL)) dfEnhance(); }).observe(document.body, { childList:true, subtree:true });
+  dfEnhance();
+})();
 
 (async function init(){
   applySeason(); renderLogin();
