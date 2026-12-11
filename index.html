@@ -3,7 +3,7 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Gilly-sur-Loire</title>
+<title>Ons huis in Gilly-sur-Loire</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3B5B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -67,65 +67,101 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn-row>*{flex:1 1 140px}
 .iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:inline-grid;place-items:center;color:var(--ink2);flex:none}
 
-/* ============================== LOGIN ============================== */
+/* ============================== LOGIN · Liquid Glass ============================== */
 #login{min-height:100vh;min-height:100dvh;background-size:cover;background-position:center;display:flex}
-#login .veil{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 14px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,23,42,.04) 0%,rgba(15,23,42,.30) 48%,rgba(15,23,42,.68) 100%)}
+#login .veil{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 14px;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.16) 45%,rgba(15,23,42,.52) 100%);overflow-y:auto}
 @media(min-width:800px){#login .veil{justify-content:center}}
-.lx-wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
-.login-card{background:rgba(255,255,255,.80);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:24px 16px 16px;box-shadow:0 24px 60px rgba(15,23,42,.30),inset 0 1px 0 rgba(255,255,255,.85)}
-.lx-head{text-align:center;margin-bottom:18px}
-.login-card .logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 68%,#000));color:#fff;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 38%,transparent)}
-.lx-eyebrow{font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.login-card h1{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:5px 0 6px;color:var(--ink);text-align:center}
-.login-card .sub{color:var(--muted);font-size:16px;margin:0;text-align:center}
+.lx-wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;margin:auto 0 0}
+@media(min-width:800px){.lx-wrap{margin:auto 0}}
+
+/* gedeeld glasmateriaal: doorschijnend, wazig, met een lichte rand en een glans bovenin */
+.glassy{position:relative;isolation:isolate;
+  background:linear-gradient(145deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.30) 55%,rgba(255,255,255,.42) 100%);
+  -webkit-backdrop-filter:blur(34px) saturate(190%) brightness(1.04);backdrop-filter:blur(34px) saturate(190%) brightness(1.04);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),inset 1.5px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.2),0 22px 56px rgba(8,16,32,.30),0 2px 6px rgba(8,16,32,.10)}
+.glassy::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 70% at 12% -8%,rgba(255,255,255,.62) 0%,rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glassy{background:rgba(247,249,252,.96)}}
+
+.login-card{border-radius:44px;padding:26px 14px 14px;animation:lxUp .6s cubic-bezier(.2,.9,.25,1) both}
+.lx-head{text-align:center;margin-bottom:20px}
+.login-card .logo{width:62px;height:62px;border-radius:21px;color:#fff;display:grid;place-items:center;margin:0 auto 14px;position:relative;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 70%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000) 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.16),0 12px 26px color-mix(in srgb,var(--accent) 45%,transparent)}
+.login-card .logo .i{width:30px;height:30px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.lx-eyebrow{font-family:ui-rounded,"SF Pro Rounded",var(--font);font-size:17px;font-weight:600;color:var(--ink2);opacity:.78;letter-spacing:-.005em}
+.login-card h1{font-family:ui-rounded,"SF Pro Rounded",var(--font);font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:2px 0 8px;color:var(--ink);text-align:center}
+.login-card .sub{color:var(--ink2);opacity:.7;font-size:16px;font-weight:500;margin:0;text-align:center}
+
 .fam-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ftile{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 13px;border-radius:22px;border:2px solid transparent;background:rgba(255,255,255,.93);box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px rgba(15,23,42,.07);font-weight:700;font-size:14.5px;line-height:1.2;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
-.ftile .av{width:76px;height:76px;font-size:23px;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ring,transparent)}
+.ftile,.otile{position:relative;border:1px solid rgba(255,255,255,.65);color:var(--ink);
+  background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),0 8px 20px rgba(8,16,32,.12);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s,border-color .25s}
+.ftile{display:flex;flex-direction:column;align-items:center;gap:11px;padding:16px 6px 14px;border-radius:30px;font-weight:700;font-size:14.5px;line-height:1.2;text-align:center}
+.ftile .av{width:78px;height:78px;font-size:24px;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px var(--ring,transparent),0 8px 18px rgba(8,16,32,.18)}
 .ftile:hover{transform:translateY(-2px)}
-.ftile:active{transform:scale(.97)}
-.ftile.sel{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent),0 10px 22px rgba(15,23,42,.07)}
-.ftile.sel::after{content:"";position:absolute;top:8px;right:8px;width:19px;height:19px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.ftile:active,.otile:active{transform:scale(.95)}
+.ftile.sel,.otile.sel{background:linear-gradient(160deg,#fff,rgba(255,255,255,.82));border-color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 1.5px 0 #fff,0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent),0 14px 28px rgba(8,16,32,.20)}
+.ftile.sel::after{content:"";position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 2px 6px rgba(8,16,32,.25)}
 .other-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.otile{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;border:2px solid transparent;background:rgba(255,255,255,.93);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 18px rgba(15,23,42,.06);font-weight:700;font-size:16px;text-align:left;transition:transform .15s,border-color .15s}
-.otile .av{width:40px;height:40px}
-.otile:active{transform:scale(.97)}
-.otile.sel{border-color:var(--accent)}
-.pw-box{margin-top:16px;padding-top:16px;border-top:1px solid rgba(15,23,42,.08);animation:lxIn .25s ease}
-@keyframes lxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* live-informatie onder de inlog */
-.lx-live{display:flex;align-items:center;gap:8px;padding:0 6px;color:#fff;font-size:13px;font-weight:650;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.otile{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border-radius:999px;font-weight:700;font-size:16px;text-align:left}
+.otile .av{width:42px;height:42px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 10px rgba(8,16,32,.14)}
+
+.pw-box{margin-top:14px;padding:14px 4px 4px;border-top:1px solid rgba(255,255,255,.5);animation:lxIn .45s cubic-bezier(.2,.9,.25,1)}
+.pw-box .lbl{font-weight:650;color:var(--ink2);margin-bottom:8px;padding-left:6px}
+.pw-box .inp{height:58px;border-radius:999px;padding:0 22px;font-size:17px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 2px 5px rgba(8,16,32,.10),inset 0 -1px 0 rgba(255,255,255,.9)}
+.pw-box .inp:focus{outline:none;background:rgba(255,255,255,.92);box-shadow:inset 0 2px 5px rgba(8,16,32,.08),0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent)}
+.pw-box .btn{border-radius:999px;height:60px;margin-top:12px;font-weight:750;letter-spacing:-.005em;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff) 0%,var(--accent) 50%,color-mix(in srgb,var(--accent) 88%,#000) 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.14),0 10px 22px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pw-box .btn:active{transform:scale(.96)}
+
+/* live-informatie: donker glas met witte tekst */
+.lx-live{display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:13px;font-weight:650;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:lxUp .6s .12s cubic-bezier(.2,.9,.25,1) both}
 .lx-live .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:lxPulse 2s infinite}
-@keyframes lxPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .lx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.lx-tile{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 14px;border-radius:22px;background:rgba(15,23,42,.52);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.lx-tile{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 15px;border-radius:30px;color:#fff;
+  background:linear-gradient(150deg,rgba(40,54,76,.50),rgba(14,22,38,.46));
+  -webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.26);
+  animation:lxUp .6s cubic-bezier(.2,.9,.25,1) both}
+.lx-tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(110% 60% at 10% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
+.lx-grid>.lx-tile:nth-child(1){animation-delay:.16s}.lx-grid>.lx-tile:nth-child(2){animation-delay:.22s}.lx-grid>.lx-tile:nth-child(3){animation-delay:.28s}.lx-grid>.lx-tile:nth-child(4){animation-delay:.34s}
 .lx-tile:only-child,.lx-tile:last-child:nth-child(odd){grid-column:1/-1}
-.lx-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.88;min-height:22px}
+.lx-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.9;min-height:26px;letter-spacing:.01em}
 .lx-k .sp{flex:1}
-.lx-k button{width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff;display:inline-grid;place-items:center;padding:0}
-.lx-k button:active{background:rgba(255,255,255,.3)}
+.lx-k button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;display:inline-grid;place-items:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.lx-k button:active{background:rgba(255,255,255,.34);transform:scale(.9)}
 .lx-tile .i{width:22px;height:22px;flex:none}
 .lx-tile .lx-k .i{width:15px;height:15px}
 .lx-wnow{display:flex;align-items:center;gap:10px}
-.lx-wnow .i{width:36px;height:36px;stroke-width:1.6}
-.lx-wnow b{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1}
-.lx-sub{font-size:13px;opacity:.85;line-height:1.3}
+.lx-wnow .i{width:38px;height:38px;stroke-width:1.5}
+.lx-wnow b{font-family:ui-rounded,"SF Pro Rounded",var(--font);font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.lx-sub{font-size:13px;opacity:.86;line-height:1.3}
+.lx-src{font-size:11.5px;opacity:.6;margin-top:-3px}
 .lx-rows{display:flex;flex-direction:column;gap:6px}
 .lx-rows>div{display:flex;align-items:center;gap:9px;min-width:0}
-.lx-rows b{font-size:19px;font-weight:750;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
-.lx-src{font-size:11.5px;opacity:.6;margin-top:-3px}
+.lx-rows b{font-family:ui-rounded,"SF Pro Rounded",var(--font);font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.1;white-space:nowrap}
 .lx-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lx-two>div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.lx-two b{font-size:21px;font-weight:750;letter-spacing:-.01em;line-height:1.15}
+.lx-two b{font-family:ui-rounded,"SF Pro Rounded",var(--font);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .lx-two small{font-size:12.5px;opacity:.8}
 .lx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
 .lx-days>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px}
-.lx-days .i{width:24px;height:24px}
+.lx-days .i{width:26px;height:26px}
 .lx-days b{font-size:15px}
 .lx-days span{opacity:.75}
 .lx-sk{height:16px;width:60%;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.3),rgba(255,255,255,.12));background-size:200% 100%;animation:lxSh 1.3s infinite}
+@keyframes lxUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lxPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 @keyframes lxSh{from{background-position:200% 0}to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){.lx-live .dot,.lx-sk,.pw-box{animation:none}}
-@media(max-width:380px){.ftile{font-size:13px}.ftile .av{width:64px;height:64px}.login-card h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.login-card,.lx-live,.lx-tile,.pw-box{animation:none}.lx-live .dot,.lx-sk{animation:none}.ftile,.otile,.pw-box .btn{transition:none}}
+@media(max-width:380px){.ftile{font-size:13px}.ftile .av{width:64px;height:64px}.login-card h1{font-size:31px}.login-card{border-radius:38px}}
 
 /* ============================== AVATARS ============================== */
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:15px;letter-spacing:.02em;flex:none}
@@ -676,10 +712,10 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 <section id="login">
   <div class="veil">
     <div class="lx-wrap">
-      <div class="login-card">
+      <div class="login-card glassy">
         <div class="lx-head">
           <div class="logo" id="loginLogo"></div>
-          <div class="lx-eyebrow" id="loginEyebrow"></div>
+          <div class="lx-eyebrow" id="loginEyebrow">Ons huis in</div>
           <h1 id="loginTitle">Gilly-sur-Loire</h1>
           <div class="sub">Tik op wie je bent</div>
         </div>
@@ -732,8 +768,9 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 const CONFIG = {
   SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
   SUPABASE_KEY: 'sb_publishable_ijggSJrjz_WPMbHMZAQzBg_SlwEVXLm',
-  APP_NAME: 'Gilly-sur-Loire',
-  TAGLINE: 'Ons huis in Frankrijk',
+  APP_NAME: 'Ons huis in Gilly-sur-Loire',
+  APP_PRE: 'Ons huis in',          // inlogscherm: regel 1 (klein)
+  APP_PLACE: 'Gilly-sur-Loire',    // inlogscherm: regel 2 (groot)
   // Locatie van het huis voor het weer. Zoek het huis op in Google Maps, klik rechts op het huis en kopieer de 2 getallen.
   HOUSE_LAT: 46.54,      // Gilly-sur-Loire (71160)
   HOUSE_LON: 3.78,
@@ -1011,21 +1048,44 @@ let loginKey = null;
    daarom bewaart elk apparaat een klein kopietje (±5 kB) na de eerste keer inloggen */
 const LP_KEY = 'loginFotos';
 const loginPhotos = () => { try{ return JSON.parse(localStorage.getItem(LP_KEY) || '{}'); }catch{ return {}; } };
+async function profBlob(path, url){
+  try{ const r = await sb.storage.from('profielen').download(path); if (r && r.data) return r.data; }catch(e){ console.warn('loginfoto download', e); }
+  const res = await fetch(url); if (!res.ok) throw new Error('foto ' + res.status); return await res.blob();
+}
 async function cacheLoginPhotos(){
-  const cur = loginPhotos(); let changed = false;
+  const cur = loginPhotos(); let changed = false; const up = [], del = [];
   for (const code of ['HT','RP','CA','ADMIN']){
-    const p = S.profiles?.[code], url = S.photos?.[code];
-    if (!p) continue;
-    if (!p.photo_path){ if (cur[code]){ delete cur[code]; changed = true; } continue; }
-    if (!url || (cur[code] && cur[code].p === p.photo_path)) continue;
+    const p = S.profiles?.[code]; if (!p) continue;
+    if (!p.photo_path){ if (cur[code]){ delete cur[code]; changed = true; } del.push(code); continue; }
+    if (cur[code] && cur[code].p === p.photo_path){ if (!cur[code].s) up.push(code); continue; }
     try{
-      const bmp = await createImageBitmap(await (await fetch(url)).blob()), m = Math.min(bmp.width, bmp.height);
+      const bmp = await createImageBitmap(await profBlob(p.photo_path, S.photos?.[code])), m = Math.min(bmp.width, bmp.height);
       const cv = document.createElement('canvas'); cv.width = cv.height = 160;
       cv.getContext('2d').drawImage(bmp, (bmp.width-m)/2, (bmp.height-m)/2, m, m, 0, 0, 160, 160);
-      cur[code] = { p:p.photo_path, d:cv.toDataURL('image/jpeg', .72) }; changed = true;
-    }catch(e){ console.warn('loginfoto', e); }
+      cur[code] = { p:p.photo_path, d:cv.toDataURL('image/jpeg', .72) }; changed = true; up.push(code);
+    }catch(e){ console.warn('loginfoto', code, e); }
   }
   if (changed){ try{ localStorage.setItem(LP_KEY, JSON.stringify(cur)); }catch{} }
+  // klaarzetten in de database, zodat ook een nieuw apparaat de foto's vóór het inloggen ziet (werkt na login_avatars.sql)
+  if ((up.length || del.length) && isMember() && !sessionStorage.getItem('laNo')){
+    try{
+      if (up.length){ const { error } = await sb.from('login_avatars').upsert(up.map(c => ({ code:c, photo_path:cur[c].p, data:cur[c].d, updated_at:new Date().toISOString() })), { onConflict:'code' });
+        if (error) throw error; up.forEach(c => cur[c].s = true); }
+      if (del.length) await sb.from('login_avatars').delete().in('code', del);
+      localStorage.setItem(LP_KEY, JSON.stringify(cur));
+    }catch(e){ sessionStorage.setItem('laNo', '1'); console.info('login_avatars niet beschikbaar (voer login_avatars.sql uit voor foto\'s op elk apparaat)', e?.message || e); }
+  }
+}
+async function loadLoginAvatars(){
+  if (sessionStorage.getItem('laNo')) return;
+  try{
+    const { data, error } = await sb.from('login_avatars').select('code,photo_path,data');
+    if (error) throw error;
+    const cur = loginPhotos(), next = {};
+    (data || []).forEach(r => next[r.code] = { p:r.photo_path, d:r.data, s:true });
+    Object.keys(cur).forEach(k => { if (!next[k] && !cur[k].s) next[k] = cur[k]; });
+    localStorage.setItem(LP_KEY, JSON.stringify(next)); renderLogin();
+  }catch(e){ sessionStorage.setItem('laNo', '1'); }
 }
 function loginAv(k){
   const lp = loginPhotos();
@@ -1036,13 +1096,14 @@ function loginAv(k){
                : `<span class="av xl" style="background:${c[0]};color:${c[1]}">${k}</span>`;
 }
 function renderLogin(){
-  $('loginTitle').textContent = CONFIG.APP_NAME;
-  $('loginEyebrow').textContent = CONFIG.TAGLINE || '';
+  $('loginTitle').textContent = CONFIG.APP_PLACE;
+  $('loginEyebrow').textContent = CONFIG.APP_PRE;
   $('loginLogo').innerHTML = I('houseLogo','lg');
   $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
      ${loginAv(k)}<span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
   $('tilesOther').innerHTML = `<button type="button" class="otile" data-act="pick-login" data-key="GAST">${loginAv('GAST')}<span>Gast</span></button>
      <button type="button" class="otile" data-act="pick-login" data-key="ADMIN">${loginAv('ADMIN')}<span>Beheer</span></button>`;
+  if (loginKey && !$('pwBox').classList.contains('hidden')) document.querySelectorAll('.ftile,.otile').forEach(t => t.classList.toggle('sel', t.dataset.key===loginKey));
 }
 
 /* ---------- live informatie onder de inlog: weer, reistijd, zon en verwachting ---------- */
@@ -1122,7 +1183,7 @@ function renderLoginInfo(){
     tiles.push(`<div class="lx-tile"><div class="lx-k">Komende dagen</div><div class="lx-days">${w.days.slice(1,4).map(x => `<div><span>${DAG[parse(x.d).getDay()].slice(0,2)}</span>${I(weatherInfo(x.code, true)[0])}<b>${x.max}°</b><span>${x.min}°</span></div>`).join('')}</div></div>`);
   }
   const hh = w ? `${pad(new Date(w.t).getHours())}:${pad(new Date(w.t).getMinutes())}` : '';
-  el.innerHTML = (w ? `<div class="lx-live"><i class="dot"></i>Live in ${esc(CONFIG.APP_NAME)} · bijgewerkt ${hh}</div>` : '') + `<div class="lx-grid" style="${w ? 'margin-top:8px' : ''}">${tiles.join('')}</div>`;
+  el.innerHTML = (w ? `<div class="lx-live"><i class="dot"></i>Live bij het huis · bijgewerkt ${hh}</div>` : '') + `<div class="lx-grid" style="${w ? 'margin-top:8px' : ''}">${tiles.join('')}</div>`;
 }
 function tripLocate(quiet){
   if (!navigator.geolocation) return quiet || toast('Je apparaat kan geen locatie geven', true);
@@ -1134,7 +1195,7 @@ function tripLocate(quiet){
 }
 function tripReset(){ try{ sessionStorage.removeItem('herkomst'); }catch{} loadTrip(); toast('Reistijd vanaf de locatie van je IP-adres'); }
 function loginInfoStart(){
-  renderLoginInfo(); loadLoginWeather(); loadTrip();
+  renderLoginInfo(); loadLoginWeather(); loadTrip(); loadLoginAvatars();
   clearInterval(LI.timer);
   LI.timer = setInterval(() => { if ($('login').classList.contains('hidden')) clearInterval(LI.timer); else loadLoginWeather(true); }, 10*60*1000);
 }
