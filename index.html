@@ -705,6 +705,220 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 .inbox.has{background:var(--soft);border-color:transparent;color:var(--accent)}
 .inbox:active{transform:scale(.97)}
 .inbox .cnt{position:absolute;top:-5px;right:-8px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#E5484D;color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+
+/* ===================================================================================
+   iOS 27 · Liquid Glass
+   Doorschijnend, wazig glas met een glans langs de rand, een zacht gekleurd vlak
+   erachter, grote afrondingen en veerkrachtige bewegingen.
+   (Alleen de buitenste vlakken blurren; lijstjes erin zijn licht doorschijnend voor snelheid.)
+   =================================================================================== */
+:root{
+  --font:-apple-system,"SF Pro Display","SF Pro Text",BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --r:34px; --r-md:24px; --r-sm:18px;
+  --lg-fill:linear-gradient(150deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.44) 100%);
+  --lg-fill-in:linear-gradient(160deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.56) 100%);
+  --lg-edge:rgba(255,255,255,.78);
+  --lg-hi:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(255,255,255,.28);
+  --lg-sh:0 1px 2px rgba(20,30,55,.05),0 14px 36px rgba(20,30,60,.10);
+  --lg-sh-sm:0 1px 2px rgba(20,30,55,.04),0 6px 16px rgba(20,30,60,.07);
+  --lg-blur:blur(28px) saturate(185%);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --sh:var(--lg-sh); --sh-lg:0 24px 64px rgba(10,18,36,.28);
+  --m1:#BBD3F2; --m2:#D8CCF5; --m3:#C4E8F4;
+}
+body.s-winter{--m1:#AFC9F0; --m2:#D3C7F3; --m3:#BFE6F4}
+body.s-lente {--m1:#B4E2BE; --m2:#F6EAA8; --m3:#BCE4F3}
+body.s-zomer {--m1:#FFD3A0; --m2:#FFBFD0; --m3:#B4DCF6}
+body.s-herfst{--m1:#F4BE98; --m2:#EDD27C; --m3:#E2B2AB}
+
+/* achtergrond: zachte, gekleurde lichtvlakken waar het glas doorheen schemert */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85;
+  background:
+    radial-gradient(60vmax 46vmax at 6% 2%,var(--m1) 0%,transparent 64%),
+    radial-gradient(52vmax 44vmax at 104% 24%,var(--m2) 0%,transparent 62%),
+    radial-gradient(58vmax 48vmax at 14% 102%,var(--m3) 0%,transparent 64%),
+    radial-gradient(44vmax 38vmax at 98% 98%,var(--m1) 0%,transparent 62%)}
+
+/* ---------- kaarten ---------- */
+.card{position:relative;isolation:isolate;background:var(--lg-fill);border:1px solid var(--lg-edge);border-radius:var(--r);box-shadow:var(--lg-hi),var(--lg-sh);
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);padding:20px}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 55% at 10% -12%,rgba(255,255,255,.55),rgba(255,255,255,0) 58%)}
+@media(min-width:700px){.card{padding:24px}}
+.sec-h h2{font-size:22px;font-weight:760;letter-spacing:-.025em}
+.sec-h h3{font-size:19px;font-weight:720;letter-spacing:-.02em}
+.ic-tile{border-radius:15px;background:linear-gradient(155deg,rgba(255,255,255,.9),color-mix(in srgb,var(--soft) 80%,#fff));
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4),0 3px 10px color-mix(in srgb,var(--accent) 16%,transparent)}
+
+/* ---------- lijstitems, statistieken, meters ---------- */
+.li,.stat,.meter,.post,.req,.rowfix,.doc,details.acc,.ev,.stepper{background:var(--lg-fill-in);border:1px solid rgba(255,255,255,.88);border-radius:26px;box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm)}
+.li{transition:transform .35s var(--spring),box-shadow .2s}
+.li:active,.rowfix:active,.meter:active{transform:scale(.975)}
+.post.pinned{background:linear-gradient(160deg,rgba(255,248,222,.92),rgba(255,243,200,.7));border-color:rgba(255,236,170,.9)}
+.rowfix{border-radius:24px}
+.stat,.meter{border-radius:26px}
+.stepper{border-radius:999px}
+.mini3 div,.hb .track,.stackbar,.progress{background:rgba(120,135,160,.13);box-shadow:inset 0 1px 2px rgba(20,30,60,.07)}
+.mini3 div{border-radius:20px}
+.hb .track,.stackbar,.progress,.meter .bar{box-shadow:inset 0 1px 2px rgba(20,30,60,.10)}
+.period-row.click:hover,.krow.kbtn:hover,.krow.kbtn.cur{background:rgba(255,255,255,.55)}
+.krow.kbtn{border-radius:20px}
+.empty .ic-tile{border-radius:22px}
+
+/* ---------- knoppen ---------- */
+.btn{border-radius:999px;font-weight:700;letter-spacing:-.01em;position:relative;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff) 0%,var(--accent) 52%,color-mix(in srgb,var(--accent) 86%,#000) 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.14),0 10px 24px color-mix(in srgb,var(--accent) 38%,transparent);
+  transition:transform .4s var(--spring),box-shadow .2s,filter .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.955)}
+.btn.lg{border-radius:999px}
+.btn.sm{border-radius:999px}
+.btn.tonal{color:var(--accent);background:linear-gradient(160deg,rgba(255,255,255,.78),color-mix(in srgb,var(--soft) 70%,rgba(255,255,255,.5)));
+  border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm)}
+.btn.ghost{color:var(--ink2);background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),var(--lg-sh-sm);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.btn.ghost:hover{background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.5));filter:none}
+.btn.danger-ghost{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,236,234,.5));border:1px solid rgba(255,255,255,.85);color:var(--danger);box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm)}
+.btn.ok{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 78%,#fff),var(--ok) 55%,color-mix(in srgb,var(--ok) 86%,#000));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.14),0 10px 22px color-mix(in srgb,var(--ok) 36%,transparent)}
+.btn.danger{background:linear-gradient(180deg,color-mix(in srgb,var(--danger) 78%,#fff),var(--danger) 55%,color-mix(in srgb,var(--danger) 86%,#000));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.14),0 10px 22px color-mix(in srgb,var(--danger) 36%,transparent)}
+.btn.wa{background:linear-gradient(180deg,#52D183,#1FA855 55%,#178a45)}
+.iconbtn{border-radius:50%;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
+  box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm);transition:transform .4s var(--spring)}
+.iconbtn:active{transform:scale(.9)}
+.clear-sel{border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
+
+/* ---------- invoervelden ---------- */
+.inp{border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.66);
+  box-shadow:inset 0 2px 5px rgba(20,30,60,.09),inset 0 -1px 0 rgba(255,255,255,.9);transition:box-shadow .2s,background .2s}
+textarea.inp{border-radius:24px}
+.inp:focus{background:rgba(255,255,255,.92);border-color:#fff;box-shadow:inset 0 2px 5px rgba(20,30,60,.07),0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent)}
+select.inp{border-radius:999px;padding-left:20px}
+label.lbl{font-weight:650;letter-spacing:-.005em;padding-left:4px}
+.filepick,.up{border-radius:24px;border:1.5px dashed rgba(100,116,139,.35);background:rgba(255,255,255,.5)}
+.icon-pick button{border-radius:18px;border-color:rgba(255,255,255,.85);background:var(--lg-fill-in)}
+
+/* ---------- chips en keuzebalken ---------- */
+.chip,.fchips button,.ychips button,.sortbar button,.rxb{border:1px solid rgba(255,255,255,.88);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
+  box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm);transition:transform .4s var(--spring),background .2s,color .2s}
+.chip:active,.fchips button:active,.ychips button:active,.sortbar button:active{transform:scale(.93)}
+.chip.on,.fchips button.on,.ychips button.on,.sortbar button.on{color:#fff;border-color:transparent;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 86%,#000));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.12),0 6px 16px color-mix(in srgb,var(--accent) 34%,transparent)}
+.rxb.has{background:linear-gradient(160deg,color-mix(in srgb,var(--soft) 80%,#fff),rgba(255,255,255,.6))}
+.segctl{padding:5px;border-radius:999px;background:rgba(110,125,150,.16);box-shadow:inset 0 2px 5px rgba(20,30,60,.10),inset 0 -1px 0 rgba(255,255,255,.6)}
+.segctl button{border-radius:999px;transition:background .3s,box-shadow .3s,transform .4s var(--spring)}
+.segctl button.on{background:linear-gradient(160deg,#fff,rgba(255,255,255,.82));box-shadow:inset 0 1.5px 0 #fff,0 4px 12px rgba(20,30,60,.16),0 1px 2px rgba(20,30,60,.10)}
+.segctl .cnt{background:rgba(255,255,255,.6)}
+
+/* ---------- koptekst (hero) ---------- */
+.hero{border-radius:40px;box-shadow:0 22px 50px rgba(15,25,50,.22),0 2px 6px rgba(15,25,50,.10)}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1.5px 0 rgba(255,255,255,.65)}
+@media(max-width:999px){.hero{border-radius:36px}}
+.glass{border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),0 8px 20px rgba(10,20,40,.20);transition:transform .4s var(--spring),background .2s}
+.glass:active{transform:scale(.92)}
+.glass.weather{background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.2));border-color:rgba(255,255,255,.6)}
+.glass-chip{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 6px 16px rgba(10,20,40,.16)}
+.greet{font-weight:800;letter-spacing:-.035em}
+.np{border-radius:999px}
+
+/* ---------- tabbalk (telefoon): zwevende glazen capsule ---------- */
+.tabbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;gap:2px;border-radius:999px;max-width:540px;
+  background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 18px 44px rgba(10,20,45,.24),0 2px 8px rgba(10,20,45,.10)}
+.tabbar button{border-radius:999px;padding:7px 2px 5px;font-size:12px;font-weight:650;color:var(--ink2);transition:color .2s}
+.tabbar button .pillic{transition:transform .45s var(--spring)}
+.tabbar button:active .pillic{transform:scale(.88)}
+.tabbar button.on{color:var(--accent);
+  background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.55));
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4),0 4px 14px rgba(20,30,60,.16),0 1px 2px rgba(20,30,60,.10)}
+.tabbar .badge,.glass .badge{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 6px rgba(229,72,77,.45)}
+.badge{background:linear-gradient(180deg,#FF6B6F,#E5484D)}
+
+/* ---------- zijbalk (computer): zwevend glazen paneel ---------- */
+@media(min-width:1000px){
+  #app{padding-left:0}
+  .side{margin:12px 0 12px 12px;top:12px;height:calc(100vh - 24px);border-radius:38px;padding:22px 12px;border:1px solid var(--lg-edge);
+    background:var(--lg-fill);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:var(--lg-hi),var(--lg-sh)}
+}
+.brand .logo{border-radius:16px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.16),0 8px 18px color-mix(in srgb,var(--accent) 38%,transparent);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 82%,#000))}
+.nav-it{border-radius:999px;transition:background .25s,transform .4s var(--spring)}
+.nav-it:hover{background:rgba(255,255,255,.55)}
+.nav-it:active{transform:scale(.97)}
+.nav-it.on,.nav-it.on:hover{color:var(--accent);background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.6));
+  box-shadow:inset 0 1.5px 0 #fff,0 6px 16px rgba(20,30,60,.14),0 1px 2px rgba(20,30,60,.08);filter:none}
+.side-foot{border-top-color:rgba(255,255,255,.6)}
+
+/* ---------- kalender ---------- */
+.day{border-radius:16px;background:rgba(255,255,255,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25)}
+.day.today{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 14px color-mix(in srgb,var(--accent) 38%,transparent)}
+.bk{border-radius:7px;box-shadow:0 1px 2px rgba(20,30,60,.12)}
+.cal-head .m{font-weight:800;letter-spacing:-.03em}
+.legbox .leg-l,.inbox{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm)}
+.inbox.has{background:linear-gradient(160deg,color-mix(in srgb,var(--soft) 90%,#fff),rgba(255,255,255,.55))}
+.inbox .cnt,.lgi{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.book-bar .btn{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.14),0 14px 30px color-mix(in srgb,var(--accent) 42%,transparent)}
+.book-bar .ev-btn{width:64px;flex:0 0 64px;border-radius:999px;color:var(--accent);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.55));
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1.5px 0 #fff,0 12px 26px rgba(20,30,60,.16)}
+
+/* ---------- formulieren in een blad (sheet) ---------- */
+#modal{background:rgba(14,22,40,.30);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+#modal .sheet{background:linear-gradient(170deg,rgba(250,252,255,.84),rgba(238,243,251,.76));border:1px solid rgba(255,255,255,.85);border-bottom:0;border-radius:40px 40px 0 0;
+  -webkit-backdrop-filter:blur(44px) saturate(190%);backdrop-filter:blur(44px) saturate(190%);box-shadow:inset 0 1.5px 0 #fff,0 -18px 60px rgba(10,18,36,.28)}
+@media(min-width:700px){#modal .sheet{border-radius:40px;border-bottom:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 0 #fff,0 30px 80px rgba(10,18,36,.34)}}
+.grab{background:rgba(60,70,95,.28);width:44px;height:5px}
+.sheet-h h2{font-size:24px;font-weight:800;letter-spacing:-.03em}
+#modal .card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--lg-fill-in);box-shadow:inset 0 1.5px 0 #fff,var(--lg-sh-sm)}
+#modal .card::before{display:none}
+
+/* ---------- toast ---------- */
+#toast{background:linear-gradient(150deg,rgba(30,41,62,.82),rgba(14,22,38,.86));border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 16px 40px rgba(0,0,0,.34)}
+#toast.err{background:linear-gradient(150deg,rgba(214,70,60,.9),rgba(176,42,34,.92))}
+.sk-card{background:var(--lg-fill-in);border:1px solid rgba(255,255,255,.88);border-radius:var(--r)}
+
+/* ---------- kleine details ---------- */
+.tag{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.fam-tag{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.chore-ic{border-radius:18px}
+.gallery a,.gallery .gi,.pimg{border-radius:20px}
+.av{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 3px 8px rgba(20,30,60,.12)}
+.ftile .av,.otile .av{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px var(--ring,transparent),0 8px 18px rgba(8,16,32,.18)}
+.otile .av{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 10px rgba(8,16,32,.14)}
+.per-yr{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:12px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:3px}
+
+/* zonder doorschijnendheid / zonder blur-ondersteuning: gewoon wit en leesbaar */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.side,.tabbar,#modal .sheet{background:rgba(250,252,255,.97)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .card,.side,.tabbar,#modal .sheet,.glass,.btn.ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,252,255,.98)}
+  body::before{opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){.btn,.li,.iconbtn,.chip,.nav-it,.tabbar button .pillic,.glass{transition:none}}
+
+/* ---------- verfijningen ---------- */
+.day{border-radius:13px}
+.day.inr::after{border-radius:inherit}
+.card:has(> .cal-head){padding:18px 12px}
+.cal-head{gap:8px}
+.cal-head .m{font-size:20px;font-weight:780;letter-spacing:-.03em}
+.cal-head .btn.sm{height:40px;padding:0 12px;font-size:15px}
+.cal-head .iconbtn{width:40px;height:40px}
+select.inp{padding-left:18px;padding-right:40px;font-size:17px}
+.ychips{padding:6px 6px 14px;margin:-4px -6px 0}
+.sortbar{padding:6px 6px 14px;margin:-8px -6px 0}
+.meters{padding:6px 6px 16px}
+.filepick{min-width:0}
+.composer .grow,.composer>div{min-width:0}
+.filepick .fn{min-width:0}
 </style>
 </head>
 <body class="s-winter">
@@ -2206,7 +2420,7 @@ function renderPrikbord(){
     <div class="card"><div class="composer">${avatar(guest?'GAST':myCode())}<div class="grow">
       ${guest?`<input class="inp" id="mName" placeholder="Je naam (bijv. familie Jansen)" value="${esc(localStorage.getItem('gastNaam')||'')}" style="margin-bottom:10px">`:''}
       <textarea class="inp" id="mText" placeholder="${board==='familie'?'Schrijf een bericht voor de families…':'Schrijf een bericht voor iedereen…'}" style="min-height:96px">${esc(S.draft||'')}</textarea>
-      <label class="filepick" style="margin-top:10px">${I('camera')}<span class="fn" data-ph="Foto toevoegen (wordt klein gemaakt)">${esc(S.draftPhoto ? S.draftPhoto.name : 'Foto toevoegen (wordt klein gemaakt)')}</span><input id="mPhoto" type="file" accept="image/*"></label>
+      <label class="filepick" style="margin-top:10px">${I('camera')}<span class="fn" data-ph="Foto toevoegen">${esc(S.draftPhoto ? S.draftPhoto.name : 'Foto toevoegen')}</span><input id="mPhoto" type="file" accept="image/*"></label>
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-act="msg-post">${I('send','sm')}Plaatsen</button></div></div></div></div>
     ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}">${avatar(m.author)}
       <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
