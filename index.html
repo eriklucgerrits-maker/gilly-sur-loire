@@ -562,14 +562,53 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
   .abbr{min-width:36px;height:36px;font-size:13px}
 }
 
-/* ============================== KOSTEN / TARIEVEN ============================== */
+/* ============================== KOSTEN / TARIEVEN / JAAROVERZICHT ============================== */
+.seg3 button{font-size:14.5px;gap:6px;padding:0 6px;min-width:0}
+.seg3 .i{width:16px;height:16px;flex:none}
+@media(max-width:430px){.seg3 .i{display:none}}
+.ychips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ychips::-webkit-scrollbar{display:none}
+.ychips button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:650;font-size:14px;color:var(--ink2)}
+.ychips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cost-big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.cost-big small{font-size:14px;font-weight:650;color:var(--muted);margin-left:8px;letter-spacing:0}
+.stackbar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line2);margin:12px 0 6px}
+.stackbar i{display:block;height:100%}
+.krow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left;color:var(--ink);background:transparent;border-left:0;border-right:0;border-top:0;font:inherit}
+.krow:last-child{border-bottom:0}
+.krow .dotc{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.14)}
+.krow .kl{flex:1;min-width:0;font-weight:650;line-height:1.3}
+.krow .kl b{display:block;font-size:15.5px}
+.krow .kl small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:1px}
+.krow b.amt{font-size:16px;white-space:nowrap;font-weight:800}
+.krow .kr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.krow.tot{border-top:2px solid var(--line);border-bottom:0;margin-top:4px}
+.krow.tot .kl{font-weight:800}.krow.tot b.amt{font-size:21px}
+.krow.kbtn{cursor:pointer;border-radius:12px;padding-left:4px;padding-right:4px}
+.krow.kbtn:hover,.krow.kbtn.cur{background:var(--line2)}
+.krow .negc{color:var(--danger)}.krow .posc{color:var(--ok)}
+.cmp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.cmp>div{padding:9px 0 9px 8px;border-bottom:1px solid var(--line2);font-size:14.5px;min-width:0;overflow-wrap:anywhere}
+.cmp>div:nth-child(3n+1){padding-left:0}
+.cmp .h{font-weight:750;color:var(--muted);font-size:13px;padding-top:0}
+.cmp .r{text-align:right;font-weight:700;white-space:nowrap}
+.cmp .t{font-weight:800;font-size:16px;border-top:2px solid var(--line);border-bottom:0}
+.cmp .m{color:var(--muted);font-size:13.5px;border-bottom:0}
+.acc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:6px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.acc.head{font-size:12px;font-weight:750;color:var(--muted);padding:0 0 6px}
+.acc .al{min-width:0;overflow-wrap:anywhere}
+.acc .al b{display:block;font-size:14.5px;line-height:1.25}
+.acc .al small{display:block;color:var(--muted);font-size:12px;line-height:1.25;margin-top:1px}
+.acc .ar{text-align:right;white-space:nowrap}
+.acc .ar.neg{color:var(--danger);font-weight:700}.acc .ar.pos{color:var(--ok);font-weight:700}
+.acc .mbar{display:block;height:4px;border-radius:4px;background:var(--line2);margin-top:5px;overflow:hidden}
+.acc .mbar i{display:block;height:100%}
+.acc.tot{border-top:2px solid var(--line);border-bottom:0;font-size:15px}
 .costline{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border-radius:var(--r-sm);background:var(--soft);color:var(--ink2);font-size:15px;font-weight:600}
-.costline .i{color:var(--accent);margin-top:2px}
+.costline .i{color:var(--accent);margin-top:2px;flex:none}
 .costline b{color:var(--accent);font-size:17px}
 .note.cost{background:var(--soft);color:var(--ink2)}
 .mini3.cost b{font-size:19px}
-.cost-big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.cost-big small{font-size:15px;font-weight:650;color:var(--muted);margin-left:6px}
 </style>
 </head>
 <body class="s-winter">
@@ -713,6 +752,7 @@ const P = {
   event:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M12 13.5v4M10 15.5h4"/>',
   cal2:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   reply:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v5"/>',
+  down:'<path d="m6 9 6 6 6-6"/>', upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
@@ -725,7 +765,7 @@ const infoIcon = v => P[v] ? I(v) : (EMOJI[v] ? I(EMOJI[v]) : `<span style="font
 const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
-            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
+            board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], yearacc:[], kinds:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
 const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -959,7 +999,6 @@ async function signUrls(bucket, paths, ttl=3600){
 }
 /* ---------- data laden: alles, of alleen de tabellen die net veranderd zijn ---------- */
 const TBL = {
-  rates:     () => sb.from('rates').select('*').order('id'),
   periods:   () => sb.from('periods').select('*').order('start_date'),
   bookings:  () => sb.from('bookings').select('*').gte('end_date', `${new Date().getFullYear()-1}-01-01`).order('start_date'),
   approvals: () => sb.from('booking_approvals').select('*'),
@@ -970,9 +1009,12 @@ const TBL = {
                               : sb.from('messages').select('*').eq('board','gasten').order('created_at',{ascending:false}).limit(200),
   reactions: () => sb.from('message_reactions').select('*'),
   profiles:  () => sb.from('profiles').select('*'),
-  events:    () => sb.from('events').select('*').gte('event_date', `${new Date().getFullYear()-1}-01-01`).order('event_date').order('start_time', {nullsFirst:true})
+  events:    () => sb.from('events').select('*').gte('event_date', `${new Date().getFullYear()-1}-01-01`).order('event_date').order('start_time', {nullsFirst:true}),
+  rates:     () => sb.from('rates').select('*').order('id'),
+  yearacc:   () => sb.from('year_accounts').select('*').order('year').order('account'),
+  kinds:     () => sb.from('booking_kinds').select('*')
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -986,7 +1028,7 @@ async function loadAll(only){
     const r = await TBL[k]();
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
-    if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else S[k] = d;
+    if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
   })()));
   await Promise.all(jobs);
   if (keys.includes('profiles')) await loadPhotos();
@@ -1370,41 +1412,10 @@ async function evDel(id){
   if (!await ask('Afspraak verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return;
   closeModal(); busy(true); const {error} = await sb.from('events').delete().eq('id', id); if (error) return fail(error); await reload('events'); toast('Afspraak verwijderd');
 }
-
-/* ============================== KOSTEN ============================== */
-const RATE_DEFAULT = { fam:5, guest:7.5 };
-const num = v => { const n = parseFloat(String(v ?? '').trim().replace(',', '.')); return isFinite(n) ? n : NaN; };
-const eur = v => { v = Math.round((Number(v)||0)*100)/100; return '€' + v.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
-function rateDefault(){
-  const r = S.rates.find(x => !x.start_date);
-  return r ? { fam:Number(r.rate_family), guest:Number(r.rate_guest) } : { ...RATE_DEFAULT };
-}
-// tarief op een bepaalde dag: een afwijkend tarief voor die periode, anders het standaardtarief
-function rateOn(d){
-  const hits = S.rates.filter(x => x.start_date && x.start_date <= d && x.end_date >= d)
-    .sort((a,b) => nights(a.start_date, a.end_date) - nights(b.start_date, b.end_date) || b.id - a.id);
-  return hits.length ? { fam:Number(hits[0].rate_family), guest:Number(hits[0].rate_guest), special:true } : { ...rateDefault(), special:false };
-}
-function costFor(guests, start, end){   // start t/m de nacht vóór vertrek
-  let total = 0, n = 0, d = start; const seen = new Set();
-  while (d < end){ const r = rateOn(d), v = guests ? r.guest : r.fam; total += v; n++; seen.add(v); d = addDays(d, 1); }
-  return { total, n, uniform: seen.size <= 1, rate: [...seen][0] };
-}
-const bookingCost = (b, A, Z) => {
-  const s = A && b.start_date < A ? A : b.start_date, e = Z && b.end_date > Z ? Z : b.end_date;
-  return e > s ? costFor(!!b.for_guests, s, e) : { total:0, n:0, uniform:true, rate:0 };
-};
-function costLine(b){
-  if (b.status==='geannuleerd' || b.status==='afgewezen') return '';
-  const c = bookingCost(b);
-  const calc = c.uniform ? ` (${c.n} × ${eur(c.rate)})` : ' (tarief verschilt per periode)';
-  return `<div class="costline">${I('tag','sm')}<span>Kosten voor ${esc(famName(b.family))}: <b>${eur(c.total)}</b>${calc}${b.status==='optie' ? ' · onder voorbehoud van goedkeuring' : ''}
-    ${b.for_guests ? `<div class="small muted" style="font-weight:500;margin-top:2px">Dit zijn gasten: ${esc(famName(b.family))} betaalt dit en regelt zelf met de gasten dat het geld terugkomt.</div>` : ''}</span></div>`;
-}
 function bookingItem(b){
   return `<button class="li" data-act="booking" data-id="${b.id}">${avatar(b.family)}
     <span class="body"><span class="ttl" style="display:block">${esc(famName(b.family))}${b.for_guests?` · ${esc(b.guest_name||'gasten')}`:''}</span>
-    <span class="meta" style="margin-top:2px"><span>${fShort(b.start_date)} – ${fShort(b.end_date)}</span><span>${I('users','xs')}${b.persons}</span>${b.for_guests?`<span>${I('luggage','xs')}gasten</span>`:''}</span>
+    <span class="meta" style="margin-top:2px"><span>${fShort(b.start_date)} – ${fShort(b.end_date)}</span><span>${I('users','xs')}${b.persons}</span>${kindOf(b)==='derden'?`<span>${I('key','xs')}derden</span>`:b.for_guests?`<span>${I('luggage','xs')}gasten</span>`:''}</span>
     <span class="tags">${tag(STATUS[b.status])}</span></span>${I('right','chev')}</button>`;
 }
 
@@ -1413,7 +1424,7 @@ const famBlock = c => `<span class="abbr" style="background:${famCol(c)};color:$
 function stayRow(b){
   const n = nights(b.start_date, b.end_date), opt = b.status==='optie';
   return `<button type="button" class="rowfix" data-act="booking" data-id="${b.id}">
-    <span class="l">${famBlock(b.family)}<span class="t"><b>${n} ${n===1?'nacht':'nachten'}</b><small>${b.for_guests?'gasten':'zelf'} · ${b.persons} pers.</small></span></span>
+    <span class="l">${famBlock(b.family)}<span class="t"><b>${n} ${n===1?'nacht':'nachten'}</b><small>${kindOf(b)==='derden'?'derden':b.for_guests?'gasten':'zelf'} · ${b.persons} pers.</small></span></span>
     <span class="r"><span class="tx"><b>${fD(b.start_date)} – ${fD(b.end_date)}</b><small>${opt?'optie':'bevestigd'}</small></span>
       <span class="new-st ${opt?'o':''}" title="${opt?'Wacht op goedkeuring':'Bevestigd'}">${I(opt?'hourglass':'checkc','sm')}</span>${isNew('verblijf', b.id) ? newIcon() : ''}</span></button>`;
 }
@@ -1463,13 +1474,15 @@ function renderPeriodList(){
 /* ---------- boeken ---------- */
 function bookingForm(date, end){
   const s = date || today(), e = end || addDays(s,7);
-  S.form = { for_guests:false, persons:2, family: isAdmin() ? 'HT' : S.me.family };
+  S.form = { for_guests:false, kind:'eigen', persons:2, family: isAdmin() ? 'HT' : S.me.family };
   openModal('Verblijf boeken', `
     ${isAdmin()?`<label class="lbl">Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
     <label class="lbl">Voor wie?</label>
-    <div class="segctl"><button class="on" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Voor onszelf</button>
-      <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Voor gasten</button></div>
-    <div id="guestBox" class="hidden"><label class="lbl" for="fGuest">Naam van de gasten</label><input class="inp" id="fGuest" placeholder="Bijv. familie Jansen"></div>
+    <div class="segctl seg3"><button class="on" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Onszelf</button>
+      <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
+      <button data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Derden</button></div>
+    <p class="small muted" style="margin:6px 2px 0">Gasten zijn familie of vrienden die jullie uitnodigen. Derden huren zonder eigenaren erbij.</p>
+    <div id="guestBox" class="hidden"><label class="lbl" for="fGuest">Naam van de gasten of huurders</label><input class="inp" id="fGuest" placeholder="Bijv. familie Jansen"></div>
     <div class="two"><div><label class="lbl" for="fStart">Aankomst</label><input class="inp" id="fStart" type="date" value="${s}"></div>
       <div><label class="lbl" for="fEnd">Vertrek</label><input class="inp" id="fEnd" type="date" value="${e}"></div></div>
     <label class="lbl">Aantal personen</label>
@@ -1480,18 +1493,6 @@ function bookingForm(date, end){
     <button class="btn block lg" style="margin-top:18px" data-act="save-booking">Opslaan</button>`);
   updateHint();
 }
-function updateHint(){
-  const el = $('bkHint'); if (!el) return;
-  const s = $('fStart').value, e = $('fEnd').value;
-  if (!s || !e || e <= s){ el.innerHTML = `<div class="note warn">${I('alert')}<span>Kies een vertrekdatum ná de aankomst.</span></div>`; return; }
-  const o = othersFor(S.form.family, s, e);
-  const c = costFor(!!S.form.for_guests, s, e);
-  const calc = c.uniform ? ` (${c.n} × ${eur(c.rate)} per dag)` : ' (tarief verschilt per periode)';
-  const cost = `<div class="note cost">${I('tag')}<span>Kosten: <b>${eur(c.total)}</b>${calc}. ${S.form.for_guests ? `Dit tarief geldt voor gasten. De kosten zijn voor ${esc(famName(S.form.family))}; regel met de gasten dat jullie het geld van hen krijgen.` : `De kosten zijn voor ${esc(famName(S.form.family))}.`}</span></div>`;
-  el.innerHTML = (!o.length
-    ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
-    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`) + cost;
-}
 async function saveBooking(){
   const s=$('fStart').value, e=$('fEnd').value;
   if (!s || !e || e<=s) return toast('Kies een vertrekdatum ná de aankomst', true);
@@ -1500,7 +1501,8 @@ async function saveBooking(){
   const { data:id, error } = await sb.rpc('create_booking', { p_start:s, p_end:e, p_for_guests:S.form.for_guests,
       p_guest_name:$('fGuest').value, p_persons:S.form.persons, p_note:$('fNote').value, p_family: isAdmin()?S.form.family:null });
   if (error) return fail(error);
-  S.selDay = null; S.selEnd = null; await reload(['bookings','approvals','notifs']);
+  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('Het verblijf staat erin, maar "derden" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
+  S.selDay = null; S.selEnd = null; await reload(['bookings','approvals','notifs','kinds']);
   const b = S.bookings.find(x => x.id===id);
   if (b && b.status==='optie'){
     const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
@@ -1522,7 +1524,7 @@ function bookingDetail(id){
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('login','sm')}</span><span class="body"><span class="sub">Aankomst</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.start_date)}</span></span></div>
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('logout','sm')}</span><span class="body"><span class="sub">Vertrek</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.end_date)}</span></span></div>
       <div class="meta"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
-        <span>${b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
+        <span>${kindOf(b)==='derden'?I('key','sm')+'Derden: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
       ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       ${costLine(b)}</div>
     ${aps.length?`<div class="block-h">${I('hourglass','sm')}Goedkeuring</div>${aps.map(a=>`<div class="li" style="cursor:default">${avatar(a.family,'sm')}<span class="body"><span class="ttl" style="display:block">${esc(famName(a.family))}</span>${a.note?`<span class="sub">“${esc(a.note)}”</span>`:''}</span>
@@ -1535,13 +1537,14 @@ function bookingDetail(id){
 /* ---------- beheer: verblijf wijzigen ---------- */
 function bookingEdit(id){
   const b = S.bookings.find(x=>x.id===id); if (!b) return;
-  S.form = { family:b.family, for_guests:!!b.for_guests, persons:b.persons, status:b.status, id };
+  S.form = { family:b.family, for_guests:!!b.for_guests, kind:kindOf(b), persons:b.persons, status:b.status, id };
   openModal('Verblijf wijzigen', `
     <label class="lbl">Familie</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${b.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
     <label class="lbl">Voor wie?</label>
-    <div class="segctl"><button class="${b.for_guests?'':'on'}" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Zelf</button>
-      <button class="${b.for_guests?'on':''}" data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button></div>
-    <div id="guestBox" class="${b.for_guests?'':'hidden'}"><label class="lbl" for="fGuest">Naam van de gasten</label><input class="inp" id="fGuest" value="${esc(b.guest_name||'')}"></div>
+    <div class="segctl seg3"><button class="${b.for_guests?'':'on'}" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Zelf</button>
+      <button class="${b.for_guests && kindOf(b)!=='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
+      <button class="${kindOf(b)==='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Derden</button></div>
+    <div id="guestBox" class="${b.for_guests?'':'hidden'}"><label class="lbl" for="fGuest">Naam van de gasten of huurders</label><input class="inp" id="fGuest" value="${esc(b.guest_name||'')}"></div>
     <div class="two"><div><label class="lbl" for="eStart">Aankomst</label><input class="inp" id="eStart" type="date" value="${b.start_date}"></div>
       <div><label class="lbl" for="eEnd">Vertrek</label><input class="inp" id="eEnd" type="date" value="${b.end_date}"></div></div>
     <label class="lbl">Aantal personen</label>
@@ -1558,7 +1561,9 @@ async function bookingSave(id){
   const { error } = await sb.rpc('admin_update_booking', { p_booking:id, p_family:S.form.family, p_start:s, p_end:e, p_persons:S.form.persons,
     p_for_guests:S.form.for_guests, p_guest_name:$('fGuest').value, p_note:$('fNote').value, p_status:S.form.status });
   if (error) return fail(error);
-  closeModal(); await reload(['bookings','approvals','notifs']); toast('Verblijf aangepast'); bookingDetail(id);
+  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('"Derden" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
+  else if (kindOf(S.bookings.find(x => x.id===id) || {}) === 'derden') await sb.from('booking_kinds').delete().eq('booking_id', id);
+  closeModal(); await reload(['bookings','approvals','notifs','kinds']); toast('Verblijf aangepast'); bookingDetail(id);
 }
 async function bookingDel(id){
   if (!await ask('Definitief verwijderen?', 'Het verblijf verdwijnt helemaal, ook uit de geschiedenis. Liever annuleren? Dan blijft het zichtbaar als geannuleerd.', 'Verwijderen', true)) return bookingDetail(id);
@@ -1984,50 +1989,444 @@ async function rxToggle(id, k){
 /* ============================== INZICHT (persoonlijke familiepagina) ============================== */
 function nightsIn(b, A, Z){ const s = b.start_date > A ? b.start_date : A, e = b.end_date < Z ? b.end_date : Z; return e > s ? nights(s, e) : 0; }
 function eachNight(b, A, Z, fn){ let d = b.start_date > A ? b.start_date : A; const e = b.end_date < Z ? b.end_date : Z; while (d < e){ fn(d); d = addDays(d, 1); } }
-
-const FAMS = ['HT','RP','CA'];
-// kosten van één familie in één jaar: bevestigd, gereserveerd (optie), eigen/gasten
-function costYear(fam, Y){
-  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, o = { conf:0, opt:0, own:0, gst:0, ownN:0, gstN:0, nConf:0, nOpt:0 };
+/* ============================== KOSTEN ============================== */
+const RATE_DEF = { fee:1000, person:8, week:550, max:4 };
+const ACCT_FAM = { 8000:'CA', 8005:'HT', 8010:'RP' };      // gebruik in de boekhouding per familie
+const nv  = (v, d) => (v === null || v === undefined || v === '') ? d : Number(v);
+const num = v => { const n = parseFloat(String(v ?? '').trim().replace(',', '.')); return isFinite(n) ? n : NaN; };
+const eur  = v => { v = Math.round((Number(v)||0)*100)/100; return '€' + v.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
+const eur0 = v => '€' + Math.round(Number(v)||0).toLocaleString('nl-NL');
+function rateDefault(){
+  const r = (S.rates||[]).find(x => !x.start_date && !x.year);
+  return { fee:nv(r?.owner_fee, RATE_DEF.fee), person:nv(r?.rate_person, RATE_DEF.person), week:nv(r?.rate_week, RATE_DEF.week), max:nv(r?.third_max, RATE_DEF.max) };
+}
+function feeFor(Y){ const r = (S.rates||[]).find(x => x.year===Y && x.owner_fee != null); return r ? Number(r.owner_fee) : rateDefault().fee; }
+function rateOn(d){       // tarief op een bepaalde nacht: afwijkende periode of anders het standaardtarief
+  const def = rateDefault();
+  const hit = (S.rates||[]).filter(x => x.start_date && x.start_date <= d && x.end_date >= d)
+    .sort((a,b) => nights(a.start_date, a.end_date) - nights(b.start_date, b.end_date) || b.id - a.id)[0];
+  return { person:nv(hit?.rate_person, def.person), week:nv(hit?.rate_week, def.week), max:def.max };
+}
+const kindOf = b => {
+  if (!S._km){ S._km = {}; (S.kinds||[]).forEach(k => S._km[k.booking_id] = k.kind); }
+  return S._km[b.id] === 'derden' ? 'derden' : 'eigen';
+};
+function stayCost(b, A, Z, kindOv){      // kosten van de nachten van een verblijf (binnen A t/m Z)
+  const kind = kindOv || kindOf(b); let total = 0, n = 0; const rates = new Set();
+  eachNight(b, A || '0000-01-01', Z || '9999-12-31', d => { const r = rateOn(d); n++;
+    if (kind==='derden'){ total += r.week/7; rates.add(r.week); } else { total += (b.persons||0) * r.person; rates.add(r.person); } });
+  return { total:r2(total), n, kind, rate: rates.size===1 ? [...rates][0] : null };
+}
+function costYear(fam, Y){     // eigenaarsbijdrage + gebruikskosten van één familie in één jaar
+  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, t = today();
+  const o = { fee:feeFor(Y), done:0, todo:0, opt:0, own:0, derden:0, months:Array.from({length:12}, () => ({conf:0, opt:0})), stays:[] };
   S.bookings.filter(b => b.family===fam && activeBk(b) && b.start_date < Z && b.end_date > A).forEach(b => {
-    const r = bookingCost(b, A, Z), isOpt = b.status==='optie';
-    if (isOpt){ o.opt += r.total; o.nOpt += r.n; } else { o.conf += r.total; o.nConf += r.n; }
-    if (b.for_guests){ o.gst += r.total; o.gstN += r.n; } else { o.own += r.total; o.ownN += r.n; }
+    const kind = kindOf(b), isOpt = b.status==='optie'; let sum = 0, n = 0;
+    eachNight(b, A, Z, d => { const r = rateOn(d), c = kind==='derden' ? r.week/7 : (b.persons||0) * r.person;
+      sum += c; n++; if (kind==='derden') o.derden += c; else o.own += c;
+      if (isOpt) o.opt += c; else if (d < t) o.done += c; else o.todo += c;
+      o.months[parse(d).getMonth()][isOpt ? 'opt' : 'conf'] += c; });
+    o.stays.push({ b, kind, isOpt, n, cost:r2(sum) });
   });
-  o.total = o.conf + o.opt;
+  o.stays.sort((a,b) => a.b.start_date > b.b.start_date ? 1 : -1);
+  ['done','todo','opt','own','derden'].forEach(k => o[k] = r2(o[k]));
+  o.use = r2(o.done + o.todo + o.opt); o.sure = r2(o.fee + o.done + o.todo); o.total = r2(o.fee + o.use);
   return o;
 }
-function renderCosts(fam, Y){
-  const y0 = new Date().getFullYear(), d = rateDefault();
-  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`;
-  const c = {}; FAMS.forEach(k => c[k] = costYear(k, Y));
-  const me = c[fam], all = FAMS.reduce((x,k) => x + c[k].total, 0), allOpt = FAMS.reduce((x,k) => x + c[k].opt, 0);
-  const mx = Math.max(1, ...FAMS.map(k => c[k].total));
-  const special = S.rates.filter(x => x.start_date && x.start_date < Z && x.end_date >= A).length;
-  // jaren: alles waarin boekingen zitten + vorig/huidig/volgend jaar
-  const ys = new Set([y0-1, y0, y0+1, Y]);
-  S.bookings.filter(b => b.family===fam && activeBk(b)).forEach(b => { for (let y = +b.start_date.slice(0,4); y <= +addDays(b.end_date,-1).slice(0,4); y++) ys.add(y); });
-  const years = [...ys].sort(), yr = years.map(y => [y, costYear(fam, y)]), sumAll = yr.reduce((x,[,o]) => x + o.total, 0);
-  const chips = (arr, act, cur, lbl) => `<div class="fchips" style="margin:0 0 8px">${arr.map(v => `<button class="${v===cur?'on':''}" data-act="${act}" data-v="${v}">${lbl(v)}</button>`).join('')}</div>`;
-  const bars = FAMS.map(k => `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur(c[k].total)}</span></div>
-      <div class="track"><i style="width:${c[k].conf/mx*100}%;background:${famDark(k)}"></i><i style="width:${c[k].opt/mx*100}%;background:${famCol(k)}"></i></div>
-      <div class="sub">${eur(c[k].conf)} bevestigd${c[k].opt ? ` · ${eur(c[k].opt)} gereserveerd` : ''} · ${c[k].ownN} ${c[k].ownN===1?'dag':'dagen'} eigen · ${c[k].gstN} ${c[k].gstN===1?'dag':'dagen'} gasten</div></div>`).join('');
-  const rows = yr.map(([y,o]) => `<button type="button" class="period-row click" style="width:100%;text-align:left;border:0;background:${y===Y?'var(--soft)':'transparent'};color:inherit;font:inherit;padding:10px" data-act="ins-year" data-v="${y}">
-      <b style="min-width:54px;font-size:16px">${y}</b>
-      <span style="flex:1;min-width:0"><span class="small muted" style="display:block">${o.total ? `${eur(o.conf)} bevestigd${o.opt ? ` · ${eur(o.opt)} gereserveerd` : ''}` : 'geen verblijven'}</span></span>
-      <b style="font-size:16px">${eur(o.total)}</b></button>`).join('');
-  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Kosten ${Y}</h2><div class="small muted">${eur(d.fam)} per dag voor de familie · ${eur(d.guest)} per dag voor gasten${special ? ` · afwijkend in ${special} ${special===1?'periode':'periodes'}` : ''}</div></div></div></div>
-    ${isAdmin() ? chips(FAMS, 'ins-fam', fam, v => `<i class="dot" style="background:${famDark(v)}"></i>${esc(famName(v))}`) : ''}
-    ${chips([y0-1, y0, y0+1], 'ins-year', Y, v => v)}
-    <div class="cost-big">${eur(me.total)}<small>${esc(famName(fam))}, incl. gereserveerd</small></div>
-    <p class="small muted" style="margin:6px 0 0">${eur(me.conf)} bevestigd${me.opt ? ` + ${eur(me.opt)} gereserveerd (optie, nog niet goedgekeurd)` : ' · geen gereserveerde dagen'}</p>
-    <div class="mini3 cost" style="margin-top:12px"><div><b>${eur(me.own)}</b><span>eigen verblijf · ${me.ownN} dgn</span></div><div><b>${eur(me.gst)}</b><span>gasten · ${me.gstN} dgn</span></div><div><b>${eur(all)}</b><span>alle families</span></div></div>
-    <div class="block-h">${I('users','sm')}Per familie in ${Y}</div>${bars}
-    <div class="block-h">${I('calendar','sm')}Per jaar · ${esc(famName(fam))}</div>${rows}
-    <div class="period-row" style="border-top:1px solid var(--line);border-bottom:0"><b style="flex:1">Totaal alle jaren</b><b style="font-size:16px">${eur(sumAll)}</b></div>
-    <p class="hint">Inclusief gereserveerde dagen (opties); gereserveerd wordt lichter getekend. De kosten zijn voor de familie die boekt. Bij gasten regelt die familie zelf dat ze het geld van de gasten krijgt.</p></div>`;
+function costLine(b){
+  if (!activeBk(b)) return '';
+  const c = stayCost(b), who = esc(famName(b.family)), d = rateDefault();
+  const calc = c.rate == null ? ' (tarief verschilt per periode)'
+    : c.kind==='derden' ? ` (${c.n} ${c.n===1?'nacht':'nachten'} · ${eur(c.rate)} per week)`
+    : ` (${c.n} ${c.n===1?'nacht':'nachten'} × ${b.persons} pers. × ${eur(c.rate)})`;
+  return `<div class="costline">${I('receipt','sm')}<span>Kosten voor ${who}: <b>${eur(c.total)}</b>${calc}${b.status==='optie' ? ' · onder voorbehoud van goedkeuring' : ''}
+    ${c.kind==='derden' ? `<div class="small muted" style="font-weight:500;margin-top:2px">Verhuur aan derden${b.persons > d.max ? ` · let op: ${b.persons} personen, het tarief geldt tot ${d.max}` : ''}. ${who} betaalt dit en regelt zelf met de huurders dat het geld terugkomt.</div>`
+      : b.for_guests ? `<div class="small muted" style="font-weight:500;margin-top:2px">Gasten van ${who}: zelfde tarief. ${who} betaalt dit en regelt zelf met de gasten dat het geld terugkomt.</div>` : ''}</span></div>`;
 }
+function updateHint(){
+  const el = $('bkHint'); if (!el) return;
+  const s = $('fStart').value, e = $('fEnd').value;
+  if (!s || !e || e <= s){ el.innerHTML = `<div class="note warn">${I('alert')}<span>Kies een vertrekdatum ná de aankomst.</span></div>`; return; }
+  const o = othersFor(S.form.family, s, e), kind = S.form.kind==='derden' ? 'derden' : 'eigen', fam = esc(famName(S.form.family)), def = rateDefault();
+  const c = stayCost({ start_date:s, end_date:e, persons:S.form.persons }, s, e, kind), nn = `${c.n} ${c.n===1?'nacht':'nachten'}`;
+  const txt = kind==='derden'
+    ? `Verhuur aan derden: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} · ${eur(c.rate)} per week)` : '(tarief verschilt per periode)'}. Het tarief geldt tot ${def.max} personen${S.form.persons > def.max ? `; <b>voor ${S.form.persons} personen graag overleggen met Beheer</b>` : ''}. De kosten zijn voor ${fam}; regel met de huurders dat jullie het geld krijgen.`
+    : `Kosten: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} × ${S.form.persons} pers. × ${eur(c.rate)})` : '(tarief verschilt per periode)'}. De kosten zijn voor ${fam}${S.form.for_guests ? '; gasten die jullie uitnodigen betalen hetzelfde tarief. Regel met hen dat jullie het geld krijgen.' : '.'}`;
+  el.innerHTML = (!o.length
+    ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
+    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`)
+    + `<div class="note cost">${I('receipt')}<span>${txt}</span></div>`;
+}
+
+/* ---------- boekhouding per jaar (Exploitatierekening) ---------- */
+function acctYear(Y){ const m = {}; (S.yearacc||[]).filter(r => r.year===Y).forEach(r => m[r.account] = r); return m; }
+const sumK = (rows, f) => rows.reduce((x, r) => x + (Number(r[f]) || 0), 0);
+function yearList(){ const y0 = new Date().getFullYear(), set = new Set([y0-1, y0, y0+1]); (S.yearacc||[]).forEach(r => set.add(r.year)); return [...set].sort((a,b) => a-b); }
+const ychips = (years, act, cur) => `<div class="ychips">${years.map(y => `<button type="button" class="${y===cur?'on':''}" data-act="${act}" data-v="${y}">${y}</button>`).join('')}</div>`;
+function expectCosts(Y){
+  const y0 = new Date().getFullYear(), data = (S.yearacc||[]).filter(r => r.kind==='kosten');
+  if (!data.length) return null;
+  const years = [...new Set(data.map(r => r.year))].sort((a,b) => a-b), labelOf = {};
+  data.forEach(r => labelOf[r.account] = r.label);
+  const accts = [...new Set(data.map(r => r.account))].sort((a,b) => a-b), cur = data.filter(r => r.year===Y);
+  const base = years.filter(y => y < y0 && y < Y).slice(-3);                 // de laatste 3 volledige jaren
+  const avg = a => base.length ? base.reduce((s,y) => s + (Number(data.find(x => x.year===y && x.account===a)?.actual) || 0), 0) / base.length : 0;
+  const rows = accts.map(a => {
+    const r = cur.find(x => x.account===a), act = Number(r?.actual) || 0, bud = r && r.budget != null ? Number(r.budget) : null, av = avg(a);
+    const exp = Y < y0 ? act : Y === y0 ? Math.max(act, av) : (bud != null ? bud : av);
+    return { account:a, label:labelOf[a], exp:r2(exp), budget:bud };
+  });
+  const hasBudget = Y > y0 && cur.some(r => r.budget != null && Number(r.budget) > 0), bs = base.join(', ');
+  const method = Y < y0 ? 'werkelijke cijfers'
+    : Y === y0 ? (base.length ? `werkelijk tot nu toe, aangevuld tot het gemiddelde van ${bs} als dat hoger is` : 'werkelijk tot nu toe')
+    : hasBudget ? 'de begroting die je hebt ingeladen' : (base.length ? `gemiddelde van ${bs}` : 'geen gegevens');
+  return { rows, total:r2(sumK(rows,'exp')), budget: cur.length ? r2(sumK(cur,'budget')) : null, method, hasData: cur.length > 0, hasBudget };
+}
+const centerChips = () => setTimeout(() => document.querySelectorAll('.ychips').forEach(c => { const on = c.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - c.clientWidth/2 + on.offsetWidth/2; }), 30);
+
+/* ============================== INZICHT: tabbladen ============================== */
 function renderInzicht(){
+  const tab = S.insTab || 'overzicht';
+  const seg = `<div class="segctl seg3" style="margin-bottom:14px">${[['overzicht','chart','Overzicht'], ['kosten','receipt','Kosten'], ['jaren','calendar','Jaaroverzicht']]
+    .map(([k,ic,l]) => `<button type="button" class="${tab===k?'on':''}" data-act="ins-tab" data-v="${k}">${I(ic,'sm')}${l}</button>`).join('')}</div>`;
+  if (tab !== 'overzicht') centerChips();
+  return seg + (tab==='kosten' ? renderKosten() : tab==='jaren' ? renderJaren() : renderInzichtOverzicht());
+}
+
+/* ---------- tabblad Kosten ---------- */
+const kRow = (col, label, sub, val, cls='') => `<div class="krow ${cls}"><i class="dotc" style="background:${col}"></i><div class="kl">${label}${sub ? `<small>${sub}</small>` : ''}</div><b class="amt">${eur(val)}</b></div>`;
+function renderKosten(){
+  const y0 = new Date().getFullYear(), Y = S.insYear || y0, F = ['HT','RP','CA'];
+  const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family, nm = esc(famName(fam)), def = rateDefault(), yrs = yearList();
+  const c = costYear(fam, Y), dark = famDark(fam), soft = famCol(fam), tot = c.total, pc = v => tot > 0 ? Math.max(0, v/tot*100) : 0;
+  const bk = acctYear(Y), famAcct = Object.keys(ACCT_FAM).find(a => ACCT_FAM[a]===fam), bkUse = bk[famAcct], bkStort = bk[8500];
+  const cmp = [y0, y0+1].map(y => costYear(fam, y));
+  const cmpRows = [['Eigenaarsbijdrage', x => x.fee], ['Gebruik, bevestigd', x => x.done + x.todo], ['Gebruik, in optie', x => x.opt], ['Verwacht totaal', x => x.total, true]];
+  const special = (S.rates||[]).filter(x => x.start_date && x.start_date < `${Y+1}-01-01` && x.end_date >= `${Y}-01-01`).length;
+  // grafiek per maand
+  const mx = Math.max(1, ...c.months.map(m => m.conf + m.opt)), W = 360, H = 170, ch = 112, top = 22, bw = 18, step = (W-20)/12;
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verwachte gebruikskosten per maand">`;
+  [0, .5, 1].forEach(f => { const y = top + ch - f*ch; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
+  c.months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2, hc = m.conf/mx*ch, ho = m.opt/mx*ch; let y = top + ch;
+    if (hc > 0){ y -= hc; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${hc}" rx="3" fill="${dark}"><title>${MK[i]}: ${eur(m.conf)} bevestigd</title></rect>`; }
+    if (ho > 0){ y -= ho; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${ho}" rx="3" fill="${soft}" stroke="${dark}" stroke-width="1" stroke-dasharray="3 2"><title>${MK[i]}: ${eur(m.opt)} in optie</title></rect>`; }
+    if (m.conf + m.opt > 0) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink2)">${Math.round(m.conf + m.opt)}</text>`;
+    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
+  svg += `</svg>`;
+  const fb = F.map(k => { const x = costYear(k, Y), m2 = Math.max(1, ...F.map(z => costYear(z, Y).total));
+    return `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur0(x.total)}</span></div>
+      <div class="track"><i style="width:${x.sure/m2*100}%;background:${famDark(k)}"></i><i style="width:${x.opt/m2*100}%;background:${famCol(k)}"></i></div>
+      <div class="sub">${eur0(x.fee)} eigenaarsbijdrage + ${eur0(x.use)} gebruik${x.opt ? ` (waarvan ${eur0(x.opt)} in optie)` : ''}</div></div>`; }).join('');
+  const stays = c.stays.map(({b, kind, isOpt, n, cost}) => `<button type="button" class="krow kbtn" data-act="booking" data-id="${b.id}">${famBlock(b.family)}
+      <div class="kl"><b>${fShort(b.start_date)} – ${fShort(b.end_date)}</b><small>${n} ${n===1?'nacht':'nachten'}${kind==='derden' ? ' · verhuur aan derden' : ` × ${b.persons} pers.${b.for_guests ? ' · gasten' : ''}`}</small></div>
+      <div class="kr"><b class="amt">${eur(cost)}</b><span class="tag ${isOpt?'t-warn':'t-ok'}">${isOpt?'Optie':'Bevestigd'}</span></div></button>`).join('');
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><div><h2>Kosten ${nm}</h2><div class="small muted">Wat jullie betalen in ${Y} en wat je nog kunt verwachten</div></div></div></div>
+      ${isAdmin() ? `<div class="fchips" style="margin:0 0 8px">${F.map(k => `<button type="button" class="${k===fam?'on':''}" data-act="ins-fam" data-v="${k}"><i class="dot" style="background:${famDark(k)}"></i>${esc(famName(k))}</button>`).join('')}</div>` : ''}
+      ${ychips(yrs, 'ins-year', Y)}
+      <div class="cost-big">${eur(c.total)}<small>verwacht in ${Y}${Y < y0 ? ' (uit de app)' : ''}</small></div>
+      <div class="stackbar" role="img" aria-label="Opbouw van de kosten">
+        <i style="width:${pc(c.fee)}%;background:#94A3B8"></i><i style="width:${pc(c.done)}%;background:${dark}"></i><i style="width:${pc(c.todo)}%;background:${dark};opacity:.6"></i><i style="width:${pc(c.opt)}%;background:${soft}"></i></div>
+      ${kRow('#94A3B8', 'Eigenaarsbijdrage', 'vaste lasten, per koppel per jaar', c.fee)}
+      ${kRow(dark, 'Gebruik, al geweest', 'bevestigde nachten t/m gisteren', c.done)}
+      ${kRow(`linear-gradient(${dark},${dark})`, 'Gebruik, nog gepland', 'bevestigde nachten vanaf vandaag', c.todo)}
+      ${kRow(soft, 'Gebruik, in optie', 'wacht nog op goedkeuring', c.opt)}
+      ${kRow('transparent', `Verwacht totaal ${Y}`, c.opt ? `${eur(c.sure)} zeker, ${eur(c.opt)} nog onder voorbehoud` : 'alles bevestigd', c.total, 'tot')}
+      ${(bkUse || bkStort) ? `<div class="note cost" style="margin-top:12px">${I('file')}<span><b>Uit de boekhouding ${Y}</b> (Exploitatierekening): ${bkUse ? `gebruik ${nm} <b>${eur0(bkUse.actual)}</b>` : ''}${bkUse && bkStort ? ' · ' : ''}${bkStort ? `stortingen eigenaren samen <b>${eur0(bkStort.actual)}</b>` : ''}.</span></div>` : ''}</div>
+    <div class="layout"><div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Huidig jaar en komend jaar</h3><div class="small muted">Verwachte kosten voor ${nm}</div></div></div></div>
+        <div class="cmp"><div class="h"></div><div class="h r">${y0}</div><div class="h r">${y0+1}</div>
+          ${cmpRows.map(([l, f, t]) => `<div class="${t?'t':''}">${l}</div><div class="r ${t?'t':''}">${eur(f(cmp[0]))}</div><div class="r ${t?'t':''}">${eur(f(cmp[1]))}</div>`).join('')}</div>
+        <p class="hint">Gebruik telt alleen de nachten die in de app staan. Hoe meer je boekt, hoe hoger het bedrag.</p></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('home','sm')}</span><h3>Verblijven in ${Y}</h3></div><span class="small muted">${c.stays.length}</span></div>
+        ${stays || empty('calendar', Y < y0 ? 'Voor dit jaar staan er geen verblijven in de app' : 'Nog geen verblijven in dit jaar')}</div>
+    </div><div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><h3>Zo wordt het berekend</h3></div></div>
+        ${kRow('#94A3B8', 'Eigenaarsbijdrage', 'vaste lasten, per koppel per jaar', feeFor(Y))}
+        ${kRow(dark, 'Gebruik eigenaren', 'per nacht per persoon, ook voor gasten (familie, vrienden) die jullie uitnodigen', def.person)}
+        ${kRow(soft, 'Derden zonder eigenaren', `per week, tot ${def.max} personen`, def.week)}
+        ${special ? `<p class="hint">In ${special} ${special===1?'periode':'periodes'} van ${Y} geldt een afwijkend tarief; dat is al verwerkt.</p>` : ''}
+        <p class="hint">De kosten zijn voor de familie die boekt. Bij gasten of huurders regelt die familie zelf dat het geld terugkomt.</p></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Gebruikskosten per maand</h3><div class="small muted">${nm} in ${Y}</div></div></div></div>${svg}
+        <div class="legend"><span><i class="sw" style="background:${dark}"></i>Bevestigd</span><span><i class="sw" style="background:${soft};border:1px dashed ${dark}"></i>In optie</span></div></div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><div><h3>Alle families ${Y}</h3><div class="small muted">Eigenaarsbijdrage plus gebruik</div></div></div></div>${fb}</div>
+    </div></div>
+    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Bedragen zijn berekend uit de verblijven in de app: nachten × personen × tarief. Het gaat om een verwachting, geen factuur.</p>`;
+}
+
+/* ---------- tabblad Jaaroverzicht ---------- */
+function renderJaren(){
+  const y0 = new Date().getFullYear(), data = S.yearacc || [], have = [...new Set(data.map(r => r.year))].sort((a,b) => a-b), yrs = yearList();
+  const Yj = S.jarYear || (have.includes(y0) ? y0 : (have[have.length-1] || y0));
+  const rows = data.filter(r => r.year===Yj);
+  const K = rows.filter(r => r.kind==='kosten').sort((a,b) => a.account-b.account), O = rows.filter(r => r.kind==='opbrengst').sort((a,b) => a.account-b.account), B = rows.find(r => r.kind==='balans');
+  const tK = sumK(K,'actual'), tO = sumK(O,'actual'), bK = sumK(K,'budget'), bO = sumK(O,'budget'), res = tO - tK;
+  const stat = (ic, v, l, s) => `<div class="stat"><span class="ic-tile">${I(ic,'sm')}</span><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  const diffTxt = d => d==null ? '' : (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
+  const accRows = (list, good) => list.map(r => { const b = r.budget==null ? null : Number(r.budget), a = Number(r.actual)||0, d = b==null ? null : a - b;
+    const bad = d != null && (good ? d < -0.5 : d > 0.5), w = b > 0 ? Math.min(100, a/b*100) : 0;
+    return `<div class="acc"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
+      <span class="ar">${b==null ? '–' : eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${d==null ? '' : bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; }).join('');
+  const head = `<div class="acc head"><span></span><span class="ar">Begroting</span><span class="ar">Werkelijk</span><span class="ar">Verschil</span></div>`;
+  const tot = (l, b, a, d, good) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="acc tot"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
+  // verwachte kosten huis
+  const e0 = expectCosts(y0), e1 = expectCosts(y0+1);
+  const expCard = e0 || e1 ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Verwachte kosten van het huis</h3><div class="small muted">Huidig jaar en komend jaar, per categorie</div></div></div></div>
+      <div class="cmp"><div class="h"></div><div class="h r">${y0}</div><div class="h r">${y0+1}</div>
+      ${(e1 || e0).rows.map((r, i) => `<div>${esc(r.label)}</div><div class="r">${e0 ? eur0(e0.rows[i]?.exp) : '–'}</div><div class="r">${e1 ? eur0(e1.rows[i]?.exp) : '–'}</div>`).join('')}
+      <div class="t">Verwacht totaal</div><div class="r t">${e0 ? eur0(e0.total) : '–'}</div><div class="r t">${e1 ? eur0(e1.total) : '–'}</div>
+      ${(e0 && e0.budget != null) || (e1 && e1.budget != null) ? `<div class="m">Begroting</div><div class="r m">${e0 && e0.budget != null ? eur0(e0.budget) : '–'}</div><div class="r m">${e1 && e1.budget != null ? eur0(e1.budget) : '–'}</div>` : ''}</div>
+      <p class="hint"><b>${y0}:</b> ${e0 ? e0.method : '–'}. <b>${y0+1}:</b> ${e1 ? e1.method : '–'}${e1 && !e1.hasBudget ? '. Laad een begroting in voor een nauwkeuriger beeld' : ''}.</p></div>` : '';
+  // alle jaren
+  const all = have.map(y => { const r = data.filter(x => x.year===y), k = sumK(r.filter(x => x.kind==='kosten'),'actual'), o = sumK(r.filter(x => x.kind==='opbrengst'),'actual'); return { y, k, o }; });
+  const cmx = Math.max(1, ...all.map(a => Math.max(a.k, a.o))), W = 360, H = 170, chh = 112, top = 16, step = (W-20)/Math.max(1, all.length);
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kosten en opbrengsten per jaar">`;
+  [0, .5, 1].forEach(f => { const y = top + chh - f*chh; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
+  all.forEach((a, i) => { const bw = Math.min(14, step/2 - 3), x = 10 + i*step + step/2, hk = a.k/cmx*chh, ho = a.o/cmx*chh;
+    svg += `<rect x="${x-bw-1}" y="${top+chh-hk}" width="${bw}" height="${hk}" rx="3" fill="#64748B"><title>${a.y} kosten ${eur0(a.k)}</title></rect><rect x="${x+1}" y="${top+chh-ho}" width="${bw}" height="${ho}" rx="3" fill="var(--accent)"><title>${a.y} opbrengsten ${eur0(a.o)}</title></rect>
+      <text x="${x}" y="${H-8}" text-anchor="middle" font-size="10" fill="${a.y===Yj ? 'var(--ink)' : 'var(--muted)'}" font-weight="${a.y===Yj ? 800 : 500}">'${String(a.y).slice(2)}</text>`; });
+  svg += `</svg>`;
+  const yearTable = all.slice().reverse().map(a => `<button type="button" class="krow kbtn ${a.y===Yj?'cur':''}" data-act="jar-year" data-v="${a.y}"><b style="min-width:48px;font-size:16px">${a.y}</b>
+      <div class="kl"><small style="margin:0">Kosten ${eur0(a.k)} · Opbrengsten ${eur0(a.o)}</small></div><b class="amt ${a.o - a.k < -0.5 ? 'negc' : 'posc'}">${a.o - a.k < -0.5 ? '−' : '+'}${eur0(Math.abs(a.o - a.k))}</b></button>`).join('');
+  const yTitle = Yj === y0 ? ' (lopend jaar)' : '';
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('file','sm')}</span><div><h2>Jaaroverzicht ${Yj}${yTitle}</h2><div class="small muted">Kosten en opbrengsten van het huis volgens de Exploitatierekening</div></div></div></div>
+      ${ychips(yrs, 'jar-year', Yj)}
+      ${rows.length ? `<div class="stats" style="margin-bottom:0">
+        ${stat('receipt', eur0(tK), 'Totale kosten', bK ? `begroting ${eur0(bK)}` : '')}
+        ${stat('chart', eur0(tO), 'Totale opbrengsten', bO ? `begroting ${eur0(bO)}` : '')}
+        ${stat('sparkle', (res < -0.5 ? '−' : res > 0.5 ? '+' : '') + eur0(Math.abs(res)), 'Resultaat', res < -0.5 ? 'tekort dit jaar' : 'overschot dit jaar')}
+        ${stat('home', B ? eur0(B.actual) : '–', 'Reserve (banksaldo)', B ? `eind ${Yj}` : 'niet ingevuld')}</div>
+      ${Yj === y0 ? `<div class="note warn" style="margin-top:12px">${I('info')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad hieronder een Excel in.`)}</div>
+    ${rows.length ? `<div class="layout"><div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><h3>Kosten ${Yj}</h3></div></div>${head}${accRows(K, false)}${tot('Totale kosten', bK, tK, tK - bK, false)}</div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><h3>Opbrengsten ${Yj}</h3></div></div>${head}${accRows(O, true)}${tot('Totale opbrengsten', bO, tO, tO - bO, true)}</div>
+      ${isAdmin() ? `<button type="button" class="btn danger-ghost block" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}
+    </div><div>${expCard}` : `<div class="layout"><div>${expCard}</div><div>`}
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Alle jaren</h3><div class="small muted">Tik op een jaar om het te bekijken</div></div></div></div>
+        ${all.length ? `${svg}<div class="legend"><span><i class="sw" style="background:#64748B"></i>Kosten</span><span><i class="sw" style="background:var(--accent)"></i>Opbrengsten</span></div>${yearTable}` : empty('calendar', 'Nog geen jaren ingeladen')}</div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('upload','sm')}</span><div><h3>Nieuw jaar inladen</h3><div class="small muted">Met een Excel-bestand</div></div></div></div>
+        <p class="small" style="margin:0 0 12px;color:var(--ink2)">Kies de <b>Exploitatierekening</b> (.xls of .xlsx) van een jaar, of het sjabloon hieronder. Je kunt meerdere bestanden tegelijk kiezen. Cijfers van een jaar dat er al staat worden bijgewerkt.</p>
+        <label class="btn tonal block" style="cursor:pointer">${I('upload','sm')}Excel-bestand(en) kiezen<input id="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
+        <button type="button" class="btn ghost block" style="margin-top:10px" data-act="xls-template">${I('download','sm')}Sjabloon voor ${y0+1} downloaden</button></div>
+    </div></div>
+    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Verschil: bij kosten is plus (rood) duurder dan begroot, bij opbrengsten is min (rood) minder dan begroot.</p>`;
+}
+
+/* ---------- Excel inladen ---------- */
+function loadSheetJS(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.onload = res; s.onerror = () => rej(new Error('De Excel-bibliotheek kon niet worden geladen. Is er internet?')); document.head.appendChild(s); });
+}
+async function impPick(files){
+  files = [...files]; if (!files.length) return;
+  busy(true);
+  try{
+    await loadSheetJS(); S.imp = [];
+    for (const f of files){
+      try{
+        const wb = XLSX.read(await f.arrayBuffer(), { type:'array' });
+        const sheets = wb.SheetNames.map(n => ({ name:n, rows: XLSX.utils.sheet_to_json(wb.Sheets[n], { header:1, defval:null, raw:true }) }));
+        const res = parseSheets(sheets);
+        if (!res) S.imp.push({ name:f.name, err:'Geen jaaroverzicht herkend. Gebruik de Exploitatierekening of het sjabloon.' });
+        else res.forEach(r => S.imp.push({ name:f.name, year:r.year, rows:r.rows }));
+      }catch(e){ console.warn(e); S.imp.push({ name:f.name, err:'Dit bestand kon niet worden gelezen.' }); }
+    }
+    busy(false); impPreview();
+  }catch(e){ fail(e); }
+}
+function impPreview(){
+  const ok = S.imp.filter(x => !x.err);
+  openModal('Controleer de cijfers', `<p class="small muted" style="margin:0 0 12px">Dit is wat uit je bestand is gelezen. Klopt het? Sla het dan op.</p>
+    ${S.imp.map(x => { if (x.err) return `<div class="note warn" style="margin:0 0 10px">${I('alert')}<span><b>${esc(x.name)}</b>: ${esc(x.err)}</span></div>`;
+      const K = x.rows.filter(r => r.kind==='kosten'), O = x.rows.filter(r => r.kind==='opbrengst'), exists = (S.yearacc||[]).some(r => r.year===x.year);
+      return `<div class="card" style="margin:0 0 10px;padding:14px"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">${x.year}</b><span class="small muted" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</span></div>
+        <div class="mini3 cost" style="margin-top:8px"><div><b>${eur0(sumK(K,'actual'))}</b><span>kosten</span></div><div><b>${eur0(sumK(O,'actual'))}</b><span>opbrengsten</span></div><div><b>${eur0(sumK(O,'actual') - sumK(K,'actual'))}</b><span>resultaat</span></div></div>
+        <div class="small muted" style="margin-top:8px">${x.rows.length} regels${exists ? ' · <b style="color:var(--warn)">dit jaar staat er al, het wordt bijgewerkt</b>' : ''}</div>
+        <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Bekijk de regels</summary>${x.rows.map(r => `<div class="krow" style="padding:6px 0"><div class="kl">${esc(r.label)}<small>begroting ${r.budget==null ? '–' : eur0(r.budget)}</small></div><b class="amt">${eur0(r.actual)}</b></div>`).join('')}</details></div>`; }).join('')}
+    ${ok.length ? `<button type="button" class="btn block lg" style="margin-top:8px" data-act="imp-save">${I('check')}Opslaan</button>` : ''}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
+}
+const yaErr = e => /year_accounts/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst kosten.sql uit in Supabase.') : e;
+async function impSave(){
+  const ok = (S.imp || []).filter(x => !x.err); if (!ok.length) return;
+  busy(true);
+  try{
+    for (const x of ok){
+      const { error } = await sb.from('year_accounts').upsert(x.rows.map(r => ({ year:x.year, account:r.account, label:r.label, kind:r.kind, budget:r.budget, actual:r.actual, note:r.note, source:'excel', updated_at:new Date().toISOString() })), { onConflict:'year,account' });
+      if (error) throw yaErr(error);
+    }
+    S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; closeModal(); await reload('yearacc'); toast(ok.length === 1 ? `${ok[0].year} ingeladen` : `${ok.length} jaren ingeladen`);
+  }catch(e){ fail(e); }
+}
+async function xlsTemplate(){
+  try{
+    await loadSheetJS();
+    const y0 = new Date().getFullYear(), Y = y0 + 1, data = S.yearacc || [], have = [...new Set(data.map(r => r.year))].sort((a,b) => a-b), last = have[have.length-1];
+    const prev = data.filter(r => r.year===last && r.kind !== 'balans').sort((a,b) => a.account-b.account);
+    const aoa = [['Jaar','Rekening','Omschrijving','Soort','Begroting','Werkelijk','Opmerking']];
+    (prev.length ? prev : [[4200,'Verzekeringen'],[4210,'Belastingen'],[4220,'Toezicht/Beheer/diversen'],[4230,'Bankkosten CM'],[4290,'Gas/Licht/Water/telefoon/hout'],[4300,'Onderhoud huis'],[4310,'Onderhoud terrein en opstallen'],[4320,'Inrichting huis'],[4400,'Gereedschap, gebruiksartikelen'],[8000,'Gebruik Carla en Aad'],[8005,'Gebruik Toon en Helen'],[8010,'Gebruik Paul en Rita'],[8300,'Huur derden'],[8400,'Rente Credit Mutuel'],[8500,'Stortingen eigenaren']].map(a => ({ account:a[0], label:a[1], kind:a[0] >= 8000 ? 'opbrengst' : 'kosten', budget:null, actual:null })))
+      .forEach(r => aoa.push([Y, r.account, r.label, r.kind==='opbrengst' ? 'opbrengst' : 'kosten', r.budget != null ? r.budget : (r.actual != null ? r.actual : null), null, null]));
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{wch:7},{wch:10},{wch:34},{wch:12},{wch:12},{wch:12},{wch:40}];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Jaaroverzicht'); XLSX.writeFile(wb, `Gilly-${Y}-sjabloon.xlsx`);
+    toast('Sjabloon gedownload');
+  }catch(e){ fail(e); }
+}
+
+/* ---------- Beheer: tarieven ---------- */
+const rateErr = e => /rates/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst kosten.sql uit in Supabase.') : e;
+function renderRates(){
+  const d = rateDefault(), per = (S.rates||[]).filter(x => x.start_date).sort((a,b) => a.start_date > b.start_date ? 1 : -1), yr = (S.rates||[]).filter(x => x.year).sort((a,b) => a.year - b.year);
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Tarieven</h2><div class="small muted">De kosten zijn voor de familie die boekt</div></div></div></div>
+    <div class="two"><div><label class="lbl" for="rFee">Eigenaarsbijdrage (€ per jaar)</label><input class="inp" id="rFee" type="number" inputmode="decimal" step="10" min="0" value="${d.fee}"></div>
+      <div><label class="lbl" for="rPers">Eigenaren (€ per nacht p.p.)</label><input class="inp" id="rPers" type="number" inputmode="decimal" step="0.5" min="0" value="${d.person}"></div></div>
+    <div class="two"><div><label class="lbl" for="rWeek">Derden (€ per week)</label><input class="inp" id="rWeek" type="number" inputmode="decimal" step="10" min="0" value="${d.week}"></div>
+      <div><label class="lbl" for="rMax">Derden (max. personen)</label><input class="inp" id="rMax" type="number" inputmode="numeric" step="1" min="1" value="${d.max}"></div></div>
+    <button type="button" class="btn block" style="margin-top:14px" data-act="rate-default-save">Standaardtarieven opslaan</button>
+    <div class="block-h">${I('calendar','sm')}Afwijkend tarief per periode</div>
+    ${per.length ? per.map(r => `<div class="period-row click" data-act="rate-edit" data-id="${r.id}"><span class="bar" style="background:var(--accent)"></span>
+      <div style="flex:1;min-width:0"><b>${esc(r.note || 'Afwijkend tarief')}</b><div class="small muted">${fShort(r.start_date)} – ${fShort(r.end_date)} · eigenaren ${eur(nv(r.rate_person, d.person))} · derden ${eur(nv(r.rate_week, d.week))}</div></div>${I('edit','sm')}</div>`).join('')
+      : `<p class="small muted" style="margin:0">Geen afwijkende periodes. Overal geldt het standaardtarief.</p>`}
+    <button type="button" class="btn tonal block" style="margin-top:12px" data-act="rate-edit">${I('plus','sm')}Tarief voor een periode toevoegen</button>
+    <div class="block-h">${I('receipt','sm')}Eigenaarsbijdrage per jaar</div>
+    ${yr.length ? yr.map(r => `<div class="period-row click" data-act="fee-edit" data-id="${r.id}"><span class="bar" style="background:#94A3B8"></span>
+      <div style="flex:1"><b>${r.year}</b><div class="small muted">${eur(r.owner_fee)} per koppel${r.note ? ' · ' + esc(r.note) : ''}</div></div>${I('edit','sm')}</div>`).join('')
+      : `<p class="small muted" style="margin:0">Elk jaar geldt het standaardbedrag van ${eur(d.fee)}.</p>`}
+    <button type="button" class="btn tonal block" style="margin-top:12px" data-act="fee-edit">${I('plus','sm')}Ander bedrag voor een jaar</button></div>`;
+}
+async function rateDefaultSave(){
+  const fee = num($('rFee').value), p = num($('rPers').value), w = num($('rWeek').value), m = num($('rMax').value);
+  if (!(fee >= 0) || !(p >= 0) || !(w >= 0) || !(m >= 1)) return toast('Vul geldige bedragen in', true);
+  busy(true);
+  const ex = (S.rates||[]).find(x => !x.start_date && !x.year), row = { owner_fee:fee, rate_person:p, rate_week:w, third_max:Math.round(m) };
+  const res = ex ? await sb.from('rates').update(row).eq('id', ex.id) : await sb.from('rates').insert({ ...row, note:'Standaard' });
+  if (res.error) return fail(rateErr(res.error));
+  await reload('rates'); toast('Tarieven opgeslagen');
+}
+function rateEdit(id){
+  const r = id ? S.rates.find(x => x.id == id) : null, d = rateDefault();
+  const per = S.periods.filter(p => p.end_date >= addDays(today(), -31)).sort((a,b) => a.start_date > b.start_date ? 1 : -1);
+  openModal(r ? 'Tarief aanpassen' : 'Tarief voor een periode', `
+    <label class="lbl" for="rPer">Kies een periode <span class="muted" style="font-weight:400">(vult de data in)</span></label>
+    <select class="inp" id="rPer" data-change="rate-period"><option value="">— zelf data kiezen —</option>${per.map(p => `<option value="${p.id}">${esc(famName(p.family))} · ${fShort(p.start_date)} – ${fShort(p.end_date)}</option>`).join('')}</select>
+    <div class="two"><div><label class="lbl" for="rStart">Van</label><input class="inp" type="date" id="rStart" value="${r?.start_date || ''}"></div>
+      <div><label class="lbl" for="rEnd">Tot en met</label><input class="inp" type="date" id="rEnd" value="${r?.end_date || ''}"></div></div>
+    <label class="lbl" for="rNote">Omschrijving <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="rNote" placeholder="Bijv. hoogseizoen" value="${esc(r?.note || '')}">
+    <div class="two"><div><label class="lbl" for="rP2">Eigenaren, per nacht p.p. (€)</label><input class="inp" id="rP2" type="number" inputmode="decimal" step="0.5" min="0" value="${nv(r?.rate_person, d.person)}"></div>
+      <div><label class="lbl" for="rW2">Derden, per week (€)</label><input class="inp" id="rW2" type="number" inputmode="decimal" step="10" min="0" value="${nv(r?.rate_week, d.week)}"></div></div>
+    <div class="note warn">${I('info')}<span>Dit tarief geldt voor elke nacht in deze periode. Buiten de periode geldt het standaardtarief.</span></div>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="rate-save" data-id="${r?.id || ''}">${I('check')}Opslaan</button>
+    ${r ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="rate-del" data-id="${r.id}">${I('trash','sm')}Verwijderen</button>` : ''}`);
+}
+async function rateSave(id){
+  const a = $('rStart').value, b = $('rEnd').value, p = num($('rP2').value), w = num($('rW2').value);
+  if (!a || !b) return toast('Kies een begin- en einddatum', true);
+  if (b < a) return toast('"Tot en met" ligt vóór "Van"', true);
+  if (!(p >= 0) || !(w >= 0)) return toast('Vul geldige bedragen in', true);
+  const row = { start_date:a, end_date:b, rate_person:p, rate_week:w, note:$('rNote').value.trim() || null };
+  busy(true);
+  const res = id ? await sb.from('rates').update(row).eq('id', id) : await sb.from('rates').insert(row);
+  if (res.error) return fail(rateErr(res.error));
+  closeModal(); await reload('rates'); toast('Tarief opgeslagen');
+}
+async function rateDel(id){
+  if (!await ask('Tarief verwijderen?', 'Voor die periode geldt dan weer het standaardtarief.', 'Verwijderen', true)) return rateEdit(id);
+  busy(true); const { error } = await sb.from('rates').delete().eq('id', id); if (error) return fail(rateErr(error));
+  closeModal(); await reload('rates'); toast('Verwijderd');
+}
+function feeEdit(id){
+  const r = id ? S.rates.find(x => x.id == id) : null, d = rateDefault(), y0 = new Date().getFullYear();
+  openModal(r ? 'Eigenaarsbijdrage aanpassen' : 'Eigenaarsbijdrage voor een jaar', `
+    <div class="two"><div><label class="lbl" for="fYear">Jaar</label><input class="inp" id="fYear" type="number" inputmode="numeric" min="2000" max="2100" value="${r?.year || y0 + 1}"></div>
+      <div><label class="lbl" for="fAmt">Bedrag per koppel (€)</label><input class="inp" id="fAmt" type="number" inputmode="decimal" step="10" min="0" value="${nv(r?.owner_fee, d.fee)}"></div></div>
+    <label class="lbl" for="fNote2">Omschrijving <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="fNote2" value="${esc(r?.note || '')}">
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="fee-save" data-id="${r?.id || ''}">${I('check')}Opslaan</button>
+    ${r ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="rate-del" data-id="${r.id}">${I('trash','sm')}Verwijderen</button>` : ''}`);
+}
+async function feeSave(id){
+  const y = Math.round(num($('fYear').value)), a = num($('fAmt').value);
+  if (!(y >= 2000 && y <= 2100)) return toast('Vul een geldig jaar in', true);
+  if (!(a >= 0)) return toast('Vul een geldig bedrag in', true);
+  if ((S.rates||[]).some(x => x.year===y && String(x.id) !== String(id))) return toast(`Voor ${y} staat er al een bedrag`, true);
+  const row = { year:y, owner_fee:a, note:$('fNote2').value.trim() || null };
+  busy(true);
+  const res = id ? await sb.from('rates').update(row).eq('id', id) : await sb.from('rates').insert(row);
+  if (res.error) return fail(rateErr(res.error));
+  closeModal(); await reload('rates'); toast('Opgeslagen');
+}
+async function yrDel(y){
+  if (!await ask(`Cijfers van ${y} verwijderen?`, 'Alle regels van dit jaar verdwijnen uit het jaaroverzicht. Je kunt ze later opnieuw inladen.', 'Verwijderen', true)) return;
+  busy(true); const { error } = await sb.from('year_accounts').delete().eq('year', Number(y)); if (error) return fail(yaErr(error));
+  S.jarYear = null; await reload('yearacc'); toast('Verwijderd');
+}
+
+/* ---------- Excel inlezen: jaaroverzicht (Exploitatierekening of eigen sjabloon) ---------- */
+const r2 = v => Math.round((Number(v)||0)*100)/100;
+const cellNum = v => { if (typeof v === 'number') return isFinite(v) ? v : null; if (typeof v === 'string' && v.trim() !== ''){ const n = parseFloat(v.trim().replace(/\./g,'').replace(',', '.')); return isFinite(n) ? n : null; } return null; };
+const cellStr = v => (typeof v === 'string' && v.trim()) ? v.trim() : '';
+function parseExploit(rows){
+  let year = null, hdr = -1;
+  for (let r = 0; r < rows.length; r++){
+    for (const v of (rows[r] || [])){
+      if (typeof v !== 'string') continue;
+      const m = v.match(/Boekjaar\s+(\d{4})/i) || v.match(/EXPLOITATIEREKENING[^\d]*(\d{4})/i);
+      if (m && !year) year = +m[1];
+      if (/^\s*KOSTEN\s*:/i.test(v) && hdr < 0) hdr = r;
+    }
+  }
+  if (hdr < 0 || !year) return null;
+  let cD = 2, cC = 3, cB = 5;
+  for (let r = Math.max(0, hdr - 5); r < hdr; r++){
+    (rows[r] || []).forEach((v, c) => { if (typeof v !== 'string') return; const t = v.trim().toUpperCase();
+      if (t === 'DEBET') cD = c; else if (t === 'CREDIT') cC = c; else if (t === 'BEGROTING') cB = c; });
+  }
+  const out = []; let mode = 'kosten', reserve = null;
+  for (let r = hdr + 1; r < rows.length; r++){
+    const row = rows[r] || [];
+    const txt = row.map(cellStr).join(' ');
+    if (/OPBRENGSTEN\s*:/i.test(txt)) { mode = 'opbrengst'; continue; }
+    if (/^Subtotalen/i.test(cellStr(row[1]))) break;
+    const acct = typeof row[0] === 'number' ? row[0] : null, label = cellStr(row[1]);
+    if (acct && label && acct >= 4000 && acct < 9000){
+      const kind = acct >= 8000 ? 'opbrengst' : 'kosten';
+      const actual = cellNum(row[kind === 'kosten' ? cD : cC]) || 0, bud = cellNum(row[cB]);
+      const note = row.slice(cB + 1).map(cellStr).find(x => x && !/^\d+$/.test(x) && !/^[?\s]+$/.test(x)) || null;
+      out.push({ account: acct, label, kind, budget: bud == null ? null : r2(bud), actual: r2(actual), note });
+    }
+  }
+  for (const row of rows){
+    const label = cellStr(row && row[1]); const m = label.match(/^Reserve.*banksaldo\s*(\d{4})/i);
+    if (m && +m[1] === year){ const v = cellNum(row[cC]); if (v != null) reserve = r2(v); }
+  }
+  if (reserve != null) out.push({ account: 910, label: 'Reserve (banksaldo)', kind: 'balans', budget: null, actual: reserve, note: null });
+  return out.length ? [{ year, rows: out }] : null;
+}
+function parseTemplate(rows){
+  let h = -1, col = {};
+  for (let r = 0; r < Math.min(rows.length, 15) && h < 0; r++){
+    const m = {}; (rows[r] || []).forEach((v, c) => { const t = cellStr(v).toLowerCase(); if (t) m[t] = c; });
+    if ('rekening' in m && 'werkelijk' in m){ h = r; col = m; }
+  }
+  if (h < 0) return null;
+  const by = {};
+  for (let r = h + 1; r < rows.length; r++){
+    const row = rows[r] || [], acct = cellNum(row[col['rekening']]), year = cellNum('jaar' in col ? row[col['jaar']] : null);
+    if (!acct || !year) continue;
+    const kindTxt = cellStr(row[col['soort']]).toLowerCase();
+    const kind = /opbr|baten|inkomst/.test(kindTxt) ? 'opbrengst' : /balans|reserve/.test(kindTxt) ? 'balans' : /kost|lasten/.test(kindTxt) ? 'kosten' : (acct >= 8000 ? 'opbrengst' : 'kosten');
+    const bud = cellNum(row[col['begroting']]), act = cellNum(row[col['werkelijk']]);
+    (by[year] = by[year] || []).push({ account: acct, label: cellStr(row[col['omschrijving']]) || String(acct), kind,
+      budget: bud == null ? null : r2(bud), actual: r2(act || 0), note: cellStr('opmerking' in col ? row[col['opmerking']] : '') || null });
+  }
+  const ys = Object.keys(by).map(Number).sort();
+  return ys.length ? ys.map(y => ({ year: y, rows: by[y] })) : null;
+}
+function parseSheets(sheets){   // sheets: [{name, rows}]
+  for (const sh of sheets){ const r = parseExploit(sh.rows); if (r) return r; }
+  for (const sh of sheets){ const r = parseTemplate(sh.rows); if (r) return r; }
+  return null;
+}
+
+function renderInzichtOverzicht(){
   const y0 = new Date().getFullYear(), Y = S.insYear || y0;
   const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family;
   const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, t = today(), F = ['HT','RP','CA'];
@@ -2091,7 +2490,6 @@ function renderInzicht(){
       ${stat('luggage', me.g, 'dagen', 'Met gasten', `${me.n?Math.round(me.g/me.n*100):0}% van jullie dagen`)}
       ${stat('users', me.pn, '', 'Persoonsnachten', me.st?`gem. ${(me.pn/Math.max(1,me.n)).toFixed(1)} personen`:'')}
       ${stat('hourglass', nxtV, '', 'Volgend verblijf', nxtS)}</div>
-    ${renderCosts(fam, Y)}
     <div class="layout"><div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Geboekte dagen per familie</h3><div class="small muted">${total} dagen in ${Y} · huis ${occPct}% van het jaar in gebruik</div></div></div></div>
         ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>In optie</span></div></div>
@@ -2233,60 +2631,6 @@ async function clAdd(list){ const t=$('clNew').value.trim(); if(!t) return; busy
 async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await reload('base'); clEdit(list); }
 
 /* ============================== BEHEER ============================== */
-
-function renderRates(){
-  const d = rateDefault(), rows = S.rates.filter(x => x.start_date).sort((a,b) => a.start_date > b.start_date ? 1 : -1);
-  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Tarieven</h2><div class="small muted">Prijs per dag. De kosten zijn voor de familie die boekt.</div></div></div></div>
-    <div class="two"><div><label class="lbl" for="rateFam">Familie, per dag (€)</label><input class="inp" id="rateFam" type="number" inputmode="decimal" step="0.5" min="0" value="${d.fam}"></div>
-      <div><label class="lbl" for="rateGuest">Gasten, per dag (€)</label><input class="inp" id="rateGuest" type="number" inputmode="decimal" step="0.5" min="0" value="${d.guest}"></div></div>
-    <button class="btn block" style="margin-top:14px" data-act="rate-default-save">Standaardtarief opslaan</button>
-    <div class="block-h">${I('calendar','sm')}Afwijkend tarief per periode</div>
-    ${rows.length ? rows.map(r => `<div class="period-row click" data-act="rate-edit" data-id="${r.id}"><span class="bar" style="background:var(--accent)"></span>
-      <div style="flex:1;min-width:0"><b>${esc(r.note || 'Afwijkend tarief')}</b><div class="small muted">${fShort(r.start_date)} – ${fShort(r.end_date)} · familie ${eur(r.rate_family)} · gasten ${eur(r.rate_guest)}</div></div>${I('edit','sm')}</div>`).join('')
-      : `<p class="small muted" style="margin:0">Geen afwijkende tarieven. Overal geldt het standaardtarief.</p>`}
-    <button class="btn tonal block" style="margin-top:12px" data-act="rate-edit">${I('plus','sm')}Tarief voor een periode toevoegen</button></div>`;
-}
-const rateErr = e => /rates/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst tarieven.sql uit in Supabase.') : e;
-async function rateDefaultSave(){
-  const f = num($('rateFam').value), g = num($('rateGuest').value);
-  if (!(f >= 0) || !(g >= 0)) return toast('Vul geldige bedragen in', true);
-  busy(true);
-  const ex = S.rates.find(x => !x.start_date), row = { rate_family:f, rate_guest:g };
-  const res = ex ? await sb.from('rates').update(row).eq('id', ex.id) : await sb.from('rates').insert({ ...row, start_date:null, end_date:null, note:'Standaard' });
-  if (res.error) return fail(rateErr(res.error));
-  await reload('rates'); toast('Standaardtarief opgeslagen');
-}
-function rateEdit(id){
-  const r = id ? S.rates.find(x => x.id == id) : null, d = rateDefault();
-  const per = S.periods.filter(p => p.end_date >= addDays(today(), -31)).sort((a,b) => a.start_date > b.start_date ? 1 : -1);
-  openModal(r ? 'Tarief aanpassen' : 'Tarief voor een periode', `
-    <label class="lbl" for="rPer">Kies een periode <span class="muted" style="font-weight:400">(vult de data in)</span></label>
-    <select class="inp" id="rPer" data-change="rate-period"><option value="">— zelf data kiezen —</option>${per.map(p => `<option value="${p.id}">${esc(famName(p.family))} · ${fShort(p.start_date)} – ${fShort(p.end_date)}</option>`).join('')}</select>
-    <div class="two"><div><label class="lbl" for="rStart">Van</label><input class="inp" type="date" id="rStart" value="${r?.start_date || ''}"></div>
-      <div><label class="lbl" for="rEnd">Tot en met</label><input class="inp" type="date" id="rEnd" value="${r?.end_date || ''}"></div></div>
-    <label class="lbl" for="rNote">Omschrijving <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="rNote" placeholder="Bijv. hoogseizoen" value="${esc(r?.note || '')}">
-    <div class="two"><div><label class="lbl" for="rFam">Familie, per dag (€)</label><input class="inp" id="rFam" type="number" inputmode="decimal" step="0.5" min="0" value="${r ? r.rate_family : d.fam}"></div>
-      <div><label class="lbl" for="rGuest">Gasten, per dag (€)</label><input class="inp" id="rGuest" type="number" inputmode="decimal" step="0.5" min="0" value="${r ? r.rate_guest : d.guest}"></div></div>
-    <div class="note warn">${I('info')}<span>Dit tarief geldt voor elke dag in deze periode. Buiten deze periode geldt het standaardtarief.</span></div>
-    <button class="btn block lg" style="margin-top:18px" data-act="rate-save" data-id="${r?.id || ''}">${I('check')}Opslaan</button>
-    ${r ? `<button class="btn danger-ghost block" style="margin-top:10px" data-act="rate-del" data-id="${r.id}">${I('trash','sm')}Verwijderen</button>` : ''}`);
-}
-async function rateSave(id){
-  const a = $('rStart').value, b = $('rEnd').value, f = num($('rFam').value), g = num($('rGuest').value);
-  if (!a || !b) return toast('Kies een begin- en einddatum', true);
-  if (b < a) return toast('"Tot en met" ligt vóór "Van"', true);
-  if (!(f >= 0) || !(g >= 0)) return toast('Vul geldige bedragen in', true);
-  const row = { start_date:a, end_date:b, rate_family:f, rate_guest:g, note:$('rNote').value.trim() || null };
-  busy(true);
-  const res = id ? await sb.from('rates').update(row).eq('id', id) : await sb.from('rates').insert(row);
-  if (res.error) return fail(rateErr(res.error));
-  closeModal(); await reload('rates'); toast('Tarief opgeslagen');
-}
-async function rateDel(id){
-  if (!await ask('Tarief verwijderen?', 'Voor die periode geldt dan weer het standaardtarief.', 'Verwijderen', true)) return rateEdit(id);
-  busy(true); const { error } = await sb.from('rates').delete().eq('id', id); if (error) return fail(rateErr(error));
-  closeModal(); await reload('rates'); toast('Verwijderd');
-}
 function renderBeheer(){
   const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
   const selY = Number(sessionStorage.getItem('beheerJaar')) || y0+1;
@@ -2354,10 +2698,17 @@ document.addEventListener('click', async e => {
     case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); window.scrollTo({top:0}); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
+    case 'ins-tab': S.insTab = el.dataset.v; render(); window.scrollTo({top:0}); break;
+    case 'jar-year': S.jarYear = Number(el.dataset.v); render(); break;
+    case 'imp-save': impSave(); break;
+    case 'xls-template': xlsTemplate(); break;
+    case 'yr-del': yrDel(el.dataset.v); break;
     case 'rate-default-save': rateDefaultSave(); break;
     case 'rate-edit': rateEdit(id); break;
     case 'rate-save': rateSave(id); break;
     case 'rate-del': rateDel(id); break;
+    case 'fee-edit': feeEdit(id); break;
+    case 'fee-save': feeSave(id); break;
     case 'new-post-go': { const bd = el.dataset.board; closeModal(); setTimeout(() => { if (bd && isMember()) S.board = bd; S.tab = 'prikbord'; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} render(); window.scrollTo({top:0}); }, 150); break; }
     case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
     case 'booking-edit': bookingEdit(id); break;
@@ -2368,11 +2719,11 @@ document.addEventListener('click', async e => {
     case 'period-del': periodDel(id); break;
     case 'clear-sel': S.selDay = null; S.selEnd = null; paintSelection(); break;
     case 'chip': { const g = el.dataset.g; let v = el.dataset.v;
-      if (g==='for_guests'){ v = v==='1'; $('guestBox').classList.toggle('hidden', !v); }
+      if (g==='for_guests'){ S.form.kind = v==='2' ? 'derden' : 'eigen'; v = v!=='0'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
       if (g==='category') $('catOwnWrap')?.classList.add('hidden');
       if ((g==='family' || g==='for_guests') && $('bkHint')) updateHint(); break; }
-    case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; break;
+    case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; if ($('bkHint')) updateHint(); break;
     case 'save-booking': saveBooking(); break;
     case 'booking': bookingDetail(id); break;
     case 'decide': el.dataset.v==='1' ? decide(id, el.dataset.fam, true) : rejectForm(id, el.dataset.fam); break;
@@ -2441,6 +2792,7 @@ document.addEventListener('change', async e => {
     if (tot && dn===tot) toast('Alles afgevinkt!');
     return;
   }
+  if (t.id==='xlsFile'){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
   if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
   if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
   switch(t.dataset.change){
