@@ -966,7 +966,7 @@ select.inp{border-radius:17px}
 .jar-grid{display:grid;gap:10px;margin-bottom:10px}
 .jar-grid>div{min-width:0}
 .jar-grid .card{margin-bottom:0}
-@media(min-width:1000px){.jar-grid{gap:16px;margin-bottom:16px}.jar-grid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(min-width:740px) and (min-height:560px){.jar-grid{gap:16px;margin-bottom:16px}.jar-grid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 @media(min-width:700px){
   .yacc{grid-template-columns:minmax(0,1fr) 130px 130px 130px;column-gap:18px;font-size:15px}
   .yacc.head{font-size:12.5px}
@@ -999,29 +999,57 @@ select.inp{border-radius:17px}
 .acc-sub{font-size:14px;color:var(--muted);margin:0 0 12px}
 
 
-/* ===== iOS-app (beginscherm): geen blur bovenin, vaste egale balk ===== */
+/* ===== iOS-app (beginscherm): geen blur bovenin; balk heeft dezelfde achtergrond als de pagina ===== */
 #topbar{display:none}
-html.standalone{--tb:calc(env(safe-area-inset-top) + 44px)}
-html.standalone #topbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;box-sizing:border-box;height:var(--tb);padding-top:env(safe-area-inset-top);align-items:center;justify-content:center;background-color:var(--bg);color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.01em;border-bottom:1px solid var(--line2)}
+html.standalone{--tb:env(safe-area-inset-top)}
+html.standalone #topbar{display:block;position:fixed;top:0;left:0;right:0;z-index:40;box-sizing:border-box;height:calc(var(--tb) + 6px);background-color:var(--bg);overflow:hidden;pointer-events:none}
+html.standalone #topbar::before{content:"";position:absolute;inset:0;opacity:.85;background-attachment:fixed;
+  background:
+    radial-gradient(60vmax 46vmax at 6% 2%,var(--m1) 0%,transparent 64%),
+    radial-gradient(52vmax 44vmax at 104% 24%,var(--m2) 0%,transparent 62%),
+    radial-gradient(58vmax 48vmax at 14% 102%,var(--m3) 0%,transparent 64%),
+    radial-gradient(44vmax 38vmax at 98% 98%,var(--m1) 0%,transparent 62%);
+  background-attachment:fixed}
+html.standalone #topbarTitle{display:none}
 html.standalone body{padding-top:var(--tb)}
 html.standalone #login{min-height:calc(100vh - var(--tb));min-height:calc(100dvh - var(--tb))}
 html.standalone .hero-in{padding-top:14px}
-html.standalone .hero-title{display:none}
-html.standalone .hero-actions{margin-left:auto}
 html.standalone .book-bar{top:calc(var(--tb) + 8px)}
 @media(min-width:1000px){html.standalone .side{top:calc(var(--tb) + 12px);height:calc(100vh - var(--tb) - 24px)}}
 
-/* ===== Jaaroverzicht: knoppenblok rechtsboven ===== */
-.jar-head{flex-wrap:wrap}
-.jar-head .lead{flex:1 1 320px;min-width:0}
+/* ===== Jaaroverzicht: kop, knoppen en kengetallen ===== */
+.jar-head{flex-wrap:wrap;align-items:flex-start}
+.jar-head .lead{flex:1 1 300px;min-width:0}
+.jar-head h2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0}
+.jar-pill{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent);letter-spacing:0}
 .jar-tools{display:none}
-@media(min-width:700px){
-  .jar-head .jar-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:0 0 auto;margin-left:auto;padding:8px;border-radius:16px;background:var(--soft);border:1px solid var(--line2)}
-  .jar-tools .btn{height:38px;padding:0 12px;font-size:14.5px;white-space:nowrap}
-  .jar-mobile{display:none!important}
+.jar-mobile{display:none}
+.jar-del-m{display:flex}
+@media(min-width:700px) and (min-height:560px){
+  .jar-head .jar-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+  .jar-tools .btn{height:40px;padding:0 14px;font-size:14.5px;white-space:nowrap}
+  .jar-tools .sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+  .jar-tools .jar-del{width:40px;height:40px;padding:0;border-radius:12px;display:inline-grid;place-items:center;border:1px solid #F2C9C5;background:transparent;color:var(--danger);cursor:pointer}
+  .jar-tools .jar-del:hover{background:var(--danger-soft)}
+  .jar-del-m{display:none}
 }
+@media(max-width:699px),(max-height:559px){.jar-mobile{display:block}.jar-grid.two{display:grid;grid-template-columns:minmax(0,1fr)}}
 .xlsLbl{cursor:pointer}
-
+.jstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(min-width:800px){.jstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.jstat{border-radius:18px;padding:14px 14px 13px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);min-width:0}
+.jstat .top{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px;font-weight:650}
+.jstat .top .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.jstat .num{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-top:10px}
+.jstat .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.jstat .d{font-size:13px;font-weight:750;white-space:nowrap}
+.jstat .d.good{color:#1E7A43}.jstat .d.bad{color:#C0352B}
+.jstat .s{font-size:13px;color:var(--muted);margin-top:4px}
+.jstat.pos{background:#EAF6EE;border-color:#CDE8D6}
+.jstat.neg{background:#FDEEEC;border-color:#F4D0CB}
+.jstat.pos .top .ic,.jstat.neg .top .ic{background:rgba(255,255,255,.7)}
+.jnote{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--warn-soft);color:#7A5200;font-size:14px;font-weight:500}
+.jnote svg{flex:none}
 /* ===== Huis: welkom ===== */
 .welcome{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,var(--soft) 0%,var(--surface) 70%);margin-bottom:16px}
 .welcome h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
@@ -2813,6 +2841,11 @@ function renderJaren(){
   const tK = sumK(K,'actual'), tO = sumK(O,'actual'), bK = sumK(K,'budget'), bO = sumK(O,'budget'), res = tO - tK;
   const stat = (ic, v, l, s) => `<div class="stat"><span class="ic-tile">${I(ic,'sm')}</span><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
   const diffTxt = d => d==null ? '' : (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
+  const PB = data.find(r => r.year === Yj - 1 && r.kind === 'balans');
+  const jstat = (ic, label, val, d, higherGood, sub, tip, tone) => {
+    const has = d != null && Math.abs(d) > 0.5, bad = has && (higherGood ? d < 0 : d > 0);
+    return `<div class="jstat ${tone || ''}"><div class="top"><span class="ic">${I(ic,'xs')}</span>${label}</div><div class="num"><span class="v">${val}</span>${has ? `<span class="d ${bad ? 'bad' : 'good'}" title="${tip}">${diffTxt(d)}</span>` : ''}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  };
   const accRows = (list, good) => list.map(r => { const b = r.budget==null ? null : Number(r.budget), a = Number(r.actual)||0, d = b==null ? null : a - b;
     const bad = d != null && (good ? d < -0.5 : d > 0.5), w = b > 0 ? Math.min(100, a/b*100) : 0;
     return `<div class="yacc clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="${r.kind}" aria-label="Verloop ${esc(r.label)} per jaar"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
@@ -2839,22 +2872,22 @@ function renderJaren(){
   const yearTable = all.slice().reverse().map(a => `<button type="button" class="krow kbtn ${a.y===Yj?'cur':''}" data-act="jar-year" data-v="${a.y}"><b style="min-width:48px;font-size:16px">${a.y}</b>
       <div class="kl"><small style="margin:0">Kosten ${eur0(a.k)} · Opbrengsten ${eur0(a.o)}</small></div><b class="amt ${a.o - a.k < -0.5 ? 'negc' : 'posc'}">${a.o - a.k < -0.5 ? '−' : '+'}${eur0(Math.abs(a.o - a.k))}</b></button>`).join('');
   const yTitle = Yj === y0 ? ' (lopend jaar)' : '';
-  return `<div class="card"><div class="sec-h jar-head"><div class="lead"><span class="ic-tile">${I('file','sm')}</span><div><h2>Jaaroverzicht ${Yj}${yTitle}</h2><div class="small muted">Kosten en opbrengsten van het huis volgens de Exploitatierekening</div></div></div>
+  return `<div class="card"><div class="sec-h jar-head"><div class="lead"><span class="ic-tile">${I('file','sm')}</span><div><h2>Jaaroverzicht ${Yj}${Yj === y0 ? '<span class="jar-pill">lopend jaar</span>' : ''}</h2><div class="small muted">Kosten en opbrengsten volgens de Exploitatierekening</div></div></div>
         <div class="jar-tools" role="group" aria-label="Cijfers beheren">
-          <label class="btn tonal sm xlsLbl" title="Excel-bestand(en) kiezen">${I('upload','sm')}Excel kiezen<input class="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
+          <label class="btn tonal sm xlsLbl" title="Excel-bestand(en) kiezen">${I('upload','sm')}Excel inladen<input class="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
           <button type="button" class="btn ghost sm" data-act="xls-template" title="Sjabloon voor ${y0+1} downloaden">${I('download','sm')}Sjabloon</button>
-          ${isAdmin() && rows.length ? `<button type="button" class="btn danger-ghost sm" data-act="yr-del" data-v="${Yj}" title="Cijfers van ${Yj} verwijderen">${I('trash','sm')}Jaar verwijderen</button>` : ''}
+          ${isAdmin() && rows.length ? `<span class="sep" aria-hidden="true"></span><button type="button" class="jar-del" data-act="yr-del" data-v="${Yj}" title="Cijfers van ${Yj} verwijderen" aria-label="Cijfers van ${Yj} verwijderen">${I('trash','sm')}</button>` : ''}
         </div></div>
       ${ychips(yrs, 'jar-year', Yj)}
-      ${rows.length ? `<div class="stats" style="margin-bottom:0">
-        ${stat('receipt', eur0(tK), 'Totale kosten', bK ? `begroting ${eur0(bK)}` : '')}
-        ${stat('chart', eur0(tO), 'Totale opbrengsten', bO ? `begroting ${eur0(bO)}` : '')}
-        ${stat('sparkle', (res < -0.5 ? '−' : res > 0.5 ? '+' : '') + eur0(Math.abs(res)), 'Resultaat', res < -0.5 ? 'tekort dit jaar' : 'overschot dit jaar')}
-        ${stat('home', B ? eur0(B.actual) : '–', 'Reserve (banksaldo)', B ? `eind ${Yj}` : 'niet ingevuld')}</div>
-      ${Yj === y0 ? `<div class="note warn" style="margin-top:12px">${I('info')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad een Excel in.`)}</div>
+      ${rows.length ? `<div class="jstats">
+        ${jstat('receipt', 'Totale kosten', eur0(tK), bK ? tK - bK : null, false, bK ? `begroting ${eur0(bK)}` : '', bK ? 'verschil met begroting' : '')}
+        ${jstat('chart', 'Totale opbrengsten', eur0(tO), bO ? tO - bO : null, true, bO ? `begroting ${eur0(bO)}` : '', bO ? 'verschil met begroting' : '')}
+        ${jstat('sparkle', 'Resultaat', (res < -0.5 ? '−' : res > 0.5 ? '+' : '') + eur0(Math.abs(res)), (bK || bO) ? res - (bO - bK) : null, true, `${res < -0.5 ? 'tekort' : 'overschot'} dit jaar${(bK || bO) ? `<br>begroting ${diffTxt(bO - bK) || '€0'}` : ''}`, (bK || bO) ? 'verschil met begroot resultaat' : '', res < -0.5 ? 'neg' : res > 0.5 ? 'pos' : '')}
+        ${jstat('home', 'Reserve (banksaldo)', B ? eur0(B.actual) : '–', (B && PB) ? B.actual - PB.actual : null, true, B ? `eind ${Yj}` : 'niet ingevuld', PB ? `verschil met eind ${Yj - 1}` : '')}</div>
+      ${Yj === y0 ? `<div class="jnote">${I('info','xs')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad een Excel in.`)}</div>
     ${rows.length ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><div><h3>Kosten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(K, false)}${tot('Totale kosten', bK, tK, tK - bK, false, 'kosten')}</div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Opbrengsten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(O, true)}${tot('Totale opbrengsten', bO, tO, tO - bO, true, 'opbrengst')}</div>
-      ${isAdmin() ? `<button type="button" class="btn danger-ghost block jar-mobile" style="margin-bottom:12px" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}` : ''}
+      ` : ''}
     <div class="jar-grid ${expCard ? 'two' : ''}">${expCard ? `<div>${expCard}</div>` : ''}<div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Alle jaren</h3><div class="small muted">Tik op een jaar om het te bekijken</div></div></div></div>
         ${all.length ? `${svg}<div class="legend"><span><i class="sw" style="background:#64748B"></i>Kosten</span><span><i class="sw" style="background:var(--accent)"></i>Opbrengsten</span></div>${yearTable}` : empty('calendar', 'Nog geen jaren ingeladen')}</div>
@@ -2863,7 +2896,8 @@ function renderJaren(){
         <p class="small" style="margin:0 0 12px;color:var(--ink2)">Kies de <b>Exploitatierekening</b> (.xls of .xlsx) van een jaar, of het sjabloon hieronder. Je kunt meerdere bestanden tegelijk kiezen. Cijfers van een jaar dat er al staat worden bijgewerkt.</p>
         <label class="btn tonal block" style="cursor:pointer">${I('upload','sm')}Excel-bestand(en) kiezen<input id="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
         <button type="button" class="btn ghost block" style="margin-top:10px" data-act="xls-template">${I('download','sm')}Sjabloon voor ${y0+1} downloaden</button></div>
-    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Verschil: bij kosten is plus (rood) duurder dan begroot, bij opbrengsten is min (rood) minder dan begroot.</p>`;
+    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Verschil: bij kosten is plus (rood) duurder dan begroot, bij opbrengsten is min (rood) minder dan begroot.</p>
+    ${isAdmin() && rows.length ? `<button type="button" class="btn danger-ghost block jar-del-m" style="margin-top:22px" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}`;
 }
 
 
