@@ -1188,7 +1188,7 @@ html.standalone{--tb:env(safe-area-inset-top)}
   .agw .ag-cal #dayInfo:empty{display:none}
   .agw .cal-scroll{flex:1 1 0;height:auto;min-height:120px;max-height:none}
   .agw .ag-side{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px 2px 0}
-  .agw .ag-side>.card{margin:0;flex:1 1 0;min-height:200px;display:flex;flex-direction:column;overflow:hidden;padding:16px 18px 12px}
+  .agw .ag-side>.card{margin:0;flex:1 1 0;min-height:150px;display:flex;flex-direction:column;overflow:hidden;padding:16px 18px 12px}
   .agw .ag-side>.card:last-child{flex-grow:1.4}
   .agw .ag-side>.card.decide-card{flex:none}
   .agw .ag-side .sec-h{margin-bottom:10px;flex:none}
@@ -1489,6 +1489,70 @@ button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;paddin
 .dstep.todo b{color:var(--muted);font-weight:600}
 .dcrow{display:flex;gap:8px;align-items:center;margin-top:8px}.dcrow .inp{flex:1;height:50px}
 .block-h{margin-top:18px}
+
+/* ===== Verloop: jaren aanklikken en de betalingen per dag ===== */
+.atbl{display:grid;margin-top:14px}
+.atr{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 22px;align-items:center;column-gap:8px;width:100%;padding:10px 6px;border:0;border-bottom:1px solid var(--line2);background:transparent;text-align:left;font-size:14.5px;color:var(--ink);min-width:0}
+.atr .r{text-align:right;white-space:nowrap}
+.atr small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+.atr .ch{color:#A3ACB8;display:grid;place-items:center}
+.atr b{font-size:15px}
+.atr.ath{font-size:12px;font-weight:750;color:var(--muted);padding-top:0;padding-bottom:6px}
+.atr.clk{cursor:pointer;border-radius:10px;margin:0 -6px;width:calc(100% + 12px)}
+.atr.cur{background:var(--soft)}
+.atr .neg{color:var(--danger);font-weight:700}.atr .pos{color:var(--ok);font-weight:700}
+.atr.alr{grid-template-columns:48px minmax(0,1fr) auto 22px;padding:13px 6px}
+.atr.alr .no{font-size:12.5px;font-weight:700;color:var(--muted)}
+.atr.alr b{font-weight:650;font-size:15.5px}
+.ahint{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--accent);font-size:14px;font-weight:650}
+.abar{cursor:pointer;outline:none}.abar:hover rect:not([fill=transparent]),.abar:focus-visible rect:not([fill=transparent]){filter:brightness(.9)}
+.al-yr{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:15px;font-weight:750;letter-spacing:0;vertical-align:3px}
+.al-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px -4px;padding:6px 8px;border:0;background:none;color:var(--accent);font-size:15px;font-weight:700}
+.al-years{margin:4px -6px 4px;padding-left:6px;padding-right:6px}
+.al-top{display:flex;gap:12px;align-items:flex-end;margin:8px 0 0}
+.al-sum{flex:1;min-width:0}
+.al-sum span{display:block;font-size:13px;font-weight:650;color:var(--muted)}
+.al-sum b{display:block;font-size:34px;font-weight:850;letter-spacing:-.03em;line-height:1.1}
+.al-sum small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.al-rec{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.al-rec svg{flex:none;margin-top:1px}
+.al-rec.ok{background:var(--ok-soft);color:#1E5B35;font-weight:650;align-items:center}
+.al-rec.warn{background:var(--warn-soft);color:#6E4700}
+.al-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}
+.al-q{position:relative;flex:1 1 220px;min-width:0}
+.al-q>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:grid}
+.al-q .inp{height:46px;padding-left:42px;font-size:16px}
+.al-sort{flex:0 0 auto}
+.sheet-h h2{min-width:0;overflow-wrap:anywhere}
+.al-sort button{height:38px;font-size:13.5px;padding:0 12px;white-space:nowrap}
+.pop-foot{z-index:6}
+.pop-foot.two{grid-template-columns:1fr 1fr}
+.pop-foot.two .btn{height:52px}
+.al-sort button .i{width:14px;height:14px}
+.al-types{margin:6px -6px 0;padding-left:6px;padding-right:6px}
+.al-list{margin-top:6px}
+.al-m{display:flex;justify-content:space-between;align-items:baseline;gap:10px;position:sticky;top:-1px;z-index:2;margin:12px -6px 0;padding:8px 6px 6px;background:linear-gradient(to bottom,var(--bg) 78%,transparent);font-size:12.5px;color:var(--muted)}
+.al-m b{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.al-r{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.al-d{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.al-d b{font-size:19px;font-weight:800}.al-d small{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.al-d .nod{width:30px;height:30px;border-radius:50%;background:var(--warn-soft);color:#8A5A00;display:grid;place-items:center;font-weight:800}
+.al-t{min-width:0;line-height:1.3}
+.al-t .dsc{overflow-wrap:anywhere;font-size:15.5px}
+.al-c{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:7px;background:var(--soft);color:var(--accent);font-size:11.5px;font-style:normal;font-weight:750;vertical-align:1px}
+.al-c.back{background:var(--ok-soft);color:#1E6B3D}
+.al-n{display:block;color:#8A5A00;font-size:12px;margin-top:1px}
+.al-a{font-size:16px;font-weight:800;white-space:nowrap;text-align:right}
+.al-a.pos{color:var(--ok)}.al-a.neg{color:var(--danger)}
+@media(max-width:420px){.atr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 18px;column-gap:4px;font-size:13.5px}.al-sum b{font-size:30px}}
+
+/* ===== Naar beneden trekken om te verversen ===== */
+#ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:90;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-70px)}
+#ptr.anim{transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s}
+#ptr .ptr-pill{display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(246,250,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(10,20,45,.22),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:15px;font-weight:700;color:var(--ink2)}
+#ptr .ptr-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);transition:background .2s,color .2s}
+#ptr.ready .ptr-ic{background:var(--accent);color:#fff}
+#ptr.spin .ptr-ic svg{animation:rot .8s linear infinite}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1683,6 +1747,7 @@ const P = {
   expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   card:'<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2.5\"/><path d=\"M2 10h20M6 15h4\"/>',
   cash:'<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 12h.01M18 12h.01\"/>',
+  hand:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-1A5.5 5.5 0 0 1 6 16.5L4.2 13a1.4 1.4 0 0 1 2.4-1.4L9 14"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -2123,9 +2188,11 @@ async function start(){
   try{
     const { data, error } = await sb.rpc('my_account'); if (error) throw error;
     if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
-    S.me = data[0]; sideLoad();
+    S.me = data[0]; sideLoad(); S.declView = null; S.declF = 'alle'; S.declFam = ''; S.bTab = null;
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     S.tab = S.me.role==='gast' ? 'huis' : 'agenda';          // de app opent altijd op de agenda (gasten: Huis)
+    let ptrTab = ''; try{ ptrTab = sessionStorage.getItem('ptrTab') || ''; sessionStorage.removeItem('ptrTab'); }catch{}
+    if (ptrTab && navTabs().some(t => t[0] === ptrTab)) S.tab = ptrTab;   // alleen na een verversing door naar beneden te trekken
     try{ sessionStorage.setItem('tab', S.tab); }catch{}
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
     showSkeleton();
@@ -3620,12 +3687,24 @@ function renderJaren(){
 
 
 /* ---------- popup: verloop van een categorie over de jaren ---------- */
-function accHistory(account, kind){
-  const y0 = new Date().getFullYear(), cost = kind === 'kosten', isTot = account === 'tot';
+/* ---------- popup: verloop over de jaren, daarna per jaar de betalingen per dag ---------- */
+const ACC = { stack:[], cur:null };
+S.ylc = S.ylc || {}; S._al = { q:'', sort:'datum', type:'alle' };
+const accLabelOf = (account, kind) => { if (account === 'tot') return kind === 'kosten' ? 'Totale kosten' : 'Totale opbrengsten';
+  const r = (S.yearacc || []).filter(x => x.kind === kind && String(x.account) === String(account)).sort((a, b) => a.year - b.year).pop(); return r ? r.label : String(account); };
+function accHistory(account, kind){ ACC.stack = []; S._al = { q:'', sort:'datum', type:'alle' }; accShowHist(account, kind); }
+function accRender(v){ if (v.v === 'hist') accShowHist(v.account, v.kind); else if (v.v === 'tot') accShowTot(v.kind, v.year); else accShowLines(v.account, v.kind, v.year); }
+function accGo(next){ if (ACC.cur) ACC.stack.push(ACC.cur); accRender(next); }
+function accBack(){ const p = ACC.stack.pop(); if (p) accRender(p); else closeModal(); }
+const accFoot = back => `<div class="pop-foot ${back ? 'two' : ''}">${back ? `<button type="button" class="btn ghost block" data-act="acc-back">${I('left','sm')}Terug</button>` : ''}<button type="button" class="btn ${back ? 'tonal' : 'ghost'} block" data-act="close">${I('x','sm')}Sluiten</button></div>`;
+
+function accShowHist(account, kind){
+  ACC.cur = { v:'hist', account, kind };
+  const y0 = new Date().getFullYear(), cost = kind === 'kosten', isTot = account === 'tot', curY = S.jarYear || y0;
   const all = (S.yearacc || []).filter(r => r.kind === kind);
   const mine = isTot ? all : all.filter(r => String(r.account) === String(account));
   if (!mine.length) return;
-  const label = isTot ? (cost ? 'Totale kosten' : 'Totale opbrengsten') : mine.slice().sort((a,b) => a.year - b.year).pop().label;
+  const label = accLabelOf(account, kind);
   const ex = {};
   if (cost) [y0, y0+1].forEach(y => { const e = expectCosts(y); if (!e) return; ex[y] = isTot ? e.total : (e.rows.find(x => String(x.account) === String(account))?.exp); });
   const have = [...new Set(mine.map(r => r.year))];
@@ -3642,26 +3721,102 @@ function accHistory(account, kind){
   [0, .5, 1].forEach(f => { const yy = base - f*chh; svg += `<line x1="8" x2="${W-8}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`; });
   pts.forEach((p, i) => {
     const bw = Math.min(28, step - 12), x = 8 + i*step + step/2, ha = p.act/mx*chh, he = p.exp != null ? p.exp/mx*chh : 0, hb = p.bud != null ? p.bud/mx*chh : null;
-    const topH = Math.max(ha, he), val = p.exp != null ? p.exp : p.act;
-    if (p.exp != null && he > ha + .5) svg += `<rect x="${x-bw/2}" y="${base-he}" width="${bw}" height="${he}" rx="3" fill="${cost ? '#CBD5E1' : 'var(--soft)'}" stroke="${col}" stroke-width="1" stroke-dasharray="3 2"/>`;
-    if (ha > 0) svg += `<rect x="${x-bw/2}" y="${base-ha}" width="${bw}" height="${ha}" rx="3" fill="${col}"><title>${p.y}: ${eur0(p.act)}</title></rect>`;
-    if (hb != null && p.bud > 0) svg += `<line x1="${x-bw/2-3}" x2="${x+bw/2+3}" y1="${base-hb}" y2="${base-hb}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><title>Begroting ${p.y}: ${eur0(p.bud)}</title></line>`;
-    svg += `<text x="${x}" y="${base-topH-6}" text-anchor="middle" font-size="11" font-weight="750" fill="var(--ink2)">${eur0(val)}</text>`;
-    svg += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${p.y === y0 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${p.y === y0 ? 800 : 500}">${p.y}</text>`;
+    const topH = Math.max(ha, he), val = p.exp != null ? p.exp : p.act; let g = '';
+    if (p.exp != null && he > ha + .5) g += `<rect x="${x-bw/2}" y="${base-he}" width="${bw}" height="${he}" rx="3" fill="${cost ? '#CBD5E1' : 'var(--soft)'}" stroke="${col}" stroke-width="1" stroke-dasharray="3 2"/>`;
+    if (ha > 0) g += `<rect x="${x-bw/2}" y="${base-ha}" width="${bw}" height="${ha}" rx="3" fill="${col}"/>`;
+    if (hb != null && p.bud > 0) g += `<line x1="${x-bw/2-3}" x2="${x+bw/2+3}" y1="${base-hb}" y2="${base-hb}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`;
+    g += `<text x="${x}" y="${base-topH-6}" text-anchor="middle" font-size="11" font-weight="750" fill="var(--ink2)">${eur0(val)}</text>`;
+    g += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${p.y === y0 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${p.y === y0 ? 800 : 500}">${p.y}</text>`;
+    svg += p.has ? `<g class="abar" data-act="acc-year" data-acc="${esc(account)}" data-kind="${kind}" data-y="${p.y}" role="button" tabindex="0" aria-label="Betalingen ${p.y} bekijken"><title>${p.y}: ${eur0(p.act)}${p.bud != null ? ' · begroting ' + eur0(p.bud) : ''}. Tik voor de betalingen.</title>${g}<rect x="${x-step/2}" y="0" width="${step}" height="${H}" fill="transparent"/></g>` : g;
   });
   svg += `</svg>`;
   const done = pts.filter(p => p.has && p.y < y0), basis = done.length ? done : pts.filter(p => p.has);
   const avg = basis.length ? basis.reduce((t, p) => t + p.act, 0) / basis.length : 0;
   const hi = basis.length ? basis.reduce((a, b) => b.act > a.act ? b : a) : null, lo = basis.length ? basis.reduce((a, b) => b.act < a.act ? b : a) : null;
   const good = !cost, fmtD = d => (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
-  const tbl = `<div class="acc-tbl"><div class="h">Jaar</div><div class="h r">Begroting</div><div class="h r">Werkelijk</div><div class="h r">Verschil</div>`
-    + pts.slice().reverse().map(p => { const shown = p.has && p.y <= y0, d = p.bud != null && shown ? p.act - p.bud : null, bad = d != null && (good ? d < -0.5 : d > 0.5);
-      return `<div><b>${p.y}</b></div><div class="r">${p.bud != null ? eur0(p.bud) : '–'}</div><div class="r">${shown ? `<b>${eur0(p.act)}</b>` : '–'}${p.exp != null ? `<small>verwacht ${eur0(p.exp)}</small>` : ''}</div><div class="r ${d == null ? '' : bad ? 'neg' : 'pos'}">${d == null ? '–' : fmtD(d)}</div>`; }).join('') + `</div>`;
+  const tbl = `<div class="atbl"><div class="atr ath"><span>Jaar</span><span class="r">Begroting</span><span class="r">Werkelijk</span><span class="r">Verschil</span><span></span></div>`
+    + pts.slice().reverse().map(p => { const shown = p.has && p.y <= y0, d = p.bud != null && shown ? p.act - p.bud : null, bad = d != null && (good ? d < 0 - .5 : d > .5), tone = d == null ? '' : (Math.abs(d) <= .5 ? '' : bad ? 'neg' : 'pos');
+      const inner = `<b>${p.y}</b><span class="r">${p.bud != null ? eur0(p.bud) : '–'}</span><span class="r">${shown ? `<b>${eur0(p.act)}</b>` : '–'}${p.exp != null ? `<small>verwacht ${eur0(p.exp)}</small>` : ''}</span><span class="r ${tone}">${d == null ? '–' : fmtD(d)}</span><span class="ch">${p.has ? I('right','xs') : ''}</span>`;
+      return p.has ? `<button type="button" class="atr clk ${p.y === curY ? 'cur' : ''}" data-act="acc-year" data-acc="${esc(account)}" data-kind="${kind}" data-y="${p.y}" aria-label="Betalingen van ${p.y} bekijken">${inner}</button>` : `<div class="atr">${inner}</div>`; }).join('') + `</div>`;
   const legend = `<div class="legend"><span><i class="sw" style="background:${col}"></i>Werkelijk</span>${pts.some(p => p.exp != null && p.exp > p.act + .5) ? `<span><i class="sw" style="background:${cost ? '#CBD5E1' : 'var(--soft)'};border:1px dashed ${col}"></i>Verwacht</span>` : ''}${pts.some(p => p.bud != null && p.bud > 0) ? `<span><i class="sw" style="height:3px;border-radius:2px;background:var(--ink)"></i>Begroting</span>` : ''}</div>`;
   openModal(esc(label), `<p class="acc-sub">Verloop per jaar · ${cost ? 'kosten' : 'opbrengsten'}</p>
     <div class="mini3 cost"><div><b>${eur0(avg)}</b><span>gemiddeld per jaar</span></div><div><b>${hi ? eur0(hi.act) : '–'}</b><span>hoogste${hi ? ' (' + hi.y + ')' : ''}</span></div><div><b>${lo ? eur0(lo.act) : '–'}</b><span>laagste${lo ? ' (' + lo.y + ')' : ''}</span></div></div>
-    <div class="acc-sc">${svg}</div>${legend}${tbl}
-    <button type="button" class="btn ghost block" style="margin-top:16px" data-act="close">${I('x','sm')}Sluiten</button>`);
+    <div class="acc-sc">${svg}</div>${legend}
+    <div class="ahint">${I('hand','sm')}<span>Tik op een jaar om te zien wat er per dag is betaald.</span></div>${tbl}
+    ${accFoot(false)}`);
+}
+
+/* totaal van een jaar: de boeknummers onder elkaar, elk met een eigen vervolgklik */
+function accShowTot(kind, year){
+  ACC.cur = { v:'tot', kind, year };
+  const cost = kind === 'kosten', rows = (S.yearacc || []).filter(r => r.kind === kind && r.year === year).sort((a, b) => a.account - b.account), tot = sumK(rows, 'actual'), bud = sumK(rows, 'budget');
+  openModal(`${cost ? 'Totale kosten' : 'Totale opbrengsten'} <span class="al-yr">${year}</span>`, `
+    <div class="al-top"><div class="al-sum"><span>Totaal</span><b>${eur2(tot)}</b>${rows.some(r => r.budget != null) ? `<small>begroting ${eur0(bud)}</small>` : ''}</div></div>
+    <div class="ahint">${I('hand','sm')}<span>Tik op een boeknummer voor de betalingen per dag.</span></div>
+    <div class="atbl alr-list">${rows.map(r => `<button type="button" class="atr alr clk" data-act="acc-year" data-acc="${r.account}" data-kind="${kind}" data-y="${year}"><span class="no">${r.account}</span><b>${esc(r.label)}</b><span class="r">${eur2(r.actual)}</span><span class="ch">${I('right','xs')}</span></button>`).join('')}</div>
+    ${accFoot(true)}`, 'wide');
+}
+
+/* de regels per dag van één boeknummer in één jaar */
+async function ylLoad(account){
+  const k = String(account); if (S.ylc[k]) return S.ylc[k];
+  try{
+    const { data, error } = await sb.from('year_lines').select('year,line_no,spent_on,date_note,description,amount,col_label').eq('account', Number(account)).order('year').order('line_no').limit(5000);
+    if (error) throw error;
+    S.ylErr = null; return S.ylc[k] = data || [];
+  }catch(e){ S.ylErr = (e && e.message) || String(e); return null; }
+}
+const alDay = iso => { const d = parse(iso); return `<b>${d.getDate()}</b><small>${DAG[d.getDay()].slice(0, 2)}</small>`; };
+function alRowHtml(x, cost){
+  const neg = x.amount < 0, note = !x.spent_on && x.date_note ? (x.date_note === 'onleesbaar' ? 'Datum in het bestand onleesbaar' : 'Datum in het bestand wijkt af (' + x.date_note.replace('bron: ', '') + ')') : '';
+  return `<div class="al-r"><div class="al-d">${x.spent_on ? alDay(x.spent_on) : '<span class="nod" title="Geen bruikbare datum">?</span>'}</div>
+    <div class="al-t"><span class="dsc">${x.description ? esc(x.description) : '<i class="muted">zonder omschrijving</i>'}</span>${x.col_label ? `<em class="al-c">${esc(x.col_label)}</em>` : ''}${neg ? `<em class="al-c back">terug</em>` : ''}${note ? `<small class="al-n">${esc(note)}</small>` : ''}</div>
+    <b class="al-a ${neg ? (cost ? 'pos' : 'neg') : ''}">${neg ? '−' : ''}${eur2(Math.abs(x.amount))}</b></div>`;
+}
+function alListHtml(L, cost){
+  const st = S._al; let l = L.slice();
+  if (st.type !== 'alle') l = l.filter(x => (x.col_label || '') === st.type);
+  const q = st.q.trim().toLowerCase().replace(',', '.'); if (q) l = l.filter(x => (x.description || '').toLowerCase().includes(q) || String(x.amount).includes(q));
+  if (!l.length) return empty('search', L.length ? 'Niets gevonden voor dit filter' : 'Geen regels');
+  const sum = a => a.reduce((t, x) => t + x.amount, 0), sub = a => `${a.length} ${a.length === 1 ? 'regel' : 'regels'} · ${eur2(sum(a))}`;
+  if (st.sort === 'bedrag'){ l.sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount)); return `<div class="al-m"><b>Op bedrag, hoogste eerst</b><span>${sub(l)}</span></div>${l.map(x => alRowHtml(x, cost)).join('')}`; }
+  const by = {}, none = [];
+  l.forEach(x => { if (x.spent_on) (by[x.spent_on.slice(0, 7)] = by[x.spent_on.slice(0, 7)] || []).push(x); else none.push(x); });
+  const keys = Object.keys(by).sort();
+  return keys.map(k => { const arr = by[k].sort((a, b) => a.spent_on < b.spent_on ? -1 : a.spent_on > b.spent_on ? 1 : a.line_no - b.line_no);
+      return `<div class="al-m"><b>${MND[Number(k.slice(5)) - 1]}</b><span>${sub(arr)}</span></div>${arr.map(x => alRowHtml(x, cost)).join('')}`; }).join('')
+    + (none.length ? `<div class="al-m"><b>Datum onbekend of buiten dit jaar</b><span>${sub(none)}</span></div>${none.map(x => alRowHtml(x, cost)).join('')}` : '');
+}
+function alRefresh(){ const box = $('alList'); if (box && S._alL) box.innerHTML = alListHtml(S._alL.L, S._alL.cost); }
+async function accShowLines(account, kind, year){
+  ACC.cur = { v:'lines', account, kind, year };
+  const label = accLabelOf(account, kind), cost = kind === 'kosten', ttl = `${esc(label)} <span class="al-yr">${year}</span>`;
+  openModal(ttl, `<div class="sk" style="height:64px;margin:8px 0"></div><div class="sk" style="height:240px"></div>`, 'wide');
+  const all = await ylLoad(account);
+  if (!ACC.cur || ACC.cur.v !== 'lines' || ACC.cur.account !== account || ACC.cur.year !== year || $('modal').classList.contains('hidden')) return;   // intussen weggeklikt
+  const admin = isAdmin(), back = ACC.stack.length > 0;
+  if (all === null){
+    const miss = /year_lines|schema cache|could not find|does not exist/i.test(S.ylErr || '');
+    return openModal(ttl, `<div class="note warn" style="margin:6px 0 0">${I('info')}<span>${miss ? (admin ? 'De regels per dag staan nog niet aan. Voer <b>jaarregels.sql</b> één keer uit in Supabase (SQL Editor) en laad daarna de Excel-bestanden opnieuw in (Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen).' : 'De regels per dag zijn nog niet beschikbaar. Beheer kan ze inladen.') : 'De regels konden niet worden geladen: ' + esc(S.ylErr || '')}</span></div>${accFoot(back)}`, 'wide');
+  }
+  const L = all.filter(l => l.year === year), ya = acctYear(year)[account], sum = r2(L.reduce((t, l) => t + l.amount, 0)), act = ya ? Number(ya.actual) : null, diff = act == null ? null : r2(sum - act);
+  const yrs = [...new Set([...(S.yearacc || []).filter(r => r.kind === kind && String(r.account) === String(account)).map(r => r.year), ...all.map(l => l.year)])].sort((a, b) => a - b);
+  const types = [...new Set(L.map(l => l.col_label).filter(Boolean))];
+  S._alL = { L, cost };
+  const rec = !L.length || diff == null ? '' : Math.abs(diff) < .015
+    ? `<div class="al-rec ok">${I('checkc','sm')}<span>Klopt met het jaaroverzicht</span></div>`
+    : `<div class="al-rec warn">${I('alert','sm')}<span><b>Verschil met het jaaroverzicht: ${diff > 0 ? '+' : '−'}${eur2(Math.abs(diff))}</b><br>De regels tellen op tot ${eur2(sum)}, het jaaroverzicht heeft ${eur2(act)}. Kijk in het Excel-bestand naar een tussentelling of een bedrag dat niet is afgetrokken.</span></div>`;
+  const body = !L.length
+    ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span>${year > new Date().getFullYear() ? 'Dit jaar is nog niet geweest, dus er zijn nog geen betalingen.' : `Voor ${year} zijn nog geen regels ingeladen.${admin ? ' Laad het Excel-bestand van dit jaar in via Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen.' : ' Beheer kan ze inladen.'}`}</span></div>`
+    : `<div class="al-tools">${L.length > 8 ? `<div class="al-q"><span>${I('search','sm')}</span><input class="inp" id="alQ" type="search" inputmode="search" placeholder="Zoek op omschrijving of bedrag" value="${esc(S._al.q)}" autocomplete="off" enterkeyhint="search"></div>` : ''}
+        <div class="segctl al-sort" role="group" aria-label="Sorteren"><button type="button" class="${S._al.sort === 'datum' ? 'on' : ''}" data-act="al-sort" data-v="datum">${I('calendar','xs')}Datum</button><button type="button" class="${S._al.sort === 'bedrag' ? 'on' : ''}" data-act="al-sort" data-v="bedrag">${I('chart','xs')}Bedrag</button></div></div>
+      ${types.length > 1 ? `<div class="ychips al-types"><button type="button" class="${S._al.type === 'alle' ? 'on' : ''}" data-act="al-type" data-v="alle">Alles</button>${XL_TYPES.map(t => types.find(x => x.toLowerCase() === t)).filter(Boolean).map(t => `<button type="button" class="${S._al.type === t ? 'on' : ''}" data-act="al-type" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      <div class="al-list" id="alList">${alListHtml(L, cost)}</div>`;
+  openModal(ttl, `${back ? `<button type="button" class="al-back" data-act="acc-back">${I('left','sm')}Verloop per jaar</button>` : ''}
+    <div class="ychips al-years" role="group" aria-label="Jaar kiezen">${yrs.map(y => `<button type="button" class="${y === year ? 'on' : ''}" data-act="acc-year" data-acc="${esc(account)}" data-kind="${kind}" data-y="${y}" data-swap="1">${y}</button>`).join('')}</div>
+    ${L.length ? `<div class="al-top"><div class="al-sum"><span>Totaal van de regels</span><b>${eur2(sum)}</b><small>${L.length} ${L.length === 1 ? 'regel' : 'regels'}${ya && ya.budget != null ? ' · begroting ' + eur0(ya.budget) : ''}</small></div></div>${rec}` : ''}
+    ${body}${accFoot(back)}`, 'wide');
+  const cur = document.querySelector('.al-years .on'); if (cur && cur.scrollIntoView) { try{ cur.scrollIntoView({ inline:'center', block:'nearest' }); }catch{} }
 }
 
 /* ---------- Excel inladen ---------- */
@@ -3681,7 +3836,7 @@ async function impPick(files){
         const sheets = wb.SheetNames.map(n => ({ name:n, rows: XLSX.utils.sheet_to_json(wb.Sheets[n], { header:1, defval:null, raw:true }) }));
         const res = parseSheets(sheets);
         if (!res) S.imp.push({ name:f.name, err:'Geen jaaroverzicht herkend. Gebruik de Exploitatierekening of het sjabloon.' });
-        else res.forEach(r => S.imp.push({ name:f.name, year:r.year, rows:r.rows }));
+        else res.forEach(r => { const pl = parseYearLines(sheets, r.year, r.rows); S.imp.push({ name:f.name, year:r.year, rows:r.rows, lines:pl.lines, recon:pl.recon }); });
       }catch(e){ console.warn(e); S.imp.push({ name:f.name, err:'Dit bestand kon niet worden gelezen.' }); }
     }
     busy(false); impPreview();
@@ -3695,20 +3850,27 @@ function impPreview(){
       return `<div class="card" style="margin:0 0 10px;padding:14px"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">${x.year}</b><span class="small muted" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</span></div>
         <div class="mini3 cost" style="margin-top:8px"><div><b>${eur0(sumK(K,'actual'))}</b><span>kosten</span></div><div><b>${eur0(sumK(O,'actual'))}</b><span>opbrengsten</span></div><div><b>${eur0(sumK(O,'actual') - sumK(K,'actual'))}</b><span>resultaat</span></div></div>
         <div class="small muted" style="margin-top:8px">${x.rows.length} regels${exists ? ' · <b style="color:var(--warn)">dit jaar staat er al, het wordt bijgewerkt</b>' : ''}</div>
-        <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Bekijk de regels</summary>${x.rows.map(r => `<div class="krow" style="padding:6px 0"><div class="kl">${esc(r.label)}<small>begroting ${r.budget==null ? '–' : eur0(r.budget)}</small></div><b class="amt">${eur0(r.actual)}</b></div>`).join('')}</details></div>`; }).join('')}
+        ${impLinesHtml(x)}<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Bekijk de regels</summary>${x.rows.map(r => `<div class="krow" style="padding:6px 0"><div class="kl">${esc(r.label)}<small>begroting ${r.budget==null ? '–' : eur0(r.budget)}</small></div><b class="amt">${eur0(r.actual)}</b></div>`).join('')}</details></div>`; }).join('')}
     ${ok.length ? `<button type="button" class="btn block lg" style="margin-top:8px" data-act="imp-save">${I('check')}Opslaan</button>` : ''}
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
 }
 const yaErr = e => /year_accounts/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst kosten.sql uit in Supabase.') : e;
 async function impSave(){
   const ok = (S.imp || []).filter(x => !x.err); if (!ok.length) return;
-  busy(true);
+  busy(true); let nLines = 0, linesErr = null;
   try{
     for (const x of ok){
       const { error } = await sb.from('year_accounts').upsert(x.rows.map(r => ({ year:x.year, account:r.account, label:r.label, kind:r.kind, budget:r.budget, actual:r.actual, note:r.note, source:'excel', updated_at:new Date().toISOString() })), { onConflict:'year,account' });
       if (error) throw yaErr(error);
+      if (x.lines && x.lines.length){      // de regels per dag: per jaar in één keer (alles of niets)
+        const r = await sb.rpc('import_year_lines', { p_year:x.year, p_lines:x.lines.map(l => ({ account:l.account, line_no:l.line_no, spent_on:l.spent_on, date_note:l.date_note, description:l.description, amount:l.amount, col_label:l.col_label })) });
+        if (r.error) linesErr = r.error; else nLines += x.lines.length;
+      }
     }
-    S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; closeModal(); await reload('yearacc'); toast(ok.length === 1 ? `${ok[0].year} ingeladen` : `${ok.length} jaren ingeladen`);
+    S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; S.ylc = {}; closeModal(); await reload('yearacc');
+    const base = ok.length === 1 ? `${ok[0].year} ingeladen` : `${ok.length} jaren ingeladen`;
+    if (linesErr){ const m = linesErr.message || ''; toast(/import_year_lines|year_lines|schema cache|could not find|does not exist/i.test(m) ? `${base}, maar de regels per dag niet: voer jaarregels.sql uit in Supabase` : `${base}, maar de regels per dag niet: ${m}`, true); }
+    else toast(nLines ? `${base} · ${nLines} regels per dag` : base);
   }catch(e){ fail(e); }
 }
 async function xlsTemplate(){
@@ -3809,6 +3971,7 @@ async function feeSave(id){
 async function yrDel(y){
   if (!await ask(`Cijfers van ${y} verwijderen?`, 'Alle regels van dit jaar verdwijnen uit het jaaroverzicht. Je kunt ze later opnieuw inladen.', 'Verwijderen', true)) return;
   busy(true); const { error } = await sb.from('year_accounts').delete().eq('year', Number(y)); if (error) return fail(yaErr(error));
+  try{ await sb.from('year_lines').delete().eq('year', Number(y)); S.ylc = {}; }catch{}
   S.jarYear = null; await reload('yearacc'); toast('Verwijderd');
 }
 
@@ -3872,6 +4035,106 @@ function parseTemplate(rows){
   }
   const ys = Object.keys(by).map(Number).sort();
   return ys.length ? ys.map(y => ({ year: y, rows: by[y] })) : null;
+}
+/* ============================== JAARREGELS: de regels per dag uit de tabbladen (4200, 4210, ... 8500) ============================== */
+const XL_TYPES = ['gas','licht','water','telefoon','haardhout','diversen'];
+const NL_MON = { jan:1, feb:2, mrt:3, maa:3, mar:3, apr:4, mei:5, jun:6, jul:7, aug:8, sep:9, okt:10, oct:10, nov:11, dec:12 };
+const isoOk = (y, m, d) => { const dt = new Date(Date.UTC(y, m - 1, d)); return (y > 1900 && dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d) ? dt.toISOString().slice(0, 10) : null; };
+/* Datum uit een cel: een serienummer, een Date of tekst. iso = dag in het boekjaar; note = wat er in het bestand stond als dat niet te gebruiken is. */
+function xlDateInfo(v, year){
+  if (v == null || v === '') return null;
+  let y = 0, m = 0, d = 0;
+  if (v instanceof Date){ y = v.getFullYear(); m = v.getMonth() + 1; d = v.getDate(); }
+  else if (typeof v === 'number'){
+    if (!isFinite(v) || v < 20000 || v > 80000) return { iso:null, note:'onleesbaar' };
+    const dt = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); y = dt.getUTCFullYear(); m = dt.getUTCMonth() + 1; d = dt.getUTCDate();
+  } else if (typeof v === 'string'){
+    const t = v.trim(); let mm;
+    if ((mm = t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/))){ d = +mm[1]; m = +mm[2]; y = +mm[3]; }
+    else if ((mm = t.match(/^(\d{1,2})[\s\-]([A-Za-z]{3,})\.?[\s\-](\d{2,4})$/))){ d = +mm[1]; m = NL_MON[mm[2].slice(0, 3).toLowerCase()] || 0; y = +mm[3]; }
+    else if ((mm = t.match(/^(\d{4})-(\d{2})-(\d{2})/))){ y = +mm[1]; m = +mm[2]; d = +mm[3]; }
+    else return { iso:null, note:'onleesbaar' };
+    if (y < 100) y += 2000;
+  } else return null;
+  const iso = isoOk(y, m, d); if (!iso) return { iso:null, note:'onleesbaar' };
+  if (y !== year) return { iso:null, note:`bron: ${pad(d)}-${pad(m)}-${y}` };
+  return { iso, note:null };
+}
+/* Eén tabblad (bijv. 4200 Verzekeringen). Kolommen: Afschrift (datum) | Omschrijving | Bedrag [| tweede bedragkolom = terug/retour/credit].
+   Bij 4290 staan er meer kolommen: Gas, Licht, Water, Telefoon, Haardhout. Bij 8500 kan een tweede paar (datum + omschrijving) bij 'Bedrag uit' horen. */
+function parseAccountSheet(rowsIn, year){
+  const rows = rowsIn.map(r => r || []), low = v => typeof v === 'string' ? v.trim().toLowerCase() : '';
+  const ncols = rows.reduce((m, r) => Math.max(m, r.length), 0);
+  let hr = -1;
+  for (let r = 0; r < Math.min(6, rows.length) && hr < 0; r++) if (rows[r].some(v => low(v).startsWith('afschrift'))) hr = r;
+  let d0, o0, d1 = -1, o1 = -1, end = ncols;
+  if (hr >= 0){
+    const dc = [], oc = [];
+    rows[hr].forEach((v, c) => { const t = low(v); if (t.startsWith('afschrift')) dc.push(c); else if (t.startsWith('omschrijving')) oc.push(c); });
+    d0 = dc[0]; o0 = oc.length ? oc[0] : d0 + 1;
+    if (dc.length > 1){ d1 = dc[1]; o1 = oc.length > 1 ? oc[1] : d1 + 1; end = d1; }
+  } else {   // blad zonder kopregel (bijv. 8600): het boeknummer staat bovenaan, daaronder de regels
+    let col = -1;
+    for (let r = 0; r < Math.min(4, rows.length) && hr < 0; r++) rows[r].forEach((v, c) => { if (hr < 0 && typeof v === 'number' && v >= 4000 && v < 10000){ hr = r; col = c; } });
+    if (hr < 0) return null;
+    d0 = col; o0 = col + 1;
+  }
+  let acols = []; for (let c = o0 + 1; c < end; c++) acols.push(c);
+  if (!acols.length) return null;
+  const hasText = (r, c) => typeof rows[r][c] === 'string' && rows[r][c].trim();
+  let first = hr + 1;
+  while (first < rows.length && rows[first][d0] == null && rows[first][o0] == null && acols.some(c => hasText(first, c))) first++;   // een rij met alleen kolomnamen (bijv. Gas, Licht, ...)
+  const label = {}; acols.forEach(c => { let t = ''; for (let r = 0; r < first; r++) if (hasText(r, c)) t = String(rows[r][c]).trim(); label[c] = t; });
+  const typed = new Set(acols.filter(c => XL_TYPES.includes(label[c].toLowerCase())));
+  if (typed.size) acols = acols.filter(c => typed.has(c));
+  const plus = c => typed.has(c) || c === acols[0];      // de eerste bedragkolom telt mee; een tweede kolom (retour/credit/uit) wordt afgetrokken
+  const clean = v => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : (v == null ? '' : String(v));
+  const out = [], run = {}; let prevBlank = true, last = null, ln = 0;
+  for (let r = first; r < rows.length; r++){
+    const row = rows[r], dv = (row[d0] == null || row[d0] === '') ? null : row[d0], desc = clean(row[o0]);
+    const am = acols.filter(c => typeof row[c] === 'number' && isFinite(row[c]) && Math.abs(row[c]) > 0.004);
+    if (dv == null && !desc && !am.length){ prevBlank = true; continue; }
+    if (/^totaal\b/i.test(desc) || (/^total\b/i.test(desc) && dv == null) || /vertrouwelijk/i.test(desc)){ prevBlank = false; continue; }   // totaalregels ("Total" met een datum is de gasleverancier: een gewone betaling)
+    if (dv == null && !desc){
+      if (prevBlank){ prevBlank = false; continue; }                                                       // losse sommen onderaan
+      if (am.length && am.every(c => Math.abs(row[c] - (run[c] || 0)) < 0.015)){ prevBlank = false; continue; }   // subtotaal direct onder de regels
+    }
+    prevBlank = false;
+    if (!am.length) continue;                                                                              // een regel zonder bedrag (nog niet betaald)
+    let iso = null, note = null;
+    const di = dv != null ? xlDateInfo(dv, year) : null;
+    if (di){ iso = di.iso; note = di.note; last = di; } else if (last){ iso = last.iso; note = last.note; }   // geen datum: zelfde dag als de regel erboven
+    am.forEach(c => {
+      let i2 = iso, n2 = note, t2 = desc;
+      if (d1 >= 0 && c !== acols[0] && (row[d1] != null || row[o1] != null)){                              // tweede paar (datum + omschrijving) bij 'Bedrag uit'
+        const dd = row[d1] != null ? xlDateInfo(row[d1], year) : null; if (dd){ i2 = dd.iso; n2 = dd.note; }
+        const tt = clean(row[o1]); if (tt) t2 = tt;
+      }
+      run[c] = (run[c] || 0) + row[c];
+      out.push({ line_no:++ln, spent_on:i2, date_note:i2 ? null : n2, description:t2, amount:r2(row[c] * (plus(c) ? 1 : -1)), col_label:typed.has(c) ? label[c] : null });
+    });
+  }
+  return out;
+}
+function parseYearLines(sheets, year, exploitRows){
+  const lines = [], per = {};
+  for (const sh of sheets){
+    if (!/^[48]\d{3}$/.test(sh.name)) continue;
+    const res = parseAccountSheet(sh.rows, year); if (!res) continue;
+    const acct = Number(sh.name); res.forEach(l => lines.push(Object.assign({ account:acct }, l)));
+    per[acct] = r2(res.reduce((t, l) => t + l.amount, 0));
+  }
+  const recon = [];
+  Object.keys(per).forEach(a => { const ya = (exploitRows || []).find(r => r.account === Number(a)); if (!ya) return;
+    const diff = r2(per[a] - ya.actual); if (Math.abs(diff) >= 0.015) recon.push({ account:Number(a), label:ya.label, sum:per[a], actual:ya.actual, diff }); });
+  return { lines, recon };
+}
+function impLinesHtml(x){
+  if (!x.lines || !x.lines.length) return `<div class="small muted" style="margin-top:8px">${I('list','xs')} Geen tabbladen met boekregels gevonden. De regels per dag worden niet bijgewerkt.</div>`;
+  const nd = x.lines.filter(l => !l.spent_on).length, accts = new Set(x.lines.map(l => l.account)).size, rc = x.recon || [];
+  return `<div class="small" style="margin-top:8px">${I('list','xs')} <b>${x.lines.length}</b> boekregels uit <b>${accts}</b> tabbladen${nd ? ` · <span style="color:var(--warn);font-weight:650">${nd} met een datum buiten het jaar of onleesbaar</span>` : ''}</div>
+    ${rc.length ? `<div class="note warn" style="margin:8px 0 0;font-size:14px">${I('alert')}<span><b>${rc.length === 1 ? '1 tabblad wijkt' : rc.length + ' tabbladen wijken'} af van het jaaroverzicht</b><br>${rc.map(r => `${r.account} ${esc(r.label)}: regels ${eur2(r.sum)}, jaaroverzicht ${eur2(r.actual)}`).join('<br>')}</span></div>`
+      : `<div class="small" style="margin-top:4px;color:var(--ok);font-weight:650">${I('checkc','xs')} De regels tellen overal op tot het jaaroverzicht</div>`}`;
 }
 function parseSheets(sheets){   // sheets: [{name, rows}]
   for (const sh of sheets){ const r = parseExploit(sh.rows); if (r) return r; }
@@ -4352,25 +4615,36 @@ function declSteps(d){
   if (d.payback && st !== 'afgewezen') out.push(['Terugbetaald aan ' + famName(d.family), st === 'terugbetaald' ? fTime(d.paid_back_at) + (d.paid_back_by ? ' · ' + byName(d.paid_back_by) : '') : (st === 'goedgekeurd' ? 'Wacht op terugbetaling' : 'Na goedkeuring'), st === 'terugbetaald' ? 'done' : (st === 'goedgekeurd' ? 'now' : 'todo')]);
   return `<div class="dsteps">${out.map(([t, sub, s], i) => `<div class="dstep ${s}"><span class="dot">${s === 'done' ? I('check','xs') : s === 'bad' ? I('x','xs') : i + 1}</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div>`).join('')}</div>`;
 }
+/* Welke knoppen horen bij welke stap? Dit is dezelfde tabel als in de database (declaraties.sql). */
+function declActionList(d, ctx){
+  const ad = ctx.admin, own = d.family === ctx.family, cd = ctx.decide, asOwner = own || ad, a = [];
+  if (d.status === 'concept' && asOwner){ a.push('decl-submit', 'decl-edit', 'decl-del'); }
+  else if (d.status === 'ingediend'){ if (cd) a.push('decl-approve', 'decl-reject'); if (asOwner) a.push('decl-withdraw'); }
+  else if (d.status === 'afgewezen' && asOwner){ a.push('decl-edit', 'decl-del'); }
+  else if (d.status === 'goedgekeurd'){ if (cd){ if (d.payback) a.push('decl-paid'); a.push('decl-undo'); } }
+  else if (d.status === 'terugbetaald'){ if (cd) a.push('decl-undo'); }
+  if (ad){ if (!a.includes('decl-edit')) a.push('decl-edit'); if (!a.includes('decl-del')) a.push('decl-del'); }
+  return a;
+}
 function declActions(d){
-  const ad = isAdmin(), own = d.family === S.me.family, cd = canDecide(), asOwner = own || ad, a = [], appr = famName(declApprover());
+  const ad = isAdmin(), cd = canDecide(), own = d.family === S.me.family, asOwner = own || ad, appr = famName(declApprover());
   const btn = (act, ic, label, cls) => `<button type="button" class="btn ${cls || ''} block" style="margin-top:10px" data-act="${act}" data-id="${d.id}">${I(ic,'sm')}${label}</button>`;
+  const spec = {
+    'decl-submit':   ['send', 'Indienen', 'lg'],
+    'decl-edit':     ['edit', (ad && !['concept','afgewezen'].includes(d.status)) ? 'Aanpassen (Beheer)' : d.status === 'afgewezen' ? 'Aanpassen en opnieuw indienen' : 'Aanpassen', d.status === 'afgewezen' ? 'lg' : 'tonal'],
+    'decl-del':      ['trash', ad && !['concept','afgewezen'].includes(d.status) ? 'Verwijderen (Beheer)' : 'Verwijderen', 'danger-ghost'],
+    'decl-approve':  ['check', 'Goedkeuren', 'ok lg'],
+    'decl-reject':   ['x', 'Afwijzen', 'danger-ghost'],
+    'decl-withdraw': ['refresh', 'Intrekken en aanpassen', 'tonal'],
+    'decl-paid':     ['check', 'Terugbetaald', 'lg'],
+    'decl-undo':     ['refresh', d.status === 'terugbetaald' ? 'Terugzetten naar goedgekeurd' : 'Terugzetten naar ingediend', 'tonal']
+  };
+  const list = declActionList(d, { admin:ad, family:S.me.family, decide:cd });
   let hint = '';
-  if (d.status === 'concept' && asOwner){ a.push(btn('decl-submit', 'send', 'Indienen', 'lg')); a.push(btn('decl-edit', 'edit', 'Aanpassen', 'tonal')); a.push(btn('decl-del', 'trash', 'Verwijderen', 'danger-ghost')); }
-  else if (d.status === 'ingediend'){
-    if (cd){ a.push(btn('decl-approve', 'check', 'Goedkeuren', 'ok lg')); a.push(btn('decl-reject', 'x', 'Afwijzen', 'danger-ghost')); }
-    else hint = `Wacht op goedkeuring van ${appr}. Je kunt hem intrekken om nog iets aan te passen.`;
-    if (asOwner) a.push(btn('decl-withdraw', 'refresh', 'Intrekken en aanpassen', 'tonal'));
-  } else if (d.status === 'afgewezen' && asOwner){ a.push(btn('decl-edit', 'edit', 'Aanpassen en opnieuw indienen', 'lg')); a.push(btn('decl-del', 'trash', 'Verwijderen', 'danger-ghost')); }
-  else if (d.status === 'goedgekeurd'){
-    if (cd){ if (d.payback) a.push(btn('decl-paid', 'check', 'Terugbetaald', 'lg')); a.push(btn('decl-undo', 'refresh', 'Terugzetten naar ingediend', 'tonal')); }
-    else hint = d.payback ? `Goedgekeurd. ${appr} betaalt het bedrag terug.` : 'Goedgekeurd. Er hoeft niets terugbetaald te worden.';
-  } else if (d.status === 'terugbetaald'){
-    if (cd) a.push(btn('decl-undo', 'refresh', 'Terugzetten naar goedgekeurd', 'tonal'));
-    else hint = 'Terugbetaald. Dit is afgehandeld.';
-  }
-  if (ad){ if (!a.some(x => x.includes('decl-edit'))) a.push(btn('decl-edit', 'edit', 'Aanpassen (Beheer)', 'tonal')); if (!a.some(x => x.includes('decl-del'))) a.push(btn('decl-del', 'trash', 'Verwijderen (Beheer)', 'danger-ghost')); }
-  return (hint ? `<div class="note ok" style="margin:14px 0 0">${I('info')}<span>${esc(hint)}</span></div>` : '') + a.join('');
+  if (d.status === 'ingediend' && !cd) hint = `Wacht op goedkeuring van ${appr}. Je kunt hem intrekken om nog iets aan te passen.`;
+  else if (d.status === 'goedgekeurd' && !cd) hint = d.payback ? `Goedgekeurd. ${appr} betaalt het bedrag terug.` : 'Goedgekeurd. Er hoeft niets terugbetaald te worden.';
+  else if (d.status === 'terugbetaald' && !cd) hint = 'Terugbetaald. Dit is afgehandeld.';
+  return (hint ? `<div class="note ok" style="margin:14px 0 0">${I('info')}<span>${esc(hint)}</span></div>` : '') + list.map(k => btn(k, spec[k][0], spec[k][1], spec[k][2])).join('');
 }
 function declDetailHtml(d){
   const st = DECL_ST[d.status] || DECL_ST.concept, p = DECL_PAY[d.paid_with] || DECL_PAY.anders, ok = d.status === 'goedgekeurd' || d.status === 'terugbetaald', fam = famName(d.family);
@@ -4408,11 +4682,16 @@ function declPhotosHtml(){
   return out.join('');
 }
 function declFormHtml(v){
-  const cfg = dcfg(), cats = cfg.categories || [];
+  const cfg = dcfg(), cats = cfg.categories || [], f = S.dform, adminEdit = !!(f.id && isAdmin() && !['concept','afgewezen'].includes(f.status));
   const catOpts = `<option value="">Kies een categorie</option>` + cats.map(c => `<option ${v.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('') + (v.cat && !cats.includes(v.cat) ? `<option selected>${esc(v.cat)}</option>` : '');
   const famSel = isAdmin() ? `<label class="lbl">Voor welke familie?</label><div class="seg">${FAMS.map(c => `<button type="button" class="chip ${v.family === c ? 'on' : ''}" data-act="decl-formfam" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>` : '';
+  const buttons = adminEdit
+    ? `<div class="note ok" style="margin:16px 0 0">${I('info')}<span>Deze declaratie staat op <b>${esc((DECL_ST[f.status] || {}).l || f.status)}</b>. Het proces blijft zoals het is; alleen de gegevens worden aangepast.</span></div>
+       <button type="button" class="btn block lg" style="margin-top:14px" data-act="decl-save-keep">${I('check','sm')}Wijzigingen opslaan</button>`
+    : `<button type="button" class="btn block lg" style="margin-top:18px" data-act="decl-review">${I('send','sm')}Indienen</button>
+       <button type="button" class="btn tonal block" style="margin-top:10px" data-act="decl-save-concept">${I('check','sm')}Opslaan als concept</button>`;
   return `<div class="dform" id="dfBox">
-    ${S.dform.restored ? `<div class="note warn" style="margin:0 0 6px">${I('info')}<span>Je vorige invoer is teruggezet. <button type="button" class="tlink" data-act="decl-reset">Opnieuw beginnen</button></span></div>` : ''}
+    ${f.restored ? `<div class="note warn" style="margin:0 0 6px">${I('info')}<span>Je vorige invoer is teruggezet. <button type="button" class="tlink" data-act="decl-reset">Opnieuw beginnen</button></span></div>` : ''}
     ${famSel}
     <label class="lbl" for="dfDesc">Wat heb je gekocht of betaald?</label>
     <input class="inp" id="dfDesc" maxlength="120" value="${esc(v.desc)}" placeholder="Bijv. verf voor de poort" autocomplete="off">
@@ -4432,14 +4711,13 @@ function declFormHtml(v){
     <label class="lbl" for="dfNote">Opmerking (niet verplicht)</label>
     <textarea class="inp" id="dfNote" maxlength="300" style="min-height:80px">${esc(v.note)}</textarea>
     <div id="dfErr" class="derr hidden" role="alert"></div>
-    <button type="button" class="btn block lg" style="margin-top:18px" data-act="decl-review">${I('send','sm')}Indienen</button>
-    <button type="button" class="btn tonal block" style="margin-top:10px" data-act="decl-save-concept">${I('check','sm')}Opslaan als concept</button>
+    ${buttons}
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div>
     <div id="dfReview" class="hidden"></div>`;
 }
 async function declForm(id){
   const d = id ? declById(id) : null, today0 = today();
-  if (d && isAdmin() && (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && !await ask('Goedgekeurde declaratie aanpassen?', 'Deze declaratie is al beoordeeld. Als Beheer mag je hem toch aanpassen.', 'Toch aanpassen')) return declOpen(id);
+  if (d && isAdmin() && (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && !await ask('Goedgekeurde declaratie aanpassen?', 'Deze declaratie is al beoordeeld. Als Beheer mag je hem toch aanpassen. De status blijft zoals die is.', 'Toch aanpassen')) return declOpen(id);
   let v, restored = false;
   if (d) v = { desc:d.description, amt:String(d.amount).replace('.', ','), date:d.spent_on, cat:d.category || '', paid:d.paid_with, other:d.paid_other || '', payback:!!d.payback, note:d.note || '', family:d.family };
   else {
@@ -4523,9 +4801,11 @@ function declReview(){
   $('dfBox').classList.add('hidden'); $('dfReview').classList.remove('hidden'); $('sheet').scrollTop = 0;
 }
 function declReviewBack(){ const h = $('sheet').querySelector('.sheet-h h2'); if (h && S.dform && S.dform.title) h.textContent = S.dform.title; $('dfReview').classList.add('hidden'); $('dfBox').classList.remove('hidden'); }
-async function declPersist(status){
+async function declPersist(mode){
   if (S._declBusy) return; const f = S.dform; if (!f) return;
-  let r = f.pending; if (status === 'concept'){ r = declRead(false); declShowErr(r.errs); if (r.errs.length) return; }
+  let status = mode, r = f.pending;
+  if (mode === 'concept'){ r = declRead(false); declShowErr(r.errs); if (r.errs.length) return; }
+  else if (mode === 'keep'){ r = declRead(true); declShowErr(r.errs); if (r.errs.length) return; status = f.status; }   // Beheer past gegevens aan; de status blijft
   if (!r) return;
   S._declBusy = true; busy(true);
   const uploaded = [], fam = f.family;
@@ -4536,16 +4816,17 @@ async function declPersist(status){
       const up = await sb.storage.from('declaraties').upload(path, a.file, { contentType:a.file.type || undefined }); if (up.error) throw up.error;
       uploaded.push(path); photos.push(path);
     }
-    const row = Object.assign({}, r.row, { photos, status });
+    const row = Object.assign({}, r.row, { photos });
+    if (mode !== 'keep') row.status = status;
     let res;
-    if (f.id) res = await sb.from('declarations').update(row).eq('id', f.id).select();
+    if (f.id) res = await sb.from('declarations').update(Object.assign(row, isAdmin() ? { family:fam } : {})).eq('id', f.id).select();
     else res = await sb.from('declarations').insert(Object.assign({ family:fam }, row)).select();
     if (res.error) throw res.error;
     if (!res.data || !res.data.length) throw new Error('Opslaan is niet gelukt. Ververs de pagina en probeer het opnieuw.');
     if (f.removed.length){ try{ await sb.storage.from('declaraties').remove(f.removed); }catch{} }
     declDraftClear(); S.dform = null; S._declBusy = false;
     closeModal(); await reload('decls');
-    if (status === 'ingediend') confirmPop('Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`); else toast('Concept opgeslagen');
+    if (mode === 'keep') toast('Wijzigingen opgeslagen'); else if (status === 'ingediend') confirmPop('Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`); else toast('Concept opgeslagen');
   }catch(e){
     S._declBusy = false; busy(false);
     if (uploaded.length){ try{ await sb.storage.from('declaraties').remove(uploaded); }catch{} }
@@ -4829,11 +5110,11 @@ function bOverdracht(){
   return `<div class="layout"><div>
   ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
     `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
-     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()}. Alleen Beheer ziet deze knop.</p>`)}
+     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
   ${bCard('download','Alles downloaden','Eén zipbestand met wat je kiest. Handig als back-up of om de app over te dragen.',
     `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
      ${bSwitch('dlSet','Instellingen', true, 'Alles uit Beheer, plus je eigen seizoensfoto\u2019s')}
-     ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, declaraties, tarieven, jaarcijfers en meer, als JSON')}
+     ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, declaraties, jaarregels, tarieven, jaarcijfers en meer, als JSON')}
      ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord, profielen en declaraties. Kan groot zijn.')}
      <button type="button" class="btn block" style="margin-top:18px" data-act="dl-all">${I('download','sm')}Zipbestand maken</button>`)}
   ${bCard('upload','Instellingen bewaren','Alleen de instellingen uit Beheer, als klein bestand. Terugzetten kan hier ook.',
@@ -4845,6 +5126,7 @@ function bOverdracht(){
       <li><b>Namen, teksten, locatie, kleuren, emoji\u2019s, soorten klussen, seizoensfoto\u2019s</b><span>Alles in dit Beheer-scherm.</span></li>
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
       <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
+      <li><b>Jaarcijfers en de regels per dag</b><span>Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen (de Exploitatierekening per jaar).</span></li>
       <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
       <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
       <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
@@ -5278,7 +5560,7 @@ select proname from pg_proc
 -- Declaraties: indienen, goedkeuren en terugbetalen
 -- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
 -- Vereist: 2-instellingen.sql is al uitgevoerd (app_is_admin() en app_settings bestaan).
--- Veilig om meerdere keren uit te voeren. Bestaande gegevens blijven staan.
+-- Veilig om meerdere keren uit te voeren (ook als je eerdere versie al draait: dit werkt hem bij).
 --
 -- Het proces zit hier in de database, niet alleen in de app:
 --   concept -> ingediend -> goedgekeurd of afgewezen -> (terugbetaald)
@@ -5287,6 +5569,7 @@ select proname from pg_proc
 --   * Alleen de goedkeurder (standaard HT = Helen & Toon) en Beheer mogen goedkeuren, afwijzen en terugbetalen.
 --   * Ook de goedkeurder zelf doorloopt dezelfde stappen voor een eigen declaratie.
 --   * Families zien alleen hun eigen declaraties. De goedkeurder en Beheer zien alles.
+--   * Tijdstempels en "door wie" worden hier gezet en kunnen niet vanuit de app worden aangepast.
 -- =====================================================================
 
 -- 1. Hulpfuncties (gebruiken de bestaande my_account())
@@ -5365,6 +5648,13 @@ declare
   own  boolean;
   isap boolean;
 begin
+  -- Zonder ingelogde gebruiker (SQL Editor of service-sleutel) laten we Beheer vrij werken. De app zelf
+  -- heeft altijd een ingelogde gebruiker; anonieme aanvragen komen al niet langs de rechten hieronder.
+  if auth.uid() is null then
+    new.updated_at := now();
+    return new;
+  end if;
+
   if me is null or me = 'GAST' then
     raise exception 'Geen toegang tot declaraties' using errcode = '42501';
   end if;
@@ -5387,6 +5677,14 @@ begin
   new.created_at   := old.created_at;
   new.submitted_by := old.submitted_by;
   if not adm then new.family := old.family; end if;
+
+  -- Tijdstempels en beoordeling kunnen niet rechtstreeks worden aangepast: alleen via een stap hieronder.
+  new.submitted_at := old.submitted_at;
+  new.decided_at   := old.decided_at;   new.decided_by   := old.decided_by;
+  new.paid_back_at := old.paid_back_at; new.paid_back_by := old.paid_back_by;
+  if not (new.status is distinct from old.status and new.status = 'afgewezen') then
+    new.reject_reason := old.reject_reason;
+  end if;
 
   if not adm then
     own  := (old.family = me);
@@ -5429,7 +5727,7 @@ begin
       new.decided_at := null; new.decided_by := null; new.reject_reason := null;
       new.paid_back_at := null; new.paid_back_by := null;
     elsif new.status = 'goedgekeurd' then
-      if old.status = 'ingediend' or old.status = 'afgewezen' or old.status = 'concept' then
+      if old.status in ('ingediend', 'afgewezen', 'concept') then
         new.decided_at := now(); new.decided_by := me; new.reject_reason := null;
       end if;
       new.paid_back_at := null; new.paid_back_by := null;
@@ -5493,9 +5791,99 @@ create policy "decl_files_verwijderen" on storage.objects for delete to authenti
 
 notify pgrst, 'reload schema';
 
--- Controle: moet 3 hulpfuncties en 1 bewaker tonen; in de SQL Editor geeft decl_approver gewoon HT
+-- Controle: moet 4 regels tonen (3 hulpfuncties en de bewaker)
 select proname from pg_proc
  where proname in ('app_my_code', 'app_is_member', 'decl_approver', 'decl_guard') order by proname;
+`,
+  '7-jaarregels.sql': `-- =====================================================================
+-- Jaarregels: de regels per dag achter de jaarrekening
+-- (uit de tabbladen 4200, 4210, ... 8500 van de Exploitatierekening)
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Veilig om meerdere keren uit te voeren.
+--
+-- Daarna laad je in de app de Excel-bestanden opnieuw in (Beheer of Inzicht > Jaaroverzicht > Excel inladen).
+-- Alle jaren tegelijk kiezen mag. De regels van een jaar worden dan vervangen door de nieuwe.
+-- =====================================================================
+
+-- Hulpfunctie (dezelfde als in 6-declaraties.sql; hier opnieuw zodat dit script ook los werkt)
+create or replace function public.app_is_member()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text in ('familie', 'admin') limit 1), false)
+$$;
+grant execute on function public.app_is_member() to authenticated;
+
+-- 1. Tabel
+create table if not exists public.year_lines (
+  id          bigint generated always as identity primary key,
+  year        int  not null,
+  account     int  not null,                 -- boeknummer, bijv. 4200
+  line_no     int  not null default 0,       -- volgorde in het tabblad
+  spent_on    date,                          -- dag van de betaling (leeg als de datum in het bestand niet klopt)
+  date_note   text,                          -- bij een onbruikbare datum: wat er in het bestand stond
+  description text not null default '',
+  amount      numeric(12,2) not null,        -- negatief = teruggeboekt (bijv. een retour)
+  col_label   text,                          -- bij 4290: Gas, Licht, Water, Telefoon, Haardhout
+  created_at  timestamptz not null default now()
+);
+create index if not exists year_lines_acc_idx on public.year_lines (account, year, line_no);
+
+-- 2. Rechten: alle families en Beheer mogen lezen (net als het jaaroverzicht zelf), alleen Beheer mag wijzigen
+alter table public.year_lines enable row level security;
+grant select, delete on public.year_lines to authenticated;
+revoke all on public.year_lines from anon;
+
+drop policy if exists "year_lines_lezen"    on public.year_lines;
+drop policy if exists "year_lines_beheer_d" on public.year_lines;
+create policy "year_lines_lezen"    on public.year_lines for select to authenticated using (public.app_is_member());
+create policy "year_lines_beheer_d" on public.year_lines for delete to authenticated using (public.app_is_admin());
+
+-- 3. Inladen: vervangt in één keer alle regels van een jaar (alles of niets)
+create or replace function public.import_year_lines(p_year int, p_lines jsonb)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare n int;
+begin
+  if not public.app_is_admin() then
+    raise exception 'Alleen beheer mag regels inladen' using errcode = '42501';
+  end if;
+  if p_year is null or p_year < 1990 or p_year > 2100 then
+    raise exception 'Ongeldig jaar';
+  end if;
+  if p_lines is null or jsonb_typeof(p_lines) <> 'array' then
+    raise exception 'Verwacht een lijst met regels';
+  end if;
+
+  delete from public.year_lines where year = p_year;
+
+  insert into public.year_lines (year, account, line_no, spent_on, date_note, description, amount, col_label)
+  select p_year,
+         (x ->> 'account')::int,
+         coalesce((x ->> 'line_no')::int, 0),
+         nullif(x ->> 'spent_on', '')::date,
+         nullif(x ->> 'date_note', ''),
+         left(coalesce(x ->> 'description', ''), 300),
+         (x ->> 'amount')::numeric,
+         nullif(x ->> 'col_label', '')
+    from jsonb_array_elements(p_lines) x;
+
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+revoke all on function public.import_year_lines(int, jsonb) from public, anon;
+grant execute on function public.import_year_lines(int, jsonb) to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 1 regel tonen (de inlaadfunctie)
+select proname from pg_proc where proname = 'import_year_lines';
 `
 };
 
@@ -5537,7 +5925,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','declarations','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','year_lines','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -5602,7 +5990,7 @@ async function dlAll(){
       opt.app  ? '  index.html, manifest.json, sw.js, icons/ en images/   De app zelf. Zet deze bestanden in de hoofdmap van de website (GitHub Pages).' : '',
       opt.app  ? '  sql/                                                    Databasescripts van de uitbreidingen, in de volgorde van de nummers.' : '',
       opt.set  ? '  instellingen/                                           Alle instellingen uit Beheer. Terugzetten: Beheer > Overdracht > Instellingen terugzetten.' : '',
-      opt.data ? '  gegevens/                                               Alle gegevens uit de database als JSON (boekingen, periodes, klussen, berichten, declaraties, tarieven, jaarcijfers, ...).' : '',
+      opt.data ? '  gegevens/                                               Alle gegevens uit de database als JSON (boekingen, periodes, klussen, berichten, declaraties, jaarregels, tarieven, jaarcijfers, ...).' : '',
       opt.foto ? '  fotos/                                                  Foto\u2019s van klussen, prikbord, profielen en declaraties.' : '', '',
       'Niet in dit bestand:',
       '  - Wachtwoorden (die staan versleuteld in Supabase > Authentication).',
@@ -5670,6 +6058,12 @@ document.addEventListener('click', async e => {
     case 'ins-tab': S.insTab = el.dataset.v; render(); pageTop(); break;
     case 'jar-year': S.jarYear = Number(el.dataset.v); render(); break;
     case 'acc-hist': accHistory(el.dataset.acc, el.dataset.kind); break;
+    case 'acc-year': { const ac = el.dataset.acc, kd = el.dataset.kind, yr = Number(el.dataset.y);
+      if (el.dataset.swap && ACC.cur && ACC.cur.v === 'lines'){ ACC.cur = Object.assign({}, ACC.cur, { year:yr }); accShowLines(ac, kd, yr); }   // ander jaar kiezen: zelfde plek in het venster
+      else accGo(ac === 'tot' ? { v:'tot', kind:kd, year:yr } : { v:'lines', account:ac, kind:kd, year:yr }); break; }
+    case 'acc-back': accBack(); break;
+    case 'al-sort': S._al.sort = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); alRefresh(); break;
+    case 'al-type': S._al.type = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); alRefresh(); break;
     case 'imp-save': impSave(); break;
     case 'xls-template': xlsTemplate(); break;
     case 'yr-del': yrDel(el.dataset.v); break;
@@ -5693,6 +6087,7 @@ document.addEventListener('click', async e => {
     case 'decl-review': declReview(); break;
     case 'decl-review-back': declReviewBack(); break;
     case 'decl-save-concept': declPersist('concept'); break;
+    case 'decl-save-keep': declPersist('keep'); break;
     case 'decl-submit-go': declPersist('ingediend'); break;
     case 'decl-submit': declSubmitExisting(id); break;
     case 'decl-withdraw': declWithdraw(id); break;
@@ -5898,6 +6293,7 @@ document.addEventListener('pointerup', e => {
 });
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
+document.addEventListener('input', e => { if (e.target && e.target.id === 'alQ'){ S._al.q = e.target.value; alRefresh(); } });
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !S.dform || !t.id || t.id.indexOf('df') !== 0) return;
   if (t.id === 'dfAmt') declAmtHint();
@@ -5955,6 +6351,84 @@ function dfEnhance(root){
   dfEnhance();
 })();
 
+/* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
+const APP_BUILD = '20261212-1245';
+async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
+  try{
+    if (location.protocol === 'file:') return false;
+    const u = new URL(location.href); u.hash = ''; u.searchParams.set('chk', Date.now());
+    const r = await fetch(u.toString(), { cache:'no-store' }); if (!r.ok) return false;
+    const m = (await r.text()).match(new RegExp('const APP_' + 'BUILD = \'([^\']+)\''));
+    return !!(m && m[1] !== APP_BUILD);
+  }catch{ return false; }
+}
+async function hardReload(){          // zelfde als "App verversen" voor Beheer, maar zonder vraag; je blijft op dezelfde pagina
+  try{ sessionStorage.setItem('ptrTab', S.tab || ''); sessionStorage.setItem('justRefreshed', '1'); }catch{}
+  try{
+    if ('serviceWorker' in navigator){ const rg = await navigator.serviceWorker.getRegistrations(); await Promise.all(rg.map(r => r.unregister())); }
+    if (window.caches){ const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+  }catch{}
+  const u = new URL(location.href); u.searchParams.delete('chk'); u.searchParams.set('v', Date.now()); location.replace(u.toString());
+}
+async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je aan het typen was blijft staan
+  const keep = {}; document.querySelectorAll('main textarea[id], main input[id]').forEach(el => { if (el.type !== 'file' && el.value) keep[el.id] = el.value; });
+  await loadAll(); S.ylc = {};
+  if (S.me && S.me.role === 'admin' && S.tab === 'beheer' && (S.bTab || sessionStorage.getItem('bTab')) === 'log') await loadLog(true);
+  render(); try{ loadWeather(); }catch{}
+  Object.keys(keep).forEach(id => { const el = $(id); if (el && !el.value) el.value = keep[id]; });
+}
+(function(){
+  if (!(('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0 || matchMedia('(pointer:coarse)').matches)) return;
+  const el = document.createElement('div'); el.id = 'ptr'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="ptr-pill"><span class="ptr-ic">${I('refresh','sm')}</span><span class="ptr-tx">Trek omlaag om te verversen</span></div>`;
+  document.body.appendChild(el);
+  const ic = el.querySelector('.ptr-ic'), tx = el.querySelector('.ptr-tx'), TH = 64, MAX = 120, ICON = ic.innerHTML, OK = I('check', 'sm');
+  let st = null, working = false;
+  const BLOCK = '#calScroll, .list-scroll, .per-scroll, .pop-per, .ychips, .segctl, .acc-sc, .al-list, [data-noptr], input, textarea, select, #lb, #mm, #pop';
+  const scrolled = t => {
+    if ((document.scrollingElement || document.documentElement).scrollTop > 0) return true;
+    for (let n = t; n && n !== document.body && n !== document.documentElement; n = n.parentElement){
+      if (n.scrollHeight > n.clientHeight + 1){ const oy = getComputedStyle(n).overflowY; if ((oy === 'auto' || oy === 'scroll') && n.scrollTop > 0) return true; }
+    }
+    return false;
+  };
+  const paint = d => { el.classList.remove('anim'); el.style.opacity = String(Math.min(1, d / 36)); el.style.transform = `translateY(${d - 8}px)`; ic.style.transform = `rotate(${Math.round(d * 3.2)}deg)`; tx.textContent = d >= TH ? 'Loslaten om te verversen' : 'Trek omlaag om te verversen'; el.classList.toggle('ready', d >= TH); };
+  const hide = () => { el.classList.add('anim'); el.style.opacity = '0'; el.style.transform = ''; el.classList.remove('ready', 'spin'); setTimeout(() => { ic.style.transform = ''; ic.innerHTML = ICON; }, 260); };
+  async function run(){
+    working = true; el.classList.add('anim', 'spin'); el.classList.remove('ready'); el.style.opacity = '1'; el.style.transform = `translateY(${TH - 8}px)`; tx.textContent = 'Bezig met verversen…'; ic.style.transform = '';
+    const t0 = Date.now(); let ok = true;
+    try{
+      const login = !$('login').classList.contains('hidden');
+      if (await newerVersion()){ tx.textContent = 'Nieuwe versie wordt geladen…'; await hardReload(); return; }
+      if (login) location.reload(); else await pullRefresh();
+    }catch(e){ console.warn('verversen:', e); ok = false; }
+    const wait = 700 - (Date.now() - t0); if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    el.classList.remove('spin'); ic.innerHTML = OK; tx.textContent = ok ? 'Ververst' : 'Verversen lukte niet';
+    await new Promise(r => setTimeout(r, 650)); hide(); working = false;
+  }
+  addEventListener('touchstart', e => {
+    st = null; if (working || e.touches.length !== 1) return;
+    const login = !$('login').classList.contains('hidden');
+    if (!login && (!S.me || !$('modal').classList.contains('hidden'))) return;           // niet in een venster
+    if (document.body.style.overflow === 'hidden') return;                                // niet in de fotoviewer
+    if (e.target.closest && e.target.closest(BLOCK)) return;
+    if (scrolled(e.target)) return;
+    st = { y:e.touches[0].clientY, x:e.touches[0].clientX, on:false, d:0 };
+  }, { passive:true });
+  addEventListener('touchmove', e => {
+    if (!st) return;
+    const t = e.touches[0], dy = t.clientY - st.y, dx = t.clientX - st.x;
+    if (!st.on){
+      if (dy < -6 || (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy))){ st = null; return; }   // omhoog of opzij: gewoon scrollen
+      if (dy < 10) return;
+      if (Math.abs(dx) > dy * .7 || scrolled(e.target)){ st = null; return; }
+      st.on = true;
+    }
+    st.d = Math.min(MAX, dy * .5); if (e.cancelable) e.preventDefault(); paint(st.d);
+  }, { passive:false });
+  const end = () => { if (st && st.on){ if (st.d >= TH) run(); else hide(); } st = null; };
+  addEventListener('touchend', end); addEventListener('touchcancel', () => { if (st && st.on) hide(); st = null; });
+})();
 (async function init(){
   try{ const u = new URL(location.href); if (u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch{}
   try{ if (sessionStorage.getItem('justRefreshed')){ sessionStorage.removeItem('justRefreshed'); setTimeout(() => toast('App is ververst'), 1400); } }catch{}
