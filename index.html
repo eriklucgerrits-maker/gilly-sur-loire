@@ -1553,6 +1553,9 @@ button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;paddin
 #ptr .ptr-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);transition:background .2s,color .2s}
 #ptr.ready .ptr-ic{background:var(--accent);color:#fff}
 #ptr.spin .ptr-ic svg{animation:rot .8s linear infinite}
+
+.al-c.zero{background:var(--line2);color:var(--muted)}
+.al-a.zero{color:var(--muted);font-weight:600}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -3768,10 +3771,10 @@ async function ylLoad(account){
 }
 const alDay = iso => { const d = parse(iso); return `<b>${d.getDate()}</b><small>${DAG[d.getDay()].slice(0, 2)}</small>`; };
 function alRowHtml(x, cost){
-  const neg = x.amount < 0, note = !x.spent_on && x.date_note ? (x.date_note === 'onleesbaar' ? 'Datum in het bestand onleesbaar' : 'Datum in het bestand wijkt af (' + x.date_note.replace('bron: ', '') + ')') : '';
+  const neg = x.amount < 0, zero = !x.amount, note = !x.spent_on && x.date_note ? (x.date_note === 'onleesbaar' ? 'Datum in het bestand onleesbaar' : 'Datum in het bestand wijkt af (' + x.date_note.replace('bron: ', '') + ')') : '';
   return `<div class="al-r"><div class="al-d">${x.spent_on ? alDay(x.spent_on) : '<span class="nod" title="Geen bruikbare datum">?</span>'}</div>
-    <div class="al-t"><span class="dsc">${x.description ? esc(x.description) : '<i class="muted">zonder omschrijving</i>'}</span>${x.col_label ? `<em class="al-c">${esc(x.col_label)}</em>` : ''}${neg ? `<em class="al-c back">terug</em>` : ''}${note ? `<small class="al-n">${esc(note)}</small>` : ''}</div>
-    <b class="al-a ${neg ? (cost ? 'pos' : 'neg') : ''}">${neg ? '−' : ''}${eur2(Math.abs(x.amount))}</b></div>`;
+    <div class="al-t"><span class="dsc">${x.description ? esc(x.description) : '<i class="muted">zonder omschrijving</i>'}</span>${x.col_label ? `<em class="al-c">${esc(x.col_label)}</em>` : ''}${neg ? `<em class="al-c back">terug</em>` : ''}${zero ? `<em class="al-c zero">geen bedrag</em>` : ''}${note ? `<small class="al-n">${esc(note)}</small>` : ''}</div>
+    <b class="al-a ${zero ? 'zero' : neg ? (cost ? 'pos' : 'neg') : ''}">${zero ? '–' : (neg ? '−' : '') + eur2(Math.abs(x.amount))}</b></div>`;
 }
 function alListHtml(L, cost){
   const st = S._al; let l = L.slice();
@@ -3801,7 +3804,7 @@ async function accShowLines(account, kind, year){
   }
   const L = all.filter(l => l.year === year), ya = acctYear(year)[account], sum = r2(L.reduce((t, l) => t + l.amount, 0)), act = ya ? Number(ya.actual) : null, diff = act == null ? null : r2(sum - act);
   const yrs = [...new Set([...(S.yearacc || []).filter(r => r.kind === kind && String(r.account) === String(account)).map(r => r.year), ...all.map(l => l.year)])].sort((a, b) => a - b);
-  const types = [...new Set(L.map(l => l.col_label).filter(Boolean))];
+  const types = [...new Set(L.map(l => l.col_label).filter(Boolean))], nz = L.filter(l => !l.amount).length;
   S._alL = { L, cost };
   const rec = !L.length || diff == null ? '' : Math.abs(diff) < .015
     ? `<div class="al-rec ok">${I('checkc','sm')}<span>Klopt met het jaaroverzicht</span></div>`
@@ -3814,7 +3817,7 @@ async function accShowLines(account, kind, year){
       <div class="al-list" id="alList">${alListHtml(L, cost)}</div>`;
   openModal(ttl, `${back ? `<button type="button" class="al-back" data-act="acc-back">${I('left','sm')}Verloop per jaar</button>` : ''}
     <div class="ychips al-years" role="group" aria-label="Jaar kiezen">${yrs.map(y => `<button type="button" class="${y === year ? 'on' : ''}" data-act="acc-year" data-acc="${esc(account)}" data-kind="${kind}" data-y="${y}" data-swap="1">${y}</button>`).join('')}</div>
-    ${L.length ? `<div class="al-top"><div class="al-sum"><span>Totaal van de regels</span><b>${eur2(sum)}</b><small>${L.length} ${L.length === 1 ? 'regel' : 'regels'}${ya && ya.budget != null ? ' · begroting ' + eur0(ya.budget) : ''}</small></div></div>${rec}` : ''}
+    ${L.length ? `<div class="al-top"><div class="al-sum"><span>Totaal van de regels</span><b>${eur2(sum)}</b><small>${L.length} ${L.length === 1 ? 'regel' : 'regels'}${nz ? ` (${nz} zonder bedrag)` : ''}${ya && ya.budget != null ? ' · begroting ' + eur0(ya.budget) : ''}</small></div></div>${rec}` : ''}
     ${body}${accFoot(back)}`, 'wide');
   const cur = document.querySelector('.al-years .on'); if (cur && cur.scrollIntoView) { try{ cur.scrollIntoView({ inline:'center', block:'nearest' }); }catch{} }
 }
@@ -3855,23 +3858,76 @@ function impPreview(){
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
 }
 const yaErr = e => /year_accounts/i.test(e?.message || '') && /(does not exist|schema cache|relation)/i.test(e.message) ? new Error('Voer eerst kosten.sql uit in Supabase.') : e;
+/* ---------- inladen van de regels per dag: duidelijke uitkomst, ook als iets misgaat ---------- */
+const ylErrTxt = e => {
+  const m = (e && e.message) || String(e || ''), c = (e && e.code) || '';
+  if (/import_year_lines|could not find the function/i.test(m)) return 'De databasefunctie ontbreekt: jaarregels.sql is nog niet uitgevoerd.';
+  if (/year_lines/i.test(m) && /does not exist|schema cache|relation/i.test(m)) return 'De tabel year_lines ontbreekt: jaarregels.sql is nog niet uitgevoerd.';
+  if (/alleen beheer|row-level security|permission denied/i.test(m) || c === '42501') return 'Geen rechten om dit te schrijven. Log in als Beheer en voer jaarregels.sql uit.';
+  return m || 'onbekende fout';
+};
+async function ylWrite(year, payload){       // eerst de databasefunctie; lukt die niet, dan rechtstreeks in de tabel
+  const res = { via:'functie', err:null, err2:null };
+  const rp = await sb.rpc('import_year_lines', { p_year:year, p_lines:payload });
+  if (!rp.error) return res;
+  res.err = rp.error; res.via = 'tabel';
+  try{
+    const d = await sb.from('year_lines').delete().eq('year', year); if (d.error) throw d.error;
+    for (let i = 0; i < payload.length; i += 400){
+      const ins = await sb.from('year_lines').insert(payload.slice(i, i + 400).map(p => Object.assign({ year }, p))); if (ins.error) throw ins.error;
+    }
+    res.err = null;
+  }catch(e2){ res.err2 = e2; }
+  return res;
+}
+async function ylCount(year){ try{ const r = await sb.from('year_lines').select('id', { count:'exact', head:true }).eq('year', year); return r.error ? null : (r.count || 0); }catch{ return null; } }
+function impResult(res){
+  const bad = res.filter(r => r.want && (r.err || r.saved !== r.want));
+  const first = bad.find(r => r.err);
+  const rowTxt = r => !r.want ? 'cijfers opgeslagen, geen regels per dag in dit bestand'
+    : !bad.includes(r) ? `${r.want} regels per dag opgeslagen`
+    : r.err ? 'regels per dag <u>niet</u> opgeslagen' : r.saved == null ? 'niet te controleren' : `${r.saved} van ${r.want} regels opgeslagen`;
+  openModal(bad.length ? 'Ingeladen, maar let op' : 'Ingeladen', `
+    <div class="note ${bad.length ? 'warn' : 'ok'}" style="margin:4px 0 0">${I(bad.length ? 'alert' : 'checkc')}<span>${bad.length
+      ? 'De cijfers per boeknummer zijn opgeslagen, maar de regels per dag niet bij elk jaar.'
+      : 'Alles is opgeslagen en teruggelezen uit de database.'}</span></div>
+    <div class="dkvs" style="margin-top:12px">${res.map(r => `<div class="dkv"><span>${r.year}</span><b style="${bad.includes(r) ? 'color:var(--danger)' : ''}">${rowTxt(r)}</b></div>`).join('')}</div>
+    ${first ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span><b>${esc(ylErrTxt(first.err))}</b>${first.err2 ? `<br><small>Ook rechtstreeks schrijven lukte niet: ${esc(ylErrTxt(first.err2))}</small>` : ''}<br><small>${esc((first.err && first.err.message) || '')}</small></span></div>
+      <p class="small muted" style="margin:10px 0 0">Voer <b>jaarregels.sql</b> uit in Supabase (SQL Editor), ververs de app en laad de Excel-bestanden opnieuw in. Of voer <b>jaarregels_data.sql</b> uit, dan staan alle regels er meteen in.</p>` : ''}
+    <button type="button" class="btn block lg" style="margin-top:16px" data-act="close">Sluiten</button>`);
+}
 async function impSave(){
   const ok = (S.imp || []).filter(x => !x.err); if (!ok.length) return;
-  busy(true); let nLines = 0, linesErr = null;
+  busy(true); const res = [];
   try{
     for (const x of ok){
       const { error } = await sb.from('year_accounts').upsert(x.rows.map(r => ({ year:x.year, account:r.account, label:r.label, kind:r.kind, budget:r.budget, actual:r.actual, note:r.note, source:'excel', updated_at:new Date().toISOString() })), { onConflict:'year,account' });
       if (error) throw yaErr(error);
-      if (x.lines && x.lines.length){      // de regels per dag: per jaar in één keer (alles of niets)
-        const r = await sb.rpc('import_year_lines', { p_year:x.year, p_lines:x.lines.map(l => ({ account:l.account, line_no:l.line_no, spent_on:l.spent_on, date_note:l.date_note, description:l.description, amount:l.amount, col_label:l.col_label })) });
-        if (r.error) linesErr = r.error; else nLines += x.lines.length;
+      const r = { year:x.year, want:(x.lines || []).length, saved:0, err:null, err2:null };
+      if (r.want){
+        const w = await ylWrite(x.year, x.lines.map(l => ({ account:l.account, line_no:l.line_no, spent_on:l.spent_on, date_note:l.date_note, description:l.description, amount:l.amount, col_label:l.col_label })));
+        r.err = w.err; r.err2 = w.err2; r.saved = await ylCount(x.year);       // terugkijken: staat het er echt?
       }
+      res.push(r);
     }
     S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; S.ylc = {}; closeModal(); await reload('yearacc');
-    const base = ok.length === 1 ? `${ok[0].year} ingeladen` : `${ok.length} jaren ingeladen`;
-    if (linesErr){ const m = linesErr.message || ''; toast(/import_year_lines|year_lines|schema cache|could not find|does not exist/i.test(m) ? `${base}, maar de regels per dag niet: voer jaarregels.sql uit in Supabase` : `${base}, maar de regels per dag niet: ${m}`, true); }
-    else toast(nLines ? `${base} · ${nLines} regels per dag` : base);
+    impResult(res);
   }catch(e){ fail(e); }
+}
+async function ylCheck(){
+  busy(true);
+  const yrs = [...new Set((S.yearacc || []).map(r => r.year))].sort((a, b) => a - b), rows = []; let err = null;
+  for (const y of yrs){ const r = await sb.from('year_lines').select('id', { count:'exact', head:true }).eq('year', y); if (r.error){ err = r.error; break; } rows.push([y, r.count || 0]); }
+  busy(false);
+  const miss = rows.filter(r => !r[1]).map(r => r[0]);
+  openModal('Regels per dag: controle', `
+    <div class="dkvs"><div class="dkv"><span>Ingelogd als</span><b>${isAdmin() ? 'Beheer' : 'familie-account'}</b></div><div class="dkv"><span>Versie van de app</span><b>${APP_BUILD}</b></div>
+      ${rows.map(([y, n]) => `<div class="dkv"><span>${y}</span><b style="${n ? '' : 'color:var(--danger)'}">${n ? n + ' regels' : 'geen regels'}</b></div>`).join('')}</div>
+    ${err ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span><b>${esc(ylErrTxt(err))}</b><br><small>${esc(err.message || '')}</small></span></div>` : ''}
+    ${!err && !yrs.length ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span>Er zijn nog geen jaren ingeladen.</span></div>` : ''}
+    ${!err && miss.length ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span>Voor ${miss.join(', ')} staan geen regels. Laad het Excel-bestand van ${miss.length === 1 ? 'dat jaar' : 'die jaren'} in via Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen.</span></div>` : ''}
+    ${!err && rows.length && !miss.length ? `<div class="note ok" style="margin:12px 0 0">${I('checkc')}<span>Voor elk jaar staan de regels per dag in de database.</span></div>` : ''}
+    <button type="button" class="btn block" style="margin-top:16px" data-act="close">Sluiten</button>`);
 }
 async function xlsTemplate(){
   try{
@@ -4100,7 +4156,13 @@ function parseAccountSheet(rowsIn, year){
       if (am.length && am.every(c => Math.abs(row[c] - (run[c] || 0)) < 0.015)){ prevBlank = false; continue; }   // subtotaal direct onder de regels
     }
     prevBlank = false;
-    if (!am.length) continue;                                                                              // een regel zonder bedrag (nog niet betaald)
+    if (!am.length){                                                                                       // een regel zonder bedrag (nog niet betaald of niet ingevuld): wel tonen, met bedrag 0
+      if (!desc) continue;
+      let i0 = null, n0 = null; const d0 = dv != null ? xlDateInfo(dv, year) : null;
+      if (d0){ i0 = d0.iso; n0 = d0.note; last = d0; } else if (last){ i0 = last.iso; n0 = last.note; }
+      out.push({ line_no:++ln, spent_on:i0, date_note:i0 ? null : n0, description:desc, amount:0, col_label:null });
+      continue;
+    }
     let iso = null, note = null;
     const di = dv != null ? xlDateInfo(dv, year) : null;
     if (di){ iso = di.iso; note = di.note; last = di; } else if (last){ iso = last.iso; note = last.note; }   // geen datum: zelfde dag als de regel erboven
@@ -4132,7 +4194,7 @@ function parseYearLines(sheets, year, exploitRows){
 function impLinesHtml(x){
   if (!x.lines || !x.lines.length) return `<div class="small muted" style="margin-top:8px">${I('list','xs')} Geen tabbladen met boekregels gevonden. De regels per dag worden niet bijgewerkt.</div>`;
   const nd = x.lines.filter(l => !l.spent_on).length, accts = new Set(x.lines.map(l => l.account)).size, rc = x.recon || [];
-  return `<div class="small" style="margin-top:8px">${I('list','xs')} <b>${x.lines.length}</b> boekregels uit <b>${accts}</b> tabbladen${nd ? ` · <span style="color:var(--warn);font-weight:650">${nd} met een datum buiten het jaar of onleesbaar</span>` : ''}</div>
+  return `<div class="small" style="margin-top:8px">${I('list','xs')} <b>${x.lines.length}</b> boekregels uit <b>${accts}</b> tabbladen${x.lines.some(l => !l.amount) ? ` · ${x.lines.filter(l => !l.amount).length} zonder bedrag` : ''}${nd ? ` · <span style="color:var(--warn);font-weight:650">${nd} met een datum buiten het jaar of onleesbaar</span>` : ''}</div>
     ${rc.length ? `<div class="note warn" style="margin:8px 0 0;font-size:14px">${I('alert')}<span><b>${rc.length === 1 ? '1 tabblad wijkt' : rc.length + ' tabbladen wijken'} af van het jaaroverzicht</b><br>${rc.map(r => `${r.account} ${esc(r.label)}: regels ${eur2(r.sum)}, jaaroverzicht ${eur2(r.actual)}`).join('<br>')}</span></div>`
       : `<div class="small" style="margin-top:4px;color:var(--ok);font-weight:650">${I('checkc','xs')} De regels tellen overal op tot het jaaroverzicht</div>`}`;
 }
@@ -5110,7 +5172,9 @@ function bOverdracht(){
   return `<div class="layout"><div>
   ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
     `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
-     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
+     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()} · versie ${APP_BUILD}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
+  ${bCard('list','Regels per dag','Controleer of de betalingen per dag uit de Excel-bestanden in de database staan.',
+    `<button type="button" class="btn tonal block" data-act="yl-check">${I('search','sm')}Controleren</button>`)}
   ${bCard('download','Alles downloaden','Eén zipbestand met wat je kiest. Handig als back-up of om de app over te dragen.',
     `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
      ${bSwitch('dlSet','Instellingen', true, 'Alles uit Beheer, plus je eigen seizoensfoto\u2019s')}
@@ -5800,10 +5864,10 @@ select proname from pg_proc
 -- (uit de tabbladen 4200, 4210, ... 8500 van de Exploitatierekening)
 -- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
 -- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
--- Veilig om meerdere keren uit te voeren.
+-- Veilig om meerdere keren uit te voeren (ook als je de eerdere versie al draait: dit werkt hem bij).
 --
--- Daarna laad je in de app de Excel-bestanden opnieuw in (Beheer of Inzicht > Jaaroverzicht > Excel inladen).
--- Alle jaren tegelijk kiezen mag. De regels van een jaar worden dan vervangen door de nieuwe.
+-- Daarna laad je in de app de Excel-bestanden in (Inzicht > Jaaroverzicht > Excel inladen),
+-- of je voert jaarregels_data.sql uit, dan staan alle regels er in één keer in.
 -- =====================================================================
 
 -- Hulpfunctie (dezelfde als in 6-declaraties.sql; hier opnieuw zodat dit script ook los werkt)
@@ -5825,20 +5889,22 @@ create table if not exists public.year_lines (
   spent_on    date,                          -- dag van de betaling (leeg als de datum in het bestand niet klopt)
   date_note   text,                          -- bij een onbruikbare datum: wat er in het bestand stond
   description text not null default '',
-  amount      numeric(12,2) not null,        -- negatief = teruggeboekt (bijv. een retour)
+  amount      numeric(12,2) not null,        -- negatief = teruggeboekt (bijv. een retour); 0 = nog geen bedrag ingevuld
   col_label   text,                          -- bij 4290: Gas, Licht, Water, Telefoon, Haardhout
   created_at  timestamptz not null default now()
 );
 create index if not exists year_lines_acc_idx on public.year_lines (account, year, line_no);
 
--- 2. Rechten: alle families en Beheer mogen lezen (net als het jaaroverzicht zelf), alleen Beheer mag wijzigen
+-- 2. Rechten: alle families en Beheer mogen lezen (net als het jaaroverzicht zelf), alleen Beheer mag schrijven
 alter table public.year_lines enable row level security;
-grant select, delete on public.year_lines to authenticated;
+grant select, insert, delete on public.year_lines to authenticated;
 revoke all on public.year_lines from anon;
 
 drop policy if exists "year_lines_lezen"    on public.year_lines;
+drop policy if exists "year_lines_beheer_i" on public.year_lines;
 drop policy if exists "year_lines_beheer_d" on public.year_lines;
 create policy "year_lines_lezen"    on public.year_lines for select to authenticated using (public.app_is_member());
+create policy "year_lines_beheer_i" on public.year_lines for insert to authenticated with check (public.app_is_admin());
 create policy "year_lines_beheer_d" on public.year_lines for delete to authenticated using (public.app_is_admin());
 
 -- 3. Inladen: vervangt in één keer alle regels van een jaar (alles of niets)
@@ -6195,6 +6261,7 @@ document.addEventListener('click', async e => {
     case 'mail-save': mailSave(); break;
     case 'mail-test': mailTest(); break;
     case 'dl-all': dlAll(); break;
+    case 'yl-check': ylCheck(); break;
     case 'pw-open': pwOpen(el.dataset.k, el.dataset.req); break;
     case 'pw-forgot': pwForgot(); break;
     case 'pw-save': pwSave(el.dataset.k); break;
@@ -6352,7 +6419,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261212-1245';
+const APP_BUILD = '20261212-1520';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
