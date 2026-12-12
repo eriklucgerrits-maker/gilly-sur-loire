@@ -1547,7 +1547,7 @@ button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;paddin
 @media(max-width:420px){.atr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 18px;column-gap:4px;font-size:13.5px}.al-sum b{font-size:30px}}
 
 /* ===== Naar beneden trekken om te verversen ===== */
-#ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:90;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-70px)}
+#ptr{position:fixed;left:50%;right:auto;width:max-content;max-width:calc(100vw - 24px);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:90;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translate(-50%,-80px)}
 #ptr.anim{transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s}
 #ptr .ptr-pill{display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(246,250,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(10,20,45,.22),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:15px;font-weight:700;color:var(--ink2)}
 #ptr .ptr-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);transition:background .2s,color .2s}
@@ -1627,6 +1627,52 @@ button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;paddin
   .fold .fyr button{height:34px;padding:0 13px;font-size:14px}
 }
 @media(hover:hover) and (min-width:1000px){.ftab:not(.on):hover{background:rgba(110,125,150,.28)}.fsub:not(.on):hover{color:var(--ink)}}
+
+/* ===== Historie ===== */
+.hmets{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:0 0 12px}
+.hmets>div{padding:10px 12px;border-radius:12px;background:var(--soft)}
+.hmets b{display:block;font-size:26px;line-height:1.1;font-weight:750;color:var(--ink)}
+.hmets span{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);font-weight:600}
+.hmets .warn{background:#FFF1D6}.hmets .warn b,.hmets .warn span{color:#8A5A00}
+.hlist{margin-top:4px}
+.hyr{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 8px}
+.hlist>.hyr:first-child{margin-top:8px}
+.hyr b{font-size:19px;font-weight:750}.hyr span{font-size:13.5px;color:var(--muted);font-weight:600}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;width:100%;padding:11px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button.hr{cursor:pointer;grid-template-columns:minmax(0,1fr) auto 18px}
+button.hr:active{transform:scale(.99)}
+.hr.chk{border-left:4px solid #E0A526}
+.hl{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.hl .abbr{flex:none;margin-top:2px}
+.hbar{flex:none;width:5px;height:38px;border-radius:3px;margin-top:1px}
+.ht{min-width:0;line-height:1.3}
+.ht b{display:block;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+.ht small{display:block;font-size:13.5px;color:var(--muted)}
+.ht small.hn{font-size:13px;font-style:italic;opacity:.9}
+.hd{text-align:right;line-height:1.3;min-width:0}
+.hd b{display:block;font-size:14.5px;font-weight:650;white-space:nowrap}
+.hd small{display:block;max-width:150px;margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr>.i,.hr>svg{color:var(--muted)}
+.hflag{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 9px;border-radius:7px;background:#FFF1D6;color:#8A5A00;font-size:12.5px;font-weight:700}
+.hg{padding:12px 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.hg.unknown,.hg.check{border-left:4px solid #E0A526}
+.hg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hg-h b{display:block;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.hg-h small{display:block;font-size:13.5px;color:var(--muted);line-height:1.35}
+.hg-h .tag{flex:none}
+.hgc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hgc button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font:inherit;font-size:14.5px;font-weight:650;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.hgc button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hgc button.ok{background:#E3F4E8;border-color:transparent;color:#1E6B34}
+.hgc .dot{width:9px;height:9px;border-radius:50%}
+.hgc .fa{display:none}
+.hgc button.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+@media(max-width:420px){.hd small{max-width:96px}}
+
+.hkid{display:flex;align-items:center;gap:5px;margin-top:3px;color:#1E6B34!important;font-weight:600}
+.hg.mismatch{border-left:4px solid #D6453C}
+.hgc button.sug{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.hgc button em{font-style:normal;font-size:12px;font-weight:700;opacity:.85}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1834,7 +1880,7 @@ const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
             board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], yearacc:[], kinds:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
-Object.assign(S, { eigTab:null, vYear:null, vView:null, vActAll:false, meetings:[], mitems:[], mactions:[], mfiles:[], meetUrls:{}, meetMissing:false });
+Object.assign(S, { eigTab:null, vYear:null, vView:null, vActAll:false, meetings:[], mitems:[], mactions:[], mfiles:[], meetUrls:{}, meetMissing:false, hstays:[], hevents:[], histMissing:false, hSeg:'verblijven', hYear:null, hFam:'alle' });
 let CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -1895,6 +1941,7 @@ const DEF = clone({
   decl:      { on:true, approver:'HT', warn:250, max:5000, needPhoto:0, categories:['Onderhoud en reparaties','Tuin','Schoonmaak','Boodschappen en huishouden','Gas, water en licht','Gereedschap en materiaal','Verzekering en belasting','Overig'] },
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
+  kinderen:{ HT:'Toon jr, Wouter, Eva', RP:'Sofie, Bart, Lotte', CA:'Jeroen, Joppe, Marijn' },
   vergadering:{ template:'# Algemeen\nNotulen vorige vergadering\nFinancieel overzicht\nKalender jaarbezetting\n# Huis\nStand van zaken klussen vorig jaar\nNieuwe klussen voor komend jaar\nStand van zaken wensen\n# Tuin en bijgebouwen\nStand van zaken tuin en bijgebouwen\n# Rondvraag\nRondvraag' },
   seasons:   {}
 });
@@ -2314,9 +2361,11 @@ const TBL = {
   meetings:  () => sb.from('meetings').select('*').order('year',{ascending:false}),
   mitems:    () => sb.from('meeting_items').select('*').order('sort_order').order('id'),
   mactions:  () => sb.from('meeting_actions').select('*').order('sort_order').order('id'),
-  mfiles:    () => sb.from('meeting_files').select('*').order('created_at')
+  mfiles:    () => sb.from('meeting_files').select('*').order('created_at'),
+  hstays:    () => sb.from('history_stays').select('*').order('start_date'),
+  hevents:   () => sb.from('history_events').select('*').order('event_date').order('start_time', {nullsFirst:true})
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -2332,6 +2381,7 @@ async function loadAll(only){
     const r = await TBL[k]();
     if (k==='decls') S.declMissing = !!r.error;
       if (k==='meetings') S.meetMissing = !!r.error;
+      if (k==='hstays') S.histMissing = !!r.error;
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
@@ -2862,7 +2912,8 @@ function renderLists(){
         ${ev.length ? listBox(ev, evRow, 'events') : empty('event','Nog geen afspraken ingepland')}</div>`; })()}
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('bookStay','sm')}</span><h3>Komende verblijven</h3></div><div class="hd-r">${newCount('verblijf','bookStay')}${expBtn('stays','Komende verblijven')}</div></div>
       ${up.length ? listBox(up, stayRow, 'stays') : empty('calendar','Nog niets gepland')}</div>
-    ${renderPeriodList()}`;
+    ${renderPeriodList()}
+    ${renderHistCard()}`;
 }
 const expBtn = (k, label) => `<button type="button" class="iconbtn expbtn" data-act="list-pop" data-k="${k}" aria-label="${label} groot weergeven" title="Groot weergeven">${I('expand','sm')}</button>`;
 function periodData(){
@@ -4571,6 +4622,7 @@ function bAlgemeen(){
        <p class="small muted" style="margin:12px 0 0">Je kunt invullen: <b>{naam}</b>, <b>{van}</b>, <b>{tot}</b>, <b>{nachten}</b>, <b>{personen}</b>, <b>{familie}</b> en <b>{huis}</b>. Alleen bevestigde verblijven met gasten tellen mee.</p>
        ${bSave('set-guestwelcome')}`)}
   ${vTemplateCard()}
+  ${kinderenCard()}
   ${bCard('tag','Soorten klussen','De keuzes bij een nieuwe klus. Een soort die je verwijdert blijft zichtbaar bij klussen die hem al hebben.',
     `<div id="ccList">${S.bCats.map(([n,ic],i) => `<div class="ccrow"><span class="chore-ic">${I(ic)}</span><div class="ccf"><input class="inp ccn" data-i="${i}" value="${esc(n)}" aria-label="Naam van de soort"><select class="inp cci" data-i="${i}" aria-label="Icoon">${CICONS.map(([k,lab]) => `<option value="${k}" ${k===ic?'selected':''}>${lab}</option>`).join('')}</select></div><button type="button" class="iconbtn" data-act="cat-del" data-i="${i}" aria-label="Soort verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
      <button type="button" class="btn tonal block" style="margin-top:12px" data-act="cat-add">${I('plus','sm')}Soort toevoegen</button>${bSave('set-cats')}`)}
@@ -5268,7 +5320,8 @@ function bOverdracht(){
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
       <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
       <li><b>Jaarcijfers en de regels per dag</b><span>Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen (de Exploitatierekening per jaar).</span></li>
-      <li><b>Vergaderingen: agenda, notulen, acties en standaardagenda</b><span>Tab Eigenaren \u2192 Vergadering. De standaardpunten van een nieuwe agenda staan in Beheer \u2192 Algemeen.</span></li>
+      <li><b>Historie: verblijven, afspraken en gasten van eerdere jaren</b><span>Tab Agenda \u2192 Historie. Beheer kan alles corrigeren en gasten aan een familie koppelen.</span></li>
+        <li><b>Vergaderingen: agenda, notulen, acties en standaardagenda</b><span>Tab Eigenaren \u2192 Vergadering. De standaardpunten van een nieuwe agenda staan in Beheer \u2192 Algemeen.</span></li>
         <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
       <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
       <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
@@ -6163,6 +6216,86 @@ notify pgrst, 'reload schema';
 -- Controle: moet 4 regels tonen
 select table_name from information_schema.tables
  where table_schema = 'public' and table_name in ('meetings', 'meeting_items', 'meeting_actions', 'meeting_files') order by table_name;
+`,
+  '9-historie.sql': `-- =====================================================================
+-- Historie: verblijven en afspraken van eerdere jaren
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Veilig om meerdere keren uit te voeren.
+--
+-- Dit staat bewust los van de gewone boekingen en afspraken: de historie telt niet mee in de
+-- agenda, de meldingen en de kosten, en kan dus niets in de lopende planning beinvloeden.
+--
+-- Wie mag wat?
+--   * Families en Beheer mogen alles lezen. Gasten zien niets.
+--   * Alleen Beheer mag toevoegen, aanpassen en verwijderen.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- =====================================================================
+
+-- Hulpfunctie (dezelfde als in vergaderingen.sql; hier opnieuw zodat dit script ook los werkt)
+create or replace function public.app_is_member()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text in ('familie', 'admin') limit 1), false)
+$$;
+grant execute on function public.app_is_member() to authenticated;
+
+-- 1. Tabellen
+create table if not exists public.history_stays (
+  id          bigint generated always as identity primary key,
+  start_date  date not null,
+  end_date    date not null,                 -- vertrekdag; nachten = einddatum min begindatum
+  label       text not null,                 -- naam zoals in de oude agenda
+  kind        text not null default 'gasten' check (kind in ('eigen', 'gasten', 'derden')),
+  family      text,                          -- HT, RP, CA. Bij gasten: de familie die hen uitnodigde. Leeg = nog toe te wijzen
+  guests      text,                          -- wie er bij waren (bij eigen verblijf) of wie de gasten waren
+  persons     int check (persons is null or persons between 1 and 40),
+  note        text,
+  needs_check boolean not null default false, -- true = familie of gegevens moeten nog gecontroleerd worden
+  source      text,
+  created_at  timestamptz not null default now(),
+  check (end_date >= start_date)
+);
+create index if not exists history_stays_start_idx on public.history_stays (start_date);
+
+create table if not exists public.history_events (
+  id         bigint generated always as identity primary key,
+  event_date date not null,
+  end_date   date,
+  start_time time,
+  end_time   time,
+  title      text not null,
+  category   text,
+  location   text,
+  note       text,
+  source     text,
+  created_at timestamptz not null default now()
+);
+create index if not exists history_events_date_idx on public.history_events (event_date);
+
+-- 2. Rechten
+alter table public.history_stays  enable row level security;
+alter table public.history_events enable row level security;
+
+grant select, insert, update, delete on public.history_stays, public.history_events to authenticated;
+revoke all on public.history_stays, public.history_events from anon;
+
+drop policy if exists "hstays_lezen"  on public.history_stays;
+drop policy if exists "hstays_beheer" on public.history_stays;
+create policy "hstays_lezen"  on public.history_stays for select to authenticated using (public.app_is_member());
+create policy "hstays_beheer" on public.history_stays for all    to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+
+drop policy if exists "hevents_lezen"  on public.history_events;
+drop policy if exists "hevents_beheer" on public.history_events;
+create policy "hevents_lezen"  on public.history_events for select to authenticated using (public.app_is_member());
+create policy "hevents_beheer" on public.history_events for all    to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 2 regels tonen
+select table_name from information_schema.tables
+ where table_schema = 'public' and table_name in ('history_stays', 'history_events') order by table_name;
 `
 };
 
@@ -6204,7 +6337,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','history_stays','history_events','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -6673,6 +6806,268 @@ function setVergadering(){
 }
 
 
+/* ============================== HISTORIE: verblijven, afspraken en gasten van eerdere jaren ============================== */
+const hStays  = () => S.hstays || [];
+const hEvents = () => S.hevents || [];
+const hFamOk  = c => !!c && FAMS.includes(c);
+const hYearOf = s => Number(String(s).slice(0, 4));
+const hNights = b => nights(b.start_date, b.end_date);
+const hUnknown = b => b.kind !== 'derden' && !hFamOk(b.family);
+/* ---- kinderen per familie (instelling in Beheer): gasten met zo'n voornaam horen bij die familie ---- */
+const hKidList = c => String(setGet('kinderen')[c] || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+function hKidMatch(label){          // { fam, names } als precies één familie een naam uit het label heeft; anders null
+  const txt = ' ' + String(label || '').toLowerCase().replace(/[^a-z0-9à-ÿ ]+/gi, ' ').replace(/\s+/g, ' ') + ' ', hit = {};
+  FAMS.forEach(c => hKidList(c).forEach(n => { const k = ' ' + n.toLowerCase().replace(/[^a-z0-9à-ÿ ]+/gi, ' ').replace(/\s+/g, ' ').trim() + ' '; if (k.trim() && txt.includes(k)) (hit[c] = hit[c] || []).push(n); }));
+  const f = Object.keys(hit); return f.length === 1 ? { fam:f[0], names:hit[f[0]] } : null;
+}
+const hGuess = label => { const m = hKidMatch(label); return m ? m.fam : ''; };
+const hMismatch = b => b.kind === 'gasten' && hFamOk(b.family) && !!hGuess(b.label) && hGuess(b.label) !== b.family;
+const hCheck   = b => b.needs_check || hUnknown(b) || hMismatch(b);
+const hErr = e => /history_/i.test((e && e.message) || '') && /(does not exist|schema cache|relation|could not find)/i.test(e.message) ? new Error('Voer eerst historie.sql uit in Supabase.') : e;
+function hYears(){
+  const set = new Set(); hStays().forEach(b => set.add(hYearOf(b.start_date))); hEvents().forEach(e => set.add(hYearOf(e.event_date)));
+  return [...set].sort((a, b) => b - a);
+}
+const hName = b => b.kind === 'eigen' && hFamOk(b.family) ? famName(b.family) : b.label;
+function hWho(b){
+  if (b.kind === 'eigen') return b.guests ? 'met ' + b.guests : 'eigen verblijf';
+  if (b.kind === 'derden') return 'derden (huur)';
+  return 'gasten' + (hFamOk(b.family) ? ' van ' + famAbbr(b.family) : '');
+}
+function hDates(a, b){            // "30 apr – 7 mei", met jaar erbij als het over de jaargrens gaat
+  const y = s => hYearOf(s);
+  return y(a) === y(b) ? `${fD(a)} – ${fD(b)}` : `${fD(a)} ${y(a)} – ${fD(b)} ${y(b)}`;
+}
+
+/* ---------- kaart op de Agenda-pagina ---------- */
+function renderHistCard(){
+  if (!isMember()) return '';
+  const head = sub => `<div class="sec-h"><div class="lead"><span class="ic-tile">${I('clock','sm')}</span><div><h3>Historie</h3>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div></div>`;
+  if (S.histMissing) return isAdmin() ? `<div class="card">${head('')}<div class="note warn" style="margin:0">${I('info')}<span>De historie staat nog niet aan. Voer <b>historie.sql</b> één keer uit in Supabase (SQL Editor) en daarna <b>historie_data.sql</b>. Ververs daarna de app.</span></div></div>` : '';
+  const st = hStays(), ev = hEvents(), ch = st.filter(hCheck).length, ys = hYears();
+  const sub = ys.length ? (ys.length > 1 ? `${ys[ys.length - 1]} t/m ${ys[0]}` : String(ys[0])) : 'Nog leeg';
+  return `<div class="card">${head(sub)}
+    <div class="hmets"><div><b>${st.length}</b><span>${st.length === 1 ? 'verblijf' : 'verblijven'}</span></div><div><b>${ev.length}</b><span>${ev.length === 1 ? 'afspraak' : 'afspraken'}</span></div>${isAdmin() && ch ? `<div class="warn"><b>${ch}</b><span>te controleren</span></div>` : ''}</div>
+    <button type="button" class="btn tonal block" data-act="h-open">${I('list','sm')}Bekijk de historie</button></div>`;
+}
+
+/* ---------- venster ---------- */
+function histOpen(){
+  S._pop = 'hist';
+  openModal('Historie', `<div id="hBody">${histHtml()}</div>${popFoot()}`, 'wide');
+}
+function hRefresh(){ const b = $('hBody'); if (!b) return; const sc = $('sheet').scrollTop; b.innerHTML = histHtml(); $('sheet').scrollTop = sc; }
+function histHtml(){
+  const seg = S.hSeg || 'verblijven', admin = isAdmin();
+  const tabs = [['verblijven', 'bookStay', 'Verblijven', 0], ['afspraken', 'event', 'Afspraken', 0], ['gasten', 'users', 'Gasten', admin ? hGuestGroups().filter(g => g.state !== 'ok').length : 0]]
+    .map(([k, ic, l, n]) => `<button type="button" role="tab" aria-selected="${seg === k}" class="${seg === k ? 'on' : ''}" data-act="h-seg" data-v="${k}">${I(ic, 'sm')}<span>${l}</span>${n ? `<span class="cnt new">${n}</span>` : ''}</button>`).join('');
+  return `<div class="segctl seg3" role="tablist" aria-label="Historie" style="margin:2px 0 12px">${tabs}</div>` + (seg === 'afspraken' ? hEventsHtml() : seg === 'gasten' ? hGuestsHtml() : hStaysHtml());
+}
+function hYearChips(years){
+  const cur = S.hYear;
+  return `<div class="ychips" role="group" aria-label="Jaar kiezen"><button type="button" class="${cur ? '' : 'on'}" data-act="h-year" data-v="">Alle jaren</button>${years.map(y => `<button type="button" class="${cur === y ? 'on' : ''}" data-act="h-year" data-v="${y}">${y}</button>`).join('')}</div>`;
+}
+function hStayRow(b){
+  const n = hNights(b), unk = hUnknown(b), chk = hCheck(b);
+  const inner = `<span class="hl">${famBlock(unk ? '' : b.family)}<span class="ht"><b>${esc(hName(b))}</b>
+      <small>${n} ${n === 1 ? 'nacht' : 'nachten'} · ${esc(hWho(b))}${b.persons ? ` · ${b.persons} pers.` : ''}</small>
+      ${b.note ? `<small class="hn">${esc(b.note)}</small>` : ''}
+      ${chk ? `<span class="hflag">${I('alert', 'xs')}${unk ? 'Familie nog toewijzen' : hMismatch(b) ? 'Past niet bij de kinderenlijst' : 'Familie controleren'}</span>` : ''}</span></span>
+    <span class="hd"><b>${hDates(b.start_date, b.end_date)}</b></span>`;
+  return isAdmin() ? `<button type="button" class="hr ${chk ? 'chk' : ''}" data-act="h-stay-edit" data-id="${b.id}">${inner}${I('edit', 'sm')}</button>` : `<div class="hr ${chk ? 'chk' : ''}">${inner}</div>`;
+}
+function hStaysHtml(){
+  const admin = isAdmin(), all = hStays(), years = [...new Set(all.map(b => hYearOf(b.start_date)))].sort((a, b) => b - a);
+  const fam = S.hFam || 'alle', yr = S.hYear;
+  const nCheck = all.filter(hCheck).length;
+  let list = all.filter(b => (!yr || hYearOf(b.start_date) === yr) && (fam === 'alle' || (fam === 'controle' ? hCheck(b) : b.family === fam)));
+  list = list.slice().sort((a, b) => a.start_date < b.start_date ? 1 : a.start_date > b.start_date ? -1 : 0);
+  const chip = (k, l, c, n) => `<button type="button" class="${fam === k ? 'on' : ''}" data-act="h-fam" data-v="${k}">${c ? `<i class="dot" style="background:${famDark(c)}"></i><span class="fl">${esc(l)}</span><span class="fa">${esc(famAbbr(c))}</span>` : esc(l)}${n ? `<span class="cnt new" style="margin-left:2px">${n}</span>` : ''}</button>`;
+  const fchips = `<div class="fchips" style="margin:0 0 10px">${chip('alle', 'Alle')}${FAMS.map(c => chip(c, famName(c), c)).join('')}${nCheck ? chip('controle', 'Te controleren', null, nCheck) : ''}</div>`;
+  const add = admin ? `<button type="button" class="btn ghost block" style="margin-bottom:12px" data-act="h-stay-new">${I('plus', 'sm')}Verblijf toevoegen</button>` : '';
+  let body = '';
+  if (!list.length) body = empty('bookStay', all.length ? 'Geen verblijven voor dit filter' : 'Nog geen verblijven in de historie');
+  else {
+    let y = null;
+    list.forEach(b => {
+      const by = hYearOf(b.start_date);
+      if (by !== y){ y = by; const inY = list.filter(x => hYearOf(x.start_date) === y); body += `<div class="hyr"><b>${y}</b><span>${inY.length} ${inY.length === 1 ? 'verblijf' : 'verblijven'} · ${inY.reduce((s, x) => s + hNights(x), 0)} nachten</span></div>`; }
+      body += hStayRow(b);
+    });
+  }
+  return `${add}${hYearChips(years)}${fchips}<div class="hlist">${body}</div>`;
+}
+function hEventRow(e){
+  const c = evCat(e.category), when = e.end_date && e.end_date !== e.event_date ? `${fD(e.event_date)} – ${fD(e.end_date)}` : fD(e.event_date);
+  const t = e.start_time ? `${hm(e.start_time)}${e.end_time ? '–' + hm(e.end_time) : ''}` : 'hele dag';
+  const inner = `<span class="hl"><span class="hbar" style="background:${c[2]}"></span><span class="ht"><b>${esc(e.title)}</b><small>${esc(e.location || c[0])}</small></span></span><span class="hd"><b>${when}</b><small>${t}</small></span>`;
+  return isAdmin() ? `<button type="button" class="hr" data-act="h-ev-edit" data-id="${e.id}">${inner}${I('edit', 'sm')}</button>` : `<div class="hr">${inner}</div>`;
+}
+function hEventsHtml(){
+  const admin = isAdmin(), all = hEvents(), years = [...new Set(all.map(e => hYearOf(e.event_date)))].sort((a, b) => b - a), yr = S.hYear;
+  const list = all.filter(e => !yr || hYearOf(e.event_date) === yr).sort((a, b) => (a.event_date + (a.start_time || '')) < (b.event_date + (b.start_time || '')) ? 1 : -1);
+  const add = admin ? `<button type="button" class="btn ghost block" style="margin-bottom:12px" data-act="h-ev-new">${I('plus', 'sm')}Afspraak toevoegen</button>` : '';
+  let body = '';
+  if (!list.length) body = empty('event', all.length ? 'Geen afspraken in dit jaar' : 'Nog geen afspraken in de historie');
+  else { let y = null; list.forEach(e => { const ey = hYearOf(e.event_date); if (ey !== y){ y = ey; body += `<div class="hyr"><b>${y}</b><span>${list.filter(x => hYearOf(x.event_date) === y).length}×</span></div>`; } body += hEventRow(e); }); }
+  return `${add}${hYearChips(years)}<div class="hlist">${body}</div>`;
+}
+
+/* ---------- gasten: bij welke familie hoort wie? ---------- */
+function hGuestGroups(){
+  const by = {};
+  hStays().filter(b => b.kind !== 'eigen').forEach(b => { (by[b.label] = by[b.label] || []).push(b); });
+  const out = Object.entries(by).map(([label, rows]) => {
+    const derden = rows.every(b => b.kind === 'derden'), km = hKidMatch(label), guess = km ? km.fam : '';
+    const fams = [...new Set(rows.map(b => b.family || ''))];
+    const fam = !derden && fams.length === 1 && hFamOk(fams[0]) ? fams[0] : '';
+    const state = derden ? (rows.some(b => b.needs_check) ? 'check' : 'ok')
+      : !fam ? 'unknown'
+      : (guess && guess !== fam) ? 'mismatch'
+      : rows.some(b => b.needs_check) ? 'check' : 'ok';
+    const nights = rows.reduce((s, b) => s + hNights(b), 0), years = [...new Set(rows.map(b => hYearOf(b.start_date)))].sort();
+    return { label, rows, fam, derden, state, nights, years, mixed: !derden && fams.length > 1, guess, kids: km ? km.names : [] };
+  });
+  const rank = { unknown: 0, mismatch: 0, check: 1, ok: 2 };
+  return out.sort((a, b) => rank[a.state] - rank[b.state] || a.label.localeCompare(b.label, 'nl'));
+}
+function hGuestsHtml(){
+  const admin = isAdmin(), groups = hGuestGroups();
+  if (!groups.length) return empty('users', 'Nog geen gasten in de historie');
+  const todo = groups.filter(g => g.state !== 'ok').length;
+  const intro = admin
+    ? `<div class="note ${todo ? 'warn' : 'ok'}" style="margin:0 0 12px">${I(todo ? 'alert' : 'checkc')}<span>${todo ? `<b>${todo} ${todo === 1 ? 'gast' : 'gasten'} om te controleren.</b> Kies de familie die hen uitnodigde. Het geldt voor al hun verblijven. Waren het huurders, kies Derden. Kinderen worden herkend aan hun voornaam (Beheer → Algemeen → Kinderen per familie).` : '<b>Alle gasten zijn toegewezen.</b> Tik op een andere familie als er toch iets niet klopt.'}</span></div>`
+    : `<p class="small muted" style="margin:0 2px 12px">Gasten horen bij de familie die hen uitnodigde.</p>`;
+  const rows = groups.map(g => {
+    const stat = g.state === 'unknown' ? `<span class="tag t-warn nodot">${I('alert', 'xs')}Nog toewijzen</span>`
+      : g.state === 'mismatch' ? `<span class="tag t-danger nodot">${I('alert', 'xs')}Past niet bij kinderenlijst</span>`
+      : g.state === 'check' ? `<span class="tag t-warn nodot">${I('hourglass', 'xs')}Klopt dit?</span>`
+      : `<span class="tag t-ok nodot">${I('checkc', 'xs')}Bevestigd</span>`;
+    const kidLine = g.guess ? `<small class="hkid">${I('heart', 'xs')}${esc(g.kids.join(', '))} ${g.kids.length === 1 ? 'is' : 'zijn'} kind van ${esc(famName(g.guess))}</small>` : '';
+    const chips = admin ? `<div class="hgc" role="group" aria-label="Familie van ${esc(g.label)}">${FAMS.map(c => `<button type="button" class="${g.fam === c ? 'on' : ''} ${g.guess === c && g.fam !== c ? 'sug' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i><span class="fl">${esc(famName(c))}</span><span class="fa">${esc(famAbbr(c))}</span>${g.guess === c && g.fam !== c ? '<em>voorstel</em>' : ''}</button>`).join('')}<button type="button" class="${g.derden ? 'on' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="derden">${I('key', 'xs')}Derden</button>${g.state === 'check' && (g.fam || g.derden) ? `<button type="button" class="ok" data-act="h-guest" data-g="${esc(g.label)}" data-v="${g.derden ? 'derden' : g.fam}">${I('check', 'xs')}Klopt</button>` : ''}</div>`
+      : `<div class="small muted" style="margin-top:6px">${g.derden ? 'Derden (huur)' : g.fam ? 'Gasten van ' + esc(famName(g.fam)) : 'Familie nog niet bekend'}</div>`;
+    const when = g.rows.slice().sort((a, b) => a.start_date < b.start_date ? -1 : 1).map(b => `${fD(b.start_date)} ${hYearOf(b.start_date)}`).join(' · ');
+    return `<div class="hg ${g.state}"><div class="hg-h"><div style="min-width:0"><b>${esc(g.label)}</b><small>${g.rows.length} ${g.rows.length === 1 ? 'verblijf' : 'verblijven'} · ${g.nights} nachten</small><small>${esc(when)}</small>${kidLine}</div>${stat}</div>${g.mixed ? `<div class="small" style="color:#8A5A00;margin-top:6px">Verschillende families bij verschillende verblijven. Kies er één om gelijk te trekken.</div>` : ''}${chips}</div>`;
+  }).join('');
+  return intro + `<div class="hlist">${rows}</div>`;
+}
+async function hGuestSet(label, val){
+  const rows = hStays().filter(b => b.kind !== 'eigen' && b.label === label); if (!rows.length) return;
+  const patch = val === 'derden' ? { kind:'derden', family:null, needs_check:false } : { kind:'gasten', family:val, needs_check:false };
+  const was = rows.map(b => ({ b, kind:b.kind, family:b.family, needs_check:b.needs_check }));
+  rows.forEach(b => Object.assign(b, patch)); hRefresh();
+  const r = await sb.from('history_stays').update(patch).in('id', rows.map(b => b.id)).select();
+  if (r.error || !r.data || r.data.length !== rows.length){ was.forEach(w => Object.assign(w.b, { kind:w.kind, family:w.family, needs_check:w.needs_check })); hRefresh(); return toast(r.error ? 'Opslaan lukte niet: ' + hErr(r.error).message : 'Opslaan lukte niet. Alleen Beheer mag dit.', true); }
+  toast(val === 'derden' ? `${label}: derden` : `${label}: gasten van ${famName(val)}`);
+}
+
+/* ---------- formulieren: verblijf ---------- */
+function hStayForm(id){
+  const b = id ? hStays().find(x => String(x.id) === String(id)) : null;
+  S.form = { id:b ? b.id : null, h_kind:b ? b.kind : 'gasten', h_fam:b ? (b.family || '') : '' };
+  openModal(b ? 'Verblijf aanpassen' : 'Verblijf toevoegen', `<div class="pform">
+    ${vTxt('hs_label', 'Naam (zoals in de agenda)', b ? b.label : '', 'maxlength="80" autocomplete="off" placeholder="Bijv. Marijn en Bianca"')}
+    <label class="lbl">Soort</label>${vChips('h_kind', S.form.h_kind, [['eigen', 'Eigen verblijf'], ['gasten', 'Gasten'], ['derden', 'Derden']])}
+    <label class="lbl">Familie</label>${vChips('h_fam', S.form.h_fam, [...FAMS.map(c => [c, famName(c)]), ['', 'Nog niet bekend']])}
+    <div id="hsSug"></div>
+    <p class="hint">Bij gasten: de familie die hen uitnodigde. Bij derden (huurders) hoort geen familie.</p>
+    ${vTxt('hs_guests', 'Wie waren er bij? <span class="muted" style="font-weight:400">(mag leeg)</span>', b ? b.guests : '', 'maxlength="120" autocomplete="off"')}
+    <div class="two"><div><label class="lbl" for="hs_start">Aankomst</label><input class="inp" type="date" id="hs_start" value="${esc(b ? b.start_date : '')}"></div>
+      <div><label class="lbl" for="hs_end">Vertrek</label><input class="inp" type="date" id="hs_end" value="${esc(b ? b.end_date : '')}"></div></div>
+    <label class="lbl" for="hs_pers">Aantal personen <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="hs_pers" type="number" inputmode="numeric" min="1" max="40" value="${b && b.persons ? b.persons : ''}" style="max-width:140px">
+    <label class="lbl" for="hs_note">Opmerking <span class="muted" style="font-weight:400">(mag leeg)</span></label><textarea class="inp" id="hs_note" style="min-height:76px">${esc(b ? b.note || '' : '')}</textarea>
+    ${bSwitch('hs_check', 'Nog controleren', b ? !!b.needs_check : false, 'Zet uit als alles klopt. Het blijft anders in het lijstje te controleren staan.')}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="h-stay-save">${I('check', 'sm')}Opslaan</button>
+    ${b ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="h-stay-del" data-id="${b.id}">${I('trash', 'sm')}Verblijf verwijderen</button>` : ''}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">Terug naar de historie</button></div>`);
+  setTimeout(() => { const el = $('hs_label'); if (el){ el.addEventListener('input', hSugUpdate); hSugUpdate(); } }, 0);
+}
+function hSugUpdate(){
+  const box = $('hsSug'), el = $('hs_label'); if (!box || !el || !S.form) return;
+  const km = hKidMatch(el.value), f = S.form;
+  box.innerHTML = km && f.h_kind !== 'derden' && f.h_fam !== km.fam ? `<div class="note ok" style="margin:8px 0 0">${I('heart')}<span>${esc(km.names.join(', '))} ${km.names.length === 1 ? 'is' : 'zijn'} kind van <b>${esc(famName(km.fam))}</b>.</span></div><button type="button" class="btn tonal block" style="margin-top:8px" data-act="h-sug" data-v="${km.fam}">${I('check', 'sm')}Zet op ${esc(famName(km.fam))}</button>` : '';
+}
+async function hStaySave(){
+  const f = S.form, label = $('hs_label').value.trim(), s = $('hs_start').value, e = $('hs_end').value;
+  if (label.length < 2) return toast('Vul de naam in', true);
+  if (!s || !e) return toast('Vul aankomst en vertrek in', true);
+  if (e < s) return toast('Het vertrek ligt vóór de aankomst', true);
+  const pe = $('hs_pers').value.trim(), persons = pe ? Math.round(num(pe)) : null;
+  if (persons !== null && !(persons >= 1 && persons <= 40)) return toast('Het aantal personen klopt niet', true);
+  let fam = f.h_kind === 'derden' ? null : (f.h_fam || null), viaKids = false;
+  if (!fam && f.h_kind === 'gasten'){ const g = hGuess(label); if (g){ fam = g; viaKids = true; } }
+  const row = { label, kind:f.h_kind, family:fam, guests:$('hs_guests').value.trim() || null, start_date:s, end_date:e, persons, note:$('hs_note').value.trim() || null,
+    needs_check: viaKids ? false : ($('hs_check').checked || (f.h_kind !== 'derden' && !fam)) };
+  busy(true);
+  const res = f.id ? await sb.from('history_stays').update(row).eq('id', f.id).select() : await sb.from('history_stays').insert(row).select();
+  if (res.error) return fail(hErr(res.error));
+  if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet. Alleen Beheer mag dit.'));
+  await loadAll(['hstays']); busy(false); render(); histOpen(); toast('Opgeslagen');
+}
+async function hStayDel(id){
+  const b = hStays().find(x => String(x.id) === String(id)); if (!b) return;
+  if (!await ask('Verblijf verwijderen?', `${hName(b)} (${hDates(b.start_date, b.end_date)}) verdwijnt uit de historie.`, 'Verwijderen', true)) return hStayForm(id);
+  busy(true); const r = await sb.from('history_stays').delete().eq('id', id); if (r.error) return fail(hErr(r.error));
+  await loadAll(['hstays']); busy(false); render(); histOpen(); toast('Verwijderd');
+}
+
+/* ---------- formulieren: afspraak ---------- */
+function hEvForm(id){
+  const e = id ? hEvents().find(x => String(x.id) === String(id)) : null;
+  S.form = { id:e ? e.id : null, h_cat:e && e.category ? e.category : 'overig' };
+  const cats = Object.entries(EVCAT).map(([k, c]) => [k, c[0]]);
+  if (e && e.category && !EVCAT[e.category]) cats.push([e.category, e.category]);
+  openModal(e ? 'Afspraak aanpassen' : 'Afspraak toevoegen', `<div class="pform">
+    ${vTxt('he_title', 'Wat was het?', e ? e.title : '', 'maxlength="120" autocomplete="off"')}
+    <label class="lbl">Soort</label>${vChips('h_cat', S.form.h_cat, cats)}
+    <div class="two"><div><label class="lbl" for="he_date">Datum</label><input class="inp" type="date" id="he_date" value="${esc(e ? e.event_date : '')}"></div>
+      <div><label class="lbl" for="he_end">Tot en met <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" type="date" id="he_end" value="${esc(e && e.end_date ? e.end_date : '')}"></div></div>
+    <div class="two"><div><label class="lbl" for="he_st">Van <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" type="time" id="he_st" value="${esc(hm(e && e.start_time))}"></div>
+      <div><label class="lbl" for="he_et">Tot</label><input class="inp" type="time" id="he_et" value="${esc(hm(e && e.end_time))}"></div></div>
+    ${vTxt('he_loc', 'Waar <span class="muted" style="font-weight:400">(mag leeg)</span>', e ? e.location : '', 'maxlength="120" autocomplete="off"')}
+    <label class="lbl" for="he_note">Notitie <span class="muted" style="font-weight:400">(mag leeg)</span></label><textarea class="inp" id="he_note" style="min-height:76px">${esc(e ? e.note || '' : '')}</textarea>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="h-ev-save">${I('check', 'sm')}Opslaan</button>
+    ${e ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="h-ev-del" data-id="${e.id}">${I('trash', 'sm')}Afspraak verwijderen</button>` : ''}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">Terug naar de historie</button></div>`);
+}
+async function hEvSave(){
+  const f = S.form, title = $('he_title').value.trim(), d = $('he_date').value, end = $('he_end').value, st = $('he_st').value || null, et = $('he_et').value || null;
+  if (title.length < 2) return toast('Vul in wat het was', true);
+  if (!d) return toast('Kies een datum', true);
+  if (end && end < d) return toast('"Tot en met" ligt vóór de datum', true);
+  if (et && !st) return toast('Vul ook een begintijd in', true);
+  if (st && et && et <= st && (!end || end === d)) return toast('De eindtijd ligt vóór de begintijd', true);
+  const row = { title, category:f.h_cat || 'overig', event_date:d, end_date:end && end !== d ? end : null, start_time:st, end_time:et, location:$('he_loc').value.trim() || null, note:$('he_note').value.trim() || null };
+  busy(true);
+  const res = f.id ? await sb.from('history_events').update(row).eq('id', f.id).select() : await sb.from('history_events').insert(row).select();
+  if (res.error) return fail(hErr(res.error));
+  if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet. Alleen Beheer mag dit.'));
+  await loadAll(['hevents']); busy(false); render(); histOpen(); toast('Opgeslagen');
+}
+async function hEvDel(id){
+  const e = hEvents().find(x => String(x.id) === String(id)); if (!e) return;
+  if (!await ask('Afspraak verwijderen?', `${e.title} (${fD(e.event_date)} ${hYearOf(e.event_date)}) verdwijnt uit de historie.`, 'Verwijderen', true)) return hEvForm(id);
+  busy(true); const r = await sb.from('history_events').delete().eq('id', id); if (r.error) return fail(hErr(r.error));
+  await loadAll(['hevents']); busy(false); render(); histOpen(); toast('Verwijderd');
+}
+
+
+/* ---------- Beheer: kinderen per familie ---------- */
+function kinderenCard(){
+  const set = setGet('kinderen');
+  return bCard('heart', 'Kinderen per familie', 'Gasten met deze voornamen worden automatisch bij de juiste familie voorgesteld in de historie en bij nieuwe verblijven. Zet een komma tussen de namen.',
+    FAMS.map(c => `<div class="bf"><label class="lbl" for="kid_${c}">${esc(famName(c))}</label><input class="inp" id="kid_${c}" value="${esc(set[c] || '')}" maxlength="200" autocomplete="off" placeholder="Bijv. Anna, Bram"></div>`).join('') + bSave('set-kinderen'));
+}
+function setKinderen(){
+  const out = {}, seen = {};
+  for (const c of FAMS){
+    const list = [...new Set(($('kid_' + c).value || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean))];
+    for (const n of list){ const k = n.toLowerCase(); if (seen[k] && seen[k] !== c) return toast(`${n} staat bij twee families`, true); seen[k] = c; }
+    out[c] = list.join(', ');
+  }
+  return setSaveUI('kinderen', out, 'Kinderen opgeslagen');
+}
+
 /* ============================== EVENTS ============================== */
 document.addEventListener('click', async e => {
   if (e.target.id==='lbStage') return lbClose();
@@ -6700,6 +7095,22 @@ document.addEventListener('click', async e => {
       case 'v-act-klus': vActKlus(id); break;
       case 'v-upload': vUpload(el.dataset.kind); break;
       case 'v-file-del': vFileDel(id); break;
+      case 'h-open': histOpen(); break;
+      case 'h-seg': S.hSeg = el.dataset.v; hRefresh(); break;
+      case 'h-year': S.hYear = el.dataset.v ? Number(el.dataset.v) : null; hRefresh(); break;
+      case 'h-fam': S.hFam = el.dataset.v; hRefresh(); break;
+      case 'h-stay-new': hStayForm(null); break;
+      case 'h-stay-edit': hStayForm(id); break;
+      case 'h-stay-save': hStaySave(); break;
+      case 'h-stay-del': hStayDel(id); break;
+      case 'h-ev-new': hEvForm(null); break;
+      case 'h-ev-edit': hEvForm(id); break;
+      case 'h-ev-save': hEvSave(); break;
+      case 'h-ev-del': hEvDel(id); break;
+      case 'h-guest': hGuestSet(el.dataset.g, el.dataset.v); break;
+      case 'h-back': histOpen(); break;
+      case 'h-sug': { const bt = [...document.querySelectorAll('[data-act=chip][data-g=h_fam]')].find(x => x.dataset.v === el.dataset.v); if (bt) bt.click(); break; }
+      case 'set-kinderen': setKinderen(); break;
       case 'close': closeModal(); break;
     case 'ask': { const r = S._ask; S._ask = null; closeModal(); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
@@ -6775,6 +7186,7 @@ document.addEventListener('click', async e => {
       if (g==='for_guests'){ S.form.kind = v==='2' ? 'derden' : 'eigen'; v = v!=='0'; $('guestBox').classList.toggle('hidden', !v); }
       S.form[g] = v; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
       if (g==='category') $('catOwnWrap')?.classList.add('hidden');
+      if (g==='h_fam' && typeof hSugUpdate==='function') hSugUpdate();
       if ((g==='family' || g==='for_guests') && $('bkHint')) updateHint(); break; }
     case 'step': S.form.persons = Math.min(30, Math.max(1, S.form.persons + Number(el.dataset.d))); $('fPers').textContent = S.form.persons; if ($('bkHint')) updateHint(); break;
     case 'save-booking': saveBooking(); break;
@@ -7015,7 +7427,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261212-2000';
+const APP_BUILD = '20261212-2130';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
@@ -7055,10 +7467,10 @@ async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je 
     }
     return false;
   };
-  const paint = d => { el.classList.remove('anim'); el.style.opacity = String(Math.min(1, d / 36)); el.style.transform = `translateY(${d - 8}px)`; ic.style.transform = `rotate(${Math.round(d * 3.2)}deg)`; tx.textContent = d >= TH ? 'Loslaten om te verversen' : 'Trek omlaag om te verversen'; el.classList.toggle('ready', d >= TH); };
+  const paint = d => { el.classList.remove('anim'); el.style.opacity = String(Math.min(1, d / 36)); el.style.transform = `translate(-50%,${d - 8}px)`; ic.style.transform = `rotate(${Math.round(d * 3.2)}deg)`; tx.textContent = d >= TH ? 'Loslaten om te verversen' : 'Trek omlaag om te verversen'; el.classList.toggle('ready', d >= TH); };
   const hide = () => { el.classList.add('anim'); el.style.opacity = '0'; el.style.transform = ''; el.classList.remove('ready', 'spin'); setTimeout(() => { ic.style.transform = ''; ic.innerHTML = ICON; }, 260); };
   async function run(){
-    working = true; el.classList.add('anim', 'spin'); el.classList.remove('ready'); el.style.opacity = '1'; el.style.transform = `translateY(${TH - 8}px)`; tx.textContent = 'Bezig met verversen…'; ic.style.transform = '';
+    working = true; el.classList.add('anim', 'spin'); el.classList.remove('ready'); el.style.opacity = '1'; el.style.transform = `translate(-50%,${TH - 8}px)`; tx.textContent = 'Bezig met verversen…'; ic.style.transform = '';
     const t0 = Date.now(); let ok = true;
     try{
       const login = !$('login').classList.contains('hidden');
