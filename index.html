@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Gilly-sur-Loire</title>
+<script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("standalone")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3B5B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Gilly-sur-Loire">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -997,10 +998,46 @@ select.inp{border-radius:17px}
 .acc-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px -4px 0;padding:0 4px}
 .acc-sub{font-size:14px;color:var(--muted);margin:0 0 12px}
 
+
+/* ===== iOS-app (beginscherm): geen blur bovenin, vaste egale balk ===== */
+#topbar{display:none}
+html.standalone{--tb:calc(env(safe-area-inset-top) + 44px)}
+html.standalone #topbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;box-sizing:border-box;height:var(--tb);padding-top:env(safe-area-inset-top);align-items:center;justify-content:center;background-color:var(--bg);color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.01em;border-bottom:1px solid var(--line2)}
+html.standalone body{padding-top:var(--tb)}
+html.standalone #login{min-height:calc(100vh - var(--tb));min-height:calc(100dvh - var(--tb))}
+html.standalone .hero-in{padding-top:14px}
+html.standalone .hero-title{display:none}
+html.standalone .hero-actions{margin-left:auto}
+html.standalone .book-bar{top:calc(var(--tb) + 8px)}
+@media(min-width:1000px){html.standalone .side{top:calc(var(--tb) + 12px);height:calc(100vh - var(--tb) - 24px)}}
+
+/* ===== Jaaroverzicht: knoppenblok rechtsboven ===== */
+.jar-head{flex-wrap:wrap}
+.jar-head .lead{flex:1 1 320px;min-width:0}
+.jar-tools{display:none}
+@media(min-width:700px){
+  .jar-head .jar-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:0 0 auto;margin-left:auto;padding:8px;border-radius:16px;background:var(--soft);border:1px solid var(--line2)}
+  .jar-tools .btn{height:38px;padding:0 12px;font-size:14.5px;white-space:nowrap}
+  .jar-mobile{display:none!important}
+}
+.xlsLbl{cursor:pointer}
+
+/* ===== Huis: welkom ===== */
+.welcome{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,var(--soft) 0%,var(--surface) 70%);margin-bottom:16px}
+.welcome h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+.welcome p{margin:0;color:var(--ink2);font-size:17px;line-height:1.55}
+.welcome .ic-tile{flex:none}
+.welcome .sig{margin-top:10px;font-weight:650;color:var(--ink)}
+
+/* ===== Prikbord: aangepast ===== */
+.edtag{font-size:12.5px;color:var(--muted);font-style:italic}
+.reply .del.ed{right:30px}
+.reply .h{padding-right:60px}
 </style>
 </head>
 <body class="s-winter">
 
+<div id="topbar" aria-hidden="true"><span id="topbarTitle">Gilly-sur-Loire</span></div>
 <section id="login">
   <div class="veil">
     <div class="lx-wrap">
@@ -1672,7 +1709,7 @@ function navTabs(){
   if (!S.me) return [];
   if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
-             ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0], ['huis','home','Huis',0]];
+             ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0]];
   if (isAdmin()) t.push(['beheer','sliders','Beheer',0]);
   return t;
 }
@@ -1691,7 +1728,7 @@ function render(){
   const wie = S.me.role==='gast' ? 'welkom' : S.me.role==='admin' ? 'Beheer' : famName(S.me.family);
   const [sl, si] = SEASON[season()];
   const p = isMember() ? periodOn(today()) : null;
-  $('appTitle').textContent = CONFIG.APP_NAME;
+  $('appTitle').textContent = CONFIG.APP_NAME; if ($('topbarTitle')) $('topbarTitle').textContent = CONFIG.APP_NAME;
   $('greet').textContent = `${groet}, ${wie}`;
   updateNowLine();
   const un = isMember() ? unreadNotifs().length : 0;
@@ -2481,6 +2518,8 @@ function renderPrikbord(){
   const whoTxt = m => m.author==='GAST' ? (m.author_name || 'Gast') : famName(m.author);
   const who = m => m.author==='GAST' ? `${esc(m.author_name||'Gast')} <span class="gtag">${I('luggage','xs')}gast</span>` : esc(famName(m.author));
   const canDel = m => isAdmin() || (!guest && m.author===myCode());
+  const canEdit = m => !guest && m.author===myCode();
+  const edTag = m => m.edited_at ? ` <span class="edtag">(aangepast)</span>` : '';
   const photoMsgs = list.filter(m => m.photo_path && S.msgUrls[m.photo_path]);
   S._lbSets.pb = photoMsgs.map(m => ({ url:S.msgUrls[m.photo_path], title:`Foto van ${whoTxt(m)}`, sub:fTime(m.created_at), name:m.photo_path }));
   const thread = m => {
@@ -2488,7 +2527,8 @@ function renderPrikbord(){
     const shown = open ? k : k.slice(-2);
     return `<div class="thread">
       ${k.length > 2 && !open ? `<button class="tlink" data-act="t-open" data-id="${m.id}">${I('chat','xs')}Alle ${k.length} reacties tonen${nNew?` <span class="nw">${nNew} nieuw</span>`:''}</button>` : ''}
-      ${shown.map(r => `<div class="reply">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}</span>
+      ${shown.map(r => `<div class="reply">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}${edTag(r)}</span>
+        ${canEdit(r)?`<button class="del ed" data-act="msg-edit" data-id="${r.id}" aria-label="Reactie aanpassen">${I('edit','xs')}</button>`:''}
         ${canDel(r)?`<button class="del" data-act="msg-del" data-id="${r.id}" aria-label="Reactie verwijderen">${I('trash','xs')}</button>`:''}</div><div class="txt">${esc(r.text)}</div></div></div>`).join('')}
       ${open==='r' ? `<div class="rbox"><textarea class="inp" id="r_${m.id}" placeholder="Schrijf een reactie…"></textarea><button class="btn" data-act="t-send" data-id="${m.id}" aria-label="Reactie plaatsen">${I('send','sm')}</button></div>`
         : `<button class="tlink" data-act="t-reply" data-id="${m.id}">${I('reply','xs')}Reageren${k.length && k.length<=2 ? ` · ${k.length} ${k.length===1?'reactie':'reacties'}`:''}</button>`}
@@ -2501,11 +2541,12 @@ function renderPrikbord(){
       <label class="filepick" style="margin-top:10px">${I('camera')}<span class="fn" data-ph="Foto toevoegen">${esc(S.draftPhoto ? S.draftPhoto.name : 'Foto toevoegen')}</span><input id="mPhoto" type="file" accept="image/*"></label>
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-act="msg-post">${I('send','sm')}Plaatsen</button></div></div></div></div>
     ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}">${avatar(m.author)}
-      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
+      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}${edTag(m)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
       ${m.text?`<div class="txt">${esc(m.text)}</div>`:''}
       ${m.photo_path && S.msgUrls[m.photo_path] ? `<button type="button" class="pimg" data-act="lb-open" data-set="pb" data-i="${photoMsgs.indexOf(m)}" aria-label="Foto bekijken"><img src="${S.msgUrls[m.photo_path]}" alt="Foto bij het bericht" loading="lazy" decoding="async"></button>` : ''}
       ${reactBar(m)}
       ${(isAdmin()||canDel(m))?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
+        ${canEdit(m)?`<button class="btn ghost sm" data-act="msg-edit" data-id="${m.id}">${I('edit','xs')}Aanpassen</button>`:''}
         <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}
       ${thread(m)}</div></div>`).join('')
       : empty('chat', board==='familie' ? 'Nog geen berichten op het familiebord' : 'Nog geen berichten op het gastenbord')}`;
@@ -2542,6 +2583,31 @@ async function msgPost(){
     if (path) await loadMsgPhotos();
     busy(false); render(); toast('Geplaatst');
   }catch(e){ fail(e); }
+}
+function msgEdit(id){
+  const m = S.messages.find(x => x.id==id); if (!m) return;
+  openModal(m.parent_id ? 'Reactie aanpassen' : 'Bericht aanpassen', `
+    <label class="lbl" for="eText">Tekst</label>
+    <textarea class="inp" id="eText" style="min-height:140px">${esc(m.text||'')}</textarea>
+    <button class="btn block lg" style="margin-top:16px" data-act="msg-edit-save" data-id="${m.id}">${I('check','sm')}Opslaan</button>
+    <button class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
+  setTimeout(() => { const t = $('eText'); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 60);
+}
+async function msgEditSave(id){
+  const m = S.messages.find(x => x.id==id); if (!m) return;
+  const t = ($('eText')?.value || '').trim();
+  if (!t && !m.photo_path) return toast('Het bericht mag niet leeg zijn', true);
+  if (t === (m.text||'').trim()){ closeModal(); return; }
+  busy(true);
+  const now = new Date().toISOString();
+  let r = await sb.from('messages').update({ text:t, edited_at:now }).eq('id', id).select();
+  let noCol = false;
+  if (r.error && /edited_at/.test(r.error.message||'')){ noCol = true; r = await sb.from('messages').update({ text:t }).eq('id', id).select(); }
+  busy(false);
+  if (r.error) return fail(r.error);
+  if (!r.data || !r.data.length) return toast('Opslaan is niet gelukt. Voer eerst prikbord_bewerken.sql uit in Supabase.', true);
+  m.text = t; if (!noCol) m.edited_at = now;
+  closeModal(); render(); toast(noCol ? 'Aangepast (voer prikbord_bewerken.sql uit voor het label "aangepast")' : 'Bericht aangepast');
 }
 async function msgDel(id){
   if (!await ask('Bericht verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return;
@@ -2773,22 +2839,27 @@ function renderJaren(){
   const yearTable = all.slice().reverse().map(a => `<button type="button" class="krow kbtn ${a.y===Yj?'cur':''}" data-act="jar-year" data-v="${a.y}"><b style="min-width:48px;font-size:16px">${a.y}</b>
       <div class="kl"><small style="margin:0">Kosten ${eur0(a.k)} · Opbrengsten ${eur0(a.o)}</small></div><b class="amt ${a.o - a.k < -0.5 ? 'negc' : 'posc'}">${a.o - a.k < -0.5 ? '−' : '+'}${eur0(Math.abs(a.o - a.k))}</b></button>`).join('');
   const yTitle = Yj === y0 ? ' (lopend jaar)' : '';
-  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('file','sm')}</span><div><h2>Jaaroverzicht ${Yj}${yTitle}</h2><div class="small muted">Kosten en opbrengsten van het huis volgens de Exploitatierekening</div></div></div></div>
+  return `<div class="card"><div class="sec-h jar-head"><div class="lead"><span class="ic-tile">${I('file','sm')}</span><div><h2>Jaaroverzicht ${Yj}${yTitle}</h2><div class="small muted">Kosten en opbrengsten van het huis volgens de Exploitatierekening</div></div></div>
+        <div class="jar-tools" role="group" aria-label="Cijfers beheren">
+          <label class="btn tonal sm xlsLbl" title="Excel-bestand(en) kiezen">${I('upload','sm')}Excel kiezen<input class="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
+          <button type="button" class="btn ghost sm" data-act="xls-template" title="Sjabloon voor ${y0+1} downloaden">${I('download','sm')}Sjabloon</button>
+          ${isAdmin() && rows.length ? `<button type="button" class="btn danger-ghost sm" data-act="yr-del" data-v="${Yj}" title="Cijfers van ${Yj} verwijderen">${I('trash','sm')}Jaar verwijderen</button>` : ''}
+        </div></div>
       ${ychips(yrs, 'jar-year', Yj)}
       ${rows.length ? `<div class="stats" style="margin-bottom:0">
         ${stat('receipt', eur0(tK), 'Totale kosten', bK ? `begroting ${eur0(bK)}` : '')}
         ${stat('chart', eur0(tO), 'Totale opbrengsten', bO ? `begroting ${eur0(bO)}` : '')}
         ${stat('sparkle', (res < -0.5 ? '−' : res > 0.5 ? '+' : '') + eur0(Math.abs(res)), 'Resultaat', res < -0.5 ? 'tekort dit jaar' : 'overschot dit jaar')}
         ${stat('home', B ? eur0(B.actual) : '–', 'Reserve (banksaldo)', B ? `eind ${Yj}` : 'niet ingevuld')}</div>
-      ${Yj === y0 ? `<div class="note warn" style="margin-top:12px">${I('info')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad hieronder een Excel in.`)}</div>
+      ${Yj === y0 ? `<div class="note warn" style="margin-top:12px">${I('info')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad een Excel in.`)}</div>
     ${rows.length ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><div><h3>Kosten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(K, false)}${tot('Totale kosten', bK, tK, tK - bK, false, 'kosten')}</div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Opbrengsten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(O, true)}${tot('Totale opbrengsten', bO, tO, tO - bO, true, 'opbrengst')}</div>
-      ${isAdmin() ? `<button type="button" class="btn danger-ghost block" style="margin-bottom:12px" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}` : ''}
+      ${isAdmin() ? `<button type="button" class="btn danger-ghost block jar-mobile" style="margin-bottom:12px" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}` : ''}
     <div class="jar-grid ${expCard ? 'two' : ''}">${expCard ? `<div>${expCard}</div>` : ''}<div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Alle jaren</h3><div class="small muted">Tik op een jaar om het te bekijken</div></div></div></div>
         ${all.length ? `${svg}<div class="legend"><span><i class="sw" style="background:#64748B"></i>Kosten</span><span><i class="sw" style="background:var(--accent)"></i>Opbrengsten</span></div>${yearTable}` : empty('calendar', 'Nog geen jaren ingeladen')}</div>
     </div></div>
-    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('upload','sm')}</span><div><h3>Nieuw jaar inladen</h3><div class="small muted">Met een Excel-bestand</div></div></div></div>
+    <div class="card jar-mobile"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('upload','sm')}</span><div><h3>Nieuw jaar inladen</h3><div class="small muted">Met een Excel-bestand</div></div></div></div>
         <p class="small" style="margin:0 0 12px;color:var(--ink2)">Kies de <b>Exploitatierekening</b> (.xls of .xlsx) van een jaar, of het sjabloon hieronder. Je kunt meerdere bestanden tegelijk kiezen. Cijfers van een jaar dat er al staat worden bijgewerkt.</p>
         <label class="btn tonal block" style="cursor:pointer">${I('upload','sm')}Excel-bestand(en) kiezen<input id="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
         <button type="button" class="btn ghost block" style="margin-top:10px" data-act="xls-template">${I('download','sm')}Sjabloon voor ${y0+1} downloaden</button></div>
@@ -3222,8 +3293,14 @@ function renderChecklist(list, title, ic){
     <div class="btn-row" style="margin-top:14px"><button class="btn ghost sm" data-act="check-reset" data-list="${list}">${I('refresh','xs')}Opnieuw beginnen</button>
     ${isAdmin()?`<button class="btn ghost sm" data-act="cl-edit" data-list="${list}">${I('edit','xs')}Lijst aanpassen</button>`:''}</div></div>`;
 }
+const WELCOME = {
+  title: 'Welkom in Gilly-sur-Loire',
+  text: 'Fijn dat jullie er zijn! Of je nu als familie of als gast komt: voel je hier lekker thuis. Hieronder vind je alles wat handig is om te weten over het huis. Heb je een vraag of wil je iets delen, zet het gerust op het prikbord.',
+  sign: 'Geniet van jullie verblijf!'
+};
 function renderHuis(){
-  return `<div class="layout"><div>
+  return `<div class="card welcome"><span class="ic-tile">${I('heart','sm')}</span><div><h2>${esc(WELCOME.title)}</h2><p>${esc(WELCOME.text)}</p><p class="sig">${esc(WELCOME.sign)}</p></div></div>
+    <div class="layout"><div>
     <div class="sec-h" style="margin:4px 4px 14px"><h2>Alles over het huis</h2>${isAdmin()?`<button class="btn tonal sm" data-act="info-edit">${I('plus','sm')}Onderwerp</button>`:''}</div>
     ${S.info.map(i=>`<details class="acc"><summary><span class="ic-tile">${infoIcon(i.icon)}</span>${esc(i.title)}${I('down','chev')}</summary>
       <div class="c"><div class="ct">${esc(i.content).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>
@@ -3375,6 +3452,8 @@ document.addEventListener('click', async e => {
     case 'chore-del': choreDel(id); break;
     case 'msg-post': msgPost(); break;
     case 'msg-del': msgDel(id); break;
+    case 'msg-edit': msgEdit(id); break;
+    case 'msg-edit-save': msgEditSave(id); break;
     case 'msg-pin': msgPin(id); break;
     case 'board': S.board = el.dataset.v; render(); break;
     case 'weather-open': weatherOpen(); break;
@@ -3426,7 +3505,7 @@ document.addEventListener('change', async e => {
     if (tot && dn===tot) toast('Alles afgevinkt!');
     return;
   }
-  if (t.id==='xlsFile'){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
+  if (t.id==='xlsFile' || (t.classList && t.classList.contains('xlsFile'))){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
   if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
   if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
   switch(t.dataset.change){
