@@ -1367,6 +1367,33 @@ html.standalone{--tb:env(safe-area-inset-top)}
 /* ===== Downloaden ===== */
 .dlbar{height:10px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:6px}
 .dlbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .25s}
+
+/* ===== Wachtwoord vergeten (inlogscherm) ===== */
+.pw-forgot{display:block;margin:10px auto 0;padding:10px 14px;background:none;border:0;color:var(--ink2);font-size:15.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(51,65,85,.4)}
+.pw-forgot:hover{color:var(--ink)}.pw-forgot.hidden{display:none}
+
+/* ===== Log ===== */
+.lgreq,.lgacc,.lgrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.lgreq:first-of-type,.lgacc:first-of-type,.lgrow:first-child{border-top:0}
+.lgreq{flex-wrap:wrap}
+.lgreq .lgb{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.lgw{flex:1 1 180px;min-width:0;line-height:1.3}
+.lgw b{font-size:16px}
+.lgw>span:not(.tag){display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.lgw>span b{font-size:inherit;color:var(--ink2)}
+.lgw .tag{vertical-align:2px;margin-left:4px}
+.lgav{position:relative;flex:none}
+.lgav .chore-ic{width:44px;height:44px;border-radius:50%}
+.lgdot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#CBD5E1;border:2px solid #fff}
+.lgdot.on{background:#22A05A}
+.lgn{flex:none;text-align:center;min-width:54px}
+.lgn b{display:block;font-size:20px;line-height:1.1}.lgn small{font-size:11.5px;color:var(--muted);font-weight:600}
+.lgi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}
+.lgi svg.i{width:19px;height:19px}
+.lgrow.warn .lgi{background:#FDEFC7;color:#8A5A00}
+.lgrow .lgw{flex:1 1 0}
+.lgchips{margin-bottom:8px;flex-wrap:wrap;overflow:visible}
+@media(min-width:1000px) and (min-height:640px){.lglist{max-height:none}}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1407,6 +1434,7 @@ html.standalone{--tb:env(safe-area-inset-top)}
           <label class="lbl" for="pw">Wachtwoord voor <span id="pwWho"></span></label>
           <input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord">
           <button class="btn block lg" style="margin-top:12px" data-act="do-login" id="loginBtn">Inloggen</button>
+          <button type="button" class="pw-forgot" id="pwForgot" data-act="pw-forgot">Wachtwoord vergeten?</button>
         </div>
       </div>
       <div id="loginInfo"></div>
@@ -1625,6 +1653,7 @@ const DEF = clone({
   login:     { accounts:CONFIG.ACCOUNTS },
   families:  { short:{ HT:'H&T', RP:'R&P', CA:'C&A' }, colors:CONFIG.COLORS },
   accounting:{ fam:{ HT:8005, RP:8010, CA:8000 }, deposit:8500 },
+  notify:    { on:true, email:'eriklucgerrits@gmail.com' },
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
   seasons:   {}
@@ -1962,6 +1991,7 @@ function pickLogin(key){
   document.querySelectorAll('.ftile,.otile').forEach(t => t.classList.toggle('sel', t.dataset.key===key));
   if (key==='GAST' && CONFIG.ACCOUNTS.GAST.password) return doLogin(CONFIG.ACCOUNTS.GAST.password);
   $('pwWho').textContent = CONFIG.ACCOUNTS[key].label;
+  $('pwForgot').classList.toggle('hidden', key==='GAST');
   $('pwBox').classList.remove('hidden'); $('pw').value = ''; setTimeout(()=>$('pw').focus(), 50);
 }
 async function doLogin(pw){
@@ -1972,6 +2002,7 @@ async function doLogin(pw){
   const { error } = await sb.auth.signInWithPassword({ email: CONFIG.ACCOUNTS[loginKey].email, password: pw });
   busy(false);
   if (error) return toast('Wachtwoord klopt niet. Probeer het nog eens.', true);
+  S._viaLogin = true;
   await start();
 }
 async function logout(){
@@ -1988,13 +2019,14 @@ async function start(){
   try{
     const { data, error } = await sb.rpc('my_account'); if (error) throw error;
     if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
-    S.me = data[0];
+    S.me = data[0]; sideLoad();
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     const saved = sessionStorage.getItem('tab');
     S.tab = S.me.role==='gast' ? (['huis','prikbord'].includes(saved) ? saved : 'huis') : (saved || 'agenda');
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
     showSkeleton();
     await loadAll(); render(); loadWeather(); preloadSeasons();
+    logOpen(!!S._viaLogin); S._viaLogin = false;
     try{ history.replaceState({tab:S.tab}, ''); }catch{}
   }catch(e){ fail(e); }
   busy(false);
@@ -2029,9 +2061,10 @@ const TBL = {
   events:    () => sb.from('events').select('*').gte('event_date', `${new Date().getFullYear()-1}-01-01`).order('event_date').order('start_time', {nullsFirst:true}),
   rates:     () => sb.from('rates').select('*').order('id'),
   yearacc:   () => sb.from('year_accounts').select('*').order('year').order('account'),
-  kinds:     () => sb.from('booking_kinds').select('*')
+  kinds:     () => sb.from('booking_kinds').select('*'),
+  logreq:    () => isAdmin() ? sb.from('app_log').select('*').eq('kind','pw_vergeten').is('handled_at',null).order('created_at',{ascending:false}) : Promise.resolve({ data:[] })
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -2141,7 +2174,7 @@ function navTabs(){
   if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
              ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0]];
-  if (isAdmin()) t.push(['beheer','sliders','Beheer',0]);
+  if (isAdmin()) t.push(['beheer','sliders','Beheer',(S.logreq || []).length]);
   return t;
 }
 function updateNowLine(){
@@ -2162,7 +2195,15 @@ function heroPlace(){
 (MQ_SIDE.addEventListener ? MQ_SIDE.addEventListener.bind(MQ_SIDE, 'change') : MQ_SIDE.addListener.bind(MQ_SIDE))(() => { if (S.me){ heroHome(); heroPlace(); } });
 
 /* ---------- zijbalk: open bij het starten, daarna een smalle balk met iconen; vastzetten kan ---------- */
-const SIDE = { pinned: (() => { try{ return localStorage.getItem('sidePin')==='1'; }catch{ return false; } })(), full:true, ov:false, hov:false, tm:0 };
+const SIDE = { pinned:false, full:true, ov:false, hov:false, tm:0 };
+const acctCode = () => !S.me ? '' : S.me.role==='admin' ? 'ADMIN' : S.me.role==='gast' ? 'GAST' : (S.me.family || '');
+const sideKey = () => 'side:' + acctCode();
+function sideLoad(){      // bij het inloggen: zet het menu zoals deze gebruiker het op dit apparaat het laatst achterliet
+  let v = null; try{ v = JSON.parse(localStorage.getItem(sideKey()) || 'null'); }catch{}
+  if (!v){ let p = false; try{ p = localStorage.getItem('sidePin')==='1'; }catch{} v = { pinned:p, full:true }; }   // eerste keer: open (of de oude vastzet-keuze)
+  SIDE.pinned = !!v.pinned; SIDE.full = SIDE.pinned || v.full !== false; SIDE.ov = false; SIDE.hov = false;
+}
+function sideSave(){ if (!S.me) return; try{ localStorage.setItem(sideKey(), JSON.stringify({ pinned:SIDE.pinned, full:SIDE.pinned || SIDE.full })); }catch{} }
 const sideMode = () => !MQ_SIDE.matches ? 'off' : (SIDE.pinned || SIDE.full) ? 'full' : (SIDE.ov ? 'ov' : 'rail');
 function sideMeasure(){
   const side = $('side'); if (!side || !MQ_SIDE.matches || side.classList.contains('hidden')) return;
@@ -2179,7 +2220,7 @@ try{ document.fonts && document.fonts.ready.then(() => { if (S.me) sideMeasure()
 function sideApply(){
   const app = $('app'), side = $('side'); if (!app || !side) return;
   const m = sideMode(), gone = side.classList.contains('hidden');
-  app.dataset.side = m; sideMeasure();
+  app.dataset.side = m; sideMeasure(); sideSave();
   const sp = $('sideSpacer'); if (sp) sp.classList.toggle('hidden', gone);
   const sc = $('sideScrim'); if (sc) sc.classList.toggle('on', m==='ov');
   const t = side.querySelector('.rail-top'); if (t) t.setAttribute('aria-expanded', String(m==='ov'));
@@ -2188,7 +2229,7 @@ function sideApply(){
 function sideSet(o){ Object.assign(SIDE, o); clearTimeout(SIDE.tm); sideApply(); }
 function sideAfterNav(){ clearTimeout(SIDE.tm); if (MQ_SIDE.matches && !SIDE.pinned){ SIDE.full = false; SIDE.ov = false; SIDE.hov = false; sideApply(); } }
 function sidePin(){
-  const on = !SIDE.pinned; SIDE.pinned = on; try{ localStorage.setItem('sidePin', on ? '1' : '0'); }catch{}
+  const on = !SIDE.pinned; SIDE.pinned = on;
   if (on){ SIDE.full = true; SIDE.ov = false; SIDE.hov = false; } sideSet({});
   toast(on ? 'Menu staat vast' : 'Menu klapt in na je keuze');
 }
@@ -3931,7 +3972,7 @@ async function clDel(id, list){ busy(true); const {error}=await sb.from('checkli
 
 /* ============================== BEHEER ============================== */
 /* ============================== BEHEER ============================== */
-const BTABS = [['planning','Planning','calendar'],['algemeen','Algemeen','sliders'],['families','Families','users'],['uiterlijk','Uiterlijk','palette'],['overdracht','Overdracht','key']];
+const BTABS = [['planning','Planning','calendar'],['algemeen','Algemeen','sliders'],['families','Families','users'],['uiterlijk','Uiterlijk','palette'],['log','Log','clock'],['overdracht','Overdracht','key']];
 const bCard = (ic, title, sub, inner) => `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(ic,'sm')}</span><div><h2>${title}</h2>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div></div>${inner}</div>`;
 const bFld = (id, label, val, attr='') => `<div class="bf"><label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" value="${esc(val ?? '')}" ${attr}></div>`;
 const bSwitch = (id, label, on, hint='') => `<label class="tgl bf"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span class="trk"></span><span class="tx">${label}${hint ? `<small>${hint}</small>` : ''}</span></label>`;
@@ -3943,8 +3984,8 @@ function renderBeheer(){
   const tab = S.bTab || sessionStorage.getItem('bTab') || 'planning';
   const chips = `<div class="segctl bseg" role="tablist" aria-label="Beheer">${BTABS.map(([k,l,ic]) => `<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="b-tab" data-v="${k}">${I(ic,'sm')}<span>${l}</span></button>`).join('')}</div>`;
   const note = SET.ok === false ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Instellingen opslaan kan pas nadat je <b>instellingen.sql</b> één keer hebt uitgevoerd in Supabase (SQL Editor). Tot die tijd werkt de app met de standaardwaarden.</span></div>` : '';
-  const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='uiterlijk' ? bUiterlijk() : tab==='overdracht' ? bOverdracht() : bPlanning();
-  return chips + (tab==='planning' ? '' : note) + body;
+  const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='uiterlijk' ? bUiterlijk() : tab==='log' ? bLog() : tab==='overdracht' ? bOverdracht() : bPlanning();
+  return chips + (tab==='planning' || tab==='log' ? '' : note) + body;
 }
 function bPlanning(){
   const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
@@ -4054,7 +4095,149 @@ function bUiterlijk(){
   </div></div>`;
 }
 
+/* ---- Log ---- */
+async function loadLog(silent){
+  S._logLoading = true;
+  try{
+    const [ov, ev] = await Promise.all([ sb.rpc('admin_login_overview'), sb.from('app_log').select('*').order('created_at', { ascending:false }).limit(300) ]);
+    if (ov.error || ev.error) throw (ov.error || ev.error);
+    S.logOv = ov.data || []; S.logs = ev.data || []; S.logErr = null;
+  }catch(e){ S.logErr = (e && e.message) || String(e); S.logOv = []; S.logs = []; }
+  S._logLoading = false;
+  if (!silent && S.tab==='beheer') render();
+}
+const LOGK = { login:['key','logde in','Inloggen'], open:['eye','opende de app','App geopend'], pw_vergeten:['lock','is het wachtwoord vergeten','Wachtwoord vergeten'], pw_gewijzigd:['refresh','kreeg een nieuw wachtwoord','Wachtwoord gewijzigd'] };
+function bLog(){
+  if (S.logs === undefined && !S._logLoading) loadLog();
+  const n = setGet('notify');
+  const mail = bCard('mail','Meldingen naar Beheer','Bij \u201cwachtwoord vergeten\u201d krijgt Beheer een e-mail en komt er een melding in dit tabblad.',
+    `${bSwitch('nOn','E-mail sturen bij wachtwoord vergeten', n.on !== false)}
+     ${bFld('nMail','E-mailadres of code',n.email,'inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false"')}
+     <div class="btn-row" style="margin-top:16px"><button type="button" class="btn" data-act="mail-save">Opslaan</button><button type="button" class="btn tonal" data-act="mail-test">${I('mail','sm')}Test-e-mail</button></div>
+     <p class="small muted" style="margin:14px 0 0">De mail gaat via FormSubmit. <b>De eerste keer</b> stuurt FormSubmit een bevestigingsmail naar dit adres. Klik daarin op de knop om te activeren, en kijk zo nodig in de spam. Stuur daarom eerst een test-e-mail. Wil je het adres niet in de pagina laten staan, vul dan de geheime code in die FormSubmit je na het activeren mailt.</p>`);
+  if (S.logs === undefined) return `<div class="layout"><div><div class="card"><div class="sk" style="height:22px;width:50%;margin-bottom:14px"></div><div class="sk" style="height:120px"></div></div></div><div>${mail}</div></div>`;
+  if (S.logErr){
+    const miss = /app_log|admin_login_overview|schema cache|does not exist|could not find/i.test(S.logErr);
+    return `<div class="layout"><div><div class="card"><div class="note warn" style="margin:0">${I('info')}<span>${miss ? 'Het logboek staat nog niet aan. Voer <b>logboek.sql</b> één keer uit in Supabase (SQL Editor) en tik daarna op Opnieuw laden.' : 'Het logboek kon niet worden geladen: ' + esc(S.logErr)}</span></div>
+      <button type="button" class="btn tonal block" style="margin-top:14px" data-act="log-reload">${I('refresh','sm')}Opnieuw laden</button></div></div><div>${mail}</div></div>`;
+  }
+  const reqs = S.logs.filter(x => x.kind==='pw_vergeten' && !x.handled_at);
+  const accts = [...FAMS, 'GAST', 'ADMIN'], ovBy = {}; (S.logOv || []).forEach(o => ovBy[o.account] = o);
+  const order = accts.slice().sort((a, b) => String(ovBy[b]?.last_seen || '').localeCompare(String(ovBy[a]?.last_seen || '')));
+  const f = S.logF || 'alle', fa = S.logA || '', more = S.logMore || 60;
+  const list = S.logs.filter(x => (f==='alle' || (f==='pw' ? /^pw_/.test(x.kind) : x.kind===f)) && (!fa || x.account===fa));
+  const reqCard = reqs.length ? `<div class="card decide-card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('lock')}</span><div><h2>Wachtwoord vergeten</h2><div class="small muted">Deze mensen wachten op een nieuw wachtwoord</div></div></div><span class="badge">${reqs.length}</span></div>
+    ${reqs.map(r => `<div class="lgreq">${logAv(r.account)}<div class="lgw"><b>${esc(logName(r.account))}</b><span>${fmtWhen(r.created_at)} · ${fmtAgo(r.created_at)}${r.device ? ' · ' + esc(r.device) : ''}</span></div>
+      <div class="lgb">${r.account!=='GAST' ? `<button type="button" class="btn sm" data-act="pw-open" data-k="${esc(r.account)}" data-req="${r.id}">${I('key','sm')}Wachtwoord instellen</button>` : ''}<button type="button" class="btn ghost sm" data-act="req-done" data-id="${r.id}">${I('check','sm')}Afgehandeld</button></div></div>`).join('')}</div>` : '';
+  const ovCard = `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><div><h2>Wie was er het laatst?</h2><div class="small muted">Laatst ingelogd en laatst gebruikt, per account</div></div></div><button type="button" class="iconbtn" data-act="log-reload" aria-label="Opnieuw laden" title="Opnieuw laden">${I('refresh','sm')}</button></div>
+    ${order.map(c => { const o = ovBy[c], seen = o?.last_seen, fresh = seen && (Date.now() - new Date(seen).getTime()) < 864e5;
+      return `<div class="lgacc"><div class="lgav">${logAv(c)}<i class="lgdot ${fresh ? 'on' : ''}" title="${fresh ? 'Afgelopen 24 uur actief' : ''}"></i></div><div class="lgw"><b>${esc(logName(c))}</b>
+        <span>${o?.last_login ? `Ingelogd: <b>${fmtWhen(o.last_login)}</b>${o.last_login_device ? ' · ' + esc(o.last_login_device) : ''}` : 'Nog niet ingelogd sinds het logboek aan staat'}</span>
+        ${o?.last_seen ? `<span>Laatst actief: ${fmtWhen(o.last_seen)} (${fmtAgo(o.last_seen)})${o.last_seen_device ? ' · ' + esc(o.last_seen_device) : ''}</span>` : ''}</div>
+        <div class="lgn" title="Afgelopen 30 dagen"><b>${(Number(o?.logins_30d) || 0)}</b><small>inlog${(Number(o?.logins_30d) || 0) === 1 ? '' : 'gen'}</small></div></div>`; }).join('')}
+    <p class="small muted" style="margin:12px 0 0">\u201cLaatst actief\u201d telt ook als iemand de app opent zonder opnieuw in te loggen. Het logboek begint op het moment dat logboek.sql is uitgevoerd.</p></div>`;
+  const chip = (k, l) => `<button type="button" class="${f===k ? 'on' : ''}" data-act="log-filter" data-v="${k}">${l}</button>`;
+  const actCard = `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('clock','sm')}</span><div><h2>Activiteit</h2><div class="small muted">${list.length} ${list.length===1 ? 'regel' : 'regels'}${f!=='alle' || fa ? ' (gefilterd)' : ''}</div></div></div></div>
+    <div class="ychips lgchips">${chip('alle','Alles')}${chip('login','Inloggen')}${chip('open','App geopend')}${chip('pw','Wachtwoord')}</div>
+    <select class="inp" data-change="log-acc" aria-label="Filter op account" style="margin:2px 0 6px"><option value="">Alle accounts</option>${accts.map(c => `<option value="${esc(c)}" ${fa===c ? 'selected' : ''}>${esc(logName(c))}</option>`).join('')}</select>
+    ${list.length ? `<div class="lglist">${list.slice(0, more).map(x => { const k = LOGK[x.kind] || ['info', x.kind, x.kind];
+      return `<div class="lgrow ${x.kind==='pw_vergeten' && !x.handled_at ? 'warn' : ''}"><span class="lgi">${I(k[0],'sm')}</span><div class="lgw"><b>${esc(logName(x.account))}</b> ${k[1]}${x.kind==='pw_gewijzigd' && x.detail ? ' (' + esc(x.detail) + ')' : ''}${x.kind==='pw_vergeten' && x.handled_at ? ' <span class="tag t-ok nodot">afgehandeld</span>' : ''}<span>${fmtWhen(x.created_at)}${x.device ? ' · ' + esc(x.device) : ''}</span></div></div>`; }).join('')}</div>
+      ${list.length > more ? `<button type="button" class="btn tonal block" style="margin-top:10px" data-act="log-more">Meer tonen (${list.length - more})</button>` : ''}` : empty('clock', 'Geen regels voor dit filter')}
+    <button type="button" class="btn ghost block" style="margin-top:14px" data-act="log-clean">${I('trash','sm')}Regels ouder dan 90 dagen opschonen</button></div>`;
+  return `<div class="layout"><div>${reqCard}${ovCard}${mail}</div><div>${actCard}</div></div>`;
+}
+async function reqDone(id){
+  busy(true); const { error } = await sb.from('app_log').update({ handled_at:new Date().toISOString() }).eq('id', id); if (error) return fail(error);
+  await loadLog(true); await loadAll('logreq'); busy(false); render(); toast('Afgehandeld');
+}
+async function logClean(){
+  if (!await ask('Oude regels opschonen?', 'Alle inlog- en gebruiksregels ouder dan 90 dagen worden verwijderd. Openstaande wachtwoordmeldingen blijven staan.', 'Opschonen', true)) return;
+  busy(true); const cut = new Date(Date.now() - 90 * 864e5).toISOString();
+  const { error } = await sb.from('app_log').delete().lt('created_at', cut).neq('kind', 'pw_vergeten'); if (error) return fail(error);
+  await loadLog(true); busy(false); render(); toast('Opgeschoond');
+}
+async function mailSave(){
+  const v = $('nMail').value.trim(); if ($('nOn').checked && !v) return toast('Vul een e-mailadres in, of zet de mail uit', true);
+  return setSaveUI('notify', { on:$('nOn').checked, email:v }, 'Opgeslagen');
+}
+async function mailTest(){
+  const v = $('nMail').value.trim(); if (!v) return toast('Vul eerst een e-mailadres in', true);
+  busy(true); const r = await mailAdmin(`${CONFIG.APP_NAME}: test`, 'Dit is een test van de melding \u201cwachtwoord vergeten\u201d. Komt dit binnen, dan werkt de mail.', v); busy(false);
+  openModal('Test-e-mail', `<div class="note ${r.ok ? 'ok' : 'warn'}" style="margin:6px 0 0">${I(r.ok ? 'checkc' : 'info')}<span>${esc(r.msg)}</span></div>
+    <p class="small muted" style="margin:14px 0 0">${r.ok ? 'Kijk in je inbox (en de spam). Bij de eerste keer moet je eerst op de bevestigingsknop in de mail van FormSubmit klikken.' : 'Controleer het adres en probeer het opnieuw.'}</p>
+    <button type="button" class="btn block" style="margin-top:16px" data-act="close">Sluiten</button>`);
+}
+
 /* ---- Overdracht ---- */
+/* ---------- logboek: wie logt in, wie opent de app ---------- */
+function deviceLabel(){
+  const ua = navigator.userAgent || '', touch = (navigator.maxTouchPoints || 0) > 1;
+  let dev = 'Apparaat';
+  if (/iPhone/.test(ua)) dev = 'iPhone'; else if (/iPad/.test(ua) || (/Macintosh/.test(ua) && touch)) dev = 'iPad';
+  else if (/Android/.test(ua)) dev = /Mobile/.test(ua) ? 'Android-telefoon' : 'Android-tablet';
+  else if (/Windows/.test(ua)) dev = 'Windows-pc'; else if (/Macintosh/.test(ua)) dev = 'Mac'; else if (/Linux/.test(ua)) dev = 'Linux-pc';
+  let standalone = false; try{ standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }catch{}
+  const br = /Edg\//.test(ua) ? 'Edge' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '';
+  return dev + (standalone ? ' · app' : br ? ' · ' + br : '');
+}
+async function logEvent(kind, detail){ try{ await sb.rpc('log_event', { p_kind:kind, p_device:deviceLabel(), p_detail:detail || null }); }catch{} }
+function logOpen(force){            // "app geopend": hooguit eens per 30 minuten per apparaat
+  if (!S.me) return; const k = 'logOpen:' + acctCode(); let last = 0; try{ last = Number(localStorage.getItem(k) || 0); }catch{}
+  if (!force && Date.now() - last < 30 * 60000) return;
+  try{ localStorage.setItem(k, String(Date.now())); }catch{}
+  logEvent(force ? 'login' : 'open');
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me) logOpen(false); });
+function fmtWhen(iso){
+  if (!iso) return 'nog nooit';
+  const d = new Date(iso), n = new Date(), hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const diff = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  if (diff === 0) return 'vandaag ' + hm; if (diff === 1) return 'gisteren ' + hm;
+  if (diff > 1 && diff < 7) return DAG[d.getDay()] + ' ' + hm;
+  return `${d.getDate()} ${MND[d.getMonth()].slice(0,3)}${d.getFullYear() !== n.getFullYear() ? ' ' + d.getFullYear() : ''} ${hm}`;
+}
+function fmtAgo(iso){
+  if (!iso) return ''; const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 2) return 'zojuist'; if (m < 60) return m + ' min geleden'; const h = Math.round(m / 60); if (h < 24) return h + ' uur geleden';
+  const dd = Math.round(h / 24); return dd + (dd === 1 ? ' dag' : ' dagen') + ' geleden';
+}
+const logName = c => c==='GAST' ? (setGet('login').accounts.GAST?.label || 'Gast') : c==='ADMIN' ? (setGet('login').accounts.ADMIN?.label || 'Beheer') : famName(c);
+const logAv = c => c==='GAST' ? `<span class="chore-ic">${I('luggage')}</span>` : avatar(c);
+
+/* ---------- wachtwoord vergeten: melding in het logboek + e-mail naar Beheer ---------- */
+async function mailAdmin(subject, text, toOverride){
+  const n = setGet('notify'), to = String(toOverride ?? n.email ?? '').trim().replace(/[^\w@.\-+]/g, '');
+  if (!to) return { ok:false, msg:'Er is geen e-mailadres ingevuld.' };
+  try{
+    const r = await fetch('https://formsubmit.co/ajax/' + to, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({ _subject:subject, _template:'box', _captcha:'false', App:CONFIG.APP_NAME, Melding:text }) });
+    const j = await r.json().catch(() => ({})), ok = r.ok && String(j.success) !== 'false';
+    return { ok, msg: j.message || (ok ? 'Verstuurd.' : 'Er ging iets mis (' + r.status + ').') };
+  }catch(e){ return { ok:false, msg:'Geen verbinding met de mailservice.' }; }
+}
+async function pwForgot(){
+  const key = loginKey; if (!key || key==='GAST') return;
+  const nm = CONFIG.ACCOUNTS[key]?.label || key;
+  if (!await ask('Wachtwoord vergeten?', `Beheer krijgt een bericht dat het wachtwoord van ${nm} kwijt is. Beheer zet daarna een nieuw wachtwoord voor je klaar.`, 'Bericht naar Beheer')) return;
+  busy(true);
+  let st = null, rpcErr = null;
+  try{ const r = await sb.rpc('request_password_reset', { p_account:key, p_device:deviceLabel() }); rpcErr = r.error; st = Array.isArray(r.data) ? r.data[0] : r.data; }catch(e){ rpcErr = e; }
+  if (!rpcErr && st === 'recent'){ busy(false); return confirmPop('Al gemeld', 'Beheer is al op de hoogte gebracht. Even geduld.'); }
+  if (!rpcErr && st === 'ongeldig'){ busy(false); return toast('Dit account kan geen nieuw wachtwoord aanvragen', true); }
+  if (!rpcErr && st === 'druk'){ busy(false); return toast('Er zijn net veel meldingen geweest. Probeer het later nog eens.', true); }
+  const n = setGet('notify'); let mailed = false;
+  if (n.on !== false){
+    const url = location.origin + location.pathname, who = key==='ADMIN' ? 'Beheer' : nm;
+    const r = await mailAdmin(`${CONFIG.APP_NAME}: ${who} is het wachtwoord vergeten`,
+      key==='ADMIN' ? `Het wachtwoord van Beheer is vergeten (${new Date().toLocaleString('nl-NL')}, ${deviceLabel()}). Zet een nieuw wachtwoord in Supabase: Authentication > Users.`
+                     : `${nm} is het wachtwoord vergeten (${new Date().toLocaleString('nl-NL')}, ${deviceLabel()}).\n\nOpen ${url}, ga naar Beheer > Log en kies \u201cWachtwoord instellen\u201d bij deze melding. Laat het nieuwe wachtwoord daarna aan ${nm} weten.`);
+    mailed = r.ok;
+  }
+  busy(false);
+  if (rpcErr && !mailed) return toast('Versturen lukt nu niet. Vraag Beheer persoonlijk om een nieuw wachtwoord.', true);
+  confirmPop('Beheer is op de hoogte', key==='ADMIN' ? 'Er is een e-mail onderweg.' : 'Je krijgt een nieuw wachtwoord van Beheer.');
+}
+
 /* ---------- app verversen (alleen Beheer): oude bestanden uit het geheugen halen en opnieuw laden ---------- */
 async function appRefresh(){
   if (!await ask('App verversen?', 'De app wist het opgeslagen geheugen van de browser en laadt de nieuwste versie opnieuw. Je blijft ingelogd en je gegevens blijven staan.', 'Verversen')) return;
@@ -4095,7 +4278,8 @@ function bOverdracht(){
 }
 
 /* ---------- wachtwoorden wijzigen (via databasefunctie admin_set_password) ---------- */
-function pwOpen(k){
+function pwOpen(k, reqId){
+  S._pwReq = reqId ? Number(reqId) : null;
   const A = setGet('login').accounts, a = A[k] || {}, nm = k==='GAST' ? (a.label || 'Gast') : k==='ADMIN' ? (a.label || 'Beheer') : famName(k);
   if (!a.email) return toast('Vul eerst het e-mailadres in bij dit account en sla op', true);
   openModal('Wachtwoord van ' + esc(nm), `<p class="small muted" style="margin:0 0 4px">Account: <b>${esc(a.email)}</b></p>
@@ -4114,6 +4298,8 @@ async function pwSave(k){
   const { error } = await sb.rpc('admin_set_password', { p_email:a.email, p_password:p1 });
   if (error){ busy(false); const m = error.message || ''; return toast(/admin_set_password|schema cache|could not find/i.test(m) ? 'Voer eerst wachtwoorden.sql uit in Supabase (SQL Editor).' : /alleen beheer|42501/i.test(m + (error.code||'')) ? 'Alleen Beheer mag wachtwoorden wijzigen.' : 'Mislukt: ' + m, true); }
   if (k==='GAST' && a.password){ try{ const lg = clone(setGet('login')); lg.accounts.GAST.password = p1; await setSave('login', lg); }catch(e){ console.warn(e); } }
+  logEvent('pw_gewijzigd', logName(k));
+  if (S._pwReq){ try{ await sb.from('app_log').update({ handled_at:new Date().toISOString() }).eq('id', S._pwReq); }catch{} S._pwReq = null; await loadLog(true); await loadAll('logreq'); }
   busy(false); closeModal(); render(); toast('Wachtwoord gewijzigd');
 }
 
@@ -4382,6 +4568,135 @@ notify pgrst, 'reload schema';
 
 -- Controle: geeft de eerstvolgende gast terug (of 0 rijen als er geen is)
 select * from public.guest_welcome();
+`,
+  '5-logboek.sql': `-- =====================================================================
+-- Logboek (wie heeft wanneer ingelogd) + "wachtwoord vergeten"
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Vereist: instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Veilig om meerdere keren uit te voeren.
+-- =====================================================================
+
+-- 1. Tabel voor het logboek
+create table if not exists public.app_log (
+  id         bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  account    text not null,          -- HT, RP, CA, GAST of ADMIN
+  kind       text not null,          -- login | open | pw_vergeten | pw_gewijzigd
+  device     text,
+  detail     text,
+  handled_at timestamptz             -- alleen voor pw_vergeten: wanneer Beheer het heeft afgehandeld
+);
+create index if not exists app_log_created_idx on public.app_log (created_at desc);
+create index if not exists app_log_account_idx on public.app_log (account, created_at desc);
+
+-- 2. Alleen Beheer mag het logboek lezen, markeren en opschonen. Schrijven gaat via de functies hieronder.
+alter table public.app_log enable row level security;
+grant select, update, delete on public.app_log to authenticated;
+revoke all on public.app_log from anon;
+
+drop policy if exists "app_log_beheer_s" on public.app_log;
+drop policy if exists "app_log_beheer_u" on public.app_log;
+drop policy if exists "app_log_beheer_d" on public.app_log;
+create policy "app_log_beheer_s" on public.app_log for select to authenticated using (public.app_is_admin());
+create policy "app_log_beheer_u" on public.app_log for update to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+create policy "app_log_beheer_d" on public.app_log for delete to authenticated using (public.app_is_admin());
+
+-- 3. Ingelogde gebruiker legt zelf vast dat hij heeft ingelogd of de app heeft geopend.
+--    Het account wordt hier bepaald (niet door de app), zodat niemand zich als een ander kan voordoen.
+create or replace function public.log_event(p_kind text, p_device text default null, p_detail text default null)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare acc text;
+begin
+  select case when a.role::text = 'admin' then 'ADMIN'
+              when a.role::text = 'gast'  then 'GAST'
+              else a.family::text end
+    into acc
+    from public.my_account() a
+   limit 1;
+  if acc is null then return; end if;
+  if p_kind not in ('login', 'open', 'pw_gewijzigd') then return; end if;
+  if p_kind = 'pw_gewijzigd' and acc <> 'ADMIN' then return; end if;
+
+  insert into public.app_log (account, kind, device, detail)
+  values (acc, p_kind, left(p_device, 80), left(p_detail, 200));
+
+  -- af en toe oude regels (ouder dan 180 dagen) opruimen; openstaande meldingen blijven staan
+  if random() < 0.02 then
+    delete from public.app_log
+     where created_at < now() - interval '180 days'
+       and not (kind = 'pw_vergeten' and handled_at is null);
+  end if;
+end;
+$$;
+grant execute on function public.log_event(text, text, text) to authenticated;
+revoke execute on function public.log_event(text, text, text) from anon;
+
+-- 4. "Wachtwoord vergeten": ook mogelijk zonder in te loggen. Met bescherming tegen misbruik.
+create or replace function public.request_password_reset(p_account text, p_device text default null)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare n int;
+begin
+  if p_account is null or p_account = 'GAST' or p_account !~ '^[A-Z]{2,8}$' then return 'ongeldig'; end if;
+  if p_account <> 'ADMIN' and not exists (select 1 from public.families f where f.code = p_account) then
+    return 'ongeldig';
+  end if;
+  -- niet vaker dan eens per 10 minuten per account
+  if exists (select 1 from public.app_log
+              where kind = 'pw_vergeten' and account = p_account and created_at > now() - interval '10 minutes') then
+    return 'recent';
+  end if;
+  -- en niet meer dan 20 per uur in totaal
+  select count(*) into n from public.app_log where kind = 'pw_vergeten' and created_at > now() - interval '1 hour';
+  if n >= 20 then return 'druk'; end if;
+
+  insert into public.app_log (account, kind, device) values (p_account, 'pw_vergeten', left(p_device, 80));
+  return 'ok';
+end;
+$$;
+grant execute on function public.request_password_reset(text, text) to anon, authenticated;
+
+-- 5. Overzicht voor Beheer: per account de laatste inlog en het laatste gebruik
+create or replace function public.admin_login_overview()
+returns table (account text, last_login timestamptz, last_login_device text,
+               last_seen timestamptz, last_seen_device text, logins_30d bigint, opens_30d bigint)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if not public.app_is_admin() then
+    raise exception 'Alleen beheer mag het logboek zien' using errcode = '42501';
+  end if;
+  return query
+  select l.account,
+         max(l.created_at) filter (where l.kind = 'login'),
+         (array_agg(l.device order by l.created_at desc) filter (where l.kind = 'login'))[1],
+         max(l.created_at) filter (where l.kind in ('login', 'open')),
+         (array_agg(l.device order by l.created_at desc) filter (where l.kind in ('login', 'open')))[1],
+         count(*) filter (where l.kind = 'login' and l.created_at > now() - interval '30 days'),
+         count(*) filter (where l.kind = 'open'  and l.created_at > now() - interval '30 days')
+    from public.app_log l
+   where l.kind in ('login', 'open')
+   group by l.account;
+end;
+$$;
+grant execute on function public.admin_login_overview() to authenticated;
+revoke execute on function public.admin_login_overview() from anon;
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 3 rijen geven (de drie functies)
+select proname from pg_proc
+ where proname in ('log_event', 'request_password_reset', 'admin_login_overview') order by proname;
 `
 };
 
@@ -4423,7 +4738,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -4544,7 +4859,7 @@ document.addEventListener('click', async e => {
     case 'logout': logout(); break;
     case 'side-toggle': sideSet({ ov: sideMode()!=='ov', hov:false }); break;
     case 'side-scrim': sideSet({ ov:false, hov:false }); break;
-    case 'side-collapse': { if (SIDE.pinned){ SIDE.pinned = false; try{ localStorage.setItem('sidePin','0'); }catch{} } sideSet({ full:false, ov:false, hov:false }); break; }
+    case 'side-collapse': { SIDE.pinned = false; sideSet({ full:false, ov:false, hov:false }); break; }
     case 'side-pin': sidePin(); break;
     case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
@@ -4638,7 +4953,7 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
-    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
+    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; if (S.bTab==='log') S.logs = undefined; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
     case 'set-app': setApp(); break;
     case 'set-welcome': setWelcome(); break;
     case 'set-guestwelcome': setGuestWelcome(); break;
@@ -4648,8 +4963,16 @@ document.addEventListener('click', async e => {
     case 'set-login': setLogin(); break;
     case 'set-export': setExport(); break;
     case 'app-refresh': appRefresh(); break;
+    case 'log-reload': S.logs = undefined; loadLog(); render(); break;
+    case 'log-filter': S.logF = el.dataset.v; S.logMore = 60; render(); break;
+    case 'log-more': S.logMore = (S.logMore || 60) + 60; render(); break;
+    case 'req-done': reqDone(el.dataset.id); break;
+    case 'log-clean': logClean(); break;
+    case 'mail-save': mailSave(); break;
+    case 'mail-test': mailTest(); break;
     case 'dl-all': dlAll(); break;
-    case 'pw-open': pwOpen(el.dataset.k); break;
+    case 'pw-open': pwOpen(el.dataset.k, el.dataset.req); break;
+    case 'pw-forgot': pwForgot(); break;
     case 'pw-save': pwSave(el.dataset.k); break;
     case 'pw-eye': { const f = $('pw1'), on = f.type==='password'; f.type = on ? 'text' : 'password'; $('pw2').type = f.type; break; }
     case 'geo': geoSearch(el.dataset.t); break;
@@ -4681,6 +5004,7 @@ document.addEventListener('change', async e => {
   switch(t.dataset.change){
     case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
+    case 'log-acc': S.logA = t.value; S.logMore = 60; render(); break;
     case 'season-photo': { const f = t.files[0]; t.value = ''; seasonPhoto(t.dataset.v, f); break; }
     case 'set-import': { const f = t.files[0]; t.value = ''; setImport(f); break; }
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload('periods'); toast('Aangepast'); break; }
