@@ -3,12 +3,12 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Ons huis in Gilly-sur-Loire</title>
+<title>Gilly-sur-Loire</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3B5B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ons Huis">
+<meta name="apple-mobile-web-app-title" content="Gilly-sur-Loire">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -960,6 +960,43 @@ select.inp{border-radius:17px}
 .lx-k button{border-radius:9px}.dfield .dclr{border-radius:8px}.prof .ph .cam{border-radius:10px}
 /* kleine tellers blijven rond */
 .badge,.inbox .cnt,.day .n{border-radius:999px}
+
+/* ===== Jaaroverzicht: brede lijsten + klikbare regels + verloop-popup ===== */
+.jar-grid{display:grid;gap:10px;margin-bottom:10px}
+.jar-grid>div{min-width:0}
+.jar-grid .card{margin-bottom:0}
+@media(min-width:1000px){.jar-grid{gap:16px;margin-bottom:16px}.jar-grid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(min-width:700px){
+  .yacc{grid-template-columns:minmax(0,1fr) 130px 130px 130px;column-gap:18px;font-size:15px}
+  .yacc.head{font-size:12.5px}
+  .yacc .al b{font-size:15.5px}
+  .yacc .al .mbar{max-width:360px}
+}
+.yacc.clk,.cmp2 .cr.clk{margin:0 -8px;padding-left:8px;padding-right:8px}
+.cmp2 .cr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.cmp2 .cr>div{padding:9px 0 9px 8px;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
+.cmp2 .cr>div:first-child{padding-left:0}
+.cmp2 .cr.h{border-bottom:1px solid var(--line2)}
+.cmp2 .cr.h>div{font-weight:750;color:var(--muted);font-size:13px;padding-top:0}
+.cmp2 .cr .r{text-align:right;font-weight:700;white-space:nowrap}
+.cmp2 .cr.t{border-top:2px solid var(--line);border-bottom:0}
+.cmp2 .cr.t>div{font-weight:800;font-size:16px}
+.cmp2 .cr.m{border-bottom:0}
+.cmp2 .cr.m>div{color:var(--muted);font-size:13.5px}
+.clk{cursor:pointer;border-radius:10px;transition:background .15s;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.clk:hover{background:var(--soft)}}
+.clk:active{background:var(--soft)}
+.clk:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.acc-tbl{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:0;margin-top:14px}
+.acc-tbl>div{padding:8px 0 8px 10px;border-bottom:1px solid var(--line2);font-size:14px;min-width:0}
+.acc-tbl>div:nth-child(4n+1){padding-left:0}
+.acc-tbl>div.r{text-align:right;white-space:nowrap}
+.acc-tbl>div.h{font-size:12px;font-weight:750;color:var(--muted);padding-top:0}
+.acc-tbl small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+.acc-tbl .neg{color:var(--danger);font-weight:700}.acc-tbl .pos{color:var(--ok);font-weight:700}
+.acc-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px -4px 0;padding:0 4px}
+.acc-sub{font-size:14px;color:var(--muted);margin:0 0 12px}
+
 </style>
 </head>
 <body class="s-winter">
@@ -970,7 +1007,7 @@ select.inp{border-radius:17px}
       <div class="login-card glassy">
         <div class="lx-head">
           <div class="logo" id="loginLogo"></div>
-          <div class="lx-eyebrow" id="loginEyebrow">Ons huis in</div>
+          <div class="lx-eyebrow hidden" id="loginEyebrow"></div>
           <h1 id="loginTitle">Gilly-sur-Loire</h1>
           <div class="sub">Tik op wie je bent</div>
         </div>
@@ -1023,8 +1060,8 @@ select.inp{border-radius:17px}
 const CONFIG = {
   SUPABASE_URL: 'https://rcmxrzzfofjuevsyrmdk.supabase.co',
   SUPABASE_KEY: 'sb_publishable_ijggSJrjz_WPMbHMZAQzBg_SlwEVXLm',
-  APP_NAME: 'Ons huis in Gilly-sur-Loire',
-  APP_PRE: 'Ons huis in',          // inlogscherm: regel 1 (klein)
+  APP_NAME: 'Gilly-sur-Loire',
+  APP_PRE: '',                    // inlogscherm: regel 1 (klein, leeg = verborgen)
   APP_PLACE: 'Gilly-sur-Loire',    // inlogscherm: regel 2 (groot)
   // Locatie van het huis voor het weer. Zoek het huis op in Google Maps, klik rechts op het huis en kopieer de 2 getallen.
   HOUSE_LAT: 46.54,      // Gilly-sur-Loire (71160)
@@ -1352,7 +1389,7 @@ function loginAv(k){
 }
 function renderLogin(){
   $('loginTitle').textContent = CONFIG.APP_PLACE;
-  $('loginEyebrow').textContent = CONFIG.APP_PRE;
+  $('loginEyebrow').textContent = CONFIG.APP_PRE; $('loginEyebrow').classList.toggle('hidden', !CONFIG.APP_PRE);
   $('loginLogo').innerHTML = I('houseLogo','lg');
   $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
      ${loginAv(k)}<span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
@@ -2712,17 +2749,17 @@ function renderJaren(){
   const diffTxt = d => d==null ? '' : (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
   const accRows = (list, good) => list.map(r => { const b = r.budget==null ? null : Number(r.budget), a = Number(r.actual)||0, d = b==null ? null : a - b;
     const bad = d != null && (good ? d < -0.5 : d > 0.5), w = b > 0 ? Math.min(100, a/b*100) : 0;
-    return `<div class="yacc"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
+    return `<div class="yacc clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="${r.kind}" aria-label="Verloop ${esc(r.label)} per jaar"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
       <span class="ar">${b==null ? '–' : eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${d==null ? '' : bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; }).join('');
   const head = `<div class="yacc head"><span></span><span class="ar">Begroting</span><span class="ar">Werkelijk</span><span class="ar">Verschil</span></div>`;
-  const tot = (l, b, a, d, good) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="yacc tot"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
+  const tot = (l, b, a, d, good, kind) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="yacc tot clk" role="button" tabindex="0" data-act="acc-hist" data-acc="tot" data-kind="${kind}" aria-label="Verloop ${l} per jaar"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
   // verwachte kosten huis
   const e0 = expectCosts(y0), e1 = expectCosts(y0+1);
-  const expCard = e0 || e1 ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Verwachte kosten van het huis</h3><div class="small muted">Huidig jaar en komend jaar, per categorie</div></div></div></div>
-      <div class="cmp"><div class="h"></div><div class="h r">${y0}</div><div class="h r">${y0+1}</div>
-      ${(e1 || e0).rows.map((r, i) => `<div>${esc(r.label)}</div><div class="r">${e0 ? eur0(e0.rows[i]?.exp) : '–'}</div><div class="r">${e1 ? eur0(e1.rows[i]?.exp) : '–'}</div>`).join('')}
-      <div class="t">Verwacht totaal</div><div class="r t">${e0 ? eur0(e0.total) : '–'}</div><div class="r t">${e1 ? eur0(e1.total) : '–'}</div>
-      ${(e0 && e0.budget != null) || (e1 && e1.budget != null) ? `<div class="m">Begroting</div><div class="r m">${e0 && e0.budget != null ? eur0(e0.budget) : '–'}</div><div class="r m">${e1 && e1.budget != null ? eur0(e1.budget) : '–'}</div>` : ''}</div>
+  const expCard = e0 || e1 ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Verwachte kosten van het huis</h3><div class="small muted">Huidig jaar en komend jaar, per categorie. Tik op een regel voor het verloop per jaar.</div></div></div></div>
+      <div class="cmp2"><div class="cr h"><div></div><div class="r">${y0}</div><div class="r">${y0+1}</div></div>
+      ${(e1 || e0).rows.map((r, i) => `<div class="cr clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="kosten"><div>${esc(r.label)}</div><div class="r">${e0 ? eur0(e0.rows[i]?.exp) : '–'}</div><div class="r">${e1 ? eur0(e1.rows[i]?.exp) : '–'}</div></div>`).join('')}
+      <div class="cr t clk" role="button" tabindex="0" data-act="acc-hist" data-acc="tot" data-kind="kosten"><div>Verwacht totaal</div><div class="r">${e0 ? eur0(e0.total) : '–'}</div><div class="r">${e1 ? eur0(e1.total) : '–'}</div></div>
+      ${(e0 && e0.budget != null) || (e1 && e1.budget != null) ? `<div class="cr m"><div>Begroting</div><div class="r">${e0 && e0.budget != null ? eur0(e0.budget) : '–'}</div><div class="r">${e1 && e1.budget != null ? eur0(e1.budget) : '–'}</div></div>` : ''}</div>
       <p class="hint"><b>${y0}:</b> ${e0 ? e0.method : '–'}. <b>${y0+1}:</b> ${e1 ? e1.method : '–'}${e1 && !e1.hasBudget ? '. Laad een begroting in voor een nauwkeuriger beeld' : ''}.</p></div>` : '';
   // alle jaren
   const all = have.map(y => { const r = data.filter(x => x.year===y), k = sumK(r.filter(x => x.kind==='kosten'),'actual'), o = sumK(r.filter(x => x.kind==='opbrengst'),'actual'); return { y, k, o }; });
@@ -2744,19 +2781,64 @@ function renderJaren(){
         ${stat('sparkle', (res < -0.5 ? '−' : res > 0.5 ? '+' : '') + eur0(Math.abs(res)), 'Resultaat', res < -0.5 ? 'tekort dit jaar' : 'overschot dit jaar')}
         ${stat('home', B ? eur0(B.actual) : '–', 'Reserve (banksaldo)', B ? `eind ${Yj}` : 'niet ingevuld')}</div>
       ${Yj === y0 ? `<div class="note warn" style="margin-top:12px">${I('info')}<span>Dit jaar loopt nog. De cijfers lopen tot de laatste keer dat de Excel is bijgewerkt.</span></div>` : ''}` : empty('file', `Nog geen cijfers voor ${Yj}. Laad hieronder een Excel in.`)}</div>
-    ${rows.length ? `<div class="layout"><div>
-      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><h3>Kosten ${Yj}</h3></div></div>${head}${accRows(K, false)}${tot('Totale kosten', bK, tK, tK - bK, false)}</div>
-      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><h3>Opbrengsten ${Yj}</h3></div></div>${head}${accRows(O, true)}${tot('Totale opbrengsten', bO, tO, tO - bO, true)}</div>
-      ${isAdmin() ? `<button type="button" class="btn danger-ghost block" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}
-    </div><div>${expCard}` : `<div class="layout"><div>${expCard}</div><div>`}
+    ${rows.length ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><div><h3>Kosten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(K, false)}${tot('Totale kosten', bK, tK, tK - bK, false, 'kosten')}</div>
+      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Opbrengsten ${Yj}</h3><div class="small muted">Tik op een regel voor het verloop per jaar</div></div></div></div>${head}${accRows(O, true)}${tot('Totale opbrengsten', bO, tO, tO - bO, true, 'opbrengst')}</div>
+      ${isAdmin() ? `<button type="button" class="btn danger-ghost block" style="margin-bottom:12px" data-act="yr-del" data-v="${Yj}">${I('trash','sm')}Cijfers van ${Yj} verwijderen</button>` : ''}` : ''}
+    <div class="jar-grid ${expCard ? 'two' : ''}">${expCard ? `<div>${expCard}</div>` : ''}<div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Alle jaren</h3><div class="small muted">Tik op een jaar om het te bekijken</div></div></div></div>
         ${all.length ? `${svg}<div class="legend"><span><i class="sw" style="background:#64748B"></i>Kosten</span><span><i class="sw" style="background:var(--accent)"></i>Opbrengsten</span></div>${yearTable}` : empty('calendar', 'Nog geen jaren ingeladen')}</div>
-      <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('upload','sm')}</span><div><h3>Nieuw jaar inladen</h3><div class="small muted">Met een Excel-bestand</div></div></div></div>
+    </div></div>
+    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('upload','sm')}</span><div><h3>Nieuw jaar inladen</h3><div class="small muted">Met een Excel-bestand</div></div></div></div>
         <p class="small" style="margin:0 0 12px;color:var(--ink2)">Kies de <b>Exploitatierekening</b> (.xls of .xlsx) van een jaar, of het sjabloon hieronder. Je kunt meerdere bestanden tegelijk kiezen. Cijfers van een jaar dat er al staat worden bijgewerkt.</p>
         <label class="btn tonal block" style="cursor:pointer">${I('upload','sm')}Excel-bestand(en) kiezen<input id="xlsFile" type="file" accept=".xls,.xlsx" multiple style="display:none"></label>
         <button type="button" class="btn ghost block" style="margin-top:10px" data-act="xls-template">${I('download','sm')}Sjabloon voor ${y0+1} downloaden</button></div>
-    </div></div>
     <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Verschil: bij kosten is plus (rood) duurder dan begroot, bij opbrengsten is min (rood) minder dan begroot.</p>`;
+}
+
+
+/* ---------- popup: verloop van een categorie over de jaren ---------- */
+function accHistory(account, kind){
+  const y0 = new Date().getFullYear(), cost = kind === 'kosten', isTot = account === 'tot';
+  const all = (S.yearacc || []).filter(r => r.kind === kind);
+  const mine = isTot ? all : all.filter(r => String(r.account) === String(account));
+  if (!mine.length) return;
+  const label = isTot ? (cost ? 'Totale kosten' : 'Totale opbrengsten') : mine.slice().sort((a,b) => a.year - b.year).pop().label;
+  const ex = {};
+  if (cost) [y0, y0+1].forEach(y => { const e = expectCosts(y); if (!e) return; ex[y] = isTot ? e.total : (e.rows.find(x => String(x.account) === String(account))?.exp); });
+  const have = [...new Set(mine.map(r => r.year))];
+  const years = [...new Set([...have, ...Object.keys(ex).filter(y => ex[y] != null).map(Number)])].sort((a,b) => a - b);
+  const pts = years.map(y => {
+    const rs = mine.filter(r => r.year === y), has = rs.length > 0, act = sumK(rs, 'actual');
+    const bud = has && rs.some(r => r.budget != null) ? sumK(rs, 'budget') : null;
+    return { y, has, act, bud, exp: (cost && y >= y0 && ex[y] != null) ? Number(ex[y]) : null };
+  });
+  const col = cost ? '#64748B' : 'var(--accent)';
+  const n = pts.length, step = 44, W = n*step + 16, H = 210, top = 24, chh = 140, base = top + chh;
+  const mx = Math.max(1, ...pts.map(p => Math.max(p.act, p.exp || 0, p.bud || 0)));
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verloop ${esc(label)} per jaar" style="min-width:${Math.min(W, n*34+16)}px">`;
+  [0, .5, 1].forEach(f => { const yy = base - f*chh; svg += `<line x1="8" x2="${W-8}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`; });
+  pts.forEach((p, i) => {
+    const bw = Math.min(28, step - 12), x = 8 + i*step + step/2, ha = p.act/mx*chh, he = p.exp != null ? p.exp/mx*chh : 0, hb = p.bud != null ? p.bud/mx*chh : null;
+    const topH = Math.max(ha, he), val = p.exp != null ? p.exp : p.act;
+    if (p.exp != null && he > ha + .5) svg += `<rect x="${x-bw/2}" y="${base-he}" width="${bw}" height="${he}" rx="3" fill="${cost ? '#CBD5E1' : 'var(--soft)'}" stroke="${col}" stroke-width="1" stroke-dasharray="3 2"/>`;
+    if (ha > 0) svg += `<rect x="${x-bw/2}" y="${base-ha}" width="${bw}" height="${ha}" rx="3" fill="${col}"><title>${p.y}: ${eur0(p.act)}</title></rect>`;
+    if (hb != null && p.bud > 0) svg += `<line x1="${x-bw/2-3}" x2="${x+bw/2+3}" y1="${base-hb}" y2="${base-hb}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><title>Begroting ${p.y}: ${eur0(p.bud)}</title></line>`;
+    svg += `<text x="${x}" y="${base-topH-6}" text-anchor="middle" font-size="11" font-weight="750" fill="var(--ink2)">${eur0(val)}</text>`;
+    svg += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${p.y === y0 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${p.y === y0 ? 800 : 500}">${p.y}</text>`;
+  });
+  svg += `</svg>`;
+  const done = pts.filter(p => p.has && p.y < y0), basis = done.length ? done : pts.filter(p => p.has);
+  const avg = basis.length ? basis.reduce((t, p) => t + p.act, 0) / basis.length : 0;
+  const hi = basis.length ? basis.reduce((a, b) => b.act > a.act ? b : a) : null, lo = basis.length ? basis.reduce((a, b) => b.act < a.act ? b : a) : null;
+  const good = !cost, fmtD = d => (d > 0.5 ? '+' : d < -0.5 ? '−' : '') + eur0(Math.abs(d));
+  const tbl = `<div class="acc-tbl"><div class="h">Jaar</div><div class="h r">Begroting</div><div class="h r">Werkelijk</div><div class="h r">Verschil</div>`
+    + pts.slice().reverse().map(p => { const shown = p.has && p.y <= y0, d = p.bud != null && shown ? p.act - p.bud : null, bad = d != null && (good ? d < -0.5 : d > 0.5);
+      return `<div><b>${p.y}</b></div><div class="r">${p.bud != null ? eur0(p.bud) : '–'}</div><div class="r">${shown ? `<b>${eur0(p.act)}</b>` : '–'}${p.exp != null ? `<small>verwacht ${eur0(p.exp)}</small>` : ''}</div><div class="r ${d == null ? '' : bad ? 'neg' : 'pos'}">${d == null ? '–' : fmtD(d)}</div>`; }).join('') + `</div>`;
+  const legend = `<div class="legend"><span><i class="sw" style="background:${col}"></i>Werkelijk</span>${pts.some(p => p.exp != null && p.exp > p.act + .5) ? `<span><i class="sw" style="background:${cost ? '#CBD5E1' : 'var(--soft)'};border:1px dashed ${col}"></i>Verwacht</span>` : ''}${pts.some(p => p.bud != null && p.bud > 0) ? `<span><i class="sw" style="height:3px;border-radius:2px;background:var(--ink)"></i>Begroting</span>` : ''}</div>`;
+  openModal(esc(label), `<p class="acc-sub">Verloop per jaar · ${cost ? 'kosten' : 'opbrengsten'}</p>
+    <div class="mini3 cost"><div><b>${eur0(avg)}</b><span>gemiddeld per jaar</span></div><div><b>${hi ? eur0(hi.act) : '–'}</b><span>hoogste${hi ? ' (' + hi.y + ')' : ''}</span></div><div><b>${lo ? eur0(lo.act) : '–'}</b><span>laagste${lo ? ' (' + lo.y + ')' : ''}</span></div></div>
+    <div class="acc-sc">${svg}</div>${legend}${tbl}
+    <button type="button" class="btn ghost block" style="margin-top:16px" data-act="close">${I('x','sm')}Sluiten</button>`);
 }
 
 /* ---------- Excel inladen ---------- */
@@ -3251,6 +3333,7 @@ document.addEventListener('click', async e => {
     case 'trip-reset': tripReset(); break;
     case 'ins-tab': S.insTab = el.dataset.v; render(); window.scrollTo({top:0}); break;
     case 'jar-year': S.jarYear = Number(el.dataset.v); render(); break;
+    case 'acc-hist': accHistory(el.dataset.acc, el.dataset.kind); break;
     case 'imp-save': impSave(); break;
     case 'xls-template': xlsTemplate(); break;
     case 'yr-del': yrDel(el.dataset.v); break;
@@ -3409,6 +3492,7 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('keydown', e => {
+  if ((e.key==='Enter' || e.key===' ') && e.target.matches && e.target.matches('[role="button"][data-act]') && e.target.tagName!=='BUTTON'){ e.preventDefault(); e.target.click(); return; }
   if ($('lb')){ if (e.key==='Escape') lbClose(); else if (e.key==='ArrowRight') lbNav(1); else if (e.key==='ArrowLeft') lbNav(-1); return; }
   if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && S.me && $('modal').classList.contains('hidden') && !$('lb') && Date.now() - S._last > 20000){ refresh(); loadWeather(); } });
