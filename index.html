@@ -1845,6 +1845,48 @@ html.calm .tcol.on{border-color:var(--ink)}
 .rxc{min-height:44px;padding:0 13px}
 .rxadd{width:44px;height:44px}
 .gbph{min-height:140px}
+/* ===== Prikbord: duidelijk ingedeeld ===== */
+.pbsec{margin:0 0 22px}
+.pbsec-h{display:flex;align-items:center;gap:12px;margin:0 2px 10px}
+.pbsec-h>div{flex:1;min-width:0}
+.pbsec-h h3{font-size:20px;font-weight:760;letter-spacing:-.01em;line-height:1.2}
+.pbsec-h .small{font-size:15px;line-height:1.3}
+.pbsec-n{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:10px;background:rgba(120,135,160,.16);font-size:15px;font-weight:750;color:var(--ink2)}
+.pbsec.fam .ic-tile{background:#DCEBFA;color:#1F4E79}
+.pbsec.gast .ic-tile{background:#FFEBD1;color:#9A4A22}
+.pbsec.gast .tpc{border-left:5px solid #F0B46C}
+.pbsec.fam .tpc{border-left:5px solid #8FB4D9}
+.tnew{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:750;white-space:nowrap}
+.tpc.compact{min-height:72px;padding:10px 12px}
+.tpc.compact .tpi{width:46px;height:46px}
+.tlist.pick{gap:8px}
+.pbold{margin-top:6px}
+.pbold .tlist{margin-top:4px}
+.pbsearch{display:block;position:relative;margin:0 0 16px}
+.pbsearch .i{position:absolute;left:16px;top:50%;margin-top:-10px;width:20px;height:20px;color:var(--muted);pointer-events:none;z-index:1}
+.pbsearch .inp{padding-left:46px}
+.pbhit{display:block;width:100%;padding:12px 14px;margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.pbhit b{display:block;font-size:16px;color:var(--accent)}
+.pbhit span{display:block;margin-top:2px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.pbhit small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.pbintro{margin-bottom:14px}
+.soorten{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soorten button{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px;border:2px solid var(--line);border-radius:16px;background:var(--surface);font:inherit;font-size:16px;font-weight:650;text-align:left;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.soorten button.on{border-color:var(--accent);background:var(--soft)}
+.soorten .tpi{width:44px;height:44px;border-radius:12px}
+.tchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tchoice button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:116px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.tchoice b{font-size:17px;font-weight:720}
+.tchoice small{font-size:14.5px;line-height:1.3;color:var(--muted)}
+.tchoice .i{color:var(--accent)}
+.tchoice button.on{border-color:var(--accent);background:var(--soft)}
+html.calm .pbhit,html.calm .soorten button,html.calm .tchoice button{background:#fff;border:2px solid var(--ink2);box-shadow:none}
+html.calm .soorten button.on,html.calm .tchoice button.on{border-color:var(--accent);background:var(--soft)}
+html.calm .pbsec.gast .tpc,html.calm .pbsec.fam .tpc{border-left-width:6px}
+.tpc .tpb b{overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.tpc .tnew{margin:6px 0 2px}
+.tpc{gap:12px}
+@media(min-width:1000px){.side-collapse.glass{width:44px!important;height:44px!important;min-width:44px!important}.side .hero-actions .glass.lab{min-width:46px;min-height:44px}}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -2142,7 +2184,7 @@ const DEF = clone({
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
   kinderen:{ HT:'Toon jr, Wouter, Eva', RP:'Sofie, Bart, Lotte', CA:'Jeroen, Joppe, Marijn' },
-    prikbord:{ familiesCreate:true },
+    prikbord:{ familiesCreate:true, archiveDays:90 },
     guestbook:{ on:true, moderate:true, title:'Gastenboek', intro:'Laat een bericht achter voor de volgende gasten en voor de families. Vertel hoe het was en voeg gerust een foto toe.' },
   vergadering:{ template:'# Algemeen\nNotulen vorige vergadering\nFinancieel overzicht\nKalender jaarbezetting\n# Huis\nStand van zaken klussen vorig jaar\nNieuwe klussen voor komend jaar\nStand van zaken wensen\n# Tuin en bijgebouwen\nStand van zaken tuin en bijgebouwen\n# Rondvraag\nRondvraag' },
   seasons:   {}
@@ -3091,8 +3133,7 @@ function renderLists(){
         ${ev.length ? listBox(ev, evRow, 'events') : empty('event','Nog geen afspraken ingepland')}</div>`; })()}
     <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('bookStay','sm')}</span><h3>Komende verblijven</h3></div><div class="hd-r">${newCount('verblijf','bookStay')}${expBtn('stays','Komende verblijven')}</div></div>
       ${up.length ? listBox(up, stayRow, 'stays') : empty('calendar','Nog niets gepland')}</div>
-    ${renderPeriodList()}
-    ${renderHistCard()}`;
+    ${renderPeriodList()}`;
 }
 const expBtn = (k, label) => `<button type="button" class="iconbtn expbtn" data-act="list-pop" data-k="${k}" aria-label="${label} groot weergeven" title="Groot weergeven">${I('expand','sm')}</button>`;
 function periodData(){
@@ -4804,6 +4845,7 @@ function bAlgemeen(){
        ${bSave('set-guestwelcome')}`)}
   ${vTemplateCard()}
   ${kinderenCard()}
+  ${historieCard()}
     ${prikbordCard()}
   ${bCard('tag','Soorten klussen','De keuzes bij een nieuwe klus. Een soort die je verwijdert blijft zichtbaar bij klussen die hem al hebben.',
     `<div id="ccList">${S.bCats.map(([n,ic],i) => `<div class="ccrow"><span class="chore-ic">${I(ic)}</span><div class="ccf"><input class="inp ccn" data-i="${i}" value="${esc(n)}" aria-label="Naam van de soort"><select class="inp cci" data-i="${i}" aria-label="Icoon">${CICONS.map(([k,lab]) => `<option value="${k}" ${k===ic?'selected':''}>${lab}</option>`).join('')}</select></div><button type="button" class="iconbtn" data-act="cat-del" data-i="${i}" aria-label="Soort verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
@@ -7228,17 +7270,6 @@ function hDates(a, b){            // "30 apr – 7 mei", met jaar erbij als het 
 }
 
 /* ---------- kaart op de Agenda-pagina ---------- */
-function renderHistCard(){
-  if (!isMember()) return '';
-  const head = sub => `<div class="sec-h"><div class="lead"><span class="ic-tile">${I('clock','sm')}</span><div><h3>Historie</h3>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div></div>`;
-  if (S.histMissing) return isAdmin() ? `<div class="card">${head('')}<div class="note warn" style="margin:0">${I('info')}<span>De historie staat nog niet aan. Voer <b>historie.sql</b> één keer uit in Supabase (SQL Editor) en daarna <b>historie_data.sql</b>. Ververs daarna de app.</span></div></div>` : '';
-  const st = hStays(), ev = hEvents(), ch = st.filter(hCheck).length, ys = hYears();
-  const sub = ys.length ? (ys.length > 1 ? `${ys[ys.length - 1]} t/m ${ys[0]}` : String(ys[0])) : 'Nog leeg';
-  return `<div class="card">${head(sub)}
-    <div class="hmets"><div><b>${st.length}</b><span>${st.length === 1 ? 'verblijf' : 'verblijven'}</span></div><div><b>${ev.length}</b><span>${ev.length === 1 ? 'afspraak' : 'afspraken'}</span></div>${isAdmin() && ch ? `<div class="warn"><b>${ch}</b><span>te controleren</span></div>` : ''}</div>
-    <button type="button" class="btn tonal block" data-act="h-open">${I('list','sm')}Bekijk de historie</button></div>`;
-}
-
 /* ---------- venster ---------- */
 function hDone(){ if (S.hFrom === 'cal'){ S.hFrom = null; closeModal(); } else histOpen(); }
 function histOpen(){
@@ -7568,10 +7599,6 @@ const canEditTopic = t => !!S.me && (isAdmin() || (S.me.role === 'familie' && t.
 const tErr = e => /board_topics|topic_id|guestbook|gastenboek|schema cache|does not exist|could not find/i.test((e && e.message) || '') ? new Error('Voer eerst het script voor onderwerpen en gastenboek uit (Beheer → Overdracht → Installatiecontrole).') : e;
 const pbSeenKey = id => 'pbSeen_' + id;
 function pbSeen(t){ try{ return localStorage.getItem(pbSeenKey(t.id)) || localStorage.getItem('prikbordGezien_' + (t.audience === 'iedereen' ? 'gasten' : 'familie')) || localStorage.getItem('prikbordGezien') || ''; }catch{ return ''; } }
-function topicStats(t){
-  const L = topicMsgs(t.id), seen = pbSeen(t), me = reactAuthor();
-  return { posts: L.filter(m => !m.parent_id).length, replies: L.filter(m => m.parent_id).length, last: L.reduce((a, m) => m.created_at > a ? m.created_at : a, ''), n: L.filter(m => m.created_at > seen && m.author !== me).length };
-}
 const pbNewTotal = () => S.topicsMissing ? 0 : topicsVisible().reduce((s, t) => s + topicStats(t).n, 0);
 /* ---- gastenboek: wat staat er, wie ziet wat ---- */
 const gbCfg = () => setGet('guestbook');
@@ -7615,25 +7642,6 @@ function renderPrikbord(){
     body = t ? renderTopicPage(t) : renderTopicList();
   }
   return seg + body;
-}
-function renderTopicCard(t, st){
-  const [bg, fg] = tCol(t), meta = [];
-  meta.push(st.posts ? `${st.posts} ${st.posts === 1 ? 'bericht' : 'berichten'}${st.replies ? ` · ${st.replies} ${st.replies === 1 ? 'reactie' : 'reacties'}` : ''}` : 'nog geen berichten');
-  if (st.last) meta.push('laatst ' + fmtAgo(st.last));
-  return `<button type="button" class="tpc" data-act="topic-open" data-id="${t.id}">
-    <span class="tpi" style="background:${bg};color:${fg}">${I(t.icon || 'chat')}</span>
-    <span class="tpb"><b>${esc(t.name)}${t.pinned ? `<i class="tpn" title="Vastgezet">${I('pin', 'xs')}</i>` : ''}${t.closed ? `<i class="tpn" title="Gesloten">${I('lock', 'xs')}</i>` : ''}</b>
-      ${t.description ? `<small class="tpd">${esc(t.description)}</small>` : ''}
-      <small class="tpm">${meta.join(' · ')}${isMember() && t.audience === 'iedereen' ? ` · <span class="tag t-due nodot tsm">${I('luggage', 'xs')}Ook gasten</span>` : ''}</small></span>
-    ${st.n ? `<span class="cnt new">${st.n}</span>` : ''}${I('right', 'chev')}</button>`;
-}
-function renderTopicList(){
-  const list = topicsVisible().slice(), st = {}; list.forEach(t => st[t.id] = topicStats(t));
-  list.sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || ((st[b.id].last || '') > (st[a.id].last || '') ? 1 : (st[b.id].last || '') < (st[a.id].last || '') ? -1 : 0) || (a.sort_order - b.sort_order) || (a.id - b.id));
-  const guest = S.me.role === 'gast';
-  return `${canMakeTopic() ? `<button type="button" class="btn tonal block" style="margin-bottom:14px" data-act="topic-new">${I('plus', 'sm')}Nieuw onderwerp</button>` : ''}
-    ${guest ? `<div class="board-info">${I('users', 'xs')}Berichten hier zijn zichtbaar voor de families en alle gasten.</div>` : ''}
-    ${list.length ? `<div class="tlist">${list.map(t => renderTopicCard(t, st[t.id])).join('')}</div>` : `<div class="card">${empty('chat', 'Nog geen onderwerpen' + (canMakeTopic() ? '. Maak het eerste onderwerp aan.' : ''))}</div>`}`;
 }
 function pbComposer(t){
   const guest = S.me.role === 'gast';
@@ -7686,27 +7694,11 @@ function renderTopicPage(t){
     ${posts}`;
 }
 /* ---------- onderwerpen: aanmaken, aanpassen, sluiten, verwijderen ---------- */
-function topicForm(id){
-  const t = id ? topicById(id) : null, admin = isAdmin();
-  S.form = { id:t ? t.id : null, t_icon:t ? t.icon : 'chat', t_color:t ? t.color : 'blauw', t_aud:t ? t.audience : 'familie' };
-  openModal(t ? 'Onderwerp aanpassen' : 'Nieuw onderwerp', `<div class="pform">
-    ${vTxt('tf_name', 'Naam van het onderwerp', t ? t.name : '', 'maxlength="60" autocomplete="off" placeholder="Bijv. Klussen en materiaal"')}
-    ${vTxt('tf_desc', 'Waar gaat het over? <span class="muted" style="font-weight:400">(mag leeg)</span>', t ? t.description : '', 'maxlength="120" autocomplete="off" placeholder="Eén korte zin"')}
-    <label class="lbl">Icoon</label><div class="icon-pick">${TICONS.map(k => `<button type="button" class="${S.form.t_icon === k ? 'on' : ''}" data-act="chip" data-g="t_icon" data-v="${k}" aria-label="${k}">${I(k)}</button>`).join('')}</div>
-    <label class="lbl">Kleur</label><div class="tcols">${Object.keys(TCOL).map(k => `<button type="button" class="tcol ${S.form.t_color === k ? 'on' : ''}" data-act="chip" data-g="t_color" data-v="${k}" style="background:${TCOL[k][0]};color:${TCOL[k][1]}" aria-label="${k}">${I('check', 'sm')}</button>`).join('')}</div>
-    ${!t ? `<label class="lbl">Wie mag meelezen en meeschrijven?</label>${vChips('t_aud', S.form.t_aud, [['familie', 'Alleen families'], ['iedereen', 'Ook gasten']])}<p class="hint">Bij "Ook gasten" zien en schrijven de gasten mee. Dit kun je later niet meer wijzigen, Beheer kan dat wel.</p>`
-      : admin ? `<label class="lbl">Wie mag meelezen en meeschrijven?</label>${vChips('t_aud', S.form.t_aud, [['familie', 'Alleen families'], ['iedereen', 'Ook gasten']])}` : ''}
-    ${admin ? bSwitch('tf_pin', 'Bovenaan vastzetten', !!(t && t.pinned), 'Staat dan altijd boven de andere onderwerpen.') + bSwitch('tf_closed', 'Sluiten voor nieuwe berichten', !!(t && t.closed), 'Mensen kunnen het nog wel teruglezen.') : ''}
-    <button type="button" class="btn block lg" style="margin-top:18px" data-act="topic-save">${I('check', 'sm')}Opslaan</button>
-    ${t && admin ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="topic-del" data-id="${t.id}">${I('trash', 'sm')}Onderwerp verwijderen</button>` : ''}
-    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div>`);
-  setTimeout(() => { if (!t && matchMedia('(pointer:fine)').matches && $('tf_name')) $('tf_name').focus(); }, 80);
-}
 async function topicSave(){
   const f = S.form, name = $('tf_name').value.trim(), admin = isAdmin(), old = f.id ? topicById(f.id) : null;
   if (name.length < 2) return toast('Geef het onderwerp een naam', true);
   if ((S.topics || []).some(x => String(x.id) !== String(f.id) && x.name.trim().toLowerCase() === name.toLowerCase())) return toast('Dit onderwerp bestaat al', true);
-  const row = { name, description:$('tf_desc').value.trim() || null, icon:f.t_icon, color:f.t_color };
+  const so = SOORTEN.find(x => x[0] === f.t_soort), row = { name, description:$('tf_desc').value.trim() || null, icon:so ? so[2] : f.t_icon, color:so ? so[3] : f.t_color };
   if (!old || admin) row.audience = f.t_aud;
   if (admin){ row.pinned = $('tf_pin').checked; row.closed = $('tf_closed').checked; }
   const widen = old && admin && old.audience === 'familie' && row.audience === 'iedereen';
@@ -7863,11 +7855,122 @@ async function gbDel(id){
 }
 
 /* ============================== BEHEER: prikbord en gastenboek ============================== */
+/* ============================== PRIKBORD: duidelijk ingedeeld ============================== */
+const SOORTEN = [['praktisch', 'Praktisch', 'home', 'blauw'], ['klussen', 'Klussen en huis', 'wrench', 'oranje'], ['gezellig', 'Gezellig', 'smile', 'roze'], ['tips', 'Tips en uitjes', 'map', 'groen'], ['eten', 'Eten en boodschappen', 'cart', 'geel'], ['overig', 'Overig', 'chat', 'grijs']];
+const soortOf = t => SOORTEN.find(x => x[2] === t.icon && x[3] === t.color);
+const pbArchiveDays = () => { const n = Number(setGet('prikbord').archiveDays); return isFinite(n) && n >= 0 ? n : 90; };
+const pbWho = (by, nm) => by === 'GAST' ? (nm || 'Gast') : famName(by);
+function topicStats(t){
+  const L = topicMsgs(t.id), seen = pbSeen(t), me = reactAuthor();
+  let last = '', lastBy = '', lastNm = '';
+  L.forEach(m => { if (m.created_at > last){ last = m.created_at; lastBy = m.author; lastNm = m.author_name || ''; } });
+  return { posts: L.filter(m => !m.parent_id).length, replies: L.filter(m => m.parent_id).length, last, lastBy, lastNm, n: L.filter(m => m.created_at > seen && m.author !== me).length };
+}
+function topicOld(t, st){        // gesloten, of al lang niets meer geschreven: gaat naar "Eerdere onderwerpen"
+  if (t.closed) return true;
+  const d = pbArchiveDays(); if (!d || t.pinned) return false;
+  return Date.now() - new Date(st.last || t.created_at).getTime() > d * 864e5;
+}
+function renderTopicCard(t, st, showAud){
+  const [bg, fg] = tCol(t), tot = st.posts + st.replies;
+  const line = tot ? `${st.posts} ${st.posts === 1 ? 'bericht' : 'berichten'} · laatst door ${esc(pbWho(st.lastBy, st.lastNm))}, ${fmtAgo(st.last)}` : (t.closed ? 'Gesloten' : 'Nog geen berichten. Schrijf het eerste!');
+  return `<button type="button" class="tpc" data-act="topic-open" data-id="${t.id}">
+    <span class="tpi" style="background:${bg};color:${fg}">${I(t.icon || 'chat')}</span>
+    <span class="tpb"><b>${esc(t.name)}${t.pinned ? `<i class="tpn" title="Vastgezet">${I('pin', 'xs')}</i>` : ''}${t.closed ? `<i class="tpn" title="Gesloten">${I('lock', 'xs')}</i>` : ''}</b>
+      ${t.description ? `<small class="tpd">${esc(t.description)}</small>` : ''}
+      ${st.n ? `<span class="tnew">${st.n} nieuw</span>` : ''}
+      <small class="tpm">${line}${showAud && isMember() ? ` · ${t.audience === 'iedereen' ? 'ook gasten' : 'alleen families'}` : ''}</small></span>
+    ${I('right', 'chev')}</button>`;
+}
+function topicListBody(){
+  const q = (S.pbQ || '').trim().toLowerCase();
+  const guest = S.me.role === 'gast', list = topicsVisible(), st = {}; list.forEach(t => st[t.id] = topicStats(t));
+  if (q.length >= 2) return pbSearchHtml(q, list, st);
+  const key = t => st[t.id].last || t.created_at;
+  const sortFn = (a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (key(b) > key(a) ? 1 : key(b) < key(a) ? -1 : 0) || (a.sort_order - b.sort_order) || (a.id - b.id);
+  const act = list.filter(t => !topicOld(t, st[t.id])).sort(sortFn), old = list.filter(t => topicOld(t, st[t.id])).sort(sortFn);
+  const sec = (ic, title, sub, items, cls) => items.length ? `<section class="pbsec ${cls}"><div class="pbsec-h"><span class="ic-tile">${I(ic, 'sm')}</span><div><h3>${title}</h3><div class="small muted">${sub}</div></div><span class="pbsec-n" aria-label="${items.length} onderwerpen">${items.length}</span></div><div class="tlist">${items.map(t => renderTopicCard(t, st[t.id])).join('')}</div></section>` : '';
+  let h = guest ? (act.length ? `<div class="tlist">${act.map(t => renderTopicCard(t, st[t.id])).join('')}</div>` : '')
+    : sec('home', 'Voor de families', 'Alleen de families lezen hier mee', act.filter(t => t.audience !== 'iedereen'), 'fam') + sec('users', 'Ook voor gasten', 'Gasten lezen en schrijven hier ook mee', act.filter(t => t.audience === 'iedereen'), 'gast');
+  if (!h) h = `<div class="card">${empty('chat', list.length ? 'Alle onderwerpen zijn gesloten of al een tijd stil. Open ze hieronder, of maak een nieuw onderwerp.' : 'Nog geen onderwerpen.')}</div>`;
+  const oldH = old.length ? `<details class="acc pbold"><summary><span class="ic-tile">${I('clock', 'sm')}</span>Eerdere en gesloten onderwerpen (${old.length})${I('down', 'chev')}</summary><div class="c"><div class="tlist">${old.map(t => renderTopicCard(t, st[t.id], true)).join('')}</div></div></details>` : '';
+  return h + oldH;
+}
+function pbSearchHtml(q, list, st){
+  const vis = new Set(list.map(t => String(t.id))), tn = id => (list.find(t => String(t.id) === String(id)) || {}).name || '';
+  const th = list.filter(t => (t.name + ' ' + (t.description || '')).toLowerCase().includes(q));
+  const mh = S.messages.filter(m => vis.has(String(m.topic_id)) && ((m.title || '') + ' ' + (m.text || '')).toLowerCase().includes(q)).sort((a, b) => a.created_at < b.created_at ? 1 : -1).slice(0, 20);
+  if (!th.length && !mh.length) return `<div class="card">${empty('search', `Niets gevonden voor \u201C${esc(S.pbQ.trim())}\u201D. Probeer een ander woord.`)}</div>`;
+  const snip = m => { const t = (m.title ? m.title + ': ' : '') + (m.text || ''); const i = Math.max(0, t.toLowerCase().indexOf(q) - 30); return (i ? '\u2026' : '') + t.slice(i, i + 110) + (t.length > i + 110 ? '\u2026' : ''); };
+  return (th.length ? `<div class="pbsec-h"><div><h3>Onderwerpen</h3></div></div><div class="tlist" style="margin-bottom:18px">${th.map(t => renderTopicCard(t, st[t.id], true)).join('')}</div>` : '')
+    + (mh.length ? `<div class="pbsec-h"><div><h3>Berichten</h3></div></div>${mh.map(m => `<button type="button" class="pbhit" data-act="topic-open" data-id="${m.topic_id}"><b>${esc(tn(m.topic_id))}</b><span>${esc(snip(m))}</span><small>${esc(pbWho(m.author, m.author_name))} \u00B7 ${fmtAgo(m.created_at)}</small></button>`).join('')}` : '');
+}
+const pbIntroSeen = () => { try{ return localStorage.getItem('pbIntro') === '1'; }catch{ return true; } };
+const pbIntroCard = () => `<div class="card pbintro"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('info', 'sm')}</span><h3>Zo werkt het prikbord</h3></div></div>
+  <ol class="ovl"><li><b>Kies een onderwerp</b><span>Elk onderwerp is een eigen gesprek, bijvoorbeeld klussen of uitjes.</span></li>
+  <li><b>Schrijf een bericht of reageer</b><span>Tik op Nieuw bericht. Je kunt er een foto bij doen.</span></li>
+  <li><b>Let op wie meeleest</b><span>Bij Voor de families lezen alleen de families mee. Bij Ook voor gasten lezen de gasten mee.</span></li></ol>
+  <button type="button" class="btn block" style="margin-top:12px" data-act="pb-intro-ok">${I('check', 'sm')}Begrepen</button></div>`;
+function renderTopicList(){
+  const guest = S.me.role === 'gast', all = topicsVisible(), open = all.filter(t => !t.closed);
+  const msgBtn = open.length ? `<button type="button" class="btn block lg" style="margin-bottom:12px" data-act="pb-new-msg">${I('edit')}Nieuw bericht</button>` : '';
+  const search = all.length > 6 ? `<label class="pbsearch">${I('search', 'sm')}<input class="inp" id="pbQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Zoek in het prikbord" value="${esc(S.pbQ || '')}" aria-label="Zoek in het prikbord"></label>` : '';
+  const mk = canMakeTopic() ? `<button type="button" class="btn ghost block" style="margin-top:6px" data-act="topic-new">${I('plus', 'sm')}${open.length ? 'Staat je onderwerp er niet bij? Maak een nieuw onderwerp' : 'Maak het eerste onderwerp aan'}</button>` : '';
+  return `${!guest && !pbIntroSeen() ? pbIntroCard() : ''}${guest ? `<div class="board-info">${I('users', 'xs')}Berichten hier zijn zichtbaar voor de families en alle gasten.</div>` : ''}${msgBtn}${search}<div id="tlistBody">${topicListBody()}</div>${mk}`;
+}
+function pbGo(id, compose){
+  S.pbView = 'topics'; S.pbTopic = String(id); S.pbCompose = !!compose;
+  try{ history.pushState({ tab:'prikbord', topic:String(id) }, ''); }catch{}
+  render(); pageTop();
+  if (compose) setTimeout(() => { const ta = $('mText'); if (ta){ ta.focus(); ta.scrollIntoView({ block:'center', behavior:'smooth' }); } }, 120);
+}
+function pbPick(){
+  const open = topicsVisible().filter(t => !t.closed);
+  if (!open.length) return canMakeTopic() ? topicForm(null) : toast('Er zijn nog geen onderwerpen', true);
+  if (open.length === 1) return pbGo(open[0].id, true);
+  const st = {}; open.forEach(t => st[t.id] = topicStats(t)); const key = t => st[t.id].last || t.created_at;
+  open.sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (key(b) > key(a) ? 1 : -1));
+  const row = t => { const [bg, fg] = tCol(t); return `<button type="button" class="tpc compact" data-act="pb-pick-go" data-id="${t.id}"><span class="tpi" style="background:${bg};color:${fg}">${I(t.icon || 'chat')}</span><span class="tpb"><b>${esc(t.name)}</b><small class="tpm">${isMember() ? (t.audience === 'iedereen' ? 'Ook gasten lezen mee' : 'Alleen families') : esc(t.description || '')}</small></span>${I('right', 'chev')}</button>`; };
+  openModal('Waar gaat je bericht over?', `<p class="muted" style="margin:4px 0 12px">Kies het onderwerp waar je bericht bij hoort.</p><div class="tlist pick">${open.map(row).join('')}</div>${canMakeTopic() ? `<button type="button" class="btn ghost block" style="margin-top:12px" data-act="topic-new">${I('plus', 'sm')}Mijn onderwerp staat er niet bij</button>` : ''}${popFoot()}`);
+}
+/* ---------- onderwerp aanmaken of aanpassen (eenvoudig: naam, soort, wie leest mee) ---------- */
+function topicSim(){
+  const box = $('tfSim'), el = $('tf_name'); if (!box || !el) return;
+  const q = el.value.trim().toLowerCase(); if (q.length < 3){ box.innerHTML = ''; return; }
+  const stems = q.split(/[^a-z0-9\u00e0-\u00ff]+/).filter(w => w.length >= 4).map(w => w.length >= 6 ? w.slice(0, 5) : w);
+  const hits = topicsVisible().filter(t => String(t.id) !== String(S.form && S.form.id)).filter(t => { const n = t.name.toLowerCase(); return n.includes(q) || q.includes(n) || stems.some(w => n.includes(w)); }).slice(0, 3);
+  box.innerHTML = hits.length ? `<div class="note warn" style="margin:10px 0 0">${I('info')}<span><b>Bestaat dit al?</b> Misschien past je bericht bij een bestaand onderwerp.</span></div>${hits.map(t => `<button type="button" class="btn tonal block" style="margin-top:8px" data-act="pb-pick-go" data-id="${t.id}">${I('right', 'sm')}Ga naar \u201C${esc(t.name)}\u201D</button>`).join('')}` : '';
+}
+function topicForm(id){
+  const t = id ? topicById(id) : null, admin = isAdmin(), cur = t ? soortOf(t) : null;
+  S.form = { id:t ? t.id : null, t_icon:t ? t.icon : 'chat', t_color:t ? t.color : 'grijs', t_soort:cur ? cur[0] : (t ? '' : 'overig'), t_aud:t ? t.audience : 'familie' };
+  const audBtn = (k, ic, h, sm) => `<button type="button" class="${S.form.t_aud === k ? 'on' : ''}" data-act="chip" data-g="t_aud" data-v="${k}">${I(ic)}<b>${h}</b><small>${sm}</small></button>`;
+  openModal(t ? 'Onderwerp aanpassen' : 'Nieuw onderwerp', `<div class="pform">
+    ${vTxt('tf_name', 'Naam van het onderwerp', t ? t.name : '', 'maxlength="60" autocomplete="off" placeholder="Bijv. Klussen in de tuin"')}
+    <div id="tfSim"></div>
+    ${vTxt('tf_desc', 'Waar gaat het over? <span class="muted" style="font-weight:400">(mag leeg)</span>', t ? t.description : '', 'maxlength="120" autocomplete="off" placeholder="Eén korte zin"')}
+    <label class="lbl">Soort onderwerp</label><div class="soorten" role="group" aria-label="Soort onderwerp">${SOORTEN.map(([k, l, ic, col]) => `<button type="button" class="${S.form.t_soort === k ? 'on' : ''}" data-act="chip" data-g="t_soort" data-v="${k}"><span class="tpi" style="background:${TCOL[col][0]};color:${TCOL[col][1]}">${I(ic)}</span><span>${l}</span></button>`).join('')}</div>
+    ${!t || admin ? `<label class="lbl">Wie leest mee?</label><div class="tchoice" role="group" aria-label="Wie leest mee">${audBtn('familie', 'home', 'Alleen families', 'Gasten zien dit niet.')}${audBtn('iedereen', 'luggage', 'Ook gasten', 'Gasten lezen en schrijven mee.')}</div>${!t ? `<p class="hint">Je kunt dit later niet meer zelf wijzigen. Beheer kan dat wel.</p>` : ''}`
+      : `<div class="note ok" style="margin:16px 0 0">${I(t.audience === 'iedereen' ? 'luggage' : 'home')}<span><b>${t.audience === 'iedereen' ? 'Ook gasten lezen mee.' : 'Alleen de families lezen mee.'}</b> Dit kan alleen Beheer wijzigen.</span></div>`}
+    ${admin ? bSwitch('tf_pin', 'Bovenaan vastzetten', !!(t && t.pinned), 'Staat dan altijd boven de andere onderwerpen.') + bSwitch('tf_closed', 'Sluiten voor nieuwe berichten', !!(t && t.closed), 'Mensen kunnen het nog wel teruglezen. Het gaat naar "Eerdere onderwerpen".') : ''}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="topic-save">${I('check', 'sm')}Opslaan</button>
+    ${t && admin ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="topic-del" data-id="${t.id}">${I('trash', 'sm')}Onderwerp verwijderen</button>` : ''}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div>`);
+  setTimeout(() => { if (!t && matchMedia('(pointer:fine)').matches && $('tf_name')) $('tf_name').focus(); }, 80);
+}
+/* ============================== BEHEER: historie, prikbord en gastenboek ============================== */
+function historieCard(){
+  const st = hStays(), ev = hEvents(), ch = st.filter(hCheck).length;
+  return bCard('clock', 'Historie', 'Verblijven en afspraken van eerdere jaren. Ze staan ook in de kalender. Hier corrigeer je ze en koppel je gasten aan een familie.',
+    S.histMissing ? `<div class="note warn" style="margin:0">${I('info')}<span>De historie staat nog niet aan. Voer <b>historie.sql</b> en daarna <b>historie_data.sql</b> uit in Supabase (Overdracht \u2192 Installatiecontrole). Ververs daarna de app.</span></div>`
+    : `<div class="hmets"><div><b>${st.length}</b><span>${st.length === 1 ? 'verblijf' : 'verblijven'}</span></div><div><b>${ev.length}</b><span>${ev.length === 1 ? 'afspraak' : 'afspraken'}</span></div>${ch ? `<div class="warn"><b>${ch}</b><span>te controleren</span></div>` : ''}</div><button type="button" class="btn tonal block" data-act="h-open">${I('list', 'sm')}Historie beheren</button>`);
+}
 function prikbordCard(){
   const pb = setGet('prikbord'), gb = gbCfg(), pend = gbPending().length;
   return bCard('chat', 'Prikbord en gastenboek', 'Onderwerpen maken en sluiten doe je op het prikbord zelf. Hier stel je in wat families en gasten mogen.',
-    `${S.topicsMissing ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>Onderwerpen en gastenboek werken pas na het script (zie Overdracht → Installatiecontrole).</span></div>` : ''}
-     ${bSwitch('pbFam', 'Families mogen zelf onderwerpen aanmaken', pb.familiesCreate !== false, 'Uit: alleen Beheer maakt onderwerpen aan.')}
+    `${S.topicsMissing ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>Onderwerpen en gastenboek werken pas na het script (zie Overdracht \u2192 Installatiecontrole).</span></div>` : ''}
+     ${bSwitch('pbFam', 'Families mogen zelf onderwerpen aanmaken', pb.familiesCreate !== false, 'Uit: alleen Beheer maakt onderwerpen aan. Dat houdt het prikbord overzichtelijk.')}
+     <div class="bf"><label class="lbl" for="pbArch">Onderwerpen opbergen na (dagen zonder bericht)</label><input class="inp" id="pbArch" type="number" inputmode="numeric" min="0" max="3650" value="${pbArchiveDays()}" style="max-width:160px"><div class="hint">Stille onderwerpen verhuizen naar "Eerdere onderwerpen" en blijven te lezen. Vastgezette onderwerpen blijven staan. Vul 0 in om nooit op te bergen.</div></div>
      <div class="block-h">${I('heart', 'sm')}Gastenboek</div>
      ${bSwitch('gbOn', 'Gastenboek tonen', gb.on !== false, 'Uit: het gastenboek verdwijnt voor iedereen. De berichten blijven bewaard.')}
      ${bSwitch('gbMod', 'Berichten van gasten eerst laten goedkeuren', gb.moderate !== false, 'Aan: een gastenbericht is pas zichtbaar nadat jij het goedkeurt. Berichten van families staan er meteen. Dit wordt ook in de database afgedwongen.')}
@@ -7877,10 +7980,11 @@ function prikbordCard(){
      ${bSave('set-prikbord')}`);
 }
 async function setPrikbord(){
-  const title = $('gbTitle').value.trim() || 'Gastenboek';
+  const title = $('gbTitle').value.trim() || 'Gastenboek', ad = Math.round(num($('pbArch').value));
+  if (!(ad >= 0 && ad <= 3650)) return toast('Vul bij opbergen een aantal dagen in (0 t/m 3650)', true);
   busy(true);
   try{
-    await setSave('prikbord', { familiesCreate:$('pbFam').checked });
+    await setSave('prikbord', { familiesCreate:$('pbFam').checked, archiveDays:ad });
     await setSave('guestbook', { on:$('gbOn').checked, moderate:$('gbMod').checked, title, intro:$('gbIntro').value.trim() });
     busy(false); render(); toast('Opgeslagen');
   }catch(e){ fail(e); }
@@ -7989,7 +8093,10 @@ document.addEventListener('click', async e => {
       case 'pb-compose': S.pbCompose = true; render(); setTimeout(() => { const ta = $('mText'); if (ta){ ta.focus(); ta.scrollIntoView({ block:'center', behavior:'smooth' }); } }, 60); break;
       case 'pb-compose-cancel': S.pbCompose = false; render(); break;
       case 'pb-goto-gb': S.tab = 'prikbord'; S.pbView = 'gastenboek'; try{ sessionStorage.setItem('tab', 'prikbord'); }catch{} render(); pageTop(); break;
-      case 'topic-open': S.pbTopic = el.dataset.id; S.pbCompose = false; try{ history.pushState({ tab:'prikbord', topic:el.dataset.id }, ''); }catch{} render(); pageTop(); break;
+      case 'topic-open': pbGo(el.dataset.id, false); break;
+      case 'pb-new-msg': pbPick(); break;
+      case 'pb-pick-go': { const gid = el.dataset.id; closeModal(); setTimeout(() => pbGo(gid, true), 90); break; }
+      case 'pb-intro-ok': try{ localStorage.setItem('pbIntro', '1'); }catch{} render(); break;
       case 'topic-back': if (history.state && history.state.topic){ history.back(); } else { S.pbTopic = null; render(); pageTop(); } break;
       case 'topic-new': topicForm(null); break;
       case 'topic-edit': topicForm(id); break;
@@ -8180,6 +8287,8 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   if (e.target.id==='mText') S.draft = e.target.value;
   if (e.target.id==='mTitle') S.draftTitle = e.target.value;
+  if (e.target.id==='pbQ'){ S.pbQ = e.target.value; const tb = $('tlistBody'); if (tb) tb.innerHTML = topicListBody(); }
+  if (e.target.id==='tf_name') topicSim();
   if (e.target.id==='gbText'){ const c = $('gbCount'); if (c) c.textContent = e.target.value.length + ' van 1000 tekens'; e.target.classList.remove('bad'); }
   if (e.target.id==='gbName') e.target.classList.remove('bad');
 });
@@ -8329,7 +8438,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261213-0010';
+const APP_BUILD = '20261213-0100';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
