@@ -1129,6 +1129,33 @@ html.standalone .book-bar{top:calc(var(--tb) + 8px)}
 .mm-i{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px;width:100%;height:50px;padding:0 18px;border:0;border-top:1px solid var(--line2);background:none;font-size:17px;font-weight:550;color:var(--ink);text-align:left}
 .mm-i:first-child{border-top:0}.mm-i span{flex:1}.mm-i:active{background:var(--line2)}.mm-i svg{color:var(--ink2)}
 .mm-i.danger,.mm-i.danger svg{color:var(--danger)}
+
+/* ===== Breed scherm: header-foto staat bovenin de zijbalk ===== */
+@media(min-width:1000px){
+  .side{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .brand{display:none}
+  .side #sideHero:empty{display:none}
+  .side #sideHero{flex:none;margin:-10px -2px 14px}
+  .side .hero{margin:0;min-height:260px;border-radius:19px;background-position:center 45%;box-shadow:0 8px 24px rgba(15,23,42,.22)}
+  .side .hero-in{padding:12px 12px 14px;min-height:260px}
+  .side .hero-top{display:contents}
+  .side .hero-actions{order:1;align-self:flex-end;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+  .side .hero-actions .glass{height:40px;min-width:40px;padding:0 9px;border-radius:12px}
+  .side .hero-title{order:2;margin-top:auto;padding-top:34px;font-size:15px;opacity:.95}
+  .side .hero-bottom{order:3;padding-top:2px;margin-top:0}
+  .side .greet{font-size:23px;line-height:1.15}
+  .side .glass-chip{margin-top:8px;padding:6px 10px;font-size:14px}
+  main{padding-top:28px}
+}
+
+/* ===== Wachtwoorden ===== */
+.pwlist{display:grid;gap:2px}
+.pwrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}.pwrow:first-child{border-top:0}
+.pwrow .chore-ic{width:40px;height:40px;border-radius:50%}
+.pwn{flex:1;min-width:0}.pwn b{display:block;font-size:16px}.pwn span{display:block;font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwin{position:relative}.pwin .inp{padding-right:52px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;border-radius:12px}
 </style>
 </head>
 <body class="s-winter">
@@ -1294,6 +1321,8 @@ const P = {
   smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
   copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   more:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -1874,6 +1903,18 @@ function updateNowLine(){
   const p = isMember() ? periodOn(today()) : null;
   $('nowLine').innerHTML = I(si,'sm') + `<span>${sl}${p ? ` · periode ${esc(famName(p.family))} t/m ${fShort(p.end_date)}` : ''}</span>`;
 }
+/* ---------- header-foto: op pc/iPad (breed scherm) bovenin de zijbalk, op telefoon bovenaan de pagina ---------- */
+const MQ_SIDE = window.matchMedia('(min-width:1000px)');
+function heroHome(){
+  const h = $('hero'), m = $('main'); if (!h || !m) return;
+  if (h.parentElement && h.parentElement.id === 'sideHero') m.parentElement.insertBefore(h, m);
+}
+function heroPlace(){
+  const h = $('hero'), slot = $('sideHero'); if (!h || !slot) return;
+  if (MQ_SIDE.matches && !$('side').classList.contains('hidden')) slot.appendChild(h);
+}
+(MQ_SIDE.addEventListener ? MQ_SIDE.addEventListener.bind(MQ_SIDE, 'change') : MQ_SIDE.addListener.bind(MQ_SIDE))(() => { if (S.me){ heroHome(); heroPlace(); } });
+
 function render(){
   applySeason();
   S._nw = {};
@@ -1896,11 +1937,13 @@ function render(){
   const tabs = navTabs();
   if (tabs.length && !tabs.some(t => t[0]===S.tab)) S.tab = tabs[0][0];
   const code = S.me.role==='gast' ? 'GAST' : myCode();
+  heroHome();
   $('side').classList.toggle('hidden', !tabs.length);
-  $('side').innerHTML = `<div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
+  $('side').innerHTML = `<div id="sideHero"></div><div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
     <nav class="side-nav">${tabs.map(([k,ic,l,b]) => `<button class="nav-it ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${I(ic)}<span>${l}</span>${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
     <div class="side-foot"><div class="me">${avatar(code)}<div><b>${esc(wie)}</b><span>${S.me.role==='admin'?'Beheerder':S.me.role==='gast'?'Gast':'Familie-account'}</span></div></div>
     <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div>`;
+  heroPlace();
   $('tabbar').classList.toggle('hidden', !tabs.length);
   $('tabbar').classList.toggle('many', tabs.length > 5);
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
@@ -3643,12 +3686,14 @@ function bFamilies(){
       ${bFld('fa'+c,'Rekeningnummer gebruik in de exploitatierekening',ac.fam?.[c] ?? '','inputmode="numeric"')}</div>`).join('')
     + bFld('fDep','Rekeningnummer stortingen (eigenaarsbijdrage)',ac.deposit,'inputmode="numeric"') + bSave('fam-save'))}
   </div><div>
+  ${bCard('lock','Wachtwoorden','Stel hier een nieuw wachtwoord in voor een familie, de gasten of Beheer. Het geldt direct bij de volgende keer inloggen.',
+    `<div class="pwlist">${[...FAMS, 'GAST', 'ADMIN'].map(k => `<div class="pwrow">${k==='GAST' ? '<span class="chore-ic">'+I('luggage')+'</span>' : avatar(k)}<div class="pwn"><b>${esc(k==='GAST' ? (A.GAST?.label || 'Gast') : k==='ADMIN' ? (A.ADMIN?.label || 'Beheer') : famName(k))}</b><span>${esc(A[k]?.email || 'geen e-mailadres ingevuld')}</span></div><button type="button" class="btn tonal sm" data-act="pw-open" data-k="${k}">${I('key','sm')}Wijzigen</button></div>`).join('')}</div>`)}
   ${bCard('key','Beheer en gasten','Gasten kiezen \u201cGast\u201d en zijn meteen binnen, zonder wachtwoord te typen.',
     `${bFld('lAdminE','E-mailadres Beheer',A.ADMIN?.email||'','type="email" autocapitalize="none"')}
      ${bFld('lGastE','E-mailadres Gast',g.email||'','type="email" autocapitalize="none"')}
-     ${bSwitch('lGastAuto','Gasten loggen automatisch in', !!g.password, 'Aan: het gastenwachtwoord staat hieronder en is niet geheim. Uit: gasten typen zelf een wachtwoord.')}
+     ${bSwitch('lGastAuto','Gasten loggen automatisch in', !!g.password, 'Aan: de app vult het gastenwachtwoord zelf in. Dat wachtwoord is dan niet geheim. Uit: gasten typen zelf een wachtwoord.')}
      ${bFld('lGastP','Gastenwachtwoord',g.password||'','autocapitalize="none" autocomplete="off"')}
-     <p class="small muted" style="margin:12px 0 0">Let op: dit moet exact overeenkomen met het account in Supabase. Een wachtwoord wijzig je daar: Authentication \u2192 Users.</p>
+     <p class="small muted" style="margin:12px 0 0">Let op: het e-mailadres moet exact overeenkomen met het account in Supabase. Het wachtwoord zelf wijzig je in het blok Wachtwoorden hiernaast.</p>
      ${bSave('set-login')}`)}
   </div></div>`;
 }
@@ -3686,6 +3731,29 @@ function bOverdracht(){
       <li><b>Verbinding met de database</b><span>Alleen de twee regels <i>SUPABASE_URL</i> en <i>SUPABASE_KEY</i> bovenin index.html.</span></li>
      </ol>`)}
   </div></div>`;
+}
+
+/* ---------- wachtwoorden wijzigen (via databasefunctie admin_set_password) ---------- */
+function pwOpen(k){
+  const A = setGet('login').accounts, a = A[k] || {}, nm = k==='GAST' ? (a.label || 'Gast') : k==='ADMIN' ? (a.label || 'Beheer') : famName(k);
+  if (!a.email) return toast('Vul eerst het e-mailadres in bij dit account en sla op', true);
+  openModal('Wachtwoord van ' + esc(nm), `<p class="small muted" style="margin:0 0 4px">Account: <b>${esc(a.email)}</b></p>
+    <div class="bf"><label class="lbl" for="pw1">Nieuw wachtwoord</label><div class="pwin"><input class="inp" id="pw1" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Minimaal 8 tekens"><button type="button" class="pweye" data-act="pw-eye" aria-label="Wachtwoord tonen of verbergen">${I('eye','sm')}</button></div></div>
+    <div class="bf"><label class="lbl" for="pw2">Herhaal wachtwoord</label><input class="inp" id="pw2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    ${k==='ADMIN' ? '<p class="small muted" style="margin:12px 0 0">Je bent nu ingelogd en blijft dat. Onthoud het nieuwe wachtwoord voor de volgende keer.</p>' : '<p class="small muted" style="margin:12px 0 0">Wie al is ingelogd blijft ingelogd tot hij zelf uitlogt.</p>'}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="pw-save" data-k="${k}">${I('check','sm')}Wachtwoord opslaan</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
+  setTimeout(() => $('pw1') && $('pw1').focus(), 80);
+}
+async function pwSave(k){
+  const p1 = $('pw1').value, p2 = $('pw2').value, a = (setGet('login').accounts || {})[k] || {};
+  if (p1.length < 8) return toast('Gebruik minimaal 8 tekens', true);
+  if (p1 !== p2) return toast('De twee wachtwoorden zijn niet gelijk', true);
+  busy(true);
+  const { error } = await sb.rpc('admin_set_password', { p_email:a.email, p_password:p1 });
+  if (error){ busy(false); const m = error.message || ''; return toast(/admin_set_password|schema cache|could not find/i.test(m) ? 'Voer eerst wachtwoorden.sql uit in Supabase (SQL Editor).' : /alleen beheer|42501/i.test(m + (error.code||'')) ? 'Alleen Beheer mag wachtwoorden wijzigen.' : 'Mislukt: ' + m, true); }
+  if (k==='GAST' && a.password){ try{ const lg = clone(setGet('login')); lg.accounts.GAST.password = p1; await setSave('login', lg); }catch(e){ console.warn(e); } }
+  busy(false); closeModal(); render(); toast('Wachtwoord gewijzigd');
 }
 
 /* ---- opslaan ---- */
@@ -3908,6 +3976,9 @@ document.addEventListener('click', async e => {
     case 'set-rx': setRx(); break;
     case 'set-login': setLogin(); break;
     case 'set-export': setExport(); break;
+    case 'pw-open': pwOpen(el.dataset.k); break;
+    case 'pw-save': pwSave(el.dataset.k); break;
+    case 'pw-eye': { const f = $('pw1'), on = f.type==='password'; f.type = on ? 'text' : 'password'; $('pw2').type = f.type; break; }
     case 'geo': geoSearch(el.dataset.t); break;
     case 'geo-pick': geoPick(el); break;
     case 'cat-add': readCats(); S.bCats.push(['Nieuwe soort','tag']); render(); break;
@@ -3999,6 +4070,7 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('keydown', e => {
+  if (e.key==='Enter' && (e.target.id==='pw1' || e.target.id==='pw2')){ e.preventDefault(); if (e.target.id==='pw1') $('pw2').focus(); else document.querySelector('[data-act="pw-save"]').click(); return; }
   if (e.key==='Escape' && $('mm')){ mmClose(); return; }
   if (e.key==='Enter' && (e.target.id==='gHouseQ' || e.target.id==='gOrigQ')){ e.preventDefault(); geoSearch(e.target.id==='gHouseQ' ? 'house' : 'origin'); return; }
   if ((e.key==='Enter' || e.key===' ') && e.target.matches && e.target.matches('[role="button"][data-act]') && e.target.tagName!=='BUTTON'){ e.preventDefault(); e.target.click(); return; }
