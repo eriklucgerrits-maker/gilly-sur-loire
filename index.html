@@ -1556,6 +1556,77 @@ button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;paddin
 
 .al-c.zero{background:var(--line2);color:var(--muted)}
 .al-a.zero{color:var(--muted);font-weight:600}
+/* ===== Eigenaren: onderdelen en vergadering ===== */
+.ano{display:inline-block;min-width:38px;margin-right:8px;color:var(--muted);font-weight:650;font-size:.88em;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.vg .pfields{grid-template-columns:1fr}
+.vchips{margin-bottom:10px}
+.vchips button .i{vertical-align:-2px}
+.vintro{background:linear-gradient(135deg,var(--soft) 0%,var(--surface) 75%)}
+.vintro p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink2);line-height:1.55;font-size:16.5px}
+.vgl li{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.vgl li>*{grid-column:1;min-width:0}
+.vgl li>.vedit{grid-column:2;grid-row:1 / span 4;align-self:start;width:38px;height:38px;margin-top:-6px}
+.vgl li b{font-weight:650}
+.vn{padding:12px 0;border-top:1px solid var(--line2)}
+.sec-h + .vn{border-top:0;padding-top:0}
+.vn-h{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.vn-h b{font-size:17px;line-height:1.3;padding-top:2px}
+.vn-h .vedit{width:36px;height:36px;margin-top:-4px;flex:none}
+.vn-t{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink2);font-size:16.5px;line-height:1.55;margin-top:6px}
+.vn .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vprev{margin-top:6px;font-size:15px}
+.vprev summary{cursor:pointer;color:var(--accent);font-weight:650;list-style:none}
+.vprev summary::-webkit-details-marker{display:none}
+.vprev summary::before{content:"\25B8";display:inline-block;margin-right:6px;transition:transform .15s}
+.vprev[open] summary::before{transform:rotate(90deg)}
+.vprev .vn-t{font-size:15px;padding:8px 12px;border-radius:10px;background:rgba(120,135,160,.10)}
+.vact{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;border-bottom:1px solid var(--line2)}
+.vact:last-child{border-bottom:0}
+.vact .chk{flex:1 1 100%;min-width:0;border-bottom:0;font-size:17px;align-items:flex-start;padding-right:0}
+.vact .chk .box{margin-top:1px}
+.vact .chk .t{min-width:0;overflow-wrap:anywhere}
+.vact .vsub{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:13px;color:var(--muted);vertical-align:middle}
+.vact.done .vsub{opacity:.7}
+.vact-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 100%;margin:-4px 0 12px 44px}
+.vact-b .btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:11px;gap:6px}
+.vact-b .iconbtn{width:36px;height:36px}
+.vfile{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.vfile .doc{margin-bottom:0;flex:1;min-width:0}
+
+/* ===== Eigenaren: mapjes. Het gekozen tabblad en het submenu eronder zijn één vlak ===== */
+.eig-body{min-width:0}
+.fold{margin:0 0 14px;border-radius:20px;overflow:hidden;background:rgba(110,125,150,.20);box-shadow:inset 0 2px 5px rgba(20,30,60,.08),0 1px 0 rgba(255,255,255,.7)}
+.fold-bar{display:flex;padding:8px 8px 0}
+.ftab{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:50px;padding:0 6px;border:0;border-radius:12px 12px 0 0;background:none;font:inherit;font-size:15px;font-weight:650;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.ftab>span:not(.cnt){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftab.on{z-index:1;background:#fff;color:var(--ink);font-weight:750}
+.ftab.on::before,.ftab.on::after{content:'';position:absolute;bottom:0;width:8px;height:8px;pointer-events:none}
+.ftab.on::before{left:-8px;background:radial-gradient(circle at 0 0,transparent 7.5px,#fff 8px)}
+.ftab.on::after{right:-8px;background:radial-gradient(circle at 100% 0,transparent 7.5px,#fff 8px)}
+.fold-panel{display:flex;align-items:stretch;padding:0 8px;background:#fff;overflow-x:auto;scrollbar-width:none}
+.fold-panel::-webkit-scrollbar{display:none}
+.fold-panel.empty{min-height:12px}
+.fsub{position:relative;flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:52px;padding:0 10px;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--muted);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fsub.on{color:var(--ink);font-weight:750}
+.fsub.on::after{content:'';position:absolute;left:14%;right:14%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+.fold .cnt{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:7px;background:rgba(120,135,160,.20);color:var(--ink2);font-size:12.5px;font-weight:700}
+.fold .cnt.new{background:#E5484D;color:#fff}
+.fold .fyr{display:none}
+.ftab:focus-visible,.fsub:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(min-width:1000px){
+  .vchips{display:none}
+  .fold{overflow:visible;background:none;box-shadow:none;margin-bottom:18px}
+  .fold-bar{padding:0;gap:4px}
+  .ftab{flex:none;height:52px;padding:0 30px;font-size:16px;background:rgba(110,125,150,.18)}
+  .ftab.on{background:#fff}
+  .fold.first .ftab:first-child.on::before{display:none}
+  .fold-panel{align-items:center;gap:4px;padding:4px 18px;overflow:visible;border-radius:0 18px 18px 18px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 18px rgba(20,30,60,.10),0 1px 3px rgba(20,30,60,.08)}
+  .fold:not(.first) .fold-panel{border-top-left-radius:18px}
+  .fsub{flex:none;height:50px;padding:0 20px}
+  .fold .fyr{display:flex;margin:0 0 0 auto;padding:0;overflow:visible;gap:6px}
+  .fold .fyr button{height:34px;padding:0 13px;font-size:14px}
+}
+@media(hover:hover) and (min-width:1000px){.ftab:not(.on):hover{background:rgba(110,125,150,.28)}.fsub:not(.on):hover{color:var(--ink)}}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1763,6 +1834,7 @@ const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
             board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], yearacc:[], kinds:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
+Object.assign(S, { eigTab:null, vYear:null, vView:null, vActAll:false, meetings:[], mitems:[], mactions:[], mfiles:[], meetUrls:{}, meetMissing:false });
 let CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -1823,6 +1895,7 @@ const DEF = clone({
   decl:      { on:true, approver:'HT', warn:250, max:5000, needPhoto:0, categories:['Onderhoud en reparaties','Tuin','Schoonmaak','Boodschappen en huishouden','Gas, water en licht','Gereedschap en materiaal','Verzekering en belasting','Overig'] },
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
+  vergadering:{ template:'# Algemeen\nNotulen vorige vergadering\nFinancieel overzicht\nKalender jaarbezetting\n# Huis\nStand van zaken klussen vorig jaar\nNieuwe klussen voor komend jaar\nStand van zaken wensen\n# Tuin en bijgebouwen\nStand van zaken tuin en bijgebouwen\n# Rondvraag\nRondvraag' },
   seasons:   {}
 });
 const SET = { raw:{}, ok:null };
@@ -2237,9 +2310,13 @@ const TBL = {
   yearacc:   () => sb.from('year_accounts').select('*').order('year').order('account'),
   kinds:     () => sb.from('booking_kinds').select('*'),
   logreq:    () => isAdmin() ? sb.from('app_log').select('*').eq('kind','pw_vergeten').is('handled_at',null).order('created_at',{ascending:false}) : Promise.resolve({ data:[] }),
-  decls:     () => sb.from('declarations').select('*').order('created_at',{ascending:false}).limit(1000)
+  decls:     () => sb.from('declarations').select('*').order('created_at',{ascending:false}).limit(1000),
+  meetings:  () => sb.from('meetings').select('*').order('year',{ascending:false}),
+  mitems:    () => sb.from('meeting_items').select('*').order('sort_order').order('id'),
+  mactions:  () => sb.from('meeting_actions').select('*').order('sort_order').order('id'),
+  mfiles:    () => sb.from('meeting_files').select('*').order('created_at')
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -2254,6 +2331,7 @@ async function loadAll(only){
   keys.forEach(k => jobs.push((async () => {
     const r = await TBL[k]();
     if (k==='decls') S.declMissing = !!r.error;
+      if (k==='meetings') S.meetMissing = !!r.error;
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
@@ -2261,6 +2339,7 @@ async function loadAll(only){
   await Promise.all(jobs);
   if (keys.includes('profiles')) await loadPhotos();
   if (keys.includes('messages')) await loadMsgPhotos();
+    if (keys.includes('mfiles')) await loadMeetUrls();
   if (isMember() && (has('base') || has('bookings'))) await loadGuestNext();
   S._last = Date.now();
 }
@@ -2337,7 +2416,7 @@ function newOpen(k){
   openModal(`Nieuw bij ${d.l} (${list.length})`, body);
   markSeen(k); render();
 }
-function leaveTab(old){ if (old==='inzicht'){ S.insYear = null; S.jarYear = null; S.insFam = null; } if (old==='agenda' && S.me && isMember()){ markSeen('agenda', true); markSeen('verblijf', true); } }
+function leaveTab(old){ if (old==='inzicht' || old==='eigenaren'){ S.insYear = null; S.jarYear = null; S.insFam = null; } if (old==='agenda' && S.me && isMember()){ markSeen('agenda', true); markSeen('verblijf', true); } }
 function newMsgs(board){
   const seen = localStorage.getItem('prikbordGezien_'+board) || localStorage.getItem('prikbordGezien') || '';
   const guest = S.me?.role==='gast';
@@ -2349,8 +2428,8 @@ function navTabs(){
   if (!S.me) return [];
   if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
-             ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0]];
-  if (declOn()) t.splice(4, 0, ['declaraties','receipt','Declaraties',declBadge()]);
+             ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['eigenaren','users','Eigenaren',declBadge()]];
+  
   if (isAdmin()) t.push(['beheer','sliders','Beheer',(S.logreq || []).length]);
   return t;
 }
@@ -2474,10 +2553,10 @@ function render(){
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
      <span class="pillic">${I(ic)}</span><span class="tl">${l}</span>${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
-  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderInzicht, declaraties:renderDecl, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
+  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderEigenaren, declaraties:renderEigenaren, eigenaren:renderEigenaren, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
   const oldSc = $('calScroll'), keep = oldSc ? oldSc.scrollTop : null;
   const oldPs = $('perScroll'), keepPs = oldPs && !S._perReset ? oldPs.scrollTop : null; S._perReset = false;
-  $('main').dataset.tab = S.tab;
+  $('main').dataset.tab = S.tab==='eigenaren' ? ({ cijfers:'inzicht', declaraties:'declaraties' }[eigTab()] || 'vergadering') : S.tab;
   $('main').innerHTML = fn();
   const bs = document.querySelector('.bseg'), ba = bs && bs.querySelector('.on'); if (bs && ba) bs.scrollLeft = ba.offsetLeft - (bs.clientWidth - ba.offsetWidth) / 2;
   const sc = $('calScroll');
@@ -3554,10 +3633,8 @@ const centerChips = () => { const go = () => document.querySelectorAll('.ychips'
 /* ============================== INZICHT: tabbladen ============================== */
 function renderInzicht(){
   const tab = S.insTab || 'overzicht';
-  const seg = `<div class="segctl seg3" style="margin-bottom:14px">${[['overzicht','chart','Overzicht'], ['kosten','receipt','Kosten'], ['jaren','calendar','Jaaroverzicht']]
-    .map(([k,ic,l]) => `<button type="button" class="${tab===k?'on':''}" data-act="ins-tab" data-v="${k}">${I(ic,'sm')}${l}</button>`).join('')}</div>`;
   if (tab !== 'overzicht') centerChips();
-  return seg + (tab==='kosten' ? renderKosten() : tab==='jaren' ? renderJaren() : renderInzichtOverzicht());
+  return (tab==='kosten' ? renderKosten() : tab==='jaren' ? renderJaren() : renderInzichtOverzicht());
 }
 
 /* ---------- tabblad Kosten ---------- */
@@ -3636,7 +3713,7 @@ function renderJaren(){
   };
   const accRows = (list, good) => list.map(r => { const b = r.budget==null ? null : Number(r.budget), a = Number(r.actual)||0, d = b==null ? null : a - b;
     const bad = d != null && (good ? d < -0.5 : d > 0.5), w = b > 0 ? Math.min(100, a/b*100) : 0;
-    return `<div class="yacc clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="${r.kind}" aria-label="Verloop ${esc(r.label)} per jaar"><div class="al"><b>${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
+    return `<div class="yacc clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="${r.kind}" aria-label="Verloop ${esc(r.label)} per jaar"><div class="al"><b>${ano(r.account)}${esc(r.label)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}${b > 0 ? `<span class="mbar"><i style="width:${w}%;background:${bad ? 'var(--danger)' : 'var(--ok)'}"></i></span>` : ''}</div>
       <span class="ar">${b==null ? '–' : eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${d==null ? '' : bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; }).join('');
   const head = `<div class="yacc head"><span></span><span class="ar">Begroting</span><span class="ar">Werkelijk</span><span class="ar">Verschil</span></div>`;
   const tot = (l, b, a, d, good, kind) => { const bad = good ? d < -0.5 : d > 0.5; return `<div class="yacc tot clk" role="button" tabindex="0" data-act="acc-hist" data-acc="tot" data-kind="${kind}" aria-label="Verloop ${l} per jaar"><div class="al"><b>${l}</b></div><span class="ar">${eur0(b)}</span><span class="ar"><b>${eur0(a)}</b></span><span class="ar ${bad ? 'neg' : 'pos'}">${diffTxt(d)}</span></div>`; };
@@ -3644,7 +3721,7 @@ function renderJaren(){
   const e0 = expectCosts(y0), e1 = expectCosts(y0+1);
   const expCard = e0 || e1 ? `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Verwachte kosten van het huis</h3><div class="small muted">Huidig jaar en komend jaar, per categorie. Tik op een regel voor het verloop per jaar.</div></div></div></div>
       <div class="cmp2"><div class="cr h"><div></div><div class="r">${y0}</div><div class="r">${y0+1}</div></div>
-      ${(e1 || e0).rows.map((r, i) => `<div class="cr clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="kosten"><div>${esc(r.label)}</div><div class="r">${e0 ? eur0(e0.rows[i]?.exp) : '–'}</div><div class="r">${e1 ? eur0(e1.rows[i]?.exp) : '–'}</div></div>`).join('')}
+      ${(e1 || e0).rows.map((r, i) => `<div class="cr clk" role="button" tabindex="0" data-act="acc-hist" data-acc="${r.account}" data-kind="kosten"><div>${ano(r.account)}${esc(r.label)}</div><div class="r">${e0 ? eur0(e0.rows[i]?.exp) : '–'}</div><div class="r">${e1 ? eur0(e1.rows[i]?.exp) : '–'}</div></div>`).join('')}
       <div class="cr t clk" role="button" tabindex="0" data-act="acc-hist" data-acc="tot" data-kind="kosten"><div>Verwacht totaal</div><div class="r">${e0 ? eur0(e0.total) : '–'}</div><div class="r">${e1 ? eur0(e1.total) : '–'}</div></div>
       ${(e0 && e0.budget != null) || (e1 && e1.budget != null) ? `<div class="cr m"><div>Begroting</div><div class="r">${e0 && e0.budget != null ? eur0(e0.budget) : '–'}</div><div class="r">${e1 && e1.budget != null ? eur0(e1.budget) : '–'}</div></div>` : ''}</div>
       <p class="hint"><b>${y0}:</b> ${e0 ? e0.method : '–'}. <b>${y0+1}:</b> ${e1 ? e1.method : '–'}${e1 && !e1.hasBudget ? '. Laad een begroting in voor een nauwkeuriger beeld' : ''}.</p></div>` : '';
@@ -3694,7 +3771,7 @@ function renderJaren(){
 const ACC = { stack:[], cur:null };
 S.ylc = S.ylc || {}; S._al = { q:'', sort:'datum', type:'alle' };
 const accLabelOf = (account, kind) => { if (account === 'tot') return kind === 'kosten' ? 'Totale kosten' : 'Totale opbrengsten';
-  const r = (S.yearacc || []).filter(x => x.kind === kind && String(x.account) === String(account)).sort((a, b) => a.year - b.year).pop(); return r ? r.label : String(account); };
+  const r = (S.yearacc || []).filter(x => x.kind === kind && String(x.account) === String(account)).sort((a, b) => a.year - b.year).pop(); return r ? r.account + ' ' + r.label : String(account); };
 function accHistory(account, kind){ ACC.stack = []; S._al = { q:'', sort:'datum', type:'alle' }; accShowHist(account, kind); }
 function accRender(v){ if (v.v === 'hist') accShowHist(v.account, v.kind); else if (v.v === 'tot') accShowTot(v.kind, v.year); else accShowLines(v.account, v.kind, v.year); }
 function accGo(next){ if (ACC.cur) ACC.stack.push(ACC.cur); accRender(next); }
@@ -3853,7 +3930,7 @@ function impPreview(){
       return `<div class="card" style="margin:0 0 10px;padding:14px"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">${x.year}</b><span class="small muted" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</span></div>
         <div class="mini3 cost" style="margin-top:8px"><div><b>${eur0(sumK(K,'actual'))}</b><span>kosten</span></div><div><b>${eur0(sumK(O,'actual'))}</b><span>opbrengsten</span></div><div><b>${eur0(sumK(O,'actual') - sumK(K,'actual'))}</b><span>resultaat</span></div></div>
         <div class="small muted" style="margin-top:8px">${x.rows.length} regels${exists ? ' · <b style="color:var(--warn)">dit jaar staat er al, het wordt bijgewerkt</b>' : ''}</div>
-        ${impLinesHtml(x)}<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Bekijk de regels</summary>${x.rows.map(r => `<div class="krow" style="padding:6px 0"><div class="kl">${esc(r.label)}<small>begroting ${r.budget==null ? '–' : eur0(r.budget)}</small></div><b class="amt">${eur0(r.actual)}</b></div>`).join('')}</details></div>`; }).join('')}
+        ${impLinesHtml(x)}<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Bekijk de regels</summary>${x.rows.map(r => `<div class="krow" style="padding:6px 0"><div class="kl">${ano(r.account)}${esc(r.label)}<small>begroting ${r.budget==null ? '–' : eur0(r.budget)}</small></div><b class="amt">${eur0(r.actual)}</b></div>`).join('')}</details></div>`; }).join('')}
     ${ok.length ? `<button type="button" class="btn block lg" style="margin-top:8px" data-act="imp-save">${I('check')}Opslaan</button>` : ''}
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
 }
@@ -4493,6 +4570,7 @@ function bAlgemeen(){
        ${bFld('gSign','Afsluitende regel (mag leeg)',gw.sign)}
        <p class="small muted" style="margin:12px 0 0">Je kunt invullen: <b>{naam}</b>, <b>{van}</b>, <b>{tot}</b>, <b>{nachten}</b>, <b>{personen}</b>, <b>{familie}</b> en <b>{huis}</b>. Alleen bevestigde verblijven met gasten tellen mee.</p>
        ${bSave('set-guestwelcome')}`)}
+  ${vTemplateCard()}
   ${bCard('tag','Soorten klussen','De keuzes bij een nieuwe klus. Een soort die je verwijdert blijft zichtbaar bij klussen die hem al hebben.',
     `<div id="ccList">${S.bCats.map(([n,ic],i) => `<div class="ccrow"><span class="chore-ic">${I(ic)}</span><div class="ccf"><input class="inp ccn" data-i="${i}" value="${esc(n)}" aria-label="Naam van de soort"><select class="inp cci" data-i="${i}" aria-label="Icoon">${CICONS.map(([k,lab]) => `<option value="${k}" ${k===ic?'selected':''}>${lab}</option>`).join('')}</select></div><button type="button" class="iconbtn" data-act="cat-del" data-i="${i}" aria-label="Soort verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
      <button type="button" class="btn tonal block" style="margin-top:12px" data-act="cat-add">${I('plus','sm')}Soort toevoegen</button>${bSave('set-cats')}`)}
@@ -4590,7 +4668,7 @@ function declStats(){
 }
 function declBadge(){ if (!declOn()) return 0; const st = declStats(); return canDecide() ? st.review.length : st.rejectedMine.length; }
 const declErr = e => { const m = (e && e.message) || String(e); return /declarations|schema cache|does not exist|could not find/i.test(m) ? 'Voer eerst declaraties.sql uit in Supabase (SQL Editor).' : /row-level security|42501|permission denied/i.test(m + ((e && e.code) || '')) ? 'Dit mag je niet doen met deze declaratie.' : m; };
-async function declRefresh(){ try{ await loadAll('decls'); if (S.tab === 'declaraties' && $('modal').classList.contains('hidden')) render(); }catch{} }
+async function declRefresh(){ try{ await loadAll('decls'); if (S.tab === 'eigenaren' && eigTab() === 'declaraties' && $('modal').classList.contains('hidden')) render(); }catch{} }
 
 /* ---- bedrag veilig lezen: 12,50 · 12.50 · € 12,5 · 1.250,00 · 1250 ---- */
 function parseAmount(raw){
@@ -4640,7 +4718,6 @@ function renderDecl(){
   else if (view === 'mijn') list = list.filter(d => d.family === S.me.family);
   else if (view === 'alle' && S.declFam) list = list.filter(d => d.family === S.declFam);
   if ((view === 'mijn' || view === 'alle') && F !== 'alle') list = list.filter(d => d.status === F);
-  const seg = views.length > 1 ? `<div class="segctl dseg" role="tablist" aria-label="Declaraties">${views.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${view === k}" class="${view === k ? 'on' : ''}" data-act="decl-view" data-v="${k}">${l}${n ? `<span class="cnt ${k === 'beoordelen' ? 'new' : ''}">${n}</span>` : ''}</button>`).join('')}</div>` : '';
   const chip = (k, l) => `<button type="button" class="${F === k ? 'on' : ''}" data-act="decl-filter" data-v="${k}">${l}</button>`;
   const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('afgewezen', 'Afgewezen')}${chip('terugbetaald', 'Terugbetaald')}</div>`;
   const met = (l, v, sub, cls) => `<div class="dmet ${cls || ''}"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
@@ -4662,7 +4739,7 @@ function renderDecl(){
   } else {
     body += list.length ? list.map(d => declRowBtn(d, view !== 'mijn')).join('') : empty('receipt', view === 'beoordelen' ? 'Niets te beoordelen. Goed bezig.' : (F !== 'alle' ? 'Geen declaraties met deze status' : 'Nog geen declaraties. Tik op Nieuwe declaratie.'));
   }
-  return `<button class="btn block lg" style="margin-bottom:14px" data-act="decl-new">${I('plus')}Nieuwe declaratie</button>${seg}
+  return `<button class="btn block lg" style="margin-bottom:14px" data-act="decl-new">${I('plus')}Nieuwe declaratie</button>
     <div class="layout"><div>${body}</div><div>${declInfoCard()}</div></div>`;
 }
 
@@ -5179,7 +5256,7 @@ function bOverdracht(){
     `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
      ${bSwitch('dlSet','Instellingen', true, 'Alles uit Beheer, plus je eigen seizoensfoto\u2019s')}
      ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, declaraties, jaarregels, tarieven, jaarcijfers en meer, als JSON')}
-     ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord, profielen en declaraties. Kan groot zijn.')}
+     ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord, profielen, declaraties en vergaderstukken. Kan groot zijn.')}
      <button type="button" class="btn block" style="margin-top:18px" data-act="dl-all">${I('download','sm')}Zipbestand maken</button>`)}
   ${bCard('upload','Instellingen bewaren','Alleen de instellingen uit Beheer, als klein bestand. Terugzetten kan hier ook.',
     `<button type="button" class="btn tonal block" data-act="set-export">${I('download','sm')}Instellingen downloaden</button>
@@ -5191,7 +5268,8 @@ function bOverdracht(){
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
       <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
       <li><b>Jaarcijfers en de regels per dag</b><span>Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen (de Exploitatierekening per jaar).</span></li>
-      <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
+      <li><b>Vergaderingen: agenda, notulen, acties en standaardagenda</b><span>Tab Eigenaren \u2192 Vergadering. De standaardpunten van een nieuwe agenda staan in Beheer \u2192 Algemeen.</span></li>
+        <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
       <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
       <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
       <li><b>Verbinding met de database</b><span>Alleen de twee regels <i>SUPABASE_URL</i> en <i>SUPABASE_KEY</i> bovenin index.html.</span></li>
@@ -5950,6 +6028,141 @@ notify pgrst, 'reload schema';
 
 -- Controle: moet 1 regel tonen (de inlaadfunctie)
 select proname from pg_proc where proname = 'import_year_lines';
+`,
+  '8-vergaderingen.sql': `-- =====================================================================
+-- Vergaderingen: agenda, notulen, acties en originele bestanden per jaar
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Veilig om meerdere keren uit te voeren.
+--
+-- Wie mag wat?
+--   * Alle families en Beheer mogen alles lezen. Gasten zien niets.
+--   * Beheer mag alles aanpassen: vergaderingen, punten, notulen, acties en bestanden.
+--   * Families mogen agendapunten toevoegen en aanpassen zolang de vergadering nog 'gepland' is,
+--     acties toevoegen en acties afvinken. Notulen van gehouden vergaderingen blijven dus netjes zoals ze zijn.
+-- =====================================================================
+
+-- Hulpfunctie (dezelfde als in 6-declaraties.sql; hier opnieuw zodat dit script ook los werkt)
+create or replace function public.app_is_member()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text in ('familie', 'admin') limit 1), false)
+$$;
+grant execute on function public.app_is_member() to authenticated;
+
+-- 1. Tabellen
+create table if not exists public.meetings (
+  id         bigint generated always as identity primary key,
+  year       int  not null unique,
+  held_on    date,
+  status     text not null default 'gehouden' check (status in ('gepland', 'gehouden')),
+  host       text,            -- HT, RP, CA (of leeg als onbekend)
+  chair      text,            -- voorzitter
+  notetaker  text,            -- wie de notulen maakte
+  location   text,
+  attendees  text,
+  intro      text,            -- opening / terugblik
+  closing    text,            -- afsluiting
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.meeting_items (
+  id         bigint generated always as identity primary key,
+  meeting_id bigint not null references public.meetings(id) on delete cascade,
+  section    text not null default 'Algemeen',
+  sort_order int  not null default 0,
+  title      text not null,
+  notes      text,            -- notulen bij dit punt (of een toelichting bij een agendapunt)
+  follow_up  boolean not null default false,        -- moet terugkomen op de volgende agenda
+  carry_from bigint references public.meeting_items(id) on delete set null,   -- overgenomen uit een eerdere vergadering
+  created_by text,
+  created_at timestamptz not null default now()
+);
+create index if not exists meeting_items_meeting_idx on public.meeting_items (meeting_id, sort_order);
+
+create table if not exists public.meeting_actions (
+  id          bigint generated always as identity primary key,
+  meeting_id  bigint not null references public.meetings(id) on delete cascade,
+  item_id     bigint references public.meeting_items(id) on delete set null,
+  family      text,           -- HT, RP, CA, ALLE (iedereen) of leeg (nog niet afgesproken wie)
+  description text not null,
+  status      text not null default 'open' check (status in ('open', 'klaar')),
+  done_at     timestamptz,
+  done_by     text,
+  chore_id    text,           -- als de actie een klus is geworden
+  sort_order  int  not null default 0,
+  created_at  timestamptz not null default now()
+);
+create index if not exists meeting_actions_meeting_idx on public.meeting_actions (meeting_id, sort_order);
+
+create table if not exists public.meeting_files (
+  id          bigint generated always as identity primary key,
+  meeting_id  bigint not null references public.meetings(id) on delete cascade,
+  kind        text not null default 'notulen',     -- agenda of notulen
+  path        text not null,
+  file_name   text,
+  uploaded_by text,
+  created_at  timestamptz not null default now()
+);
+
+-- 2. Rechten
+alter table public.meetings         enable row level security;
+alter table public.meeting_items    enable row level security;
+alter table public.meeting_actions  enable row level security;
+alter table public.meeting_files    enable row level security;
+
+grant select, insert, update, delete on public.meetings, public.meeting_items, public.meeting_actions, public.meeting_files to authenticated;
+revoke all on public.meetings, public.meeting_items, public.meeting_actions, public.meeting_files from anon;
+
+drop policy if exists "meetings_lezen"   on public.meetings;
+drop policy if exists "meetings_beheer"  on public.meetings;
+create policy "meetings_lezen"  on public.meetings for select to authenticated using (public.app_is_member());
+create policy "meetings_beheer" on public.meetings for all    to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+
+drop policy if exists "mitems_lezen" on public.meeting_items;
+drop policy if exists "mitems_i"     on public.meeting_items;
+drop policy if exists "mitems_u"     on public.meeting_items;
+drop policy if exists "mitems_d"     on public.meeting_items;
+create policy "mitems_lezen" on public.meeting_items for select to authenticated using (public.app_is_member());
+create policy "mitems_i" on public.meeting_items for insert to authenticated
+  with check (public.app_is_admin() or (public.app_is_member() and exists (select 1 from public.meetings m where m.id = meeting_id and m.status = 'gepland')));
+create policy "mitems_u" on public.meeting_items for update to authenticated
+  using      (public.app_is_admin() or (public.app_is_member() and exists (select 1 from public.meetings m where m.id = meeting_id and m.status = 'gepland')))
+  with check (public.app_is_admin() or (public.app_is_member() and exists (select 1 from public.meetings m where m.id = meeting_id and m.status = 'gepland')));
+create policy "mitems_d" on public.meeting_items for delete to authenticated using (public.app_is_admin());
+
+drop policy if exists "mactions_lezen" on public.meeting_actions;
+drop policy if exists "mactions_i"     on public.meeting_actions;
+drop policy if exists "mactions_u"     on public.meeting_actions;
+drop policy if exists "mactions_d"     on public.meeting_actions;
+create policy "mactions_lezen" on public.meeting_actions for select to authenticated using (public.app_is_member());
+create policy "mactions_i" on public.meeting_actions for insert to authenticated with check (public.app_is_member());
+create policy "mactions_u" on public.meeting_actions for update to authenticated using (public.app_is_member()) with check (public.app_is_member());
+create policy "mactions_d" on public.meeting_actions for delete to authenticated using (public.app_is_admin());
+
+drop policy if exists "mfiles_lezen"  on public.meeting_files;
+drop policy if exists "mfiles_beheer" on public.meeting_files;
+create policy "mfiles_lezen"  on public.meeting_files for select to authenticated using (public.app_is_member());
+create policy "mfiles_beheer" on public.meeting_files for all    to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+
+-- 3. Opslag voor de originele bestanden (prive: alleen families en Beheer lezen, alleen Beheer uploadt)
+insert into storage.buckets (id, name, public) values ('vergaderingen', 'vergaderingen', false)
+  on conflict (id) do update set public = false;
+
+drop policy if exists "verg_files_lezen"       on storage.objects;
+drop policy if exists "verg_files_toevoegen"   on storage.objects;
+drop policy if exists "verg_files_verwijderen" on storage.objects;
+create policy "verg_files_lezen"       on storage.objects for select to authenticated using (bucket_id = 'vergaderingen' and public.app_is_member());
+create policy "verg_files_toevoegen"   on storage.objects for insert to authenticated with check (bucket_id = 'vergaderingen' and public.app_is_admin());
+create policy "verg_files_verwijderen" on storage.objects for delete to authenticated using (bucket_id = 'vergaderingen' and public.app_is_admin());
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 4 regels tonen
+select table_name from information_schema.tables
+ where table_schema = 'public' and table_name in ('meetings', 'meeting_items', 'meeting_actions', 'meeting_files') order by table_name;
 `
 };
 
@@ -5991,7 +6204,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','declarations','year_lines','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -6040,6 +6253,7 @@ async function dlAll(){
       (await T('messages') || []).forEach(m => m.photo_path && jobs.push(['prikbord', m.photo_path]));
       (await T('profiles') || []).forEach(p => p.photo_path && jobs.push(['profielen', p.photo_path]));
       (await T('declarations') || []).forEach(d => (d.photos || []).forEach(p => p && jobs.push(['declaraties', p])));
+        (await T('meeting_files') || []).forEach(f => f.path && jobs.push(['vergaderingen', f.path]));
       try{ const l = await sb.storage.from('login_avatars').list('', { limit:100 }); (l.data || []).filter(f => f.name && f.id !== null && !/^\./.test(f.name)).forEach(f => jobs.push(['login_avatars', f.name])); }catch{}
       let done = 0, fails = 0; const q = jobs.slice();
       const worker = async () => { while (q.length && alive()){ const [b, p] = q.shift(); try{ const r = await sb.storage.from(b).download(p); if (r.error || !r.data) throw r.error || new Error('leeg'); add(`fotos/${b}/${p}`, new Uint8Array(await r.data.arrayBuffer())); }catch{ fails++; } done++; step(`Foto\u2019s ophalen… ${done}/${jobs.length}`, .68 + .26 * done / Math.max(1, jobs.length)); } };
@@ -6099,6 +6313,366 @@ async function genPeriods(){
 }
 function darken(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v*0.42).toString(16).padStart(2,'0'); return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255); }
 
+/* ============================== EIGENAREN (menu): Vergadering, Declaraties, Cijfers ============================== */
+const TABMAP = { declaraties:'declaraties', inzicht:'cijfers', vergadering:'vergadering' };   // oude tabnamen openen nu een onderdeel van Eigenaren
+const eigSubs = () => [['vergadering','file','Vergadering'], ...(declOn() ? [['declaraties','receipt','Declaraties']] : []), ['cijfers','chart','Cijfers']];
+function eigTab(){
+  const subs = eigSubs(); let v = S.eigTab;
+  if (!v){ try{ v = sessionStorage.getItem('eigTab'); }catch{} }
+  return subs.some(s => s[0]===v) ? v : subs[0][0];
+}
+function setEigTab(v){ S.eigTab = v; try{ sessionStorage.setItem('eigTab', v); }catch{} }
+/* ---- tweede niveau per onderdeel: staat in hetzelfde vlak als het gekozen tabblad ---- */
+function declViews(){
+  if (S.declMissing) return [];
+  const cd = canDecide(), ad = isAdmin(), st = declStats(), v = [];
+  if (cd) v.push(['beoordelen', 'Te beoordelen', st.review.length]);
+  if (!ad) v.push(['mijn', cd ? 'Mijn' : 'Mijn declaraties', null]);
+  if (cd){ v.push(['betalen', 'Terugbetalen', st.toPay.length]); v.push(['alle', 'Alle', null]); }
+  if (!S.declView || !v.some(x => x[0] === S.declView)) S.declView = (cd && st.review.length) ? 'beoordelen' : (ad ? 'alle' : 'mijn');
+  return v;
+}
+function eigSub(cur){
+  if (cur === 'vergadering'){
+    if (S.meetMissing || !(S.meetings || []).length) return null;
+    const m = vCur(); if (!m) return null;
+    return { label:'Vergadering', act:'v-view', on:S.vView, items:[['agenda', 'Agenda', vItems(m.id).length], ['notulen', 'Notulen', 0], ['acties', 'Acties', vActs(m.id).filter(a => a.status === 'open').length]] };
+  }
+  if (cur === 'cijfers') return { label:'Cijfers', act:'ins-tab', on:S.insTab || 'overzicht', items:[['overzicht', 'Overzicht', 0], ['kosten', 'Kosten', 0], ['jaren', 'Jaaroverzicht', 0]] };
+  const dv = declViews();
+  return dv.length > 1 ? { label:'Declaraties', act:'decl-view', on:S.declView, items:dv } : null;
+}
+function renderEigenaren(){
+  if (TABMAP[S.tab] && S.tab !== 'eigenaren'){ setEigTab(TABMAP[S.tab]); S.tab = 'eigenaren'; }
+  const cur = eigTab(), subs = eigSubs(), db = declBadge();
+  const body = cur === 'declaraties' ? renderDecl() : cur === 'cijfers' ? renderInzicht() : renderVerg();   // eerst de inhoud: die bepaalt jaar en weergave
+  const sub = eigSub(cur), first = subs[0][0] === cur;
+  const cnt = (n, k) => n ? `<span class="cnt ${k === 'beoordelen' ? 'new' : ''}">${n}</span>` : '';
+  const bar = subs.map(([k, ic, l]) => `<button type="button" role="tab" aria-selected="${k===cur}" class="ftab ${k===cur?'on':''}" data-act="eig-tab" data-v="${k}">${I(ic,'sm')}<span>${l}</span>${k==='declaraties' && db ? `<span class="cnt new">${db}</span>` : ''}</button>`).join('');
+  const panel = sub ? sub.items.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${sub.on===k}" class="fsub ${sub.on===k?'on':''}" data-act="${sub.act}" data-v="${k}">${l}${cnt(n, k)}</button>`).join('') : '';
+  const yr = cur === 'vergadering' ? vYearChips('ychips fyr') : '';      // op iPad/desktop staat het jaar rechts in het submenu
+  return `<div class="eig"><div class="fold ${first?'first':''}"><div class="fold-bar" role="tablist" aria-label="Eigenaren">${bar}</div><div class="fold-panel ${sub||yr?'':'empty'}" role="tablist" ${sub ? `aria-label="${sub.label}"` : ''}>${panel}${yr}</div></div><div class="eig-body">${body}</div></div>`;
+}
+/* rekeningnummer voor de omschrijving van een boekhoudregel (4200 Verzekeringen) */
+const ano = a => `<span class="ano">${esc(a)}</span>`;
+
+/* ============================== VERGADERING ============================== */
+const vMeet  = id => (S.meetings || []).find(m => String(m.id) === String(id));
+const vItems = id => (S.mitems || []).filter(i => String(i.meeting_id) === String(id)).sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
+const vActs  = id => (S.mactions || []).filter(a => String(a.meeting_id) === String(id)).sort((a, b) => (a.sort_order - b.sort_order) || (a.id - b.id));
+const vFiles = id => (S.mfiles || []).filter(f => String(f.meeting_id) === String(id));
+const vHost  = h => !h ? '' : (FAMS.includes(h) ? famName(h) : h);
+const vErr   = e => /meeting/i.test((e && e.message) || '') && /(does not exist|schema cache|relation|could not find)/i.test(e.message) ? new Error('Voer eerst vergaderingen.sql uit in Supabase.') : e;
+const vCanEdit = m => isAdmin() || (isMember() && m.status === 'gepland');
+function vCur(){
+  const l = S.meetings || []; if (!l.length) return null;
+  return l.find(m => m.year === S.vYear) || l.find(m => m.status === 'gepland') || l[0];
+}
+function vSecs(items){
+  const order = [], by = {};
+  items.forEach(i => { if (!by[i.section]){ by[i.section] = []; order.push(i.section); } by[i.section].push(i); });
+  return order.map(s => [s, by[s]]);
+}
+function vNextHost(){      // de gastheer wisselt per jaar: de volgende familie in de rij
+  const last = (S.meetings || []).filter(m => FAMS.includes(m.host)).sort((a, b) => b.year - a.year)[0];
+  return last ? FAMS[(FAMS.indexOf(last.host) + 1) % FAMS.length] : FAMS[0];
+}
+async function loadMeetUrls(){ const p = (S.mfiles || []).map(f => f.path); S.meetUrls = p.length ? await signUrls('vergaderingen', p) : {}; }
+const vFamTag = f => FAMS.includes(f) ? famTag(f) : `<span class="fam-tag" style="background:#EEF0F3;color:#5B6675">${f==='ALLE' ? 'Iedereen' : 'Open'}</span>`;
+
+function renderVerg(){
+  if (S.meetMissing) return `<div class="vg"><div class="card"><div class="note warn" style="margin:0">${I('info')}<span>${isAdmin() ? 'Vergaderingen staan nog niet aan. Voer <b>vergaderingen.sql</b> één keer uit in Supabase (SQL Editor) en daarna <b>vergaderingen_notulen.sql</b> voor de notulen van 2023 t/m 2025. Ververs daarna de app.' : 'Vergaderingen zijn nog niet beschikbaar.'}</span></div></div></div>`;
+  const list = S.meetings || [], admin = isAdmin();
+  if (!list.length) return `<div class="vg"><div class="card">${empty('file', 'Nog geen vergaderingen' + (admin ? '' : '. Beheer kan ze toevoegen.'))}${admin ? `<button type="button" class="btn block" data-act="v-new">${I('plus','sm')}Vergadering toevoegen</button>` : ''}</div></div>`;
+  const m = vCur(); S.vYear = m.year;
+  if (!['agenda','notulen','acties'].includes(S.vView)) S.vView = m.status === 'gepland' ? 'agenda' : 'notulen';
+  const planned = m.status === 'gepland', host = vHost(m.host), items = vItems(m.id), acts = vActs(m.id), openA = acts.filter(a => a.status === 'open').length;
+  centerChips();
+  const chips = vYearChips('ychips vchips');
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const head = `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><h2>Jaarvergadering ${m.year}</h2></div>${admin ? `<button type="button" class="iconbtn" data-act="v-edit" data-id="${m.id}" aria-label="Vergadering bewerken">${I('edit','sm')}</button>` : ''}</div>
+      <div class="meta"><span class="tag ${planned?'t-warn':'t-ok'}">${planned?'Gepland':'Gehouden'}</span><span>${I('calendar','xs')}${m.held_on ? cap(fLong(m.held_on)) : 'Datum nog niet bekend'}</span>${host ? `<span>${I('home','xs')}Bij ${esc(host)}</span>` : ''}</div>
+      ${planned && !m.host ? `<div class="note warn" style="margin:12px 0 0">${I('home')}<span>Gastheer nog niet bekend. Volgens de beurt is dat <b>${esc(famName(vNextHost()))}</b>.</span></div>` : ''}</div>`;
+  const body = S.vView === 'agenda' ? vAgendaHtml(m) : S.vView === 'notulen' ? vNotulenHtml(m) : vActiesHtml(m);
+  return `<div class="vg">${chips}${head}<div class="layout"><div>${body}</div><div>${vOpenCard(m)}${vDetails(m)}${vFilesCard(m)}</div></div></div>`;
+}
+function vYearChips(cls){
+  const list = S.meetings || [], m = vCur(); if (!list.length || !m) return '';
+  return `<div class="${cls}" role="group" aria-label="Jaar kiezen">${list.map(x => `<button type="button" class="${x.year===m.year?'on':''}" data-act="v-year" data-v="${x.year}">${x.year}${x.status==='gepland' ? ' · gepland' : ''}</button>`).join('')}${isAdmin() ? `<button type="button" data-act="v-new" aria-label="Nieuwe vergadering">${I('plus','xs')} Nieuw</button>` : ''}</div>`;
+}
+function vDetails(m){
+  const rows = [['users','Aanwezig',m.attendees], ['home','Gastheer / gastvrouw',vHost(m.host)], ['map','Locatie',m.location], ['user','Voorzitter',m.chair], ['edit','Notulen door',m.notetaker]].filter(r => r[2]);
+  if (!rows.length) return '';
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('info','sm')}</span><h3>Over deze vergadering</h3></div></div>
+    <div class="pfields" style="margin-top:0">${rows.map(([ic, l, v]) => `<div class="pf"><span class="ic-tile">${I(ic,'xs')}</span><div style="min-width:0"><small>${l}</small><span>${esc(v)}</span></div></div>`).join('')}</div></div>`;
+}
+function vFilesCard(m){
+  const fl = vFiles(m.id), admin = isAdmin(); if (!fl.length && !admin) return '';
+  const KL = { agenda:'Agenda', notulen:'Notulen' };
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('download','sm')}</span><div><h3>Originele bestanden</h3><div class="small muted">Zoals ze zijn vastgelegd</div></div></div></div>
+    ${fl.length ? fl.map(f => { const u = (S.meetUrls || {})[f.path];
+      return `<div class="vfile">${u ? `<a class="doc" href="${esc(u)}" target="_blank" rel="noopener">` : '<span class="doc">'}<span class="ic-tile">${I('file','sm')}</span><span style="min-width:0;flex:1">${KL[f.kind] || 'Bestand'}<div class="small muted" style="font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.file_name || 'bestand')}</div></span>${u ? I('right','chev') : ''}${u ? '</a>' : '</span>'}${admin ? `<button type="button" class="iconbtn" data-act="v-file-del" data-id="${f.id}" aria-label="Bestand verwijderen">${I('trash','sm')}</button>` : ''}</div>`; }).join('')
+      : `<p class="small muted" style="margin:0">Nog geen bestanden.</p>`}
+    ${admin ? `<div class="up-grid"><button type="button" class="up" data-act="v-upload" data-kind="agenda">${I('upload')}Agenda</button><button type="button" class="up" data-act="v-upload" data-kind="notulen">${I('upload')}Notulen</button></div>
+      <p class="hint">Pdf of Word. Het bestand opent los in een nieuw venster, dat werkt op elk apparaat.</p>` : ''}</div>`;
+}
+function vOpenCard(m){      // bij een geplande vergadering: wat is er van eerdere jaren nog niet gedaan?
+  if (m.status !== 'gepland') return '';
+  const open = (S.mactions || []).filter(a => a.status === 'open' && String(a.meeting_id) !== String(m.id));
+  if (!open.length) return '';
+  open.sort((a, b) => ((vMeet(b.meeting_id) || {}).year || 0) - ((vMeet(a.meeting_id) || {}).year || 0) || a.sort_order - b.sort_order);
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass','sm')}</span><div><h3>Nog open uit eerdere jaren</h3><div class="small muted">Stand van zaken voor deze vergadering</div></div></div><span class="small muted">${open.length}</span></div>${open.map(a => vActRow(a, true)).join('')}</div>`;
+}
+function vAgendaHtml(m){
+  const items = vItems(m.id), edit = vCanEdit(m), planned = m.status === 'gepland';
+  const add = edit ? `<button type="button" class="btn ${planned ? '' : 'ghost'} block" style="margin-bottom:12px" data-act="v-item-new" data-id="${m.id}">${I('plus','sm')}${planned ? 'Agendapunt toevoegen' : 'Punt toevoegen'}</button>` : '';
+  if (!items.length) return add + `<div class="card">${empty('calendar','Nog geen agendapunten')}</div>`;
+  return add + vSecs(items).map(([sec, its]) => `<div class="card"><div class="sec-h"><div class="lead"><h3>${esc(sec)}</h3></div><span class="small muted">${its.length}</span></div>
+    <ol class="ovl vgl">${its.map(i => {
+      const src = i.carry_from ? (S.mitems || []).find(x => String(x.id) === String(i.carry_from)) : null, sm = src ? vMeet(src.meeting_id) : null;
+      return `<li><b>${esc(i.title)}</b>${planned && i.notes ? `<span>${esc(i.notes)}</span>` : ''}
+        ${i.carry_from ? `<span class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"><span class="tag t-due nodot">${I('refresh','xs')}Terugkerend punt${sm ? ' uit ' + sm.year : ''}</span></span>` : ''}
+        ${src && src.notes ? `<details class="vprev"><summary>Wat er ${sm ? 'in ' + sm.year : 'eerder'} is besproken</summary><div class="vn-t">${esc(src.notes)}</div></details>` : ''}
+        ${edit ? `<button type="button" class="iconbtn vedit" data-act="v-item-edit" data-id="${i.id}" aria-label="Punt aanpassen">${I('edit','sm')}</button>` : ''}</li>`; }).join('')}</ol></div>`).join('');
+}
+function vNotulenHtml(m){
+  const items = vItems(m.id), admin = isAdmin();
+  if (m.status === 'gepland') return `<div class="card">${empty('file','De notulen volgen na de vergadering.')}${admin ? `<button type="button" class="btn block" data-act="v-edit" data-id="${m.id}">${I('check','sm')}Vergadering afronden</button>` : ''}</div>`;
+  const add = admin ? `<button type="button" class="btn ghost block" style="margin-bottom:12px" data-act="v-item-new" data-id="${m.id}">${I('plus','sm')}Punt toevoegen</button>` : '';
+  const blocks = vSecs(items).map(([sec, its]) => `<div class="card"><div class="sec-h"><div class="lead"><h3>${esc(sec)}</h3></div></div>
+    ${its.map(i => `<div class="vn"><div class="vn-h"><b>${esc(i.title)}</b>${admin ? `<button type="button" class="iconbtn vedit" data-act="v-item-edit" data-id="${i.id}" aria-label="Punt aanpassen">${I('edit','sm')}</button>` : ''}</div>
+      ${i.notes ? `<div class="vn-t">${esc(i.notes)}</div>` : `<div class="small muted" style="margin-top:4px">Geen notulen bij dit punt.</div>`}
+      ${i.follow_up ? `<div class="tags"><span class="tag t-warn nodot">${I('hourglass','xs')}Komt terug op de volgende vergadering</span></div>` : ''}</div>`).join('')}</div>`).join('');
+  return add + (m.intro ? `<div class="card vintro"><p>${esc(m.intro)}</p></div>` : '') + (blocks || `<div class="card">${empty('file','Nog geen notulen ingevoerd')}</div>`) + (m.closing ? `<div class="card vintro"><p>${esc(m.closing)}</p></div>` : '');
+}
+function vActRow(a, showFam){
+  const done = a.status === 'klaar', mt = vMeet(a.meeting_id), admin = isAdmin();
+  const ch = a.chore_id ? (S.chores || []).find(c => String(c.id) === String(a.chore_id)) : null;
+  const btns = (ch ? `<button type="button" class="btn tonal sm" data-act="chore" data-id="${ch.id}">${I('wrench','xs')}Naar de klus</button>`
+      : (!done && isMember() ? `<button type="button" class="btn ghost sm" data-act="v-act-klus" data-id="${a.id}">${I('wrench','xs')}Maak er een klus van</button>` : ''))
+    + (admin ? `<button type="button" class="iconbtn" data-act="v-act-edit" data-id="${a.id}" aria-label="Actie aanpassen">${I('edit','sm')}</button>` : '');
+  return `<div class="vact ${done?'done':''}"><label class="chk ${done?'done':''}"><input type="checkbox" data-vact="${a.id}" ${done?'checked':''}><span class="box">${I('check','sm')}</span>
+      <span class="t">${esc(a.description)}${showFam ? `<small class="vsub">${vFamTag(a.family)} ${mt ? mt.year : ''}</small>` : ''}</span></label>${btns ? `<div class="vact-b">${btns}</div>` : ''}</div>`;
+}
+function vActiesHtml(m){
+  const all = !!S.vActAll;
+  const acts = all ? (S.mactions || []).filter(a => a.status === 'open').sort((a, b) => ((vMeet(b.meeting_id) || {}).year || 0) - ((vMeet(a.meeting_id) || {}).year || 0) || a.sort_order - b.sort_order) : vActs(m.id);
+  const chips = `<div class="fchips"><button type="button" class="${all?'':'on'}" data-act="v-all" data-v="0">Vergadering ${m.year}</button><button type="button" class="${all?'on':''}" data-act="v-all" data-v="1">Alles wat nog open staat</button></div>`;
+  const add = `<button type="button" class="btn block" style="margin-bottom:12px" data-act="v-act-new" data-id="${m.id}">${I('plus','sm')}Actie toevoegen</button>`;
+  if (!acts.length) return chips + add + `<div class="card">${empty('checkc', all ? 'Alles is afgehandeld. Goed bezig!' : 'Geen acties bij deze vergadering')}</div>`;
+  const grp = {}; acts.forEach(a => { const k = FAMS.includes(a.family) ? a.family : (a.family === 'ALLE' ? 'ALLE' : ''); (grp[k] = grp[k] || []).push(a); });
+  const label = k => k === 'ALLE' ? 'Iedereen' : k === '' ? 'Nog niet afgesproken wie' : famName(k);
+  const cards = [...FAMS, 'ALLE', ''].filter(k => grp[k]).map(k => {
+    const n = grp[k].filter(a => a.status === 'open').length;
+    return `<div class="card"><div class="sec-h"><div class="lead">${FAMS.includes(k) ? avatar(k, 'sm') : ''}<h3>${esc(label(k))}</h3></div><span class="small muted">${n} open</span></div>${grp[k].map(a => vActRow(a, all)).join('')}</div>`;
+  }).join('');
+  return chips + add + cards;
+}
+async function vActToggle(id, on){
+  const a = (S.mactions || []).find(x => String(x.id) === String(id)); if (!a) return;
+  const was = { status:a.status, done_at:a.done_at, done_by:a.done_by };
+  const patch = on ? { status:'klaar', done_at:new Date().toISOString(), done_by:myCode() } : { status:'open', done_at:null, done_by:null };
+  Object.assign(a, patch); render();
+  const r = await sb.from('meeting_actions').update(patch).eq('id', a.id).select();
+  if (r.error || !r.data || !r.data.length){ Object.assign(a, was); render(); toast(r.error ? 'Opslaan lukte niet: ' + r.error.message : 'Opslaan lukte niet. Ververs de pagina en probeer het opnieuw.', true); }
+}
+async function vActKlus(id){
+  const a = (S.mactions || []).find(x => String(x.id) === String(id)); if (!a) return;
+  const mt = vMeet(a.meeting_id), fam = FAMS.includes(a.family) ? a.family : null, d = a.description;
+  if (!await ask('Klus maken?', `“${d.length > 90 ? d.slice(0, 87) + '…' : d}” komt op de klussenlijst${fam ? ' voor ' + famName(fam) : ''}.`, 'Klus maken')) return;
+  busy(true);
+  try{
+    const c = await sb.from('chores').insert({ title: d.length > 80 ? d.slice(0, 77).trim() + '…' : d, description: d + (mt ? `\n\nUit de notulen van ${mt.year}.` : ''), category:'Overig', priority:'normaal', assigned_family:fam, created_by:myCode() }).select().single();
+    if (c.error) throw c.error;
+    const u = await sb.from('meeting_actions').update({ chore_id:String(c.data.id) }).eq('id', a.id).select();
+    if (u.error) throw u.error;
+    await loadAll(['chores', 'mactions']); busy(false); render(); toast('Klus gemaakt');
+  }catch(e){ fail(vErr(e)); }
+}
+/* ---------- formulieren ---------- */
+const vChips = (g, cur, opts) => `<div class="seg">${opts.map(([k, l]) => `<button type="button" class="chip ${String(cur) === String(k) ? 'on' : ''}" data-act="chip" data-g="${g}" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
+const vTxt = (id, label, val, extra) => `<label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" value="${esc(val || '')}" ${extra || ''}>`;
+function vEdit(id){
+  const m = vMeet(id); if (!m) return;
+  S.form = { id:m.id, v_status:m.status, v_host:m.host || '' };
+  openModal(`Jaarvergadering ${m.year}`, `<div class="pform">
+    <label class="lbl">Status</label><div class="segctl"><button type="button" class="${m.status==='gepland'?'on':''}" data-act="chip" data-g="v_status" data-v="gepland">Gepland</button><button type="button" class="${m.status==='gehouden'?'on':''}" data-act="chip" data-g="v_status" data-v="gehouden">Gehouden</button></div>
+    <label class="lbl" for="vm_date">Datum <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" type="date" id="vm_date" value="${esc(m.held_on || '')}">
+    <label class="lbl">Gastheer en gastvrouw</label>${vChips('v_host', m.host || '', [...FAMS.map(c => [c, famName(c)]), ['', 'Onbekend']])}
+    ${vTxt('vm_loc', 'Locatie', m.location)}${vTxt('vm_chair', 'Voorzitter', m.chair)}${vTxt('vm_notes', 'Notulen door', m.notetaker)}
+    <label class="lbl" for="vm_att">Aanwezig</label><textarea class="inp" id="vm_att" style="min-height:76px">${esc(m.attendees || '')}</textarea>
+    <label class="lbl" for="vm_intro">Opening of terugblik</label><textarea class="inp" id="vm_intro" style="min-height:100px">${esc(m.intro || '')}</textarea>
+    <label class="lbl" for="vm_close">Afsluiting</label><textarea class="inp" id="vm_close" style="min-height:76px">${esc(m.closing || '')}</textarea>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="v-save">${I('check','sm')}Opslaan</button>
+    <button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="v-del" data-id="${m.id}">${I('trash','sm')}Vergadering verwijderen</button></div>`);
+}
+async function vSave(){
+  const f = S.form, g = i => ($(i).value || '').trim() || null;
+  const row = { status:f.v_status, held_on:$('vm_date').value || null, host:f.v_host || null, location:g('vm_loc'), chair:g('vm_chair'), notetaker:g('vm_notes'), attendees:g('vm_att'), intro:g('vm_intro'), closing:g('vm_close') };
+  busy(true);
+  const r = await sb.from('meetings').update(row).eq('id', f.id).select();
+  if (r.error) return fail(vErr(r.error));
+  if (!r.data || !r.data.length) return fail(new Error('Opslaan lukte niet. Alleen Beheer mag dit.'));
+  S.vView = row.status === 'gepland' ? 'agenda' : (S.vView === 'agenda' ? 'notulen' : S.vView);
+  closeModal(); await reload(['meetings']); toast('Opgeslagen');
+}
+async function vDel(id){
+  const m = vMeet(id); if (!m) return;
+  if (!await ask(`Vergadering ${m.year} verwijderen?`, 'Agenda, notulen, acties en bestanden van dit jaar verdwijnen. Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return vEdit(id);
+  busy(true);
+  try{
+    const paths = vFiles(id).map(f => f.path);
+    const r = await sb.from('meetings').delete().eq('id', id); if (r.error) throw r.error;
+    if (paths.length){ try{ await sb.storage.from('vergaderingen').remove(paths); }catch{} }
+    S.vYear = null; S.vView = null; closeModal(); await reload(['meetings', 'mitems', 'mactions', 'mfiles']); toast('Verwijderd');
+  }catch(e){ fail(vErr(e)); }
+}
+function vTemplate(){        // standaardpunten uit Beheer: een regel met # is een onderdeel, de regels eronder zijn punten
+  const out = []; let cur = null;
+  String(setGet('vergadering').template || '').split(/\r?\n/).forEach(l => {
+    l = l.trim(); if (!l) return;
+    if (l[0] === '#'){ cur = [l.replace(/^#+\s*/, '') || 'Algemeen', []]; out.push(cur); }
+    else { if (!cur){ cur = ['Algemeen', []]; out.push(cur); } cur[1].push(l); }
+  });
+  return out;
+}
+function vNew(){
+  const list = (S.meetings || []).slice().sort((a, b) => b.year - a.year), prev = list[0];
+  const y = prev ? prev.year + 1 : new Date().getFullYear() + 1, sug = vNextHost();
+  const nFollow = prev ? vItems(prev.id).filter(i => i.follow_up).length : 0;
+  S.form = { v_host:sug };
+  openModal('Nieuwe vergadering', `<div class="pform">
+    <div class="two"><div><label class="lbl" for="vn_year">Jaar</label><input class="inp" id="vn_year" type="number" inputmode="numeric" min="2000" max="2100" value="${y}"></div>
+      <div><label class="lbl" for="vn_date">Datum <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" type="date" id="vn_date"></div></div>
+    <label class="lbl">Gastheer en gastvrouw</label>${vChips('v_host', sug, [...FAMS.map(c => [c, famName(c)]), ['', 'Onbekend']])}
+    <p class="small muted" style="margin:6px 2px 0">Volgens de beurt: <b>${esc(famName(sug))}</b>.</p>
+    ${bSwitch('vn_std', 'Standaardagenda toevoegen', true, 'De punten uit Beheer \u2192 Algemeen \u2192 Standaardagenda vergadering.')}
+    ${bSwitch('vn_carry', 'Punten overnemen die moeten terugkomen', nFollow > 0, prev ? (nFollow ? `${nFollow} ${nFollow===1?'punt':'punten'} uit ${prev.year}, met de notulen erbij.` : `Uit ${prev.year} staat niets op "komt terug".`) : '')}
+    <div class="note ok" style="margin-top:14px">${I('checkc')}<span>Acties die nog open staan blijven vanzelf zichtbaar bij de nieuwe agenda.</span></div>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="v-new-save">${I('check','sm')}Agenda maken</button></div>`);
+}
+async function vNewSave(){
+  const y = Math.round(num($('vn_year').value));
+  if (!(y >= 2000 && y <= 2100)) return toast('Vul een geldig jaar in', true);
+  if ((S.meetings || []).some(m => m.year === y)) return toast(`Voor ${y} staat er al een vergadering`, true);
+  const std = $('vn_std').checked, carry = $('vn_carry').checked;
+  busy(true);
+  try{
+    const ins = await sb.from('meetings').insert({ year:y, status:'gepland', held_on:$('vn_date').value || null, host:S.form.v_host || null }).select().single();
+    if (ins.error) throw vErr(ins.error);
+    const mid = ins.data.id, rows = []; let n = 0;
+    const add = (sec, title, extra) => rows.push(Object.assign({ meeting_id:mid, section:sec, title, sort_order:++n, created_by:myCode() }, extra || {}));
+    const prev = (S.meetings || []).filter(x => x.year < y).sort((a, b) => b.year - a.year)[0];
+    const carried = carry && prev ? vItems(prev.id).filter(i => i.follow_up) : [], used = new Set();
+    (std ? vTemplate() : []).forEach(([sec, titles]) => {
+      titles.forEach(t => add(sec, t));
+      carried.filter(i => i.section === sec).forEach(i => { add(sec, i.title, { carry_from:i.id }); used.add(i.id); });
+    });
+    carried.filter(i => !used.has(i.id)).forEach(i => add(i.section, i.title, { carry_from:i.id }));
+    if (rows.length){ const r = await sb.from('meeting_items').insert(rows); if (r.error) throw r.error; }
+    S.vYear = y; S.vView = 'agenda'; closeModal(); await reload(['meetings', 'mitems']); toast(`Agenda ${y} gemaakt`);
+  }catch(e){ fail(vErr(e)); }
+}
+function vItemForm(id, mid){
+  const it = id ? (S.mitems || []).find(x => String(x.id) === String(id)) : null, m = vMeet(it ? it.meeting_id : mid); if (!m) return;
+  const secs = [...new Set(vItems(m.id).map(i => i.section))]; ['Algemeen', 'Huis', 'Tuin en bijgebouwen', 'Rondvraag'].forEach(s => { if (!secs.includes(s)) secs.push(s); });
+  const planned = m.status === 'gepland';
+  S.form = { id:it ? it.id : null, mid:m.id, v_sec: it ? it.section : secs[0] };
+  openModal(it ? 'Punt aanpassen' : 'Agendapunt toevoegen', `<div class="pform">
+    <label class="lbl">Onderdeel</label>${vChips('v_sec', S.form.v_sec, secs.map(s => [s, s]))}
+    ${vTxt('vi_new', 'Of een nieuw onderdeel <span class="muted" style="font-weight:400">(mag leeg)</span>', '', 'maxlength="40" placeholder="Bijv. Wensen" autocomplete="off"')}
+    ${vTxt('vi_title', 'Agendapunt', it ? it.title : '', 'maxlength="200" placeholder="Bijv. Wat doen we met de moestuin?" autocomplete="off"')}
+    <label class="lbl" for="vi_notes">${planned ? 'Toelichting <span class="muted" style="font-weight:400">(mag leeg)</span>' : 'Notulen'}</label>
+    <textarea class="inp" id="vi_notes" style="min-height:${planned ? 100 : 200}px">${esc(it ? it.notes || '' : '')}</textarea>
+    ${isAdmin() ? bSwitch('vi_follow', 'Komt terug op de volgende agenda', !!(it && it.follow_up), 'Wordt dan automatisch overgenomen als je een nieuwe agenda maakt.') : ''}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="v-item-save">${I('check','sm')}Opslaan</button>
+    ${it && isAdmin() ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="v-item-del" data-id="${it.id}">${I('trash','sm')}Punt verwijderen</button>` : ''}</div>`);
+  setTimeout(() => { if (!it && matchMedia('(pointer:fine)').matches && $('vi_title')) $('vi_title').focus(); }, 80);
+}
+async function vItemSave(){
+  const f = S.form, title = $('vi_title').value.trim();
+  if (title.length < 2) return toast('Vul het agendapunt in', true);
+  const row = { section:($('vi_new').value.trim() || f.v_sec || 'Algemeen'), title, notes:$('vi_notes').value.trim() || null };
+  if ($('vi_follow')) row.follow_up = $('vi_follow').checked;
+  busy(true);
+  const res = f.id ? await sb.from('meeting_items').update(row).eq('id', f.id).select()
+    : await sb.from('meeting_items').insert(Object.assign({ meeting_id:f.mid, sort_order:Math.max(0, ...vItems(f.mid).map(i => i.sort_order)) + 1, created_by:myCode() }, row)).select();
+  if (res.error) return fail(vErr(res.error));
+  if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet. Misschien is de vergadering inmiddels afgerond.'));
+  closeModal(); await reload(['mitems']); toast('Opgeslagen');
+}
+async function vItemDel(id){
+  if (!await ask('Punt verwijderen?', 'Het punt met de notulen verdwijnt. Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return vItemForm(id);
+  busy(true); const r = await sb.from('meeting_items').delete().eq('id', id); if (r.error) return fail(vErr(r.error));
+  closeModal(); await reload(['mitems', 'mactions']); toast('Verwijderd');
+}
+function vActForm(id, mid){
+  const a = id ? (S.mactions || []).find(x => String(x.id) === String(id)) : null, m = vMeet(a ? a.meeting_id : mid); if (!m) return;
+  S.form = { id:a ? a.id : null, mid:m.id, v_afam: a ? (a.family || '') : (isAdmin() ? '' : (S.me.family || '')) };
+  openModal(a ? 'Actie aanpassen' : 'Actie toevoegen', `<div class="pform">
+    <label class="lbl" for="va_desc">Wat moet er gebeuren?</label><textarea class="inp" id="va_desc" style="min-height:96px" maxlength="400" placeholder="Bijv. offerte opvragen voor de schommel">${esc(a ? a.description : '')}</textarea>
+    <label class="lbl">Wie doet het?</label>${vChips('v_afam', S.form.v_afam, [['ALLE', 'Iedereen'], ...FAMS.map(c => [c, famName(c)]), ['', 'Nog niet afgesproken']])}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="v-act-save">${I('check','sm')}Opslaan</button>
+    ${a && isAdmin() ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="v-act-del" data-id="${a.id}">${I('trash','sm')}Actie verwijderen</button>` : ''}</div>`);
+  setTimeout(() => { if (!a && matchMedia('(pointer:fine)').matches && $('va_desc')) $('va_desc').focus(); }, 80);
+}
+async function vActSave(){
+  const f = S.form, d = $('va_desc').value.trim(); if (d.length < 3) return toast('Vul in wat er moet gebeuren', true);
+  const row = { description:d, family:f.v_afam || null };
+  busy(true);
+  const res = f.id ? await sb.from('meeting_actions').update(row).eq('id', f.id).select()
+    : await sb.from('meeting_actions').insert(Object.assign({ meeting_id:f.mid, status:'open', sort_order:Math.max(0, ...vActs(f.mid).map(a => a.sort_order)) + 1 }, row)).select();
+  if (res.error) return fail(vErr(res.error));
+  if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet.'));
+  closeModal(); await reload(['mactions']); toast('Opgeslagen');
+}
+async function vActDel(id){
+  if (!await ask('Actie verwijderen?', 'Dit kan niet ongedaan worden gemaakt.', 'Verwijderen', true)) return vActForm(id);
+  busy(true); const r = await sb.from('meeting_actions').delete().eq('id', id); if (r.error) return fail(vErr(r.error));
+  closeModal(); await reload(['mactions']); toast('Verwijderd');
+}
+function vUpload(kind){
+  const m = vCur(); if (!m) return;
+  const inp = document.createElement('input'); inp.type = 'file';
+  inp.accept = '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    if (f.size > 15 * 1048576) return toast('Dit bestand is te groot (maximaal 15 MB)', true);
+    busy(true);
+    try{
+      const ext = (f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `${m.year}/${kind}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const up = await sb.storage.from('vergaderingen').upload(path, f, { contentType:f.type || undefined });
+      if (up.error) throw new Error(/not found|bucket/i.test(up.error.message || '') ? 'Voer eerst vergaderingen.sql uit in Supabase.' : up.error.message);
+      const r = await sb.from('meeting_files').insert({ meeting_id:m.id, kind, path, file_name:f.name, uploaded_by:myCode() });
+      if (r.error){ sb.storage.from('vergaderingen').remove([path]); throw vErr(r.error); }
+      await loadAll(['mfiles']); busy(false); render(); toast('Toegevoegd');
+    }catch(e){ fail(e); }
+  };
+  inp.click();
+}
+async function vFileDel(id){
+  const f = (S.mfiles || []).find(x => String(x.id) === String(id)); if (!f) return;
+  if (!await ask('Bestand verwijderen?', `${f.file_name || 'Dit bestand'} wordt verwijderd.`, 'Verwijderen', true)) return;
+  busy(true);
+  const r = await sb.from('meeting_files').delete().eq('id', id); if (r.error) return fail(vErr(r.error));
+  try{ await sb.storage.from('vergaderingen').remove([f.path]); }catch{}
+  await loadAll(['mfiles']); busy(false); render(); toast('Verwijderd');
+}
+/* ---------- Beheer: standaardagenda ---------- */
+function vTemplateCard(){
+  return bCard('file', 'Standaardagenda vergadering', 'Deze punten komen automatisch op een nieuwe agenda. Een regel met # ervoor is een onderdeel; de regels eronder zijn de punten.',
+    `<div class="bf"><label class="lbl" for="vTpl">Standaardpunten</label><textarea class="inp" id="vTpl" style="min-height:240px;font-size:15px" spellcheck="false">${esc(setGet('vergadering').template)}</textarea></div>${bSave('set-vergadering')}`);
+}
+function setVergadering(){
+  const t = ($('vTpl').value || '').replace(/\r/g, '').trim();
+  if (!t) return toast('Zet er minstens één punt in', true);
+  const lines = t.split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#');
+  if (!lines.length) return toast('Zet er minstens één punt onder een onderdeel', true);
+  return setSaveUI('vergadering', { template:t }, 'Standaardagenda opgeslagen');
+}
+
+
 /* ============================== EVENTS ============================== */
 document.addEventListener('click', async e => {
   if (e.target.id==='lbStage') return lbClose();
@@ -6106,7 +6680,27 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
   switch(a){
-    case 'close': closeModal(); break;
+    case 'eig-tab': { const v = el.dataset.v; if (v !== eigTab()){ setEigTab(v); render(); pageTop(); if (v==='declaraties') declRefresh(); } break; }
+      case 'v-year': { S.vYear = Number(el.dataset.v); const mm = vCur(); S.vView = mm && mm.status==='gepland' ? 'agenda' : 'notulen'; render(); break; }
+      case 'v-view': S.vView = el.dataset.v; render(); break;
+      case 'v-all': S.vActAll = el.dataset.v==='1'; render(); break;
+      case 'v-edit': vEdit(id); break;
+      case 'v-save': vSave(); break;
+      case 'v-del': vDel(id); break;
+      case 'v-new': vNew(); break;
+      case 'v-new-save': vNewSave(); break;
+      case 'v-item-new': vItemForm(null, id); break;
+      case 'v-item-edit': vItemForm(id); break;
+      case 'v-item-save': vItemSave(); break;
+      case 'v-item-del': vItemDel(id); break;
+      case 'v-act-new': vActForm(null, id); break;
+      case 'v-act-edit': vActForm(id); break;
+      case 'v-act-save': vActSave(); break;
+      case 'v-act-del': vActDel(id); break;
+      case 'v-act-klus': vActKlus(id); break;
+      case 'v-upload': vUpload(el.dataset.kind); break;
+      case 'v-file-del': vFileDel(id); break;
+      case 'close': closeModal(); break;
     case 'ask': { const r = S._ask; S._ask = null; closeModal(); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
     case 'do-login': doLogin(); break;
@@ -6115,7 +6709,7 @@ document.addEventListener('click', async e => {
     case 'side-scrim': sideSet({ ov:false, hov:false }); break;
     case 'side-collapse': { SIDE.pinned = false; sideSet({ full:false, ov:false, hov:false }); break; }
     case 'side-pin': sidePin(); break;
-    case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); if (S.tab==='declaraties') declRefresh(); break; }
+    case 'tab': { let nt = el.dataset.tab; if (TABMAP[nt]){ setEigTab(TABMAP[nt]); nt = 'eigenaren'; } if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); if (S.tab==='eigenaren' && eigTab()==='declaraties') declRefresh(); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
     case 'inbox-open': inboxOpen(); break;
@@ -6251,6 +6845,7 @@ document.addEventListener('click', async e => {
     case 'set-cats': setCats(); break;
     case 'set-rx': setRx(); break;
     case 'set-login': setLogin(); break;
+      case 'set-vergadering': setVergadering(); break;
     case 'set-export': setExport(); break;
     case 'app-refresh': appRefresh(); break;
     case 'log-reload': S.logs = undefined; loadLog(); render(); break;
@@ -6280,7 +6875,8 @@ document.addEventListener('input', e => { if (e.target.id==='mText') S.draft = e
 document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id==='mPhoto'){ S.draftPhoto = t.files[0] || null; const s = t.closest('.filepick').querySelector('.fn'); s.textContent = S.draftPhoto ? S.draftPhoto.name : s.dataset.ph; return; }
-  if (t.dataset.check){
+  if (t.dataset.vact){ vActToggle(t.dataset.vact, t.checked); return; }
+    if (t.dataset.check){
     const list = t.dataset.check, st = checkState(list), v = Number(t.value);
     const next = t.checked ? [...new Set([...st, v])] : st.filter(x=>x!==v);
     localStorage.setItem('check_'+list, JSON.stringify(next)); t.closest('.chk').classList.toggle('done', t.checked);
@@ -6419,7 +7015,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261212-1520';
+const APP_BUILD = '20261212-2000';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
