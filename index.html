@@ -1059,8 +1059,76 @@ html.standalone .book-bar{top:calc(var(--tb) + 8px)}
 
 /* ===== Prikbord: aangepast ===== */
 .edtag{font-size:12.5px;color:var(--muted);font-style:italic}
-.reply .del.ed{right:30px}
-.reply .h{padding-right:60px}
+
+/* ===== Beheer: tabs en instellingen ===== */
+.bchips{margin-bottom:14px}
+.bchips button{display:inline-flex;align-items:center;gap:7px}
+.bf{margin-top:14px}.bf .lbl{margin-top:0}
+.two>.bf{margin-top:14px}
+.tgl{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px}
+.tgl .trk{flex:none;width:50px;height:30px;border-radius:999px;background:#CBD5E1;position:relative;transition:background .18s;margin-top:1px}
+.tgl .trk::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.tgl input:checked+.trk{background:var(--accent)}.tgl input:checked+.trk::after{transform:translateX(20px)}
+.tgl input:focus-visible+.trk{outline:2px solid var(--accent);outline-offset:2px}
+.tgl .tx{font-weight:650;font-size:16.5px;line-height:1.3;color:var(--ink)}.tgl .tx small{display:block;font-weight:500;font-size:13.5px;color:var(--muted);margin-top:3px}
+.famblock{padding:14px 0 4px;border-top:1px solid var(--line2)}.famblock:first-of-type{border-top:0;padding-top:0}
+.famhead{display:flex;align-items:center;gap:10px;font-size:17px}
+.ccrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ccrow .chore-ic{width:44px;height:44px}
+.ccrow .ccf{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.ccrow .inp{height:48px;font-size:16px;padding:0 12px}
+.ccrow select.inp{padding-right:30px}
+.geo{display:flex;gap:8px;margin-top:6px}.geo .inp{flex:1;min-width:0}.geo .btn{flex:none;height:56px}
+.geores{display:grid;gap:6px;margin-top:8px}
+.geo-i{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.geo-i span{font-size:13.5px;color:var(--muted)}
+.rxed,.rxpal{display:flex;flex-wrap:wrap;gap:8px}
+.rxed .rxc{height:42px;padding:0 12px;font-size:21px;gap:8px}.rxed .rxc i{font-style:normal;font-size:12px;color:var(--muted)}
+.rxp{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:22px;line-height:1}
+.rxp:active{transform:scale(.92)}
+.sprow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line2)}.sprow:first-of-type{border-top:0}
+.sth{width:112px;height:76px;object-fit:cover;border-radius:12px;flex:none;background:var(--soft)}
+.sbody{flex:1;min-width:0}.sbody b{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:2px}
+.sbody .btn-row{margin-top:8px}.sbody .btn-row>*{flex:0 1 auto}
+.ovl{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:o}
+.ovl li{display:grid;gap:2px;padding-left:36px;position:relative;font-size:16px}
+.ovl li::before{counter-increment:o;content:counter(o);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}
+.ovl li span{font-size:14.5px;color:var(--muted);line-height:1.4}
+.welcome p{white-space:pre-line}
+
+/* ===== Prikbord in WhatsApp-stijl ===== */
+.post,.reply{-webkit-touch-callout:none;touch-action:pan-y;position:relative}
+@media(pointer:coarse){.post .txt,.reply .txt{-webkit-user-select:none;user-select:none}}
+.post .h{align-items:center}
+.mdots{margin-left:auto;flex:none;width:38px;height:32px;display:inline-grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:10px}
+.mdots:hover{background:var(--line2)}.mdots:active{background:var(--line)}
+.reply{padding-right:0}.reply .h{padding-right:0}
+.reply .mdots{width:34px;height:30px;align-self:flex-start}
+.post.msel,.reply.msel{outline:2px solid var(--accent);outline-offset:3px;border-radius:14px}
+.rxrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.rxc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:16px;line-height:1;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.rxc b{font-size:13px;color:var(--ink2);font-weight:700}
+.rxc.on{background:var(--soft);border-color:var(--accent)}.rxc.on b{color:var(--accent)}
+.rxc:active{transform:scale(.93)}
+.rxadd{width:30px;height:30px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);display:inline-grid;place-items:center;opacity:.8}
+.rxadd:hover{opacity:1;background:var(--line2)}
+.swrep{position:absolute;left:-40px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;opacity:0;pointer-events:none}
+#mm{position:fixed;inset:0;z-index:70}
+#mm .mm-bg{position:absolute;inset:0;background:rgba(15,23,42,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .12s}
+#mm .mm-card{position:absolute;display:flex;flex-direction:column;gap:8px;animation:mmin .14s ease-out;transform-origin:top center}
+@keyframes mmin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.mm-rx,.mm-pal,.mm-list{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 36px rgba(15,23,42,.24)}
+.mm-rx{display:flex;justify-content:space-between;gap:2px;padding:6px;border-radius:999px}
+.mm-pal{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px;border-radius:20px;max-height:220px;overflow:auto}
+.mm-pal.hidden{display:none}
+.mm-e{width:42px;height:42px;border-radius:50%;border:0;background:none;font-size:25px;line-height:1;display:grid;place-items:center;transition:transform .1s}
+.mm-e:active{transform:scale(1.25)}.mm-e.on{background:var(--soft)}
+.mm-e.mm-plus{color:var(--ink2);background:var(--line2);font-size:16px;width:36px;height:36px;align-self:center}
+.mm-list{border-radius:18px;overflow:hidden}
+.mm-i{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px;width:100%;height:50px;padding:0 18px;border:0;border-top:1px solid var(--line2);background:none;font-size:17px;font-weight:550;color:var(--ink);text-align:left}
+.mm-i:first-child{border-top:0}.mm-i span{flex:1}.mm-i:active{background:var(--line2)}.mm-i svg{color:var(--ink2)}
+.mm-i.danger,.mm-i.danger svg{color:var(--danger)}
 </style>
 </head>
 <body class="s-winter">
@@ -1223,6 +1291,9 @@ const P = {
   locate:'<path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/>',
   down:'<path d="m6 9 6 6 6-6"/>', upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+  smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  more:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -1235,7 +1306,7 @@ const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], chores:[], files:[], messages:[], info:[], checklist:[],
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
             board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], yearacc:[], kinds:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
-const CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
+let CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
 const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
@@ -1245,6 +1316,8 @@ const SEASON_IMG = {};
 async function seasonImg(k){
   if (SEASON_IMG[k]) return SEASON_IMG[k];
   const test = u => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => res(true); im.onerror = () => res(false); im.src = u; });
+  const own = (SET.raw.seasons || {})[k];
+  if (own && own.url && await test(own.url)) return SEASON_IMG[k] = own.url;
   if (sessionStorage.getItem('imgfmt') !== 'jpg' && await test(`images/${k}.webp`)) return SEASON_IMG[k] = `images/${k}.webp`;
   sessionStorage.setItem('imgfmt', 'jpg'); await test(`images/${k}.jpg`);
   return SEASON_IMG[k] = `images/${k}.jpg`;
@@ -1272,14 +1345,68 @@ const fTime  = t => { const d=new Date(t); return `${d.getDate()} ${MND[d.getMon
 const famName = c => c==='ADMIN' ? 'Beheer' : (S.fam[c]?.name || CONFIG.ACCOUNTS[c]?.label || c || 'Iedereen');
 const famCol  = c => S.fam[c]?.color || CONFIG.COLORS[c]?.[0] || '#E5E7EB';
 const famDark = c => S.fam[c]?.color_dark || CONFIG.COLORS[c]?.[1] || '#334155';
-const famTag  = c => c ? `<span class="fam-tag" style="background:${famCol(c)};color:${famDark(c)}">${esc(c==='ADMIN'?'Beheer':c)}</span>` : `<span class="fam-tag" style="background:#EEF0F3;color:#5B6675">Iedereen</span>`;
+const famInit = c => String((FAM_SHORT && FAM_SHORT[c]) || c || '').replace(/&/g,'');
+const famTag  = c => c ? `<span class="fam-tag" style="background:${famCol(c)};color:${famDark(c)}">${esc(c==='ADMIN'?'Beheer':famInit(c))}</span>` : `<span class="fam-tag" style="background:#EEF0F3;color:#5B6675">Iedereen</span>`;
+/* ============================== INSTELLINGEN ==============================
+   Alles wat variabel is staat in de database (tabel app_settings) en is aan te passen via Beheer.
+   Hieronder alleen de standaardwaarden, zodat de app ook werkt als de tabel nog niet bestaat. */
+let FAMS = ['HT','RP','CA'], FAM_SHORT = {}, ACCT_DEP = 8500;
+const clone = o => JSON.parse(JSON.stringify(o));
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const deepMerge = (a, b) => { if (!isObj(a) || !isObj(b)) return b === undefined ? a : b; const o = { ...a }; Object.keys(b).forEach(k => { o[k] = isObj(a[k]) && isObj(b[k]) ? deepMerge(a[k], b[k]) : b[k]; }); return o; };
+const DEF = clone({
+  app:       { name:CONFIG.APP_NAME, pre:CONFIG.APP_PRE, place:CONFIG.APP_PLACE },
+  welcome:   { on:true, title:'Welkom in ' + CONFIG.APP_PLACE, text:'Fijn dat jullie er zijn! Of je nu als familie of als gast komt: voel je hier lekker thuis. Hieronder vind je alles wat handig is om te weten over het huis. Heb je een vraag of wil je iets delen, zet het gerust op het prikbord.', sign:'Geniet van jullie verblijf!' },
+  location:  { lat:CONFIG.HOUSE_LAT, lon:CONFIG.HOUSE_LON, origin:CONFIG.ORIGIN },
+  login:     { accounts:CONFIG.ACCOUNTS },
+  families:  { short:{ HT:'H&T', RP:'R&P', CA:'C&A' }, colors:CONFIG.COLORS },
+  accounting:{ fam:{ HT:8005, RP:8010, CA:8000 }, deposit:8500 },
+  reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
+  chorecats: CATS,
+  seasons:   {}
+});
+const SET = { raw:{}, ok:null };
+try{ SET.raw = JSON.parse(localStorage.getItem('appSet') || '{}') || {}; }catch{}
+const setGet = k => { const v = SET.raw[k]; return v === undefined || v === null ? clone(DEF[k]) : deepMerge(clone(DEF[k]), v); };
+function applySettings(){
+  const app = setGet('app'), loc = setGet('location'), lg = setGet('login'), fm = setGet('families'), ac = setGet('accounting');
+  CONFIG.APP_NAME = app.name || DEF.app.name; CONFIG.APP_PRE = app.pre || ''; CONFIG.APP_PLACE = app.place || CONFIG.APP_NAME;
+  CONFIG.HOUSE_LAT = Number(loc.lat); CONFIG.HOUSE_LON = Number(loc.lon);
+  CONFIG.ORIGIN = { name:(loc.origin && loc.origin.name) || '', lat:Number(loc.origin && loc.origin.lat), lon:Number(loc.origin && loc.origin.lon) };
+  CONFIG.ACCOUNTS = lg.accounts; CONFIG.COLORS = fm.colors; FAM_SHORT = fm.short || {};
+  ACCT_FAM = {}; FAMS.forEach(c => { const n = ac.fam && ac.fam[c]; if (n) ACCT_FAM[n] = c; }); ACCT_DEP = Number(ac.deposit) || 8500;
+  const rx = setGet('reactions'); RX = (Array.isArray(rx) && rx.length ? rx : DEF.reactions).map(e => [RXKEY[e] || e, e]);
+  const cc = setGet('chorecats'); CATS = Array.isArray(cc) && cc.length ? cc : clone(DEF.chorecats);
+  WELCOME = setGet('welcome');
+  document.title = CONFIG.APP_NAME;
+  const tb = document.getElementById('topbarTitle'); if (tb) tb.textContent = CONFIG.APP_NAME;
+}
+async function loadSettings(){
+  try{
+    const { data, error } = await sb.from('app_settings').select('key,value');
+    if (error) throw error;
+    const raw = {}; (data || []).forEach(r => raw[r.key] = r.value);
+    SET.raw = raw; SET.ok = true; try{ localStorage.setItem('appSet', JSON.stringify(raw)); }catch{}
+  }catch(e){ SET.ok = false; console.info('app_settings niet beschikbaar (voer instellingen.sql uit):', e && e.message || e); }
+  applySettings();
+}
+async function setSave(key, value){
+  const { error } = await sb.from('app_settings').upsert({ key, value, updated_at:new Date().toISOString() }, { onConflict:'key' });
+  if (error) throw new Error(/app_settings|schema cache|does not exist/i.test(error.message || '') ? 'Voer eerst instellingen.sql uit in Supabase (SQL Editor).' : error.message);
+  SET.raw[key] = value; SET.ok = true; try{ localStorage.setItem('appSet', JSON.stringify(SET.raw)); }catch{}
+  applySettings();
+}
+async function setSaveUI(key, value, msg){
+  busy(true);
+  try{ await setSave(key, value); busy(false); render(); toast(msg || 'Opgeslagen'); return true; }catch(e){ fail(e); return false; }
+}
 const tag = ([t,c]) => `<span class="tag ${c}">${esc(t)}</span>`;
 const ADMIN_PHOTO = 'data:image/png;base64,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';   // standaardfoto van Beheer (eenhoorn)
 function avatar(code, cls=''){
   if (code==='ADMIN') return `<span class="av ${cls}" style="background:#ECE8F7"><img src="${S.photos?.ADMIN || ADMIN_PHOTO}" alt="Beheer"></span>`;
   if (code==='GAST')  return `<span class="av ${cls}" style="background:#FBEEDB;color:#9A5B16">${I('luggage','sm')}</span>`;
   if (S.photos?.[code]) return `<span class="av ${cls}" style="background:${famCol(code)}"><img src="${S.photos[code]}" alt="${esc(famName(code))}"></span>`;
-  return `<span class="av ${cls}" style="background:${famCol(code)};color:${famDark(code)}">${esc(code||'?')}</span>`;
+  return `<span class="av ${cls}" style="background:${famCol(code)};color:${famDark(code)}">${esc(famInit(code)||'?')}</span>`;
 }
 const isMember = () => S.me && (S.me.role==='familie' || S.me.role==='admin');
 const isAdmin  = () => S.me && S.me.role==='admin';
@@ -1411,7 +1538,7 @@ async function profBlob(path, url){
 }
 async function cacheLoginPhotos(){
   const cur = loginPhotos(); let changed = false; const up = [], del = [];
-  for (const code of ['HT','RP','CA','ADMIN']){
+  for (const code of [...FAMS,'ADMIN']){
     const p = S.profiles?.[code]; if (!p) continue;
     if (!p.photo_path){ if (cur[code]){ delete cur[code]; changed = true; } del.push(code); continue; }
     if (cur[code] && cur[code].p === p.photo_path){ if (!cur[code].s) up.push(code); continue; }
@@ -1450,16 +1577,16 @@ function loginAv(k){
   if (k==='ADMIN') return `<span class="av" style="background:#ECE8F7"><img src="${lp.ADMIN?.d || ADMIN_PHOTO}" alt=""></span>`;
   const c = CONFIG.COLORS[k];
   return lp[k] ? `<span class="av xl" style="background:${c[0]}"><img src="${lp[k].d}" alt=""></span>`
-               : `<span class="av xl" style="background:${c[0]};color:${c[1]}">${k}</span>`;
+               : `<span class="av xl" style="background:${c[0]};color:${c[1]}">${esc(famInit(k))}</span>`;
 }
 function renderLogin(){
   $('loginTitle').textContent = CONFIG.APP_PLACE;
   $('loginEyebrow').textContent = CONFIG.APP_PRE; $('loginEyebrow').classList.toggle('hidden', !CONFIG.APP_PRE);
   $('loginLogo').innerHTML = I('houseLogo','lg');
-  $('tilesFam').innerHTML = ['HT','RP','CA'].map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
+  $('tilesFam').innerHTML = FAMS.map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
      ${loginAv(k)}<span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
-  $('tilesOther').innerHTML = `<button type="button" class="otile" data-act="pick-login" data-key="GAST">${loginAv('GAST')}<span>Gast</span></button>
-     <button type="button" class="otile" data-act="pick-login" data-key="ADMIN">${loginAv('ADMIN')}<span>Beheer</span></button>`;
+  $('tilesOther').innerHTML = `<button type="button" class="otile" data-act="pick-login" data-key="GAST">${loginAv('GAST')}<span>${esc(CONFIG.ACCOUNTS.GAST?.label || 'Gast')}</span></button>
+     <button type="button" class="otile" data-act="pick-login" data-key="ADMIN">${loginAv('ADMIN')}<span>${esc(CONFIG.ACCOUNTS.ADMIN?.label || 'Beheer')}</span></button>`;
   if (loginKey && !$('pwBox').classList.contains('hidden')) document.querySelectorAll('.ftile,.otile').forEach(t => t.classList.toggle('sel', t.dataset.key===loginKey));
 }
 
@@ -1635,6 +1762,7 @@ const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kin
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
+  if (has('base')) jobs.push(loadSettings());
   if (has('base')) jobs.push((async () => {
     const [f, i, c] = await Promise.all([ sb.from('families').select('*').order('sort_order'),
       sb.from('house_info').select('*').order('sort_order'), sb.from('checklist_items').select('*').order('sort_order') ]);
@@ -1807,7 +1935,7 @@ function renderAgenda(){
   return html;
 }
 function renderMeters(){
-  const t = today(), Y = new Date().getFullYear(), A = `${Y}-01-01`, Z = `${Y+1}-01-01`, F = ['HT','RP','CA'];
+  const t = today(), Y = new Date().getFullYear(), A = `${Y}-01-01`, Z = `${Y+1}-01-01`, F = FAMS;
   const fam = isAdmin() ? null : S.me.family;
   const conf = S.bookings.filter(b => b.status==='bevestigd' && b.start_date < Z && b.end_date > A);
   const per = {HT:0, RP:0, CA:0}, occ = new Set();
@@ -1902,10 +2030,10 @@ function monthBlock(y, m){
   for (let i=1;i<=days;i++) h += dayCell(`${y}-${pad(m+1)}-${pad(i)}`);
   return `<section class="mon" data-y="${y}" data-m="${m}"><div class="cal">${h}</div></section>`;
 }
-const famAbbr = c => { const n = famName(c) || c; return n.includes('&') ? n.split('&').map(x => (x.trim()[0] || '').toUpperCase()).join('&') : c; };
+const famAbbr = c => { if (FAM_SHORT[c]) return FAM_SHORT[c]; const n = famName(c) || c; return n.includes('&') ? n.split('&').map(x => (x.trim()[0] || '').toUpperCase()).join('&') : c; };
 function renderLegend(){
   const nv = getNew('verblijf').length, na = getNew('agenda').length, n = nv + na;
-  const fam = ['HT','RP','CA'].map(c => `<span class="lgd" title="${esc(famName(c))}"><i class="sw" style="background:${famCol(c)}"></i>${esc(famAbbr(c))}</span>`).join('');
+  const fam = FAMS.map(c => `<span class="lgd" title="${esc(famName(c))}"><i class="sw" style="background:${famCol(c)}"></i>${esc(famAbbr(c))}</span>`).join('');
   const ttl = n ? `${n} nieuw: ${nv} ${nv===1?'verblijf':'verblijven'}, ${na} ${na===1?'afspraak':'afspraken'}` : 'Niets nieuws';
   return `<div class="legbox">
     <div class="leg-l"><div class="leg-g">${fam}
@@ -2091,7 +2219,7 @@ function renderPeriodList(){
   const t = today(), f = S.perFilter, mine = isAdmin() ? null : S.me.family;
   const opts = [['alle','Alle',null]];
   if (mine) opts.push(['eigen','Eigen',mine]);
-  ['HT','RP','CA'].filter(c => c!==mine).forEach(c => opts.push([c, famName(c), c]));
+  FAMS.filter(c => c!==mine).forEach(c => opts.push([c, famName(c), c]));
   const list = S.periods.filter(p => f==='alle' ? true : f==='eigen' ? p.family===mine : p.family===f);
   const cur = list.find(p => p.end_date >= t);
   let yr = null, rows = '';
@@ -2111,9 +2239,9 @@ function renderPeriodList(){
 /* ---------- boeken ---------- */
 function bookingForm(date, end){
   const s = date || today(), e = end || addDays(s,7);
-  S.form = { for_guests:false, kind:'eigen', persons:2, family: isAdmin() ? 'HT' : S.me.family };
+  S.form = { for_guests:false, kind:'eigen', persons:2, family: isAdmin() ? FAMS[0] : S.me.family };
   openModal('Verblijf boeken', `
-    ${isAdmin()?`<label class="lbl">Voor welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${c==='HT'?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
+    ${isAdmin()?`<label class="lbl">Voor welke familie?</label><div class="seg">${FAMS.map(c=>`<button class="chip ${c===FAMS[0]?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>`:''}
     <label class="lbl">Voor wie?</label>
     <div class="segctl seg3"><button class="on" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Onszelf</button>
       <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
@@ -2176,7 +2304,7 @@ function bookingEdit(id){
   const b = S.bookings.find(x=>x.id===id); if (!b) return;
   S.form = { family:b.family, for_guests:!!b.for_guests, kind:kindOf(b), persons:b.persons, status:b.status, id };
   openModal('Verblijf wijzigen', `
-    <label class="lbl">Familie</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${b.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
+    <label class="lbl">Familie</label><div class="seg">${FAMS.map(c=>`<button class="chip ${b.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
     <label class="lbl">Voor wie?</label>
     <div class="segctl seg3"><button class="${b.for_guests?'':'on'}" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Zelf</button>
       <button class="${b.for_guests && kindOf(b)!=='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
@@ -2212,9 +2340,9 @@ async function bookingDel(id){
 function periodEdit(id){
   const p = id ? S.periods.find(x=>x.id==id) : null;
   const s0 = p ? p.start_date : today(), e0 = p ? p.end_date : addDays(today(), 27);
-  S.form = { family: p ? p.family : 'HT', id: p ? p.id : null };
+  S.form = { family: p ? p.family : FAMS[0], id: p ? p.id : null };
   openModal(p ? 'Periode aanpassen' : 'Periode toevoegen', `
-    <label class="lbl">Van welke familie?</label><div class="seg">${['HT','RP','CA'].map(c=>`<button class="chip ${S.form.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
+    <label class="lbl">Van welke familie?</label><div class="seg">${FAMS.map(c=>`<button class="chip ${S.form.family===c?'on':''}" data-act="chip" data-g="family" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>
     <div class="two"><div><label class="lbl" for="pStart">Eerste dag</label><input class="inp" id="pStart" type="date" value="${s0}"></div>
       <div><label class="lbl" for="pEnd">Laatste dag</label><input class="inp" id="pEnd" type="date" value="${e0}"></div></div>
     ${p?`<label class="chk" style="margin-top:12px;border:0"><input type="checkbox" id="pShift" checked><span class="box">${I('check','sm')}</span><span class="t">Aansluitende periodes meeschuiven, zodat er geen gat of overlap komt</span></label>`:''}
@@ -2300,7 +2428,7 @@ function dueInfo(c){
   if (diff <= 7) return {cls:'t-due', txt:`Graag klaar over ${diff} ${diff===1?'dag':'dagen'}`};
   return {cls:'t-due', txt:`Graag klaar rond ${dShort(c.due_date)}`};
 }
-const catIcon = c => (CATS.find(x=>x[0]===c)||CATS[5])[1];
+const catIcon = c => (CATS.find(x=>x[0]===c) || CATS.find(x=>x[0]==='Overig') || CATS[CATS.length-1] || ['Overig','tag'])[1];
 function renderKlussen(){
   const f = S.choreFilter, order = {dringend:0, normaal:1, later:2};
   const match = (c,k) => k==='klaar' ? c.status==='klaar' : k==='ons' ? c.status==='open' && c.assigned_family===S.me.family : c.status==='open';
@@ -2342,7 +2470,7 @@ function choreForm(id){
     <div class="hint">Een richtdatum, geen harde deadline. Zo weten de anderen waar ze ongeveer op kunnen rekenen.</div>
     <label class="lbl">Hoe dringend?</label><div class="segctl">${Object.entries(PRIO).map(([k,[l]])=>`<button class="${S.form.priority===k?'on':''}" data-act="chip" data-g="priority" data-v="${k}">${l}</button>`).join('')}</div>
     <label class="lbl">Wie pakt het op?</label><div class="seg"><button class="chip ${!S.form.assigned_family?'on':''}" data-act="chip" data-g="assigned_family" data-v="">Iedereen</button>
-      ${['HT','RP','CA'].map(k=>`<button class="chip ${S.form.assigned_family===k?'on':''}" data-act="chip" data-g="assigned_family" data-v="${k}">${esc(famName(k))}</button>`).join('')}</div>
+      ${FAMS.map(k=>`<button class="chip ${S.form.assigned_family===k?'on':''}" data-act="chip" data-g="assigned_family" data-v="${k}">${esc(famName(k))}</button>`).join('')}</div>
     <label class="lbl" for="cPerson">Naam <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="cPerson" value="${esc(c?.assigned_person||'')}" placeholder="Bijv. Toon of de klusjesman">
     ${c?'':`<label class="lbl">Foto van wat er moet gebeuren <span class="muted" style="font-weight:400">(mag leeg)</span></label>${filePick('cPhoto','Foto kiezen of maken')}`}
     <button class="btn block lg" style="margin-top:20px" data-act="save-chore">Opslaan</button>`);
@@ -2517,13 +2645,16 @@ async function choreDel(id){
 }
 
 /* ============================== PRIKBORD ============================== */
-const RX = [['up','👍'], ['heart','❤️'], ['laugh','😂']];
+let RX = [['up','👍'], ['heart','❤️'], ['laugh','😂']];
+const RXKEY = { '👍':'up', '❤️':'heart', '😂':'laugh' }, RXEMO = k => ({ up:'👍', heart:'❤️', laugh:'😂' })[k] || k;
 const reactAuthor = () => S.me.role==='gast' ? 'GAST' : myCode();
-function reactBar(m){
-  const me = reactAuthor(), rows = S.reactions.filter(r => r.message_id==m.id);
-  return `<div class="rx">${RX.map(([k,e]) => {
-    const l = rows.filter(r => r.emoji===k), on = l.some(r => r.author===me), names = l.map(r => r.author==='GAST' ? 'Gast' : famName(r.author)).join(', ');
-    return `<button type="button" class="rxb ${on?'on':''} ${l.length?'has':''}" data-act="rx" data-id="${m.id}" data-k="${k}" aria-pressed="${on}" ${names?`title="${esc(names)}"`:''} aria-label="Reactie ${e}${l.length?`, ${l.length}`:''}"><span>${e}</span>${l.length?`<b>${l.length}</b>`:''}</button>`; }).join('')}</div>`;
+function rxChips(m){
+  const me = reactAuthor(), by = {};
+  S.reactions.filter(r => r.message_id==m.id).forEach(r => (by[r.emoji] = by[r.emoji] || []).push(r));
+  const chips = Object.entries(by).sort((x, y) => y[1].length - x[1].length).map(([k, l]) => {
+    const on = l.some(r => r.author===me), names = l.map(r => r.author==='GAST' ? 'Gast' : famName(r.author)).join(', ');
+    return `<button type="button" class="rxc ${on?'on':''}" data-act="rx" data-id="${m.id}" data-k="${esc(k)}" aria-pressed="${on}" title="${esc(names)}" aria-label="${esc(RXEMO(k))} ${l.length}">${RXEMO(k)}<b>${l.length}</b></button>`; }).join('');
+  return `<div class="rxrow">${chips}<button type="button" class="rxadd" data-act="msg-menu" data-id="${m.id}" aria-label="Reactie toevoegen">${I('smile','sm')}</button></div>`;
 }
 function renderPrikbord(){
   const guest = S.me.role==='gast';
@@ -2555,9 +2686,8 @@ function renderPrikbord(){
     const shown = open ? k : k.slice(-2);
     return `<div class="thread">
       ${k.length > 2 && !open ? `<button class="tlink" data-act="t-open" data-id="${m.id}">${I('chat','xs')}Alle ${k.length} reacties tonen${nNew?` <span class="nw">${nNew} nieuw</span>`:''}</button>` : ''}
-      ${shown.map(r => `<div class="reply">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}${edTag(r)}</span>
-        ${canEdit(r)?`<button class="del ed" data-act="msg-edit" data-id="${r.id}" aria-label="Reactie aanpassen">${I('edit','xs')}</button>`:''}
-        ${canDel(r)?`<button class="del" data-act="msg-del" data-id="${r.id}" aria-label="Reactie verwijderen">${I('trash','xs')}</button>`:''}</div><div class="txt">${esc(r.text)}</div></div></div>`).join('')}
+      ${shown.map(r => `<div class="reply" data-msg="${r.id}">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}${edTag(r)}</span></div><div class="txt">${esc(r.text)}</div>${rxChips(r)}</div>
+        <button type="button" class="mdots" data-act="msg-menu" data-id="${r.id}" aria-label="Opties voor deze reactie">${I('more','sm')}</button></div>`).join('')}
       ${open==='r' ? `<div class="rbox"><textarea class="inp" id="r_${m.id}" placeholder="Schrijf een reactie…"></textarea><button class="btn" data-act="t-send" data-id="${m.id}" aria-label="Reactie plaatsen">${I('send','sm')}</button></div>`
         : `<button class="tlink" data-act="t-reply" data-id="${m.id}">${I('reply','xs')}Reageren${k.length && k.length<=2 ? ` · ${k.length} ${k.length===1?'reactie':'reacties'}`:''}</button>`}
     </div>`;
@@ -2568,17 +2698,74 @@ function renderPrikbord(){
       <textarea class="inp" id="mText" placeholder="${board==='familie'?'Schrijf een bericht voor de families…':'Schrijf een bericht voor iedereen…'}" style="min-height:96px">${esc(S.draft||'')}</textarea>
       <label class="filepick" style="margin-top:10px">${I('camera')}<span class="fn" data-ph="Foto toevoegen">${esc(S.draftPhoto ? S.draftPhoto.name : 'Foto toevoegen')}</span><input id="mPhoto" type="file" accept="image/*"></label>
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" data-act="msg-post">${I('send','sm')}Plaatsen</button></div></div></div></div>
-    ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}">${avatar(m.author)}
-      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}${edTag(m)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}</div>
+    ${list.length ? list.map(m=>`<div class="post ${m.pinned?'pinned':''}" data-msg="${m.id}">${avatar(m.author)}
+      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}${edTag(m)}</span>${m.pinned?`<span class="tag t-warn nodot" style="height:24px">${I('pin','xs')}Vastgezet</span>`:''}<button type="button" class="mdots" data-act="msg-menu" data-id="${m.id}" aria-label="Opties voor dit bericht">${I('more','sm')}</button></div>
       ${m.text?`<div class="txt">${esc(m.text)}</div>`:''}
       ${m.photo_path && S.msgUrls[m.photo_path] ? `<button type="button" class="pimg" data-act="lb-open" data-set="pb" data-i="${photoMsgs.indexOf(m)}" aria-label="Foto bekijken"><img src="${S.msgUrls[m.photo_path]}" alt="Foto bij het bericht" loading="lazy" decoding="async"></button>` : ''}
-      ${reactBar(m)}
-      ${(isAdmin()||canDel(m))?`<div class="acts">${isAdmin()?`<button class="btn ghost sm" data-act="msg-pin" data-id="${m.id}">${I('pin','xs')}${m.pinned?'Losmaken':'Vastzetten'}</button>`:''}
-        ${canEdit(m)?`<button class="btn ghost sm" data-act="msg-edit" data-id="${m.id}">${I('edit','xs')}Aanpassen</button>`:''}
-        <button class="btn ghost sm" style="color:var(--danger)" data-act="msg-del" data-id="${m.id}">${I('trash','xs')}Verwijderen</button></div>`:''}
+      ${rxChips(m)}
       ${thread(m)}</div></div>`).join('')
       : empty('chat', board==='familie' ? 'Nog geen berichten op het familiebord' : 'Nog geen berichten op het gastenbord')}`;
 }
+/* ---------- berichtmenu (zoals WhatsApp): emoji-balk + acties, lang indrukken of op de drie puntjes ---------- */
+const MM = { id:null, lp:false };
+function mmClose(){ const m = $('mm'); if (m) m.remove(); document.querySelectorAll('.msel').forEach(x => x.classList.remove('msel')); MM.id = null; }
+function msgMenuOpen(id, x, y){
+  const m = S.messages.find(v => v.id==id); if (!m) return; mmClose(); MM.id = id;
+  const guest = S.me.role==='gast', mine = !guest && m.author===myCode(), root = !m.parent_id;
+  const me = reactAuthor(), have = new Set(S.reactions.filter(r => r.message_id==m.id && r.author===me).map(r => r.emoji));
+  const act = (k, ic, label, cls='') => `<button type="button" class="mm-i ${cls}" data-act="mm-do" data-do="${k}">${I(ic,'sm')}<span>${label}</span></button>`;
+  const items = [ act('reply','reply','Reageren'), m.text ? act('copy','copy','Kopiëren') : '', mine ? act('edit','edit','Aanpassen') : '', (isAdmin() && root) ? act('pin','pin', m.pinned ? 'Losmaken' : 'Vastzetten') : '', (isAdmin() || mine) ? act('del','trash','Verwijderen','danger') : '' ].join('');
+  const d = document.createElement('div'); d.id = 'mm'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Opties voor dit bericht');
+  d.innerHTML = `<div class="mm-bg" data-act="mm-close"></div><div class="mm-card">
+    <div class="mm-rx">${RX.map(([k,e]) => `<button type="button" class="mm-e ${have.has(k)?'on':''}" data-act="mm-rx" data-k="${esc(k)}" aria-label="Reageer met ${esc(e)}">${e}</button>`).join('')}<button type="button" class="mm-e mm-plus" data-act="mm-more" aria-label="Meer emoji">${I('plus','sm')}</button></div>
+    <div class="mm-pal hidden">${RX_PAL.map(e => `<button type="button" class="mm-e" data-act="mm-rx" data-k="${esc(RXKEY[e] || e)}">${e}</button>`).join('')}</div>
+    <div class="mm-list">${items}</div></div>`;
+  document.body.appendChild(d);
+  document.querySelectorAll(`[data-msg="${id}"]`).forEach(x2 => x2.classList.add('msel'));
+  mmPlace(x, y);
+}
+function mmPlace(x, y){
+  const c = document.querySelector('#mm .mm-card'); if (!c) return; const vw = innerWidth, vh = innerHeight, w = Math.min(310, vw - 24);
+  c.style.width = w + 'px'; const h = c.offsetHeight;
+  const left = Math.min(Math.max(12, x - w/2), vw - w - 12);
+  let top = y + 10; if (top + h > vh - 12) top = y - h - 10; if (top < 12) top = Math.max(12, vh - h - 12);
+  c.style.left = left + 'px'; c.style.top = top + 'px';
+}
+function msgReplyOpen(id){
+  const m = S.messages.find(x => x.id==id); if (!m) return;
+  const root = m.parent_id ? (S.messages.find(x => x.id==m.parent_id) || m) : m;
+  S.open[root.id] = 'r'; render();
+  setTimeout(() => { const ta = $('r_'+root.id); if (!ta) return; if (m.parent_id) ta.value = '@' + (m.author==='GAST' ? (m.author_name || 'Gast') : famName(m.author)) + ' '; ta.focus(); ta.scrollIntoView({ block:'center', behavior:'smooth' }); }, 40);
+}
+async function msgCopy(id){
+  const m = S.messages.find(x => x.id==id); if (!m || !m.text) return;
+  try{ await navigator.clipboard.writeText(m.text); toast('Gekopieerd'); }
+  catch{ const ta = document.createElement('textarea'); ta.value = m.text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch{} ta.remove(); ok ? toast('Gekopieerd') : toast('Kopiëren lukt niet', true); }
+}
+(() => {
+  let timer = 0, el = null, sx = 0, sy = 0, dx = 0, swiping = false;
+  const skip = t => t.closest('button:not(.pimg), a, input, textarea, select, label, .rbox');
+  const reset = () => { clearTimeout(timer); if (el){ el.style.transition = 'transform .18s'; el.style.transform = ''; const h = el.querySelector(':scope > .swrep'); if (h) h.remove(); setTimeout(() => { if (el){ el.style.transition = ''; } }, 200); } };
+  document.addEventListener('pointerdown', e => {
+    MM.lp = false; if (e.pointerType !== 'touch') return;
+    const p = e.target.closest('[data-msg]'); if (!p || skip(e.target) || $('mm')) return;
+    el = p; sx = e.clientX; sy = e.clientY; dx = 0; swiping = false; clearTimeout(timer);
+    timer = setTimeout(() => { timer = 0; MM.lp = true; const id = p.dataset.msg; try{ navigator.vibrate && navigator.vibrate(12); }catch{} msgMenuOpen(id, sx, sy); el = null; }, 480);
+  });
+  document.addEventListener('pointermove', e => {
+    if (!el || e.pointerType !== 'touch') return;
+    const mx = e.clientX - sx, my = e.clientY - sy;
+    if (!swiping && (Math.abs(mx) > 10 || Math.abs(my) > 10)) clearTimeout(timer);
+    if (!swiping && mx > 14 && Math.abs(mx) > Math.abs(my) * 1.6){ swiping = true; el.style.transition = 'none'; const h = document.createElement('span'); h.className = 'swrep'; h.innerHTML = I('reply','sm'); el.appendChild(h); }
+    if (swiping){ dx = Math.max(0, Math.min(mx, 120)); el.style.transform = `translateX(${dx*0.55}px)`; const h = el.querySelector(':scope > .swrep'); if (h) h.style.opacity = Math.min(1, dx/60); }
+  });
+  const end = () => { clearTimeout(timer); if (el && swiping && dx > 60){ const id = el.dataset.msg; reset(); el = null; swiping = false; msgReplyOpen(id); return; } reset(); el = null; swiping = false; };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('contextmenu', e => { const p = e.target.closest && e.target.closest('[data-msg]'); if (!p) return; if (e.target.closest('input, textarea, a')) return; e.preventDefault(); if ($('mm')) return; msgMenuOpen(p.dataset.msg, e.clientX, e.clientY); });
+  document.addEventListener('click', e => { if (MM.lp){ MM.lp = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  window.addEventListener('scroll', () => { if (timer){ clearTimeout(timer); timer = 0; } }, { passive:true });
+  window.addEventListener('resize', () => mmClose());
+})();
 const SQL_HINT = 'Voer eerst prikbord_foto_reacties.sql uit in Supabase.';
 async function msgReply(pid){
   const ta = $('r_'+pid), t = (ta?.value||'').trim(); if (!t) return toast('Schrijf eerst een reactie', true);
@@ -2654,7 +2841,7 @@ async function msgPin(id){
 async function rxToggle(id, k){
   const m = S.messages.find(x => x.id==id); if (!m) return;
   const a = reactAuthor(), i = S.reactions.findIndex(r => r.message_id==m.id && r.emoji===k && r.author===a);
-  const hint = e => /message_reactions/.test(e.message||'') ? new Error(SQL_HINT) : e;
+  const hint = e => /check constraint|violates check/i.test(e.message||'') ? new Error('Voer instellingen.sql uit in Supabase om deze emoji te kunnen gebruiken.') : /message_reactions/.test(e.message||'') ? new Error(SQL_HINT) : e;
   if (i >= 0){
     const [old] = S.reactions.splice(i, 1); render();
     const {error} = await sb.from('message_reactions').delete().eq('message_id', old.message_id).eq('emoji', k).eq('author', a);
@@ -2670,7 +2857,7 @@ function nightsIn(b, A, Z){ const s = b.start_date > A ? b.start_date : A, e = b
 function eachNight(b, A, Z, fn){ let d = b.start_date > A ? b.start_date : A; const e = b.end_date < Z ? b.end_date : Z; while (d < e){ fn(d); d = addDays(d, 1); } }
 /* ============================== KOSTEN ============================== */
 const RATE_DEF = { fee:1000, person:8, week:550, max:4 };
-const ACCT_FAM = { 8000:'CA', 8005:'HT', 8010:'RP' };      // gebruik in de boekhouding per familie
+let ACCT_FAM = { 8000:'CA', 8005:'HT', 8010:'RP' };      // gebruik in de boekhouding per familie
 const nv  = (v, d) => (v === null || v === undefined || v === '') ? d : Number(v);
 const num = v => { const n = parseFloat(String(v ?? '').trim().replace(',', '.')); return isFinite(n) ? n : NaN; };
 const eur  = v => { v = Math.round((Number(v)||0)*100)/100; return '€' + v.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
@@ -2775,10 +2962,10 @@ function renderInzicht(){
 /* ---------- tabblad Kosten ---------- */
 const kRow = (col, label, sub, val, cls='') => `<div class="krow ${cls}"><i class="dotc" style="background:${col}"></i><div class="kl">${label}${sub ? `<small>${sub}</small>` : ''}</div><b class="amt">${eur(val)}</b></div>`;
 function renderKosten(){
-  const y0 = new Date().getFullYear(), Y = S.insYear || y0, F = ['HT','RP','CA'];
-  const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family, nm = esc(famName(fam)), def = rateDefault(), yrs = yearList();
+  const y0 = new Date().getFullYear(), Y = S.insYear || y0, F = FAMS;
+  const fam = isAdmin() ? (S.insFam || FAMS[0]) : S.me.family, nm = esc(famName(fam)), def = rateDefault(), yrs = yearList();
   const c = costYear(fam, Y), dark = famDark(fam), soft = famCol(fam), tot = c.total, pc = v => tot > 0 ? Math.max(0, v/tot*100) : 0;
-  const bk = acctYear(Y), famAcct = Object.keys(ACCT_FAM).find(a => ACCT_FAM[a]===fam), bkUse = bk[famAcct], bkStort = bk[8500];
+  const bk = acctYear(Y), famAcct = Object.keys(ACCT_FAM).find(a => ACCT_FAM[a]===fam), bkUse = bk[famAcct], bkStort = bk[ACCT_DEP];
   const cmp = [y0, y0+1].map(y => costYear(fam, y));
   const cmpRows = [['Eigenaarsbijdrage', x => x.fee], ['Gebruik, bevestigd', x => x.done + x.todo], ['Gebruik, in optie', x => x.opt], ['Verwacht totaal', x => x.total, true]];
   const special = (S.rates||[]).filter(x => x.start_date && x.start_date < `${Y+1}-01-01` && x.end_date >= `${Y}-01-01`).length;
@@ -3163,8 +3350,8 @@ function parseSheets(sheets){   // sheets: [{name, rows}]
 
 function renderInzichtOverzicht(){
   const y0 = new Date().getFullYear(), Y = S.insYear || y0;
-  const fam = isAdmin() ? (S.insFam || 'HT') : S.me.family;
-  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, t = today(), F = ['HT','RP','CA'];
+  const fam = isAdmin() ? (S.insFam || FAMS[0]) : S.me.family;
+  const A = `${Y}-01-01`, Z = `${Y+1}-01-01`, t = today(), F = FAMS;
   const inYear = b => b.start_date < Z && b.end_date > A;
   const conf = S.bookings.filter(b => b.status==='bevestigd' && inYear(b));
   const opt  = S.bookings.filter(b => b.status==='optie' && inYear(b));
@@ -3269,7 +3456,7 @@ function renderProfile(fam){
     ${p.updated_at?`<div class="small muted" style="margin-top:10px">Laatst bijgewerkt ${fTime(p.updated_at)}</div>`:''}</div>`;
 }
 function renderFamCards(fam){
-  const others = ['HT','RP','CA'].filter(c => c!==fam);
+  const others = FAMS.filter(c => c!==fam);
   return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><h3>De andere families</h3></div></div>
     <div class="fam-cards">${others.map(c => { const p = S.profiles[c] || {};
       return `<div class="fc"><div class="t">${avatar(c)}<b>${esc(p.display_name || famName(c))}</b></div>
@@ -3327,13 +3514,10 @@ function renderChecklist(list, title, ic){
     <div class="btn-row" style="margin-top:14px"><button class="btn ghost sm" data-act="check-reset" data-list="${list}">${I('refresh','xs')}Opnieuw beginnen</button>
     ${isAdmin()?`<button class="btn ghost sm" data-act="cl-edit" data-list="${list}">${I('edit','xs')}Lijst aanpassen</button>`:''}</div></div>`;
 }
-const WELCOME = {
-  title: 'Welkom in Gilly-sur-Loire',
-  text: 'Fijn dat jullie er zijn! Of je nu als familie of als gast komt: voel je hier lekker thuis. Hieronder vind je alles wat handig is om te weten over het huis. Heb je een vraag of wil je iets delen, zet het gerust op het prikbord.',
-  sign: 'Geniet van jullie verblijf!'
-};
+let WELCOME = clone(DEF.welcome);
+const welcomeCard = () => WELCOME.on === false ? '' : `<div class="card welcome"><span class="ic-tile">${I('heart','sm')}</span><div><h2>${esc(WELCOME.title)}</h2><p>${esc(WELCOME.text)}</p>${WELCOME.sign ? `<p class="sig">${esc(WELCOME.sign)}</p>` : ''}</div></div>`;
 function renderHuis(){
-  return `<div class="card welcome"><span class="ic-tile">${I('heart','sm')}</span><div><h2>${esc(WELCOME.title)}</h2><p>${esc(WELCOME.text)}</p><p class="sig">${esc(WELCOME.sign)}</p></div></div>
+  return `${welcomeCard()}
     <div class="layout"><div>
     <div class="sec-h" style="margin:4px 4px 14px"><h2>Alles over het huis</h2>${isAdmin()?`<button class="btn tonal sm" data-act="info-edit">${I('plus','sm')}Onderwerp</button>`:''}</div>
     ${S.info.map(i=>`<details class="acc"><summary><span class="ic-tile">${infoIcon(i.icon)}</span>${esc(i.title)}${I('down','chev')}</summary>
@@ -3372,19 +3556,32 @@ async function clAdd(list){ const t=$('clNew').value.trim(); if(!t) return; busy
 async function clDel(id, list){ busy(true); const {error}=await sb.from('checklist_items').delete().eq('id',id); if(error) return fail(error); await reload('base'); clEdit(list); }
 
 /* ============================== BEHEER ============================== */
+/* ============================== BEHEER ============================== */
+const BTABS = [['planning','Planning','calendar'],['algemeen','Algemeen','sliders'],['families','Families','users'],['uiterlijk','Uiterlijk','palette'],['overdracht','Overdracht','key']];
+const bCard = (ic, title, sub, inner) => `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(ic,'sm')}</span><div><h2>${title}</h2>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div></div>${inner}</div>`;
+const bFld = (id, label, val, attr='') => `<div class="bf"><label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" value="${esc(val ?? '')}" ${attr}></div>`;
+const bSwitch = (id, label, on, hint='') => `<label class="tgl bf"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span class="trk"></span><span class="tx">${label}${hint ? `<small>${hint}</small>` : ''}</span></label>`;
+const bSave = (act, label='Opslaan') => `<button type="button" class="btn block" style="margin-top:18px" data-act="${act}">${label}</button>`;
+const CICONS = [['tree','Tuin'],['sofa','Binnen'],['roof','Dak'],['sparkle','Schoonmaak'],['bolt','Techniek'],['wrench','Gereedschap'],['droplet','Water'],['flame','Verwarming'],['car','Auto'],['cart','Boodschappen'],['key','Sleutel'],['leaf','Natuur'],['home','Huis'],['tag','Overig']];
+const RX_PAL = ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F','\uD83D\uDC4F','\uD83C\uDF89','\uD83D\uDD25','\uD83D\uDE0D','\uD83E\uDD73','\uD83D\uDE05','\uD83E\uDD14','\uD83D\uDE0E','\uD83D\uDC4C','\uD83D\uDCAA','\uD83D\uDE4C','☀️','\uD83C\uDF38','\uD83C\uDF77','\uD83C\uDFE1','\uD83C\uDF3B','⚽','\uD83C\uDFBE','\uD83D\uDEB2','\uD83C\uDF7D️','\uD83D\uDC4B','\uD83D\uDE18','\uD83E\uDD70','\uD83D\uDE2D','\uD83D\uDE21','✅','\uD83D\uDC40','\uD83D\uDE34','\uD83E\uDD17'];
+
 function renderBeheer(){
+  const tab = S.bTab || sessionStorage.getItem('bTab') || 'planning';
+  const chips = `<div class="ychips bchips">${BTABS.map(([k,l,ic]) => `<button type="button" class="${k===tab?'on':''}" data-act="b-tab" data-v="${k}">${I(ic,'xs')}${l}</button>`).join('')}</div>`;
+  const note = SET.ok === false ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Instellingen opslaan kan pas nadat je <b>instellingen.sql</b> één keer hebt uitgevoerd in Supabase (SQL Editor). Tot die tijd werkt de app met de standaardwaarden.</span></div>` : '';
+  const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='uiterlijk' ? bUiterlijk() : tab==='overdracht' ? bOverdracht() : bPlanning();
+  return chips + (tab==='planning' ? '' : note) + body;
+}
+function bPlanning(){
   const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
   const selY = Number(sessionStorage.getItem('beheerJaar')) || y0+1;
   const pers = S.periods.filter(p => parse(p.start_date).getFullYear()===selY);
   const prevJan = S.periods.find(p => parse(p.start_date).getFullYear()===selY-1 && parse(p.start_date).getMonth()===0);
-  const order = ['HT','RP','CA'], suggest = prevJan ? order[(order.indexOf(prevJan.family)+1)%3] : 'HT';
+  const order = FAMS, suggest = prevJan ? order[(order.indexOf(prevJan.family)+1)%order.length] : FAMS[0];
   const hasOwn = !!S.photos.ADMIN;
   return `<div class="layout"><div>
-  <div class="card"><div class="prof"><div class="ph">${avatar('ADMIN','xl')}<button type="button" class="cam" data-act="prof-photo" data-v="ADMIN" aria-label="Foto van Beheer wijzigen">${I('camera','xs')}</button></div>
-      <div style="flex:1;min-width:0"><h2>Foto van Beheer</h2><div class="small muted">Die zie je bij je berichten en reacties op het prikbord en bij klussen en afspraken die je zelf aanmaakt.</div></div>
-      <div class="btn-row" style="width:100%"><button class="btn ghost sm" data-act="prof-photo" data-v="ADMIN">${I('camera','sm')}Andere foto kiezen</button>${hasOwn?`<button class="btn ghost sm" data-act="prof-photo-reset" data-v="ADMIN">${I('refresh','sm')}Standaardfoto</button>`:''}</div></div></div>
   <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h2>Planning per jaar</h2></div></div>
-    <p class="small muted" style="margin:0">Elke periode begint op de 1e zaterdag van de maand. De families wisselen elkaar af (HT → RP → CA) en elk jaar schuift januari één familie op.</p>
+    <p class="small muted" style="margin:0">Elke periode begint op de 1e zaterdag van de maand. De families wisselen elkaar af (${FAMS.map(famAbbr).join(' → ')}) en elk jaar schuift januari één familie op.</p>
     <div class="two"><div><label class="lbl" for="gYear">Jaar</label><select class="inp" id="gYear" data-change="beheer-year">${yrs.map(y=>`<option ${y===selY?'selected':''}>${y}</option>`).join('')}</select></div>
       <div><label class="lbl" for="gFam">Begint in januari</label><select class="inp" id="gFam">${order.map(c=>`<option value="${c}" ${c===suggest?'selected':''}>${esc(famName(c))}${c===suggest?' ✓':''}</option>`).join('')}</select></div></div>
     <button class="btn block" style="margin-top:14px" data-act="gen-periods">${pers.length?'Planning opnieuw maken':'Planning maken'}</button>
@@ -3395,32 +3592,207 @@ function renderBeheer(){
       : empty('calendar','Nog geen planning voor dit jaar')}
     <button class="btn tonal block" style="margin-top:12px" data-act="period-edit">${I('plus','sm')}Periode toevoegen</button></div></div><div>
   ${renderRates()}
-  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('palette','sm')}</span><h2>Families</h2></div></div>
-    ${order.map(c=>`<div style="display:flex;gap:10px;align-items:flex-end">
-      <div style="flex:1"><label class="lbl" for="fn${c}">${c} · naam</label><input class="inp" id="fn${c}" value="${esc(famName(c))}"></div>
-      <div style="flex:0 0 72px"><label class="lbl" for="fc${c}">Kleur</label><input class="inp" id="fc${c}" type="color" value="${famCol(c)}" style="padding:6px"></div></div>`).join('')}
-    <button class="btn block" style="margin-top:16px" data-act="fam-save">Opslaan</button></div>
+  <div class="card"><div class="prof"><div class="ph">${avatar('ADMIN','xl')}<button type="button" class="cam" data-act="prof-photo" data-v="ADMIN" aria-label="Foto van Beheer wijzigen">${I('camera','xs')}</button></div>
+      <div style="flex:1;min-width:0"><h2>Foto van Beheer</h2><div class="small muted">Die zie je bij je berichten en reacties op het prikbord en bij klussen en afspraken die je zelf aanmaakt.</div></div>
+      <div class="btn-row" style="width:100%"><button class="btn ghost sm" data-act="prof-photo" data-v="ADMIN">${I('camera','sm')}Andere foto kiezen</button>${hasOwn?`<button class="btn ghost sm" data-act="prof-photo-reset" data-v="ADMIN">${I('refresh','sm')}Standaardfoto</button>`:''}</div></div></div>
+  </div></div>`;
+}
+
+/* ---- Algemeen ---- */
+function bAlgemeen(){
+  const a = setGet('app'), w = setGet('welcome'), l = setGet('location');
+  if (!S.bRx) S.bRx = RX.map(r => r[1]);
+  if (!S.bCats) S.bCats = clone(CATS);
+  const geo = (t, ph) => `<div class="geo"><input class="inp" id="${t==='house'?'gHouseQ':'gOrigQ'}" placeholder="${ph}" autocomplete="off"><button type="button" class="btn tonal" data-act="geo" data-t="${t}">${I('search','sm')}Zoek</button></div><div class="geores" id="geoRes_${t}"></div>`;
+  return `<div class="layout"><div>
+  ${bCard('home','Naam van de app','Zie je in de kop, op het inlogscherm en als titel van de pagina.',
+    `${bFld('sName','Naam (kop en paginatitel)',a.name)}${bFld('sPlace','Inlogscherm: grote tekst',a.place)}${bFld('sPre','Inlogscherm: kleine regel erboven (mag leeg)',a.pre)}${bSave('set-app')}`)}
+  ${bCard('heart','Welkomstbericht','Bovenaan de pagina Huis, voor families en gasten.',
+    `${bSwitch('wOn','Welkomstbericht tonen', w.on !== false)}${bFld('wTitle','Titel',w.title)}
+     <div class="bf"><label class="lbl" for="wText">Tekst</label><textarea class="inp" id="wText" style="min-height:130px">${esc(w.text)}</textarea></div>${bFld('wSign','Afsluitende regel (mag leeg)',w.sign)}${bSave('set-welcome')}`)}
+  ${bCard('tag','Soorten klussen','De keuzes bij een nieuwe klus. Een soort die je verwijdert blijft zichtbaar bij klussen die hem al hebben.',
+    `<div id="ccList">${S.bCats.map(([n,ic],i) => `<div class="ccrow"><span class="chore-ic">${I(ic)}</span><div class="ccf"><input class="inp ccn" data-i="${i}" value="${esc(n)}" aria-label="Naam van de soort"><select class="inp cci" data-i="${i}" aria-label="Icoon">${CICONS.map(([k,lab]) => `<option value="${k}" ${k===ic?'selected':''}>${lab}</option>`).join('')}</select></div><button type="button" class="iconbtn" data-act="cat-del" data-i="${i}" aria-label="Soort verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
+     <button type="button" class="btn tonal block" style="margin-top:12px" data-act="cat-add">${I('plus','sm')}Soort toevoegen</button>${bSave('set-cats')}`)}
+  </div><div>
+  ${bCard('pin','Locatie en weer','Voor het weer en de reistijd bovenin de app.',
+    `<div class="bf"><label class="lbl">Waar staat het huis?</label>${geo('house','Zoek een plaats, bijv. Gilly-sur-Loire')}</div>
+     <div class="two"><div class="bf"><label class="lbl" for="sLat">Breedtegraad</label><input class="inp" id="sLat" inputmode="decimal" value="${esc(l.lat)}"></div><div class="bf"><label class="lbl" for="sLon">Lengtegraad</label><input class="inp" id="sLon" inputmode="decimal" value="${esc(l.lon)}"></div></div>
+     <div class="block-h">${I('car','sm')}Vertrekpunt voor de reistijd</div>
+     <p class="small muted" style="margin:0 0 4px">De app gebruikt de plaats van het apparaat. Lukt dat niet, dan rekent hij vanaf dit punt.</p>
+     <div class="bf"><label class="lbl">Zoek een plaats</label>${geo('origin','Bijv. Haarlem')}</div>
+     ${bFld('sOName','Naam',l.origin.name)}
+     <div class="two"><div class="bf"><label class="lbl" for="sOLat">Breedtegraad</label><input class="inp" id="sOLat" inputmode="decimal" value="${esc(l.origin.lat)}"></div><div class="bf"><label class="lbl" for="sOLon">Lengtegraad</label><input class="inp" id="sOLon" inputmode="decimal" value="${esc(l.origin.lon)}"></div></div>
+     ${bSave('set-loc')}`)}
+  ${bCard('smile','Reacties op het prikbord','Deze emoji staan in de balk die opent als je een bericht lang indrukt. Bestaande reacties blijven bewaard.',
+    `<div class="rxed">${S.bRx.map(e => `<button type="button" class="rxc on" data-act="rx-del" data-e="${esc(e)}" aria-label="Verwijder ${esc(e)}">${e}<i>✕</i></button>`).join('')}</div>
+     <div class="small muted" style="margin:10px 0 6px">Tik op een emoji om hem toe te voegen (maximaal 8).</div>
+     <div class="rxpal">${RX_PAL.filter(e => !S.bRx.includes(e)).map(e => `<button type="button" class="rxp" data-act="rx-add" data-e="${esc(e)}">${e}</button>`).join('')}</div>
+     ${bSave('set-rx')}`)}
+  </div></div>`;
+}
+
+/* ---- Families en inloggen ---- */
+function bFamilies(){
+  const fm = setGet('families'), lg = setGet('login'), ac = setGet('accounting');
+  const A = lg.accounts, g = A.GAST || {};
+  return `<div class="layout"><div>
+  ${bCard('users','Families','Naam, afkorting, kleur en inlogadres per familie.',
+    FAMS.map(c => `<div class="famblock"><div class="famhead">${avatar(c)}<b>${esc(famName(c))}</b></div>
+      <div class="two">${bFld('fn'+c,'Naam',famName(c))}${bFld('fs'+c,'Afkorting (bijv. H&amp;T)',famAbbr(c),'maxlength="8"')}</div>
+      <div class="two"><div class="bf"><label class="lbl" for="fc${c}">Kleur</label><input class="inp" id="fc${c}" type="color" value="${famCol(c)}" style="padding:6px"></div>${bFld('fe'+c,'E-mailadres om in te loggen',A[c]?.email||'','type="email" autocapitalize="none"')}</div>
+      ${bFld('fa'+c,'Rekeningnummer gebruik in de exploitatierekening',ac.fam?.[c] ?? '','inputmode="numeric"')}</div>`).join('')
+    + bFld('fDep','Rekeningnummer stortingen (eigenaarsbijdrage)',ac.deposit,'inputmode="numeric"') + bSave('fam-save'))}
+  </div><div>
+  ${bCard('key','Beheer en gasten','Gasten kiezen \u201cGast\u201d en zijn meteen binnen, zonder wachtwoord te typen.',
+    `${bFld('lAdminE','E-mailadres Beheer',A.ADMIN?.email||'','type="email" autocapitalize="none"')}
+     ${bFld('lGastE','E-mailadres Gast',g.email||'','type="email" autocapitalize="none"')}
+     ${bSwitch('lGastAuto','Gasten loggen automatisch in', !!g.password, 'Aan: het gastenwachtwoord staat hieronder en is niet geheim. Uit: gasten typen zelf een wachtwoord.')}
+     ${bFld('lGastP','Gastenwachtwoord',g.password||'','autocapitalize="none" autocomplete="off"')}
+     <p class="small muted" style="margin:12px 0 0">Let op: dit moet exact overeenkomen met het account in Supabase. Een wachtwoord wijzig je daar: Authentication \u2192 Users.</p>
+     ${bSave('set-login')}`)}
+  </div></div>`;
+}
+
+/* ---- Uiterlijk ---- */
+function bUiterlijk(){
+  const own = SET.raw.seasons || {};
+  const rows = Object.entries(SEASON).map(([k,[l,ic]]) => { const o = own[k] && own[k].url, src = o || `images/${k}.webp`;
+    return `<div class="sprow"><img class="sth" src="${esc(src)}" alt="" onerror="this.onerror=null;this.src='images/${k}.jpg'"><div class="sbody"><b>${I(ic,'sm')}${l}</b><div class="small muted">${o ? 'Eigen foto' : 'Standaardfoto'}</div>
+      <div class="btn-row"><label class="btn tonal sm" style="cursor:pointer">${I('camera','sm')}Foto kiezen<input type="file" accept="image/*" data-change="season-photo" data-v="${k}" style="display:none"></label>${o ? `<button type="button" class="btn ghost sm" data-act="season-reset" data-v="${k}">${I('refresh','sm')}Standaard</button>` : ''}</div></div></div>`; }).join('');
+  return `<div class="layout"><div>
+  ${bCard('image','Seizoensfoto\u2019s','De foto bovenin de app en op het inlogscherm wisselt per seizoen. Kies hier een eigen foto per seizoen (liggend werkt het mooist).', rows)}
+  </div><div>
   <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(SEASON[season()][1],'sm')}</span><h2>Seizoen bekijken</h2></div></div>
     <p class="small muted" style="margin:0 0 12px">Wisselt normaal automatisch. Hier kun je op dit apparaat even een ander seizoen bekijken.</p>
     <div class="seg"><button class="chip ${!localStorage.getItem('seizoen')?'on':''}" data-act="season" data-v="">Automatisch</button>
       ${Object.entries(SEASON).map(([k,[l,ic]])=>`<button class="chip ${localStorage.getItem('seizoen')===k?'on':''}" data-act="season" data-v="${k}">${I(ic,'sm')}${l}</button>`).join('')}</div></div>
-  <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('key','sm')}</span><h2>Wachtwoorden</h2></div></div>
-    <p class="small" style="margin:0;color:var(--ink2)">Wijzig wachtwoorden in Supabase → Authentication → Users. De gast logt automatisch in met het wachtwoord uit de instellingen bovenin index.html.</p></div>
   </div></div>`;
+}
+
+/* ---- Overdracht ---- */
+function bOverdracht(){
+  return `<div class="layout"><div>
+  ${bCard('download','Instellingen bewaren','Een back-up van alle instellingen uit Beheer (namen, teksten, locatie, emoji\u2019s, soorten, seizoensfoto\u2019s). Handig bij overdracht of als je iets wilt terugzetten.',
+    `<button type="button" class="btn tonal block" data-act="set-export">${I('download','sm')}Instellingen downloaden</button>
+     <label class="btn ghost block" style="margin-top:10px;cursor:pointer">${I('upload','sm')}Instellingen terugzetten<input type="file" accept=".json,application/json" data-change="set-import" style="display:none"></label>`)}
+  </div><div>
+  ${bCard('checkc','Overdracht: wat staat waar?','',
+    `<ol class="ovl">
+      <li><b>Namen, teksten, locatie, kleuren, emoji\u2019s, soorten klussen, seizoensfoto\u2019s</b><span>Alles in dit Beheer-scherm.</span></li>
+      <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
+      <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
+      <li><b>Wachtwoorden en nieuwe accounts</b><span>Supabase \u2192 Authentication \u2192 Users. Een nieuwe beheerder voeg je daarna toe in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
+      <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
+      <li><b>Verbinding met de database</b><span>Alleen de twee regels <i>SUPABASE_URL</i> en <i>SUPABASE_KEY</i> bovenin index.html.</span></li>
+     </ol>`)}
+  </div></div>`;
+}
+
+/* ---- opslaan ---- */
+const numIn = id => num($(id).value);
+async function geoSearch(t){
+  const inp = $(t==='house' ? 'gHouseQ' : 'gOrigQ'), out = $('geoRes_'+t), q = (inp.value || '').trim(); if (q.length < 2) return;
+  out.innerHTML = '<div class="small muted">Zoeken\u2026</div>';
+  try{
+    const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=nl&format=json`); const j = await r.json(), L = j.results || [];
+    out.innerHTML = L.length ? L.map(x => `<button type="button" class="geo-i" data-act="geo-pick" data-t="${t}" data-lat="${x.latitude}" data-lon="${x.longitude}" data-name="${esc(x.name)}"><b>${esc(x.name)}</b><span>${esc([x.admin2 || x.admin1, x.country].filter(Boolean).join(', '))}</span></button>`).join('')
+      : '<div class="small muted">Niets gevonden. Probeer een andere spelling of vul de getallen zelf in.</div>';
+  }catch(e){ out.innerHTML = '<div class="small muted">Zoeken lukt nu niet. Vul de getallen zelf in.</div>'; }
+}
+function geoPick(el){
+  const t = el.dataset.t, lat = Number(el.dataset.lat).toFixed(4), lon = Number(el.dataset.lon).toFixed(4);
+  if (t==='house'){ $('sLat').value = lat; $('sLon').value = lon; } else { $('sOLat').value = lat; $('sOLon').value = lon; $('sOName').value = el.dataset.name; }
+  $('geoRes_'+t).innerHTML = `<div class="small" style="color:var(--ok);font-weight:650">${esc(el.dataset.name)} gekozen. Tik op Opslaan om het te bewaren.</div>`;
+}
+const setApp = () => { const name = $('sName').value.trim(); if (!name) return toast('Vul een naam in', true);
+  return setSaveUI('app', { name, place:$('sPlace').value.trim() || name, pre:$('sPre').value.trim() }, 'Naam opgeslagen'); };
+const setWelcome = () => setSaveUI('welcome', { on:$('wOn').checked, title:$('wTitle').value.trim(), text:$('wText').value.trim(), sign:$('wSign').value.trim() }, 'Welkomstbericht opgeslagen');
+function setLoc(){
+  const la = numIn('sLat'), lo = numIn('sLon'), oa = numIn('sOLat'), oo = numIn('sOLon');
+  if (!(la >= -90 && la <= 90) || !(lo >= -180 && lo <= 180)) return toast('Vul geldige getallen in voor de locatie van het huis', true);
+  if (!(oa >= -90 && oa <= 90) || !(oo >= -180 && oo <= 180)) return toast('Vul geldige getallen in voor het vertrekpunt', true);
+  LI.w = null; LI.tr = null;
+  return setSaveUI('location', { lat:la, lon:lo, origin:{ name:$('sOName').value.trim() || 'Vertrekpunt', lat:oa, lon:oo } }, 'Locatie opgeslagen').then(ok => { if (ok){ try{ loadWeather(); }catch{} } });
+}
+function readCats(){ const n = [...document.querySelectorAll('#ccList .ccn')], i = [...document.querySelectorAll('#ccList .cci')]; if (n.length) S.bCats = n.map((x,k) => [x.value, i[k].value]); }
+function setCats(){
+  readCats(); const seen = new Set(), list = [];
+  S.bCats.forEach(([n,ic]) => { n = n.trim(); if (n && !seen.has(n.toLowerCase())){ seen.add(n.toLowerCase()); list.push([n, ic]); } });
+  if (!list.length) return toast('Maak minstens één soort', true);
+  return setSaveUI('chorecats', list, 'Soorten opgeslagen').then(ok => { if (ok) S.bCats = null; });
+}
+function setRx(){ if (!S.bRx.length) return toast('Kies minstens één emoji', true); return setSaveUI('reactions', S.bRx, 'Emoji opgeslagen').then(ok => { if (ok) S.bRx = null; }); }
+async function famSave(){
+  const fm = clone(setGet('families')), lg = clone(setGet('login')), ac = clone(setGet('accounting'));
+  const em = id => $(id).value.trim();
+  const dep = numIn('fDep'); if (!(dep > 0)) return toast('Vul een geldig rekeningnummer in voor stortingen', true);
+  busy(true);
+  try{
+    for (const c of FAMS){
+      const name = em('fn'+c) || c, color = $('fc'+c).value, short = em('fs'+c), mail = em('fe'+c), acct = numIn('fa'+c);
+      const { error } = await sb.from('families').update({ name, color, color_dark:darken(color) }).eq('code', c); if (error) throw error;
+      fm.colors[c] = [color, darken(color)]; fm.short[c] = short || c;
+      lg.accounts[c] = { ...(lg.accounts[c] || {}), label:name, email:mail || lg.accounts[c]?.email || '' };
+      if (acct > 0) ac.fam[c] = acct;
+    }
+    ac.deposit = dep;
+    await loadAll('base');
+    try{ await setSave('families', fm); await setSave('login', lg); await setSave('accounting', ac); busy(false); render(); toast('Opgeslagen'); }
+    catch(e){ busy(false); render(); toast('Namen en kleuren zijn opgeslagen. ' + e.message, true); }
+  }catch(e){ fail(e); }
+}
+function setLogin(){
+  const lg = clone(setGet('login')), auto = $('lGastAuto').checked, pw = $('lGastP').value.trim();
+  if (auto && !pw) return toast('Vul een gastenwachtwoord in, of zet automatisch inloggen uit', true);
+  lg.accounts.ADMIN = { ...(lg.accounts.ADMIN || {}), label:lg.accounts.ADMIN?.label || 'Beheer', email:$('lAdminE').value.trim() };
+  const g = { ...(lg.accounts.GAST || {}), label:lg.accounts.GAST?.label || 'Gast', email:$('lGastE').value.trim() };
+  if (auto) g.password = pw; else delete g.password;
+  lg.accounts.GAST = g;
+  // een verwijderd wachtwoord moet ook echt verdwijnen (samenvoegen met de standaardwaarde mag het niet terugzetten)
+  const raw = clone(lg); if (!auto) raw.accounts.GAST.password = '';
+  return setSaveUI('login', raw, 'Inloggen opgeslagen');
+}
+async function seasonPhoto(k, file){
+  if (!file) return;
+  busy(true);
+  try{
+    const f = await compress(file, { max:1800, q:.82, target:420*1024, min:1200 });
+    const path = `seizoen/${k}-${Date.now()}.jpg`;
+    const up = await sb.storage.from('huis').upload(path, f, { contentType:f.type || 'image/jpeg', upsert:false });
+    if (up.error) throw new Error(/not found|bucket/i.test(up.error.message || '') ? 'Voer eerst instellingen.sql uit in Supabase (SQL Editor).' : up.error.message);
+    const url = sb.storage.from('huis').getPublicUrl(path).data.publicUrl, cur = clone(SET.raw.seasons || {}), old = cur[k] && cur[k].path;
+    cur[k] = { url, path };
+    await setSave('seasons', cur);
+    if (old) sb.storage.from('huis').remove([old]);
+    delete SEASON_IMG[k]; applySeason._s = null; applySeason(); busy(false); render(); toast('Foto opgeslagen');
+  }catch(e){ fail(e); }
+}
+async function seasonReset(k){
+  busy(true);
+  try{ const cur = clone(SET.raw.seasons || {}), old = cur[k] && cur[k].path; delete cur[k]; await setSave('seasons', cur); if (old) sb.storage.from('huis').remove([old]);
+    delete SEASON_IMG[k]; applySeason._s = null; applySeason(); busy(false); render(); toast('Standaardfoto teruggezet'); }catch(e){ fail(e); }
+}
+function setExport(){
+  const out = { app:'gilly-instellingen', versie:1, datum:new Date().toISOString(), instellingen:{} };
+  Object.keys(DEF).forEach(k => { out.instellingen[k] = SET.raw[k] === undefined ? setGet(k) : SET.raw[k]; });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type:'application/json' }));
+  a.download = `instellingen-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function setImport(file){
+  if (!file) return;
+  let j; try{ j = JSON.parse(await file.text()); }catch{ return toast('Dit bestand kan ik niet lezen', true); }
+  const inst = j && j.app === 'gilly-instellingen' && j.instellingen; if (!inst) return toast('Dit is geen instellingenbestand van deze app', true);
+  const keys = Object.keys(inst).filter(k => k in DEF);
+  if (!keys.length) return toast('Er staan geen instellingen in dit bestand', true);
+  if (!await ask('Instellingen terugzetten?', `Alle ${keys.length} onderdelen uit dit bestand vervangen de huidige instellingen.`, 'Terugzetten')) return;
+  closeModal(); busy(true);
+  try{ for (const k of keys) await setSave(k, inst[k]); Object.keys(SEASON_IMG).forEach(x => delete SEASON_IMG[x]); applySeason._s = null; applySeason(); renderLogin(); busy(false); render(); toast('Instellingen teruggezet'); }catch(e){ fail(e); }
 }
 async function genPeriods(){
   const y = Number($('gYear').value), f = $('gFam').value;
   if (!await ask(`Planning ${y} maken?`, `Bestaande periodes van ${y} worden vervangen. Boekingen blijven staan.`, 'Maken')) return;
   closeModal(); busy(true); const {error} = await sb.rpc('generate_periods', {p_year:y, p_start_family:f}); if (error) return fail(error);
   await reload('periods'); toast('Planning gemaakt');
-}
-async function famSave(){
-  busy(true);
-  try{ for (const c of ['HT','RP','CA']){
-      const color = $('fc'+c).value;
-      const {error} = await sb.from('families').update({name:$('fn'+c).value.trim()||c, color, color_dark:darken(color)}).eq('code',c); if (error) throw error; }
-    await reload('base'); toast('Opgeslagen');
-  }catch(e){ fail(e); }
 }
 function darken(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.round(v*0.42).toString(16).padStart(2,'0'); return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255); }
 
@@ -3489,6 +3861,11 @@ document.addEventListener('click', async e => {
     case 'msg-edit': msgEdit(id); break;
     case 'msg-edit-save': msgEditSave(id); break;
     case 'msg-pin': msgPin(id); break;
+    case 'msg-menu': { const r = el.getBoundingClientRect(); msgMenuOpen(id, r.left + r.width/2, r.bottom); break; }
+    case 'mm-close': mmClose(); break;
+    case 'mm-rx': { const mid = MM.id; mmClose(); rxToggle(mid, el.dataset.k); break; }
+    case 'mm-more': { const pal = document.querySelector('#mm .mm-pal'); pal.classList.toggle('hidden'); const c = document.querySelector('#mm .mm-card'); mmPlace(parseFloat(c.style.left) + c.offsetWidth/2, parseFloat(c.style.top) - 10); break; }
+    case 'mm-do': { const k = el.dataset.do, mid = MM.id; mmClose(); if (k==='reply') msgReplyOpen(mid); else if (k==='copy') msgCopy(mid); else if (k==='edit') msgEdit(mid); else if (k==='pin') msgPin(mid); else if (k==='del') msgDel(mid); break; }
     case 'board': S.board = el.dataset.v; render(); break;
     case 'weather-open': weatherOpen(); break;
     case 'rx': rxToggle(id, el.dataset.k); break;
@@ -3523,6 +3900,21 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
+    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; sessionStorage.setItem('bTab', S.bTab); render(); window.scrollTo({top:0}); break;
+    case 'set-app': setApp(); break;
+    case 'set-welcome': setWelcome(); break;
+    case 'set-loc': setLoc(); break;
+    case 'set-cats': setCats(); break;
+    case 'set-rx': setRx(); break;
+    case 'set-login': setLogin(); break;
+    case 'set-export': setExport(); break;
+    case 'geo': geoSearch(el.dataset.t); break;
+    case 'geo-pick': geoPick(el); break;
+    case 'cat-add': readCats(); S.bCats.push(['Nieuwe soort','tag']); render(); break;
+    case 'cat-del': readCats(); S.bCats.splice(Number(el.dataset.i), 1); render(); break;
+    case 'rx-add': if (S.bRx.length < 8){ S.bRx.push(el.dataset.e); render(); } else toast('Maximaal 8 emoji', true); break;
+    case 'rx-del': S.bRx = S.bRx.filter(x => x !== el.dataset.e); render(); break;
+    case 'season-reset': seasonReset(el.dataset.v); break;
     case 'season': if (el.dataset.v) localStorage.setItem('seizoen', el.dataset.v); else localStorage.removeItem('seizoen'); render(); break;
   }
 });
@@ -3545,6 +3937,8 @@ document.addEventListener('change', async e => {
   switch(t.dataset.change){
     case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
+    case 'season-photo': { const f = t.files[0]; t.value = ''; seasonPhoto(t.dataset.v, f); break; }
+    case 'set-import': { const f = t.files[0]; t.value = ''; setImport(f); break; }
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload('periods'); toast('Aangepast'); break; }
   }
 });
@@ -3605,6 +3999,8 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && $('mm')){ mmClose(); return; }
+  if (e.key==='Enter' && (e.target.id==='gHouseQ' || e.target.id==='gOrigQ')){ e.preventDefault(); geoSearch(e.target.id==='gHouseQ' ? 'house' : 'origin'); return; }
   if ((e.key==='Enter' || e.key===' ') && e.target.matches && e.target.matches('[role="button"][data-act]') && e.target.tagName!=='BUTTON'){ e.preventDefault(); e.target.click(); return; }
   if ($('lb')){ if (e.key==='Escape') lbClose(); else if (e.key==='ArrowRight') lbNav(1); else if (e.key==='ArrowLeft') lbNav(-1); return; }
   if (e.key==='Enter' && e.target.id==='pw') doLogin(); if (e.key==='Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
@@ -3652,8 +4048,10 @@ function dfEnhance(root){
 })();
 
 (async function init(){
-  applySeason(); renderLogin();
+  applySettings(); applySeason(); renderLogin();
   if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  await Promise.race([loadSettings(), new Promise(r => setTimeout(r, 2500))]);
+  Object.keys(SEASON_IMG).forEach(k => delete SEASON_IMG[k]); applySeason._s = null; applySeason(); renderLogin();
   const { data } = await sb.auth.getSession();
   if (data.session) start(); else loginInfoStart();
 })();
