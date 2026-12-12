@@ -1156,6 +1156,177 @@ html.standalone .book-bar{top:calc(var(--tb) + 8px)}
 .pwn{flex:1;min-width:0}.pwn b{display:block;font-size:16px}.pwn span{display:block;font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pwin{position:relative}.pwin .inp{padding-right:52px}
 .pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;border-radius:12px}
+
+/* ===== Beheer: menubalk ===== */
+.bseg{margin-bottom:14px}
+.bseg button{min-width:0;padding:0 8px;gap:8px;font-size:15px}
+.bseg button .i{flex:none}
+@media(max-width:699px){
+  .bseg{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .bseg::-webkit-scrollbar{display:none}
+  .bseg button{flex:0 0 auto;padding:0 16px;scroll-snap-align:center}
+}
+
+/* ===== Pc en iPad (liggend): geen scrollende pagina, alles in één oogopslag ===== */
+html{--tb:0px}
+html.standalone{--tb:env(safe-area-inset-top)}
+@media (min-width:1000px) and (min-height:640px){
+  html,body{height:100%;overflow:hidden}
+  html.standalone body{box-sizing:border-box}
+  #app{height:calc(100dvh - var(--tb));min-height:0;overflow:hidden}
+  .content{display:flex;flex-direction:column;height:100%;min-height:0}
+  main{flex:1 1 auto;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:18px 24px 18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+
+  /* Agenda: agenda links, knoppen rechtsboven ernaast, lijsten eronder, kengetallen onderaan */
+  main[data-tab=agenda]{overflow:hidden;display:flex;flex-direction:column}
+  .agw{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:16px}
+  .agw .layout{display:contents}
+  .agw .book-bar{grid-column:2;grid-row:1;position:static;margin:0 0 12px}
+  .agw .ag-cal{grid-column:1;grid-row:1 / 3;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+  .agw .ag-cal>.card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0}
+  .agw .ag-cal #dayInfo{flex:none;max-height:36%;overflow-y:auto}
+  .agw .ag-cal #dayInfo:empty{display:none}
+  .agw .cal-scroll{flex:1 1 0;height:auto;min-height:120px;max-height:none}
+  .agw .ag-side{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px 2px 0}
+  .agw .ag-side>.card{margin:0;flex:1 1 0;min-height:150px;display:flex;flex-direction:column;overflow:hidden;padding:16px 18px 12px}
+  .agw .ag-side>.card:last-child{flex-grow:1.4}
+  .agw .ag-side>.card.decide-card{flex:none}
+  .agw .ag-side .sec-h{margin-bottom:10px;flex:none}
+  .agw .ag-side .list-scroll.ls2{max-height:none;flex:1 1 0;min-height:0}
+  .agw .ag-side .per-scroll{max-height:none;flex:1 1 0;min-height:0}
+  .agw .ag-side .fchips{flex:none}
+  .agw .ag-side .list-more{flex:none;margin-top:6px}
+  .agw .meters{grid-column:1 / -1;grid-row:3;margin:12px 0 0!important;padding:2px 2px 4px;overflow-x:auto;min-width:0}
+  .agw .meters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden}
+  .agw .meter{padding:10px 12px;flex:none;min-width:0}
+  .agw .meter .v{white-space:nowrap}
+  .agw .ag-side>.card .sec-h .ic-tile{width:38px;height:38px}
+  .agw .ag-side .fchips button{height:32px;padding:0 9px;font-size:13px;gap:5px}
+  .agw .ag-side .fchips{gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+  .agw .ag-side .fchips::-webkit-scrollbar{display:none}
+  .agw .ag-side .fchips button{flex:none;white-space:nowrap}
+  .agw .ag-side h3{font-size:17px;white-space:nowrap}
+  .agw .meter .v{font-size:23px}
+}
+/* iPad liggend / smalle pc: kengetallen over de volle breedte onderaan */
+@media (min-width:1000px) and (max-width:1279px) and (min-height:640px){
+  .agw{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+
+/* ===== Pc en iPad (liggend): kolommen scrollen los van elkaar, de pagina zelf blijft staan ===== */
+@media (min-width:1000px) and (min-height:640px){
+  main[data-tab]:not([data-tab=agenda]):has(>.layout){display:flex;flex-direction:column;overflow:hidden}
+  main[data-tab]:not([data-tab=agenda]):has(>.layout)>*{flex:none}
+  main[data-tab]:not([data-tab=agenda])>.layout{flex:1 1 0;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  main[data-tab]:not([data-tab=agenda])>.layout>div{min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:0 6px 6px 2px;margin:0 -6px 0 -2px}
+  main[data-tab]:not([data-tab=agenda])>.layout>div>.card:last-child{margin-bottom:2px}
+}
+
+/* ===== Zijbalk: vol bij het openen, daarna smalle iconenbalk (pc en iPad) ===== */
+#sideSpacer,#sideScrim{display:none}
+.side-rail{display:none}
+.pinrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);text-align:left;color:var(--ink)}
+.pinrow .pi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.pinrow .pt{flex:1;min-width:0;line-height:1.2}.pinrow .pt b{display:block;font-size:15px}.pinrow .pt small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pinrow .swt{flex:none;width:42px;height:26px;border-radius:999px;background:#CBD5E1;position:relative;transition:background .18s}
+.pinrow .swt::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.pinrow.on .swt{background:var(--accent)}.pinrow.on .swt::after{transform:translateX(16px)}
+.pinrow.on .pi{background:var(--accent);color:#fff}
+@media(min-width:1000px){
+  #sideSpacer{display:block;flex:none;width:272px;transition:width .24s cubic-bezier(.3,.7,.2,1)}
+  #sideSpacer.hidden{display:none}
+  #app[data-side=rail] #sideSpacer,#app[data-side=ov] #sideSpacer{width:84px}
+  #app .side{position:fixed;left:12px;top:calc(var(--tb,0px) + 12px);margin:0;height:calc(100dvh - var(--tb,0px) - 24px);width:260px;flex:none;z-index:35;overflow:hidden;padding:0;display:flex;flex-direction:column;
+    transition:width .24s cubic-bezier(.3,.7,.2,1),box-shadow .24s}
+  #app .side.hidden{display:none}
+  #app .side .side-full{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;min-width:236px;width:260px;box-sizing:border-box;padding:22px 12px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  #app .side .side-full::-webkit-scrollbar{display:none}
+  #app[data-side=rail] .side{width:72px}
+  #app[data-side=rail] .side .side-full{display:none}
+  #app[data-side=rail] .side .side-rail{display:flex}
+  #app[data-side=ov] .side{width:260px;z-index:46;box-shadow:0 24px 70px rgba(10,20,40,.38),var(--lg-hi,none)}
+  #sideScrim{display:none;position:fixed;inset:0;z-index:45;background:rgba(15,23,42,.22);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .2s}
+  #sideScrim.on{display:block;opacity:1;animation:fade .2s}
+  .side .side-full #sideHero{position:relative}
+  .side-collapse.glass{position:absolute!important;top:12px;left:12px;height:40px;min-width:40px;width:40px;padding:0;border-radius:12px;z-index:6;display:inline-grid;place-items:center}
+  .side .side-full .side-foot{gap:8px}
+
+  .side-rail{flex-direction:column;align-items:center;gap:6px;padding:14px 0 14px;height:100%;box-sizing:border-box;width:72px}
+  .rail-btn{position:relative;flex:none;width:50px;height:50px;border-radius:16px;border:0;background:transparent;color:var(--ink2);display:grid;place-items:center;transition:background .2s,transform .2s,color .2s}
+  .rail-btn:hover{background:rgba(255,255,255,.6)}
+  .rail-btn:active{transform:scale(.93)}
+  .rail-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .rail-btn .i{width:24px;height:24px}
+  .rail-btn.on{color:var(--accent);background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px rgba(20,30,60,.16)}
+  .rail-btn .badge{position:absolute;top:3px;right:1px;min-width:19px;height:19px;font-size:11px;padding:0 5px;border-radius:999px}
+  .rail-top{color:var(--accent);margin-bottom:0}
+  .rail-sep{width:30px;height:1px;background:rgba(15,23,42,.12);margin:6px 0 4px;flex:none}
+  .rail-nav{display:flex;flex-direction:column;gap:6px;align-items:center}
+  .rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:10px;border-top:1px solid rgba(15,23,42,.1);width:44px}
+  .rail-wx{font-size:11px;font-weight:700;gap:0;align-content:center;line-height:1}
+  .rail-wx .i{width:22px;height:22px}
+  .rail-wx span{display:block;margin-top:1px}
+  .rail-wx.hidden{display:none}
+  /* inhoud: de hero (bovenin de volle zijbalk) hoort bij de volle weergave */
+  #app[data-side=rail] .content{min-width:0}
+}
+@media(min-width:1000px) and (prefers-reduced-motion:reduce){#sideSpacer,#app .side{transition:none}}
+
+/* ===== Smalle werkruimte (bijv. iPad staand met vast menu): één kolom, de pagina scrolt ===== */
+@media(min-width:1000px){ .content{container-type:inline-size;container-name:content} }
+@container content (max-width:819px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main[data-tab]:not([data-tab=agenda]):has(>.layout){display:block;overflow-y:auto;overflow-x:hidden}
+  main[data-tab]:not([data-tab=agenda]):has(>.layout)>*{flex:none}
+  main[data-tab]:not([data-tab=agenda])>.layout{display:grid;grid-template-rows:none;align-items:start}
+  main[data-tab]:not([data-tab=agenda])>.layout>div{overflow:visible;padding:0;margin:0}
+  .agw{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .agw .meters{grid-auto-columns:minmax(124px,1fr);overflow-x:auto;scrollbar-width:none}
+  .agw .meters::-webkit-scrollbar{display:none}
+  .agw .book-bar .btn.lg{font-size:16px}
+}
+
+/* ===== Wachtwoorden: knoppen vallen nooit weg ===== */
+.pwlist{container-type:inline-size}
+.pwrow{flex-wrap:nowrap}
+.pwrow .pwn{flex:1 1 0;min-width:0}
+.pwrow .pwbtn{flex:none;margin-left:auto;padding:0 12px;gap:6px}
+.pwrow{gap:10px}
+@container (max-width:268px){
+  .pwrow .pwbtn{width:44px;min-width:44px;padding:0;justify-content:center}
+  .pwrow .pwbtn .t{display:none}
+}
+
+/* compacter op lagere schermen, zodat alles in de zijbalk past */
+@media(min-width:1000px){
+  .pinrow{padding:7px 10px;border-radius:14px;gap:10px}
+  .pinrow .pi{width:30px;height:30px;border-radius:10px}
+  .pinrow .pt b{font-size:14.5px;white-space:nowrap}
+  #app .side .side-full .me{padding:2px 6px}
+  #app .side .side-full .side-foot .btn{height:44px}
+}
+@media(min-width:1000px) and (max-height:900px){
+  #app .side .hero,#app .side .hero-in{min-height:214px}
+  #app .side #sideHero{margin-bottom:8px}
+  #app .side .greet{font-size:21px}
+  #app .side .nav-it{height:46px}
+  #app .side .side-full{gap:6px;padding-top:20px;padding-bottom:16px}
+  #app .side .side-foot{padding-top:10px}
+}
+
+/* ===== Agenda-zijkolom: past altijd ===== */
+.fchips .fa{display:none}
+@media(min-width:1000px){
+  .agw .ag-side{container-type:inline-size;container-name:agside}
+  .agw .ag-side .sec-h .lead{min-width:0;flex:1 1 auto}
+  .agw .ag-side h3{white-space:normal;line-height:1.2}
+  .agw .ag-side .sec-h .hd-r,.agw .ag-side .sec-h>.small,.agw .ag-side .sec-h>.newc{flex:none}
+}
+@container agside (max-width:410px){
+  .fchips .fl{display:none}
+  .fchips .fa{display:inline}
+  .agw .ag-side .sec-h .btn.sm{padding:0 12px}
+}
 </style>
 </head>
 <body class="s-winter">
@@ -1185,7 +1356,9 @@ html.standalone .book-bar{top:calc(var(--tb) + 8px)}
 </section>
 
 <section id="app" class="hidden">
-  <aside class="side" id="side"></aside>
+  <div id="sideSpacer" aria-hidden="true"></div>
+  <aside class="side" id="side" aria-label="Hoofdmenu"></aside>
+  <div id="sideScrim" data-act="side-scrim" aria-hidden="true"></div>
   <div class="content">
     <header class="hero" id="hero">
       <div class="hero-in">
@@ -1323,6 +1496,7 @@ const P = {
   more:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
   lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  sidebar:'<rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M9.5 4v16"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -1455,7 +1629,7 @@ window.addEventListener('popstate', e => {
   const k = NAV.stack.pop();
   if (k){ if (k==='lb') lbClose(true); else closeModal(true); return; }
   const st = e.state; if (!st || st.ov || !st.tab || !S.me) return;
-  if (st.tab !== S.tab && navTabs().some(t => t[0]===st.tab)){ leaveTab(S.tab); S.tab = st.tab; sessionStorage.setItem('tab', S.tab); render(); window.scrollTo({top:0}); }
+  if (st.tab !== S.tab && navTabs().some(t => t[0]===st.tab)){ leaveTab(S.tab); S.tab = st.tab; sessionStorage.setItem('tab', S.tab); render(); pageTop(); }
 });
 function openModal(title, html){
   if ($('modal').classList.contains('hidden')) navPush('modal');
@@ -1521,7 +1695,7 @@ async function loadWeather(){
     const [ic, txt] = weatherInfo(w.code, w.day);
     el.innerHTML = I(ic) + `<span>${w.temp}°</span>` + I('down','chev');
     el.title = `Nu bij het huis: ${txt}, ${w.temp} graden. Tik voor de verwachting.`; el.setAttribute('aria-label', el.title);
-    el.classList.remove('hidden');
+    el.classList.remove('hidden'); railWeather();
   }catch{ el.classList.add('hidden'); }
 }
 function weatherOpen(){
@@ -1915,6 +2089,46 @@ function heroPlace(){
 }
 (MQ_SIDE.addEventListener ? MQ_SIDE.addEventListener.bind(MQ_SIDE, 'change') : MQ_SIDE.addListener.bind(MQ_SIDE))(() => { if (S.me){ heroHome(); heroPlace(); } });
 
+/* ---------- zijbalk: open bij het starten, daarna een smalle balk met iconen; vastzetten kan ---------- */
+const SIDE = { pinned: (() => { try{ return localStorage.getItem('sidePin')==='1'; }catch{ return false; } })(), full:true, ov:false, hov:false, tm:0 };
+const sideMode = () => !MQ_SIDE.matches ? 'off' : (SIDE.pinned || SIDE.full) ? 'full' : (SIDE.ov ? 'ov' : 'rail');
+function sideApply(){
+  const app = $('app'), side = $('side'); if (!app || !side) return;
+  const m = sideMode(), gone = side.classList.contains('hidden');
+  app.dataset.side = m;
+  const sp = $('sideSpacer'); if (sp) sp.classList.toggle('hidden', gone);
+  const sc = $('sideScrim'); if (sc) sc.classList.toggle('on', m==='ov');
+  const t = side.querySelector('.rail-top'); if (t) t.setAttribute('aria-expanded', String(m==='ov'));
+  const pr = side.querySelector('.pinrow'); if (pr){ pr.classList.toggle('on', SIDE.pinned); pr.setAttribute('aria-checked', String(SIDE.pinned)); const sm = pr.querySelector('small'); if (sm) sm.textContent = SIDE.pinned ? 'Blijft altijd open' : 'Klapt in na je keuze'; }
+}
+function sideSet(o){ Object.assign(SIDE, o); clearTimeout(SIDE.tm); sideApply(); }
+function sideAfterNav(){ clearTimeout(SIDE.tm); if (MQ_SIDE.matches && !SIDE.pinned){ SIDE.full = false; SIDE.ov = false; SIDE.hov = false; sideApply(); } }
+function sidePin(){
+  const on = !SIDE.pinned; SIDE.pinned = on; try{ localStorage.setItem('sidePin', on ? '1' : '0'); }catch{}
+  if (on){ SIDE.full = true; SIDE.ov = false; SIDE.hov = false; } sideSet({});
+  toast(on ? 'Menu staat vast' : 'Menu klapt in na je keuze');
+}
+function railWeather(){
+  const b = $('railWx'); if (!b) return; const w = S.weather;
+  if (!w){ b.classList.add('hidden'); return; }
+  const [ic, txt] = weatherInfo(w.code, w.day);
+  b.innerHTML = I(ic) + `<span>${w.temp}°</span>`; b.title = `Nu bij het huis: ${txt}, ${w.temp} graden`; b.setAttribute('aria-label', b.title); b.classList.remove('hidden');
+}
+MQ_SIDE.addEventListener ? MQ_SIDE.addEventListener('change', sideApply) : MQ_SIDE.addListener(sideApply);
+document.addEventListener('pointerenter', e => {
+  const side = $('side'); if (!side || e.target !== side || e.pointerType !== 'mouse' || sideMode() !== 'rail') return;
+  clearTimeout(SIDE.tm); SIDE.tm = setTimeout(() => { if (sideMode()==='rail'){ SIDE.ov = true; SIDE.hov = true; sideApply(); } }, 320);
+}, true);
+document.addEventListener('pointerleave', e => {
+  const side = $('side'); if (!side || e.target !== side || e.pointerType !== 'mouse') return;
+  clearTimeout(SIDE.tm); if (SIDE.hov && sideMode()==='ov') SIDE.tm = setTimeout(() => { SIDE.ov = false; SIDE.hov = false; sideApply(); }, 260);
+}, true);
+document.addEventListener('click', e => {
+  if (!MQ_SIDE.matches || SIDE.pinned || !SIDE.full) return;
+  if (e.target.closest && e.target.closest('main') && !e.target.closest('#modal')){ SIDE.full = false; sideApply(); }
+});
+
+function pageTop(){ window.scrollTo({top:0}); const m = $('main'); if (m) m.scrollTop = 0; }
 function render(){
   applySeason();
   S._nw = {};
@@ -1939,11 +2153,19 @@ function render(){
   const code = S.me.role==='gast' ? 'GAST' : myCode();
   heroHome();
   $('side').classList.toggle('hidden', !tabs.length);
-  $('side').innerHTML = `<div id="sideHero"></div><div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
+  const pinned = SIDE.pinned, un2 = isMember() ? unreadNotifs().length : 0;
+  $('side').innerHTML = `<div class="side-full"><div id="sideHero"><button type="button" class="glass side-collapse" data-act="side-collapse" aria-label="Menu inklappen" title="Menu inklappen">${I('sidebar')}</button></div><div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
     <nav class="side-nav">${tabs.map(([k,ic,l,b]) => `<button class="nav-it ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${I(ic)}<span>${l}</span>${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
     <div class="side-foot"><div class="me">${avatar(code)}<div><b>${esc(wie)}</b><span>${S.me.role==='admin'?'Beheerder':S.me.role==='gast'?'Gast':'Familie-account'}</span></div></div>
-    <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div>`;
-  heroPlace();
+    <button type="button" class="pinrow ${pinned?'on':''}" data-act="side-pin" role="switch" aria-checked="${pinned}" title="${pinned?'Het menu blijft altijd open':'Het menu klapt in nadat je iets kiest'}"><span class="pi">${I('pin','sm')}</span><span class="pt"><b>Menu vastzetten</b></span><i class="swt" aria-hidden="true"></i></button>
+    <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div></div>
+    <div class="side-rail"><button type="button" class="rail-btn rail-top" data-act="side-toggle" aria-label="Menu openen" aria-expanded="false" title="Menu openen">${I('sidebar')}</button><span class="rail-sep" aria-hidden="true"></span>
+    <nav class="rail-nav">${tabs.map(([k,ic,l,b]) => `<button type="button" class="rail-btn ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}" title="${l}">${I(ic)}${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
+    <div class="rail-foot">${isMember() ? `<button type="button" class="rail-btn" data-act="notif-open" aria-label="Meldingen" title="Meldingen">${I('bell')}${un2?`<em class="badge">${un2}</em>`:''}</button>` : ''}<button type="button" class="rail-btn rail-wx hidden" id="railWx" data-act="weather-open" aria-label="Weer bij het huis"></button>
+      <button type="button" class="rail-btn" data-act="side-pin" aria-label="Menu vastzetten" title="Menu vastzetten">${I('pin')}</button>
+      <button type="button" class="rail-btn" data-act="logout" aria-label="Uitloggen" title="Uitloggen">${I('logout')}</button></div></div>`;
+  railWeather();
+  heroPlace(); sideApply();
   $('tabbar').classList.toggle('hidden', !tabs.length);
   $('tabbar').classList.toggle('many', tabs.length > 5);
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
@@ -1952,7 +2174,9 @@ function render(){
   const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderInzicht, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
   const oldSc = $('calScroll'), keep = oldSc ? oldSc.scrollTop : null;
   const oldPs = $('perScroll'), keepPs = oldPs && !S._perReset ? oldPs.scrollTop : null; S._perReset = false;
+  $('main').dataset.tab = S.tab;
   $('main').innerHTML = fn();
+  const bs = document.querySelector('.bseg'), ba = bs && bs.querySelector('.on'); if (bs && ba) bs.scrollLeft = ba.offsetLeft - (bs.clientWidth - ba.offsetWidth) / 2;
   const sc = $('calScroll');
   if (sc){ if (keep!==null) sc.scrollTop = keep; else scrollToMonth(S.calY, S.calM, false); }
   const ps = $('perScroll');
@@ -1973,8 +2197,8 @@ function renderAgenda(){
       ${b.note?`<p class="small" style="margin:-4px 0 14px;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
       <button class="btn danger-ghost" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">${I('x')}Afwijzen</button></div></div>`).join('')}</div>`;
-  let html = `<div class="book-bar">${bookBtn()}</div>`;
-  html += `<div class="layout"><div>${renderCalendar()}</div><div>${dec}${renderLists()}</div></div>${renderMeters()}`;
+  let html = `<div class="agw"><div class="book-bar">${bookBtn()}</div>`;
+  html += `<div class="layout"><div class="ag-cal">${renderCalendar()}</div><div class="ag-side">${dec}${renderLists()}</div></div>${renderMeters()}</div>`;
   return html;
 }
 function renderMeters(){
@@ -2275,7 +2499,7 @@ function renderPeriodList(){
       ${now?`<span class="tag t-ok">Nu</span>`:''}${isAdmin()?I('edit','sm'):''}</div>`;
   });
   return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div><span class="small muted">${list.length}</span></div>
-    <div class="fchips">${opts.map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="pfilter" data-v="${k}">${c?`<i class="dot" style="background:${famDark(c)}"></i>`:''}${esc(l)}</button>`).join('')}</div>
+    <div class="fchips">${opts.map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="pfilter" data-v="${k}">${c?`<i class="dot" style="background:${famDark(c)}"></i>`:''}${c?`<span class="fl">${esc(l)}</span><span class="fa">${esc(famAbbr(c))}</span>`:esc(l)}</button>`).join('')}</div>
     ${list.length ? `<div class="per-scroll" id="perScroll">${rows}</div>` : empty('refresh', S.periods.length ? 'Geen periodes voor dit filter' : 'Nog geen planning. Beheer kan die maken.')}</div>`;
 }
 
@@ -3610,7 +3834,7 @@ const RX_PAL = ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uD
 
 function renderBeheer(){
   const tab = S.bTab || sessionStorage.getItem('bTab') || 'planning';
-  const chips = `<div class="ychips bchips">${BTABS.map(([k,l,ic]) => `<button type="button" class="${k===tab?'on':''}" data-act="b-tab" data-v="${k}">${I(ic,'xs')}${l}</button>`).join('')}</div>`;
+  const chips = `<div class="segctl bseg" role="tablist" aria-label="Beheer">${BTABS.map(([k,l,ic]) => `<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="b-tab" data-v="${k}">${I(ic,'sm')}<span>${l}</span></button>`).join('')}</div>`;
   const note = SET.ok === false ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Instellingen opslaan kan pas nadat je <b>instellingen.sql</b> één keer hebt uitgevoerd in Supabase (SQL Editor). Tot die tijd werkt de app met de standaardwaarden.</span></div>` : '';
   const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='uiterlijk' ? bUiterlijk() : tab==='overdracht' ? bOverdracht() : bPlanning();
   return chips + (tab==='planning' ? '' : note) + body;
@@ -3687,7 +3911,7 @@ function bFamilies(){
     + bFld('fDep','Rekeningnummer stortingen (eigenaarsbijdrage)',ac.deposit,'inputmode="numeric"') + bSave('fam-save'))}
   </div><div>
   ${bCard('lock','Wachtwoorden','Stel hier een nieuw wachtwoord in voor een familie, de gasten of Beheer. Het geldt direct bij de volgende keer inloggen.',
-    `<div class="pwlist">${[...FAMS, 'GAST', 'ADMIN'].map(k => `<div class="pwrow">${k==='GAST' ? '<span class="chore-ic">'+I('luggage')+'</span>' : avatar(k)}<div class="pwn"><b>${esc(k==='GAST' ? (A.GAST?.label || 'Gast') : k==='ADMIN' ? (A.ADMIN?.label || 'Beheer') : famName(k))}</b><span>${esc(A[k]?.email || 'geen e-mailadres ingevuld')}</span></div><button type="button" class="btn tonal sm" data-act="pw-open" data-k="${k}">${I('key','sm')}Wijzigen</button></div>`).join('')}</div>`)}
+    `<div class="pwlist">${[...FAMS, 'GAST', 'ADMIN'].map(k => `<div class="pwrow">${k==='GAST' ? '<span class="chore-ic">'+I('luggage')+'</span>' : avatar(k)}<div class="pwn"><b>${esc(k==='GAST' ? (A.GAST?.label || 'Gast') : k==='ADMIN' ? (A.ADMIN?.label || 'Beheer') : famName(k))}</b><span>${esc(A[k]?.email || 'geen e-mailadres ingevuld')}</span></div><button type="button" class="btn tonal sm pwbtn" data-act="pw-open" data-k="${k}" aria-label="Wachtwoord wijzigen van ${esc(k==='GAST' ? (A.GAST?.label || 'Gast') : k==='ADMIN' ? (A.ADMIN?.label || 'Beheer') : famName(k))}">${I('key','sm')}<span class="t">Wijzigen</span></button></div>`).join('')}</div>`)}
   ${bCard('key','Beheer en gasten','Gasten kiezen \u201cGast\u201d en zijn meteen binnen, zonder wachtwoord te typen.',
     `${bFld('lAdminE','E-mailadres Beheer',A.ADMIN?.email||'','type="email" autocapitalize="none"')}
      ${bFld('lGastE','E-mailadres Gast',g.email||'','type="email" autocapitalize="none"')}
@@ -3876,13 +4100,17 @@ document.addEventListener('click', async e => {
     case 'pick-login': pickLogin(el.dataset.key); break;
     case 'do-login': doLogin(); break;
     case 'logout': logout(); break;
-    case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); window.scrollTo({top:0}); break; }
+    case 'side-toggle': sideSet({ ov: sideMode()!=='ov', hov:false }); break;
+    case 'side-scrim': sideSet({ ov:false, hov:false }); break;
+    case 'side-collapse': { if (SIDE.pinned){ SIDE.pinned = false; try{ localStorage.setItem('sidePin','0'); }catch{} } sideSet({ full:false, ov:false, hov:false }); break; }
+    case 'side-pin': sidePin(); break;
+    case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
     case 'inbox-open': inboxOpen(); break;
     case 'trip-locate': tripLocate(); break;
     case 'trip-reset': tripReset(); break;
-    case 'ins-tab': S.insTab = el.dataset.v; render(); window.scrollTo({top:0}); break;
+    case 'ins-tab': S.insTab = el.dataset.v; render(); pageTop(); break;
     case 'jar-year': S.jarYear = Number(el.dataset.v); render(); break;
     case 'acc-hist': accHistory(el.dataset.acc, el.dataset.kind); break;
     case 'imp-save': impSave(); break;
@@ -3894,7 +4122,7 @@ document.addEventListener('click', async e => {
     case 'rate-del': rateDel(id); break;
     case 'fee-edit': feeEdit(id); break;
     case 'fee-save': feeSave(id); break;
-    case 'new-post-go': { const bd = el.dataset.board; closeModal(); setTimeout(() => { if (bd && isMember()) S.board = bd; S.tab = 'prikbord'; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} render(); window.scrollTo({top:0}); }, 150); break; }
+    case 'new-post-go': { const bd = el.dataset.board; closeModal(); setTimeout(() => { if (bd && isMember()) S.board = bd; S.tab = 'prikbord'; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} render(); pageTop(); }, 150); break; }
     case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
     case 'booking-edit': bookingEdit(id); break;
     case 'booking-save': bookingSave(id); break;
@@ -3968,7 +4196,7 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
-    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; sessionStorage.setItem('bTab', S.bTab); render(); window.scrollTo({top:0}); break;
+    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
     case 'set-app': setApp(); break;
     case 'set-welcome': setWelcome(); break;
     case 'set-loc': setLoc(); break;
@@ -4070,6 +4298,7 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && sideMode()==='ov' && !$('mm') && $('modal').classList.contains('hidden')){ sideSet({ ov:false, hov:false }); return; }
   if (e.key==='Enter' && (e.target.id==='pw1' || e.target.id==='pw2')){ e.preventDefault(); if (e.target.id==='pw1') $('pw2').focus(); else document.querySelector('[data-act="pw-save"]').click(); return; }
   if (e.key==='Escape' && $('mm')){ mmClose(); return; }
   if (e.key==='Enter' && (e.target.id==='gHouseQ' || e.target.id==='gOrigQ')){ e.preventDefault(); geoSearch(e.target.id==='gHouseQ' ? 'house' : 'origin'); return; }
