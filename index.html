@@ -1357,7 +1357,36 @@ html.standalone{--tb:env(safe-area-inset-top)}
 .welcome.guestw .ic-tile{background:#FBEEDB;color:#9A5B16}
 .gw-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 10px;font-size:14.5px;font-weight:650;color:var(--ink2)}
 .gw-meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* ===== Kleine tablet, liggend: twee kolommen waar dat past (het menu blijft onderaan) ===== */
+@media (min-width:900px){
+  html.compact .layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+  html.compact main{max-width:1180px}
+}
+
+/* ===== Downloaden ===== */
+.dlbar{height:10px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:6px}
+.dlbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .25s}
 </style>
+<script>
+/* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
+   De pagina herkent dit aan het schermformaat (korte zijde 768 px of kleiner) en een aanraakscherm. */
+(function(){
+  try{
+    var short = Math.min(screen.width, screen.height), touch = (navigator.maxTouchPoints || 0) > 0;
+    var force = null; try{ force = localStorage.getItem('layout'); }catch(e){}
+    var compact = force === 'compact' ? true : force === 'wide' ? false : (touch && short <= 768);
+    window.__compact = compact;
+    if (!compact) return;
+    document.documentElement.classList.add('compact');
+    var st = document.getElementsByTagName('style');
+    for (var i = 0; i < st.length; i++){
+      st[i].textContent = st[i].textContent.replace(/min-width:\s*1000px/g, 'min-width:99999px').replace(/max-width:\s*999px/g, 'max-width:99999px');
+    }
+  }catch(e){}
+})();
+</script>
+
 </head>
 <body class="s-winter">
 
@@ -2121,7 +2150,7 @@ function updateNowLine(){
   $('nowLine').innerHTML = I(si,'sm') + `<span>${sl}${p ? ` · periode ${esc(famName(p.family))} t/m ${fShort(p.end_date)}` : ''}</span>`;
 }
 /* ---------- header-foto: op pc/iPad (breed scherm) bovenin de zijbalk, op telefoon bovenaan de pagina ---------- */
-const MQ_SIDE = window.matchMedia('(min-width:1000px)');
+const MQ_SIDE = window.matchMedia(window.__compact ? '(min-width:99999px)' : '(min-width:1000px)');
 function heroHome(){
   const h = $('hero'), m = $('main'); if (!h || !m) return;
   if (h.parentElement && h.parentElement.id === 'sideHero') m.parentElement.insertBefore(h, m);
@@ -4026,9 +4055,30 @@ function bUiterlijk(){
 }
 
 /* ---- Overdracht ---- */
+/* ---------- app verversen (alleen Beheer): oude bestanden uit het geheugen halen en opnieuw laden ---------- */
+async function appRefresh(){
+  if (!await ask('App verversen?', 'De app wist het opgeslagen geheugen van de browser en laadt de nieuwste versie opnieuw. Je blijft ingelogd en je gegevens blijven staan.', 'Verversen')) return;
+  busy(true);
+  try{
+    if ('serviceWorker' in navigator){ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
+    if (window.caches){ const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+  }catch(e){ console.warn('verversen:', e); }
+  try{ sessionStorage.setItem('justRefreshed', '1'); }catch{}
+  const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.toString());
+}
+const loadedAt = () => { const d = new Date(performance.timeOrigin || Date.now()); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 function bOverdracht(){
   return `<div class="layout"><div>
-  ${bCard('download','Instellingen bewaren','Een back-up van alle instellingen uit Beheer (namen, teksten, locatie, emoji\u2019s, soorten, seizoensfoto\u2019s). Handig bij overdracht of als je iets wilt terugzetten.',
+  ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
+    `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
+     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()}. Alleen Beheer ziet deze knop.</p>`)}
+  ${bCard('download','Alles downloaden','Eén zipbestand met wat je kiest. Handig als back-up of om de app over te dragen.',
+    `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
+     ${bSwitch('dlSet','Instellingen', true, 'Alles uit Beheer, plus je eigen seizoensfoto\u2019s')}
+     ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, tarieven, jaarcijfers en meer, als JSON')}
+     ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord en profielen. Kan groot zijn.')}
+     <button type="button" class="btn block" style="margin-top:18px" data-act="dl-all">${I('download','sm')}Zipbestand maken</button>`)}
+  ${bCard('upload','Instellingen bewaren','Alleen de instellingen uit Beheer, als klein bestand. Terugzetten kan hier ook.',
     `<button type="button" class="btn tonal block" data-act="set-export">${I('download','sm')}Instellingen downloaden</button>
      <label class="btn ghost block" style="margin-top:10px;cursor:pointer">${I('upload','sm')}Instellingen terugzetten<input type="file" accept=".json,application/json" data-change="set-import" style="display:none"></label>`)}
   </div><div>
@@ -4037,7 +4087,7 @@ function bOverdracht(){
       <li><b>Namen, teksten, locatie, kleuren, emoji\u2019s, soorten klussen, seizoensfoto\u2019s</b><span>Alles in dit Beheer-scherm.</span></li>
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
       <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
-      <li><b>Wachtwoorden en nieuwe accounts</b><span>Supabase \u2192 Authentication \u2192 Users. Een nieuwe beheerder voeg je daarna toe in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
+      <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
       <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
       <li><b>Verbinding met de database</b><span>Alleen de twee regels <i>SUPABASE_URL</i> en <i>SUPABASE_KEY</i> bovenin index.html.</span></li>
      </ol>`)}
@@ -4156,9 +4206,309 @@ async function seasonReset(k){
   try{ const cur = clone(SET.raw.seasons || {}), old = cur[k] && cur[k].path; delete cur[k]; await setSave('seasons', cur); if (old) sb.storage.from('huis').remove([old]);
     delete SEASON_IMG[k]; applySeason._s = null; applySeason(); busy(false); render(); toast('Standaardfoto teruggezet'); }catch(e){ fail(e); }
 }
-function setExport(){
+const SQL_PACK = {
+  '1-prikbord_bewerken.sql': `-- Prikbord: berichten en reacties kunnen aanpassen
+-- Uitvoeren in Supabase > SQL Editor. Veilig om meerdere keren uit te voeren.
+
+-- 1. Kolom voor het label "(aangepast)"
+alter table public.messages add column if not exists edited_at timestamptz;
+
+-- 2. Wie een bericht mag verwijderen, mag het ook aanpassen.
+--    De regel wordt overgenomen uit je bestaande DELETE-regels op messages,
+--    dus de rechten blijven precies zoals ze nu zijn ingesteld.
+do $$
+declare q text;
+begin
+  select string_agg('(' || coalesce(qual, 'true') || ')', ' or ')
+    into q
+    from pg_policies
+   where schemaname = 'public'
+     and tablename  = 'messages'
+     and cmd = 'DELETE';
+
+  if q is null then
+    raise notice 'Geen DELETE-regel gevonden op messages. Er is niets aangemaakt.';
+    return;
+  end if;
+
+  execute 'drop policy if exists "messages_update_eigen" on public.messages';
+  execute format(
+    'create policy "messages_update_eigen" on public.messages for update to authenticated using (%s) with check (%s)',
+    q, q);
+end $$;
+
+-- 3. Controle: je ziet hier de nieuwe regel staan
+select policyname, cmd, qual from pg_policies
+ where schemaname = 'public' and tablename = 'messages' order by cmd, policyname;
+`,
+  '2-instellingen.sql': `-- Instellingen vanuit Beheer + meer emoji's op het prikbord
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Veilig om meerdere keren uit te voeren. Bestaande gegevens blijven staan.
+
+-- 1. Tabel met instellingen (naam, teksten, locatie, emoji's, enzovoort)
+create table if not exists public.app_settings (
+  key        text primary key,
+  value      jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.app_settings enable row level security;
+
+-- 2. Hulpfunctie: is de ingelogde gebruiker beheerder? (gebruikt de bestaande my_account())
+create or replace function public.app_is_admin()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text = 'admin' limit 1), false)
+$$;
+grant execute on function public.app_is_admin() to anon, authenticated;
+
+-- 3. Rechten: iedereen mag lezen (nodig voor het inlogscherm), alleen beheer mag wijzigen
+grant select on public.app_settings to anon, authenticated;
+grant insert, update, delete on public.app_settings to authenticated;
+
+drop policy if exists "app_settings_lezen"    on public.app_settings;
+drop policy if exists "app_settings_beheer_i" on public.app_settings;
+drop policy if exists "app_settings_beheer_u" on public.app_settings;
+drop policy if exists "app_settings_beheer_d" on public.app_settings;
+create policy "app_settings_lezen"    on public.app_settings for select to anon, authenticated using (true);
+create policy "app_settings_beheer_i" on public.app_settings for insert to authenticated with check (public.app_is_admin());
+create policy "app_settings_beheer_u" on public.app_settings for update to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+create policy "app_settings_beheer_d" on public.app_settings for delete to authenticated using (public.app_is_admin());
+
+-- 4. Opslag voor eigen seizoensfoto's (openbaar leesbaar, alleen beheer mag uploaden)
+insert into storage.buckets (id, name, public) values ('huis', 'huis', true)
+  on conflict (id) do update set public = true;
+
+drop policy if exists "huis_lezen"       on storage.objects;
+drop policy if exists "huis_toevoegen"   on storage.objects;
+drop policy if exists "huis_wijzigen"    on storage.objects;
+drop policy if exists "huis_verwijderen" on storage.objects;
+create policy "huis_lezen"       on storage.objects for select to anon, authenticated using (bucket_id = 'huis');
+create policy "huis_toevoegen"   on storage.objects for insert to authenticated with check (bucket_id = 'huis' and public.app_is_admin());
+create policy "huis_wijzigen"    on storage.objects for update to authenticated using (bucket_id = 'huis' and public.app_is_admin());
+create policy "huis_verwijderen" on storage.objects for delete to authenticated using (bucket_id = 'huis' and public.app_is_admin());
+
+-- 5. Prikbord: laat elke emoji toe als reactie (een eventuele beperking tot 3 soorten vervalt)
+do $$
+declare c record;
+begin
+  if to_regclass('public.message_reactions') is not null then
+    for c in select conname from pg_constraint
+              where conrelid = 'public.message_reactions'::regclass and contype = 'c' loop
+      execute format('alter table public.message_reactions drop constraint %I', c.conname);
+    end loop;
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
+
+-- 6. Controle. In de SQL Editor geeft ben_ik_beheerder false; dat is normaal (je draait daar als database-eigenaar).
+select public.app_is_admin() as ben_ik_beheerder, (select count(*) from public.app_settings) as instellingen;
+`,
+  '3-wachtwoorden.sql': `-- Wachtwoorden wijzigen vanuit Beheer
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Veilig om meerdere keren uit te voeren.
+
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.admin_set_password(p_email text, p_password text)
+returns void
+language plpgsql
+security definer
+set search_path = public, extensions, auth
+as $$
+declare n int;
+begin
+  if not public.app_is_admin() then
+    raise exception 'Alleen beheer mag wachtwoorden wijzigen' using errcode = '42501';
+  end if;
+  if p_password is null or length(p_password) < 8 then
+    raise exception 'Het wachtwoord moet minimaal 8 tekens hebben';
+  end if;
+
+  update auth.users
+     set encrypted_password = crypt(p_password, gen_salt('bf')),
+         updated_at = now()
+   where lower(email) = lower(trim(p_email));
+
+  get diagnostics n = row_count;
+  if n = 0 then
+    raise exception 'Account % bestaat niet in Supabase Authentication', p_email;
+  end if;
+end;
+$$;
+
+-- Alleen ingelogde gebruikers kunnen de functie aanroepen, en alleen beheerders komen erdoor.
+revoke all on function public.admin_set_password(text, text) from public, anon;
+grant execute on function public.admin_set_password(text, text) to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 1 rij geven
+select proname from pg_proc where proname = 'admin_set_password';
+`,
+  '4-gastwelkom.sql': `-- Persoonlijk welkom voor gasten
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Veilig om meerdere keren uit te voeren.
+--
+-- Waarom: gasten loggen in met een gedeeld account en mogen de boekingen zelf
+-- niet inzien. Deze functie geeft alleen het hoognodige terug: de naam, de data
+-- en de familie van de eerstvolgende bevestigde boeking met gasten.
+-- Families zien het welkom ook zonder dit script, alleen gasten hebben het nodig.
+
+create or replace function public.guest_welcome()
+returns table (guest_name text, start_date date, end_date date, persons int, family text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select b.guest_name::text, b.start_date::date, b.end_date::date, b.persons::int, b.family::text
+    from public.bookings b
+   where b.for_guests
+     and b.status::text = 'bevestigd'
+     and coalesce(trim(b.guest_name), '') <> ''
+     and b.end_date >= (now() at time zone 'Europe/Amsterdam')::date
+   order by b.start_date, b.id
+   limit 1
+$$;
+
+grant execute on function public.guest_welcome() to authenticated;
+revoke execute on function public.guest_welcome() from anon;
+
+notify pgrst, 'reload schema';
+
+-- Controle: geeft de eerstvolgende gast terug (of 0 rijen als er geen is)
+select * from public.guest_welcome();
+`
+};
+
+/* ---------- zip schrijven (zonder bibliotheek, zonder compressie) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipBuild(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF, tt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+  files.forEach(f => {
+    const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, tt, true); lh.setUint16(12, dd, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, name, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, tt, true); ch.setUint16(14, dd, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, name);
+    off += 30 + name.length + size;
+  });
+  const cdSize = central.reduce((t, p) => t + p.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type:'application/zip' });
+}
+async function fetchBin(url, isPage){
+  try{
+    const r = await fetch(url, { cache:'no-store' }); if (!r.ok) return null;
+    const b = await r.blob(); if (!isPage && /^text\/html/i.test(b.type)) return null;
+    return new Uint8Array(await b.arrayBuffer());
+  }catch{ return null; }
+}
+async function dlTable(t){
+  const all = [];
+  for (let from = 0; from < 100000; from += 1000){
+    const r = await sb.from(t).select('*').range(from, from + 999);
+    if (r.error) return null;
+    const d = r.data || []; all.push(...d); if (d.length < 1000) break;
+  }
+  return all;
+}
+const DL_TABLES = ['accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+async function dlAll(){
+  const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
+  if (!opt.app && !opt.set && !opt.data && !opt.foto) return toast('Kies minstens één onderdeel', true);
+  openModal('Alles downloaden', `<div class="dlbar"><i id="dlBar"></i></div><p id="dlTxt" class="small muted" aria-live="polite" style="margin:10px 0 0">Bezig…</p><div id="dlOut"></div>`);
+  const alive = () => !!$('dlOut'), step = (txt, f) => { const t = $('dlTxt'); if (t) t.textContent = txt; const b = $('dlBar'); if (b && f != null) b.style.width = Math.round(f * 100) + '%'; };
+  const files = [], notes = [], enc = new TextEncoder(), add = (name, data) => files.push({ name, data: typeof data === 'string' ? enc.encode(data) : data });
+  const tbl = {}, T = async t => { if (!(t in tbl)) tbl[t] = await dlTable(t); return tbl[t]; };
+  try{
+    if (opt.app){
+      step('App-bestanden ophalen…', .04);
+      const page = location.pathname.split('/').pop() || 'index.html', html = await fetchBin(page, true);
+      if (html) add(page, html); else notes.push(page + ' kon niet worden opgehaald');
+      const txt = html ? new TextDecoder().decode(html) : '', want = new Map();   // pad -> verwacht (true) of gok (false)
+      ['manifest.json','sw.js'].forEach(x => want.set(x, true));
+      ['lente','zomer','herfst','winter'].forEach(k => ['webp','jpg'].forEach(e => want.set(`images/${k}.${e}`, false)));
+      ['icon-192','icon-512','apple-touch-icon','favicon-32','icon-maskable-512'].forEach(x => want.set('icons/' + x + '.png', false));
+      (txt.match(/(?:icons|images)\/[\w.\-\/]+\.(?:png|jpe?g|webp|svg|ico|gif)/gi) || []).forEach(x => want.set(x, true));
+      const man = await fetchBin('manifest.json');
+      if (man){ try{ const m = JSON.parse(new TextDecoder().decode(man)); [...(m.icons || []), ...(m.screenshots || []), ...(m.shortcuts || []).flatMap(x => x.icons || [])].forEach(i => { if (i && i.src && !/^(https?:|data:)/.test(i.src)) want.set(i.src.replace(/^\.?\//, ''), true); }); }catch{} }
+      const list = [...want.keys()]; let n = 0;
+      for (const p of list){
+        if (!alive()) return; n++; step(`App-bestanden ophalen… ${n}/${list.length}`, .04 + .26 * n / list.length);
+        const d = p === 'manifest.json' && man ? man : await fetchBin(p);
+        if (d) add(p, d); else if (want.get(p)) notes.push(p + ' niet gevonden op de website');
+      }
+      Object.keys(SQL_PACK).forEach(k => add('sql/' + k, SQL_PACK[k]));
+    }
+    if (opt.set){
+      step('Instellingen verzamelen…', .32);
+      add('instellingen/instellingen.json', JSON.stringify(settingsObj(), null, 2));
+      for (const [k, o] of Object.entries(SET.raw.seasons || {})){ if (!alive()) return; const d = o && o.url ? await fetchBin(o.url) : null; if (d) add(`instellingen/seizoen-${k}.jpg`, d); else if (o && o.url) notes.push(`Seizoensfoto ${k} kon niet worden opgehaald`); }
+    }
+    if (opt.data){
+      let i = 0; const out = [];
+      for (const t of DL_TABLES){
+        if (!alive()) return; i++; step(`Gegevens ophalen… ${t}`, .36 + .3 * i / DL_TABLES.length);
+        const rows = await T(t); if (rows === null){ notes.push(`Tabel ${t} niet beschikbaar`); continue; }
+        add(`gegevens/${t}.json`, JSON.stringify(rows, null, 1)); out.push(`${t}: ${rows.length}`);
+      }
+    }
+    if (opt.foto){
+      step('Foto\u2019s zoeken…', .68);
+      const jobs = [];
+      (await T('chore_files') || []).forEach(f => f.path && jobs.push(['klussen', f.path]));
+      (await T('messages') || []).forEach(m => m.photo_path && jobs.push(['prikbord', m.photo_path]));
+      (await T('profiles') || []).forEach(p => p.photo_path && jobs.push(['profielen', p.photo_path]));
+      try{ const l = await sb.storage.from('login_avatars').list('', { limit:100 }); (l.data || []).filter(f => f.name && f.id !== null && !/^\./.test(f.name)).forEach(f => jobs.push(['login_avatars', f.name])); }catch{}
+      let done = 0, fails = 0; const q = jobs.slice();
+      const worker = async () => { while (q.length && alive()){ const [b, p] = q.shift(); try{ const r = await sb.storage.from(b).download(p); if (r.error || !r.data) throw r.error || new Error('leeg'); add(`fotos/${b}/${p}`, new Uint8Array(await r.data.arrayBuffer())); }catch{ fails++; } done++; step(`Foto\u2019s ophalen… ${done}/${jobs.length}`, .68 + .26 * done / Math.max(1, jobs.length)); } };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      if (fails) notes.push(fails === 1 ? '1 foto kon niet worden opgehaald' : `${fails} foto\u2019s konden niet worden opgehaald`);
+      if (!jobs.length) notes.push('Er zijn geen foto\u2019s gevonden');
+    }
+    if (!alive()) return;
+    step('Zip maken…', .96);
+    const now = new Date(), stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    add('LEESMIJ.txt', [
+      `${CONFIG.APP_NAME} – volledige download van ${stamp} ${pad(now.getHours())}:${pad(now.getMinutes())}`, '',
+      'Inhoud van dit zipbestand:',
+      opt.app  ? '  index.html, manifest.json, sw.js, icons/ en images/   De app zelf. Zet deze bestanden in de hoofdmap van de website (GitHub Pages).' : '',
+      opt.app  ? '  sql/                                                    Databasescripts van de uitbreidingen, in de volgorde van de nummers.' : '',
+      opt.set  ? '  instellingen/                                           Alle instellingen uit Beheer. Terugzetten: Beheer > Overdracht > Instellingen terugzetten.' : '',
+      opt.data ? '  gegevens/                                               Alle gegevens uit de database als JSON (boekingen, periodes, klussen, berichten, tarieven, jaarcijfers, ...).' : '',
+      opt.foto ? '  fotos/                                                  Foto\u2019s van klussen, prikbord en profielen.' : '', '',
+      'Niet in dit bestand:',
+      '  - Wachtwoorden (die staan versleuteld in Supabase > Authentication).',
+      '  - De opzet van de database zelf (tabellen en rechten). De scripts in sql/ bevatten alleen de uitbreidingen op de basis.',
+      '  - De sleutels voor de verbinding: SUPABASE_URL en SUPABASE_KEY staan bovenin index.html.', '',
+      'Niet alles kon worden opgehaald:', ...(notes.length ? notes.map(x => '  - ' + x) : ['  - Alles is gelukt.'])
+    ].filter(x => x !== '').join('\r\n'));
+    const blob = zipBuild(files), url = URL.createObjectURL(blob), name = `${String(CONFIG.APP_NAME).replace(/[^\w\-]+/g, '-').replace(/^-+|-+$/g, '') || 'app'}-${stamp}.zip`;
+    step(`Klaar: ${files.length} bestanden, ${fmtMB(blob.size)}`, 1);
+    $('dlOut').innerHTML = `${notes.length ? `<div class="note warn" style="margin:14px 0 0">${I('info')}<span>${notes.map(esc).join('<br>')}</span></div>` : `<div class="note ok" style="margin:14px 0 0">${I('checkc')}<span>Alles is opgehaald.</span></div>`}
+      <a class="btn block lg" style="margin-top:16px" href="${url}" download="${esc(name)}">${I('download','sm')}Zip downloaden (${fmtMB(blob.size)})</a>
+      <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Sluiten</button>`;
+  }catch(e){ console.error(e); step('Er ging iets mis: ' + (e && e.message || e), null); const o = $('dlOut'); if (o) o.innerHTML = `<button type="button" class="btn ghost block" style="margin-top:14px" data-act="close">Sluiten</button>`; }
+}
+function settingsObj(){
   const out = { app:'gilly-instellingen', versie:1, datum:new Date().toISOString(), instellingen:{} };
   Object.keys(DEF).forEach(k => { out.instellingen[k] = SET.raw[k] === undefined ? setGet(k) : SET.raw[k]; });
+  return out;
+}
+function setExport(){
+  const out = settingsObj();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type:'application/json' }));
   a.download = `instellingen-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -4297,6 +4647,8 @@ document.addEventListener('click', async e => {
     case 'set-rx': setRx(); break;
     case 'set-login': setLogin(); break;
     case 'set-export': setExport(); break;
+    case 'app-refresh': appRefresh(); break;
+    case 'dl-all': dlAll(); break;
     case 'pw-open': pwOpen(el.dataset.k); break;
     case 'pw-save': pwSave(el.dataset.k); break;
     case 'pw-eye': { const f = $('pw1'), on = f.type==='password'; f.type = on ? 'text' : 'password'; $('pw2').type = f.type; break; }
@@ -4442,6 +4794,8 @@ function dfEnhance(root){
 })();
 
 (async function init(){
+  try{ const u = new URL(location.href); if (u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch{}
+  try{ if (sessionStorage.getItem('justRefreshed')){ sessionStorage.removeItem('justRefreshed'); setTimeout(() => toast('App is ververst'), 1400); } }catch{}
   applySettings(); applySeason(); renderLogin();
   if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
   await Promise.race([loadSettings(), new Promise(r => setTimeout(r, 2500))]);
