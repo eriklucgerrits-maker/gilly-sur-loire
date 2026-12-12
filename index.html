@@ -636,7 +636,7 @@ textarea.inp{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-
 .hd-r{display:flex;align-items:center;gap:8px}
 .new-st{display:inline-flex;color:var(--ok)}.new-st.o{color:var(--warn)}
 @media(max-width:999px){
-  .cal-scroll{height:min(300px, calc(100dvh - 520px));min-height:230px;max-height:340px;margin:0 18px 0 -6px}
+  .cal-scroll{height:min(300px, calc(100dvh - 590px));min-height:230px;max-height:340px;margin:0 18px 0 -6px}
   .dow{margin-right:24px}
   .per-scroll{margin:0 18px 0 -6px}
   .list-scroll{margin-right:18px}
@@ -1683,6 +1683,168 @@ button.hr:active{transform:scale(.99)}
 .jgrid button.cur{border-color:var(--accent);color:var(--accent)}
 .jgrid button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .jgrid button:disabled{opacity:.35}
+/* ===== Groot, duidelijk en makkelijk te bedienen ===== */
+:root{--ts:1;--tsc:1}
+/* tikdoelen: minimaal 44 px */
+.ychips button,.fchips button,.sortbar button,.hgc button,.al-sort button,.rxed .rxc,.agw .ag-side .fchips button{min-height:44px}
+.cal-head .btn.sm,.cal-head .iconbtn{height:44px;min-width:44px}
+.vedit,.vn-h .vedit,.vgl li>.vedit,.expbtn,.vact-b .iconbtn,.pweye,.mm-e,.rxp{min-width:44px;min-height:44px}
+.vact-b .btn.sm{min-height:44px}
+.mdots{width:44px;height:44px}
+.tlink,button.list-more,.al-back{min-height:44px}
+.tlink{display:inline-flex;align-items:center}
+.tgl{min-height:44px;align-items:center}
+.rxc,.rxadd,.lx-k button{position:relative}
+.rxc::after,.rxadd::after,.lx-k button::after,.dfield .dclr::after,.dph .rm::after{content:"";position:absolute;inset:-8px}
+.pwrow{flex-wrap:wrap}
+.pwrow .pwn{flex:1 1 150px}
+/* knoppen: lange tekst mag op twee regels */
+.btn{white-space:normal;height:auto;min-height:56px;padding-top:8px;padding-bottom:8px;line-height:1.2}
+.btn.lg{min-height:64px}
+.btn.sm{min-height:44px;padding-top:4px;padding-bottom:4px}
+#errbox .eb-btns .btn{height:auto;min-height:52px}
+/* kalender: leesbaarder */
+.day .n{font-size:16px;min-width:26px;height:26px}
+.dow span,.cal .dh{font-size:14px}
+.bk{font-size:11px;line-height:1.1}
+.day.past{opacity:.7}
+.tabbar button{font-size:13px}
+.tabbar.many button,.tabbar.many7 button{font-size:12px}
+.badge,.cnt,.fold .cnt,.segctl .cnt,.inbox .cnt{font-size:13px}
+.prof .ph .cam{width:44px;height:44px;right:-10px;bottom:-10px}
+/* knoppen met tekst in plaats van alleen een icoon */
+.glass .gl{display:none}
+.glass.lab{background:linear-gradient(150deg,rgba(20,30,50,.46),rgba(20,30,50,.32));border-color:rgba(255,255,255,.55)}
+.glass.lab .gl,.glass.lab .aa{text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.glass.lab .aa{font-size:calc(20px);font-weight:800;line-height:1}
+@media(max-width:999px){
+  .hero-title{display:none}
+  .hero-top{justify-content:flex-end}
+  .hero-actions{flex:0 1 auto;min-width:0;max-width:100%;gap:6px}
+  .glass.lab,.glass.weather{min-height:56px}
+  .glass.lab{flex-direction:column;gap:3px;padding:6px 8px;justify-content:center}
+  .glass.lab .gl{display:block;font-size:14px;font-weight:650;line-height:1.1}
+  .glass.lab .i{width:22px;height:22px}
+}
+.book-bar .ev-btn{flex:0 0 80px;width:80px;height:auto;min-height:64px;flex-direction:column;gap:3px;padding:6px 4px;line-height:1.1}
+.book-bar .ev-btn .evl{font-size:14px;font-weight:700}
+.inbox{flex-direction:column;gap:2px;padding:4px 2px}
+.inbox .inl{font-size:14px;font-weight:650;line-height:1}
+.inbox .tray{height:26px}
+.lgd{font-size:calc(14px);height:auto;min-height:20px;white-space:nowrap;min-width:0}
+.leg-g{gap:6px 6px;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}
+/* maandtitel mag over twee regels, zodat hij niet wordt afgekapt */
+.cal-head .m{white-space:normal;overflow:visible;line-height:1.1;font-size:19px}
+.cal-head .calt::after{margin-left:6px;flex:none}
+.cal-head .calt{min-height:44px;display:flex;align-items:center;text-align:left}
+.cal-head .calt{white-space:normal}
+/* wie is er nu in huis */
+.nowhouse{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;margin:0 0 10px;border-radius:16px;background:var(--lg-fill-in);border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),var(--lg-sh-sm);font-size:17px;line-height:1.4}
+.nowhouse .i{margin-top:2px;color:var(--accent)}
+.nowhouse div>div+div{margin-top:2px;color:var(--ink2)}
+/* foutmeldingen: blijven staan tot je ze wegtikt */
+#toast{pointer-events:auto;cursor:pointer}
+#errbox{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:75;max-width:560px;margin:0 auto;padding:16px;border-radius:18px;background:#fff;border:2px solid #E5484D;box-shadow:0 18px 50px rgba(10,20,40,.35);color:var(--ink);animation:up .2s}
+#errbox .eb-h{display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:700;line-height:1.35;color:#9B1C1C}
+#errbox .eb-h .i{margin-top:2px;flex:none}
+#errbox .eb-det{margin-top:8px;font-size:14px;color:var(--muted);word-break:break-word}
+#errbox .eb-btns{display:flex;gap:10px;margin-top:14px}
+#errbox .eb-btns .btn{flex:1;height:52px;font-size:17px;padding:0 10px}
+@media(min-width:1000px){#errbox{bottom:30px}}
+/* tekst en weergave */
+.sizepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.sizepick button{min-height:92px;padding:8px 4px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sizepick button.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.sizepick .aa1{font-size:calc(20px);font-weight:800;line-height:1}
+.sizepick .aa2{font-size:calc(26px);font-weight:800;line-height:1}
+.sizepick .aa3{font-size:calc(32px);font-weight:800;line-height:1}
+.sizepick .sl{font-size:15px;font-weight:650}
+.wg-demo{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.wg-demo b{display:block;margin-bottom:4px}
+/* rustige weergave: effen vlakken, sterker contrast, niets beweegt */
+html.calm{--muted:#475569;--ink2:#1E293B;--line:#A9B4C2;--line2:#D3DAE3;--bg:#EEF1F5;--lg-fill:#fff;--lg-fill-in:#fff;--lg-edge:#A9B4C2;--lg-sh:none;--lg-sh-sm:none;--lg-hi:none;--sh:none}
+html.calm *{animation:none!important;transition:none!important}
+html.calm body::before{display:none}
+html.calm .card,html.calm .li,html.calm .stat,html.calm .meter,html.calm .post,html.calm .req,html.calm .rowfix,html.calm .doc,html.calm details.acc,html.calm .ev,html.calm .stepper,html.calm .nowhouse,html.calm .jstat,html.calm .dmet,html.calm .hr,html.calm .hg,html.calm #errbox{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;border:1.5px solid var(--line);box-shadow:none}
+html.calm .card::before{display:none}
+html.calm .btn{background:var(--accent);box-shadow:none;border:2px solid transparent}
+html.calm .btn.ok{background:var(--ok)}
+html.calm .btn.danger{background:var(--danger)}
+html.calm .btn.wa{background:#1FA855}
+html.calm .book-bar .ev-btn{background:var(--soft);color:var(--accent);border:2px solid var(--accent)}
+html.calm .btn.tonal{background:var(--soft);color:var(--accent);border:2px solid var(--accent)}
+html.calm .btn.ghost,html.calm .btn.danger-ghost{background:#fff;border:2px solid var(--ink2);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.calm .btn.danger-ghost{border-color:var(--danger);color:var(--danger)}
+html.calm .iconbtn{background:#fff;border:1.5px solid var(--ink2);box-shadow:none}
+html.calm .chip,html.calm .fchips button,html.calm .ychips button,html.calm .sortbar button,html.calm .rxb,html.calm .hgc button,html.calm .rxc{background:#fff;border:1.5px solid var(--ink2);box-shadow:none;color:var(--ink)}
+html.calm .chip.on,html.calm .fchips button.on,html.calm .ychips button.on,html.calm .sortbar button.on,html.calm .hgc button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none}
+html.calm .inp,html.calm .dfield{background:#fff;border:2px solid #6B7889;box-shadow:none}
+html.calm .segctl{background:#DDE3EA;box-shadow:none}
+html.calm .segctl button.on{background:#fff;box-shadow:none;border:2px solid var(--accent)}
+html.calm .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;border:2px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.12)}
+html.calm .tabbar button.on{background:var(--accent);color:#fff;box-shadow:none}
+html.calm .day{background:#fff;border:1px solid var(--line2);box-shadow:none}
+html.calm .day.past{opacity:.85}
+html.calm #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(15,23,42,.55)}
+html.calm #modal .sheet,html.calm #modal .card{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;box-shadow:none}
+html.calm .glass,html.calm .glass-chip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(15,23,42,.62);border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
+html.calm .tag{box-shadow:none;border:1px solid rgba(0,0,0,.18)}
+html.calm .hero{box-shadow:none}
+html.calm .ftab{background:#DDE3EA}
+html.calm .ftab.on,html.calm .fold-panel{background:#fff}
+.glass.weather,.rail-wx{cursor:default}.glass.weather{pointer-events:none}.rail-wx:hover{background:transparent}
+/* ===== Prikbord: onderwerpen ===== */
+.tlist{display:grid;gap:10px}
+@media(min-width:900px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpc{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px;border-radius:18px;text-align:left;font:inherit;color:var(--ink);background:var(--lg-fill-in);border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),var(--lg-sh-sm);-webkit-tap-highlight-color:transparent;transition:transform .35s var(--spring)}
+.tpc:active{transform:scale(.98)}
+.tpi{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.tpi .i{width:26px;height:26px}
+.tpi.lg{width:60px;height:60px;border-radius:18px}
+.tpb{flex:1;min-width:0;display:block;line-height:1.3}
+.tpb b{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.tpn{display:inline-grid;place-items:center;color:var(--muted);font-style:normal}
+.tpd{display:block;margin-top:2px;font-size:15px;color:var(--ink2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tpm{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.tpm .tsm{height:22px;padding:0 8px;font-size:13px;vertical-align:1px}
+.tpc .chev{color:#A3ACB8;flex:none}
+.tpc>.cnt{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:9px;background:#E5484D;color:#fff;font-size:14px;font-weight:750}
+.tphead{padding:16px}
+.tpt{display:flex;align-items:flex-start;gap:14px}
+.tpt h2{font-size:23px;font-weight:780;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ptitle{margin-top:6px;font-size:19px;font-weight:720;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}
+.post .ptitle+.txt{margin-top:4px}
+.pbcomp{margin-bottom:12px}
+.tcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tcol{display:grid;place-items:center;height:52px;border-radius:14px;border:2px solid transparent;font:inherit;-webkit-tap-highlight-color:transparent}
+.tcol .i{opacity:0}
+.tcol.on{border-color:currentColor}
+.tcol.on .i{opacity:1}
+.instl{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.instl .tlink{font-size:16px}
+/* ===== Gastenboek ===== */
+.gbhead{background:linear-gradient(135deg,#FFF6E6 0%,var(--surface) 72%)}
+.gbintro{margin:0 0 14px;font-size:17.5px;line-height:1.55;color:var(--ink2);white-space:pre-line}
+.gbe{padding:16px}
+.gbe.pend{border-left:5px solid #E0A526}
+.gbph{display:block;width:100%;padding:0;border:0;background:var(--line2);border-radius:14px;overflow:hidden;margin:0 0 14px;cursor:zoom-in}
+.gbph.static{cursor:default}
+.gbph img{display:block;width:100%;max-height:360px;object-fit:cover}
+.gbq{font-size:18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.gbq::before{content:"\201C";margin-right:2px;color:var(--accent);font-weight:800}
+.gbq::after{content:"\201D";margin-left:2px;color:var(--accent);font-weight:800}
+.gbf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2);font-size:15px;color:var(--muted)}
+.gbn{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink2);font-size:16px}
+.gbn .i{color:#E5484D}
+.gbmore{display:flex;gap:18px;margin-top:6px}
+.gbe .btn-row .btn{min-height:52px}
+html.calm .tpc,html.calm .gbhead{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;border:1.5px solid var(--line);box-shadow:none}
+html.calm .tcol.on{border-color:var(--ink)}
+/* tikvlakken in berichten en reacties: minimaal 44 px */
+.reply .mdots,.post .h .mdots{width:44px;height:44px}
+.rxc{min-height:44px;padding:0 13px}
+.rxadd{width:44px;height:44px}
+.gbph{min-height:140px}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1703,6 +1865,31 @@ button.hr:active{transform:scale(.99)}
 })();
 </script>
 
+<script>
+/* Tekstgrootte en rustige weergave: per apparaat onthouden. Alle lettergroottes worden hier schaalbaar gemaakt
+   (px * --ts) en niets wordt kleiner dan 14 px; alleen de kalender en kleine tellers mogen kleiner blijven. */
+(function(){
+  try{
+    var ls = ''; try{ ls = localStorage.getItem('textScale') || ''; }catch(e){}
+    var ts = { l:1.15, xl:1.3 }[ls] || 1, calm = false; try{ calm = localStorage.getItem('calm') === '1'; }catch(e){}
+    var root = document.documentElement;
+    root.style.setProperty('--ts', ts); root.style.setProperty('--tsc', Math.min(ts, 1.15));
+    if (calm) root.classList.add('calm');
+    var EX = /\.(bk|day|dow|cal|ev-b|ev-t|ev-dot|tabbar|badge|rail-btn|rail-wx|cnt|av|lgi|newi|mon-t)(?![\w-])/;
+    var st = document.getElementsByTagName('style');
+    for (var i = 0; i < st.length; i++){
+      st[i].textContent = st[i].textContent.replace(/([^{}]+)\{([^{}]*)\}/g, function(m, sel, body){
+        if (body.indexOf('font-size') < 0) return m;
+        var ex = EX.test(sel);
+        return sel + '{' + body.replace(/font-size:\s*([\d.]+)px/g, function(mm, n){
+          n = parseFloat(n); n = ex ? Math.max(n, 11) : Math.max(n, 14);
+          return 'font-size:calc(' + n + 'px*var(' + (ex ? '--tsc' : '--ts') + ',1))';
+        }) + '}';
+      });
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body class="s-winter">
 
@@ -1725,6 +1912,7 @@ button.hr:active{transform:scale(.99)}
           <button class="btn block lg" style="margin-top:12px" data-act="do-login" id="loginBtn">Inloggen</button>
           <button type="button" class="pw-forgot" id="pwForgot" data-act="pw-forgot">Wachtwoord vergeten?</button>
         </div>
+        <button type="button" class="pw-forgot" id="loginAa" data-act="weergave">Tekst groter of rustiger weergave</button>
       </div>
       <div id="loginInfo"></div>
     </div>
@@ -1741,10 +1929,11 @@ button.hr:active{transform:scale(.99)}
         <div class="hero-top">
           <div class="hero-title" id="appTitle"></div>
           <div class="hero-actions">
-            <button type="button" class="glass weather hidden" id="weather" data-act="weather-open" aria-label="Weer bij het huis"></button>
+            <div class="glass weather hidden" id="weather" role="img" aria-label="Weer bij het huis"></div>
             <div class="glass newg hidden" id="newPills" role="group" aria-label="Nieuw sinds je laatste bezoek"></div>
-            <button class="glass" data-act="notif-open" id="bellBtn" aria-label="Meldingen"></button>
-            <button class="glass" data-act="logout" id="logoutTop" aria-label="Uitloggen"></button>
+            <button type="button" class="glass lab" data-act="weergave" id="aaBtn" aria-label="Tekstgrootte en weergave" title="Tekstgrootte en weergave"><span class="aa">Aa</span><span class="gl">Tekst</span></button>
+            <button class="glass lab" data-act="notif-open" id="bellBtn" aria-label="Meldingen"></button>
+            <button class="glass lab" data-act="logout" id="logoutTop" aria-label="Uitloggen"></button>
           </div>
         </div>
         <div class="hero-bottom">
@@ -1891,6 +2080,7 @@ const S = { me:null, fam:{}, periods:[], bookings:[], approvals:[], notifs:[], c
             tab:'agenda', calY:0, calM:0, selDay:null, selEnd:null, choreFilter:'open', choreSort:'prio', form:{}, _ask:null,
             board:'familie', perFilter:'alle', insFam:null, insYear:null, _lbSets:{}, profiles:{}, photos:{}, open:{}, events:[], rates:[], yearacc:[], kinds:[], reactions:[], msgUrls:{}, draft:'', draftPhoto:null, weather:null, _last:0 };
 Object.assign(S, { eigTab:null, vYear:null, vView:null, vActAll:false, meetings:[], mitems:[], mactions:[], mfiles:[], meetUrls:{}, meetMissing:false, hstays:[], hevents:[], histMissing:false, hSeg:'verblijven', hYear:null, hFam:'alle' });
+Object.assign(S, { topics:[], topicsMissing:false, gbook:[], gbMissing:false, gbUrls:{}, pbView:null, pbTopic:null, pbSort:'activiteit', pbCompose:false, draftTitle:'', gbDraft:null });
 let CATS = [['Tuin','tree'],['Huis binnen','sofa'],['Dak & buiten','roof'],['Schoonmaak','sparkle'],['Techniek','bolt'],['Overig','tag']];
 const PRIO = { dringend:['Dringend','t-danger'], normaal:['Normaal','t-warn'], later:['Kan wachten','t-ok'] };
 const STATUS = { bevestigd:['Bevestigd','t-ok'], optie:['Wacht op goedkeuring','t-warn'], afgewezen:['Afgewezen','t-danger'], geannuleerd:['Geannuleerd','t-mute'] };
@@ -1952,6 +2142,8 @@ const DEF = clone({
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
   kinderen:{ HT:'Toon jr, Wouter, Eva', RP:'Sofie, Bart, Lotte', CA:'Jeroen, Joppe, Marijn' },
+    prikbord:{ familiesCreate:true },
+    guestbook:{ on:true, moderate:true, title:'Gastenboek', intro:'Laat een bericht achter voor de volgende gasten en voor de families. Vertel hoe het was en voeg gerust een foto toe.' },
   vergadering:{ template:'# Algemeen\nNotulen vorige vergadering\nFinancieel overzicht\nKalender jaarbezetting\n# Huis\nStand van zaken klussen vorig jaar\nNieuwe klussen voor komend jaar\nStand van zaken wensen\n# Tuin en bijgebouwen\nStand van zaken tuin en bijgebouwen\n# Rondvraag\nRondvraag' },
   seasons:   {}
 });
@@ -2013,9 +2205,9 @@ function confirmPop(title, sub){
   document.body.appendChild(d);
   setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }, 2600);
 }
-function toast(msg, err=false){ const t=$('toast'); t.innerHTML = I(err?'alert':'checkc','sm') + `<span>${esc(msg)}</span>`; t.className = err?'err':''; clearTimeout(t._h); t._h = setTimeout(()=>t.className='hidden', err?5000:2600); }
+function toast(msg, err=false){ const t=$('toast'); t.innerHTML = I(err?'alert':'checkc','sm') + `<span>${esc(msg)}</span>`; t.className = err?'err':''; clearTimeout(t._h); t._h = setTimeout(()=>t.className='hidden', err?9000:2600); }
 function busy(on){ clearTimeout(busy._t); if (on) busy._t = setTimeout(() => $('busy').classList.remove('hidden'), 350); else $('busy').classList.add('hidden'); }   // korte acties tonen geen spinner
-function fail(e){ busy(false); console.error(e); toast('Er ging iets mis: ' + (e?.message || e), true); }
+function fail(e){ busy(false); console.error(e); showError(errInfo(e)); }
 /* ---------- terugknop / veegbeweging sluit eerst het open scherm, en wisselt anders van tab ---------- */
 const NAV = { stack:[], ignore:0, pb:0 };
 /* Sluit je een venster en open je direct een ander (bijv. na een bevestiging), dan hergebruiken we dezelfde geschiedenisregel.
@@ -2027,7 +2219,8 @@ window.addEventListener('popstate', e => {
   if (NAV.ignore > 0){ NAV.ignore--; return; }
   const k = NAV.stack.pop();
   if (k){ if (k==='lb') lbClose(true); else closeModal(true); return; }
-  const st = e.state; if (!st || st.ov || !st.tab || !S.me) return;
+      const st = e.state; if (!st || st.ov || !st.tab || !S.me) return;
+    if (S.tab === 'prikbord' && S.pbTopic && !st.topic){ S.pbTopic = null; render(); pageTop(); return; }
   if (st.tab !== S.tab && navTabs().some(t => t[0]===st.tab)){ leaveTab(S.tab); S.tab = st.tab; sessionStorage.setItem('tab', S.tab); render(); pageTop(); }
 });
 function openModal(title, html, cls){
@@ -2083,53 +2276,21 @@ function weatherInfo(code, day){
 async function loadWeather(){
   const el = $('weather');
   try{
-    let w = JSON.parse(sessionStorage.getItem('weer2') || 'null');
+    let w = JSON.parse(sessionStorage.getItem('weer3') || 'null');
     if (!w || Date.now() - w.t > 30*60*1000){
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.HOUSE_LAT}&longitude=${CONFIG.HOUSE_LON}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=16&timezone=auto`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.HOUSE_LAT}&longitude=${CONFIG.HOUSE_LON}&current=temperature_2m,weather_code,is_day&timezone=auto`;
       const r = await fetch(url); if (!r.ok) throw new Error('weer');
-      const j = await r.json(), c = j.current, d = j.daily;
-      w = { t:Date.now(), temp:Math.round(c.temperature_2m), code:c.weather_code, day:c.is_day===1,
-            days:(d.time||[]).map((t,i) => ({ d:t, code:d.weather_code[i], max:Math.round(d.temperature_2m_max[i]), min:Math.round(d.temperature_2m_min[i]), rain:Math.round(d.precipitation_sum[i]*10)/10 })) };
-      sessionStorage.setItem('weer2', JSON.stringify(w));
+      const j = await r.json(), c = j.current;
+        w = { t:Date.now(), temp:Math.round(c.temperature_2m), code:c.weather_code, day:c.is_day===1 };
+      sessionStorage.setItem('weer3', JSON.stringify(w));
     }
     S.weather = w;
     const [ic, txt] = weatherInfo(w.code, w.day);
-    el.innerHTML = I(ic) + `<span>${w.temp}°</span>` + I('down','chev');
-    el.title = `Nu bij het huis: ${txt}, ${w.temp} graden. Tik voor de verwachting.`; el.setAttribute('aria-label', el.title);
+    el.innerHTML = I(ic) + `<span>${w.temp}°</span>`;
+    el.title = `Nu bij het huis: ${txt}, ${w.temp} graden.`; el.setAttribute('aria-label', el.title);
     el.classList.remove('hidden'); railWeather();
   }catch{ el.classList.add('hidden'); }
 }
-function weatherOpen(){
-  const w = S.weather; if (!w) return;
-  const t = today(), fam = isMember() && !isAdmin() ? S.me.family : null;
-  const nxt = isMember() ? S.bookings.filter(b => activeBk(b) && b.end_date > t && (!fam || b.family===fam)).sort((a,b) => a.start_date > b.start_date ? 1 : -1)[0] : null;
-  const [ic, txt] = weatherInfo(w.code, w.day), days = w.days || [], last = days.length ? days[days.length-1].d : t;
-  let cd = '', sum = '', note = '';
-  if (nxt){
-    const who = fam ? 'jullie' : famName(nxt.family), n = nights(t, nxt.start_date), inHouse = nxt.start_date <= t;
-    cd = `<div class="w-cd">${I(inHouse?'home':'hourglass')}<div>${inHouse
-        ? `<span class="big">${nights(t, nxt.end_date)}</span> <small style="display:inline">${nights(t, nxt.end_date)===1?'dag':'dagen'} tot vertrek</small><small>${fam?'Jullie zijn':esc(famName(nxt.family))+' is'} nu in het huis, t/m ${fShort(nxt.end_date)}</small>`
-        : `<span class="big">${n===0?'Vandaag':n===1?'Morgen':n}</span>${n>1?' <small style="display:inline">dagen</small>':''}<small>tot ${fam?'jullie ':''}aankomst op ${fLong(nxt.start_date)}${nxt.status==='optie'?' (optie)':''}</small>`}</div></div>`;
-    const inStay = days.filter(x => x.d >= nxt.start_date && x.d <= nxt.end_date);
-    if (inStay.length){
-      const mx = Math.max(...inStay.map(x=>x.max)), mn = Math.min(...inStay.map(x=>x.min)), rain = Math.round(inStay.reduce((s,x)=>s+x.rain,0)*10)/10, wet = inStay.filter(x=>x.rain>=1).length;
-      sum = `<div class="w-sum"><span class="tag t-due nodot">${I('sun','xs')}${mn}° – ${mx}°</span><span class="tag t-due nodot">${I('cloudRain','xs')}${wet?`${wet} ${wet===1?'dag':'dagen'} regen · ${rain} mm`:'droog verwacht'}</span></div>`;
-      if (inStay.length < nights(nxt.start_date, nxt.end_date) + 1) note = `<p class="hint">De verwachting loopt t/m ${fShort(last)}; de rest van jullie verblijf komt later.</p>`;
-    } else if (nxt.start_date > last){
-      const wait = nights(t, nxt.start_date) - (days.length - 1);
-      note = `<p class="hint">De verwachting reikt t/m ${fShort(last)}. Over ${wait} ${wait===1?'dag':'dagen'} kan ik hier het weer voor ${who} verblijf laten zien.</p>`;
-    }
-  }
-  const show = nxt ? days : days.slice(0, 7);
-  const rows = show.map(x => {
-    const [ri, rl] = weatherInfo(x.code, true), st = nxt && x.d >= nxt.start_date && x.d <= nxt.end_date;
-    return `<div class="wrow ${st?'stay':''}"><span class="wd">${x.d===t?'Vandaag':fShort(x.d)}${nxt&&x.d===nxt.start_date?'<span class="wmark">aankomst</span>':nxt&&x.d===nxt.end_date?'<span class="wmark">vertrek</span>':''}</span><span>${I(ri)}</span><span class="wl">${rl}</span><span class="wt"><b>${x.max}°</b> <span>${x.min}°</span></span><span class="wr">${x.rain?x.rain+' mm':''}</span></div>`;
-  }).join('');
-  openModal('Weer bij het huis', `<div class="w-now">${I(ic)}<div><b>${w.temp}°</b><div class="muted">${txt} · nu</div></div></div>${cd}${sum}${note}
-    <div class="block-h" style="margin-top:16px">${I('calendar','sm')}Komende ${show.length} dagen</div><div class="w-list">${rows}</div>
-    <p class="hint">Bron: Open-Meteo. Gemarkeerde dagen vallen in ${fam?'jullie':'het'} verblijf.</p>`);
-}
-
 /* ============================== INLOGGEN ============================== */
 let loginKey = null;
 /* profielfoto's voor het inlogscherm: voor het inloggen kan de app ze niet ophalen,
@@ -2321,7 +2482,7 @@ async function start(){
   try{
     const { data, error } = await sb.rpc('my_account'); if (error) throw error;
     if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
-    S.me = data[0]; sideLoad(); S.declView = null; S.declF = 'alle'; S.declFam = ''; S.bTab = null;
+    S.me = data[0]; sideLoad(); S.pbView = null; S.pbTopic = null; S.pbCompose = false; S.declView = null; S.declF = 'alle'; S.declFam = ''; S.bTab = null;
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     S.tab = S.me.role==='gast' ? 'huis' : 'agenda';          // de app opent altijd op de agenda (gasten: Huis)
     let ptrTab = ''; try{ ptrTab = sessionStorage.getItem('ptrTab') || ''; sessionStorage.removeItem('ptrTab'); }catch{}
@@ -2373,12 +2534,14 @@ const TBL = {
   mactions:  () => sb.from('meeting_actions').select('*').order('sort_order').order('id'),
   mfiles:    () => sb.from('meeting_files').select('*').order('created_at'),
   hstays:    () => sb.from('history_stays').select('*').order('start_date'),
-  hevents:   () => sb.from('history_events').select('*').order('event_date').order('start_time', {nullsFirst:true})
+  hevents:   () => sb.from('history_events').select('*').order('event_date').order('start_time', {nullsFirst:true}),
+  topics:    () => sb.from('board_topics').select('*').order('sort_order').order('id'),
+  gbook:     () => sb.from('guestbook').select('*').order('created_at',{ascending:false}).limit(400)
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents','topics','gbook']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
-  const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
+  const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions','topics','gbook']).filter(has), jobs = [];
   if (has('base')) jobs.push(loadSettings());
   if (has('base') && !isMember()) jobs.push(loadGuestNext());
   if (has('base')) jobs.push((async () => {
@@ -2392,6 +2555,8 @@ async function loadAll(only){
     if (k==='decls') S.declMissing = !!r.error;
       if (k==='meetings') S.meetMissing = !!r.error;
       if (k==='hstays') S.histMissing = !!r.error;
+      if (k==='topics') S.topicsMissing = !!r.error;
+      if (k==='gbook') S.gbMissing = !!r.error;
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
@@ -2400,6 +2565,7 @@ async function loadAll(only){
   if (keys.includes('profiles')) await loadPhotos();
   if (keys.includes('messages')) await loadMsgPhotos();
     if (keys.includes('mfiles')) await loadMeetUrls();
+    if (keys.includes('gbook')) await loadGbPhotos();
   if (isMember() && (has('base') || has('bookings'))) await loadGuestNext();
   S._last = Date.now();
 }
@@ -2486,11 +2652,11 @@ function newMsgs(board){
 /* ============================== RENDER SHELL ============================== */
 function navTabs(){
   if (!S.me) return [];
-  if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
+  if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', pbBadge()]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
-             ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['eigenaren','users','Eigenaren',declBadge()]];
+             ['huis','home','Huis',0], ['prikbord','chat','Prikbord', pbBadge()], ['eigenaren','users','Eigenaren',declBadge()]];
   
-  if (isAdmin()) t.push(['beheer','sliders','Beheer',(S.logreq || []).length]);
+  if (isAdmin()) t.push(['beheer','sliders','Beheer',(S.logreq || []).length + gbPending().length]);
   return t;
 }
 function updateNowLine(){
@@ -2584,10 +2750,10 @@ function render(){
   $('greet').textContent = `${groet}, ${wie}`;
   updateNowLine();
   const un = isMember() ? unreadNotifs().length : 0;
-  $('bellBtn').innerHTML = I('bell') + (un ? `<span class="badge">${un}</span>` : '');
+  $('bellBtn').innerHTML = I('bell') + '<span class="gl">Meldingen</span>' + (un ? `<span class="badge">${un}</span>` : '');
   $('bellBtn').classList.toggle('hidden', !isMember());
   renderNewPills();
-  $('logoutTop').innerHTML = I('logout');
+  $('logoutTop').innerHTML = I('logout') + '<span class="gl">Uitloggen</span>';
 
   const tabs = navTabs();
   if (tabs.length && !tabs.some(t => t[0]===S.tab)) S.tab = tabs[0][0];
@@ -2602,8 +2768,9 @@ function render(){
     <button class="btn ghost block" data-act="logout">${I('logout','sm')} Uitloggen</button></div></div>
     <div class="side-rail"><button type="button" class="rail-btn rail-top" data-act="side-toggle" aria-label="Menu openen" aria-expanded="false" title="Menu openen">${I('sidebar')}</button><span class="rail-sep" aria-hidden="true"></span>
     <nav class="rail-nav">${tabs.map(([k,ic,l,b]) => `<button type="button" class="rail-btn ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}" title="${l}">${I(ic)}${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
-    <div class="rail-foot">${isMember() ? `<button type="button" class="rail-btn" data-act="notif-open" aria-label="Meldingen" title="Meldingen">${I('bell')}${un2?`<em class="badge">${un2}</em>`:''}</button>` : ''}<button type="button" class="rail-btn rail-wx hidden" id="railWx" data-act="weather-open" aria-label="Weer bij het huis"></button>
-      <button type="button" class="rail-btn" data-act="side-pin" aria-label="Menu vastzetten" title="Menu vastzetten">${I('pin')}</button>
+    <div class="rail-foot">${isMember() ? `<button type="button" class="rail-btn" data-act="notif-open" aria-label="Meldingen" title="Meldingen">${I('bell')}${un2?`<em class="badge">${un2}</em>`:''}</button>` : ''}<div class="rail-btn rail-wx hidden" id="railWx" role="img" aria-label="Weer bij het huis"></div>
+      <button type="button" class="rail-btn" data-act="weergave" aria-label="Tekstgrootte en weergave" title="Tekstgrootte en weergave"><span style="font-weight:800;font-size:17px">Aa</span></button>
+        <button type="button" class="rail-btn" data-act="side-pin" aria-label="Menu vastzetten" title="Menu vastzetten">${I('pin')}</button>
       <button type="button" class="rail-btn" data-act="logout" aria-label="Uitloggen" title="Uitloggen">${I('logout')}</button></div></div>`;
   railWeather();
   heroPlace(); sideApply(); requestAnimationFrame(sideMeasure);
@@ -2640,14 +2807,14 @@ function renderAgenda(){
       <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
       <button class="btn danger-ghost" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="0">${I('x')}Afwijzen</button></div></div>`).join('')}</div>`;
   let html = `<div class="agw"><div class="book-bar">${bookBtn()}</div>`;
-  html += `<div class="layout"><div class="ag-cal">${renderCalendar()}</div><div class="ag-side">${dec}${renderLists()}</div></div>${renderMeters()}</div>`;
+  html += `<div class="layout"><div class="ag-cal">${nowHouse()}${renderCalendar()}</div><div class="ag-side">${dec}${renderLists()}</div></div>${renderMeters()}</div>`;
   return html;
 }
 function renderMeters(){
   const t = today(), Y = new Date().getFullYear(), A = `${Y}-01-01`, Z = `${Y+1}-01-01`, F = FAMS;
   const fam = isAdmin() ? null : S.me.family;
   const conf = S.bookings.filter(b => b.status==='bevestigd' && b.start_date < Z && b.end_date > A);
-  const per = {HT:0, RP:0, CA:0}, occ = new Set();
+  const per = Object.fromEntries(FAMS.map(c => [c, 0])), occ = new Set();
   conf.forEach(b => { if (per[b.family]===undefined) return; per[b.family] += nightsIn(b,A,Z); eachNight(b,A,Z,d => occ.add(d)); });
   const total = F.reduce((s,c)=>s+per[c],0);
   // nu in huis / eerstvolgende
@@ -2689,7 +2856,7 @@ function rangeTxt(a,b){
 function bookBtn(){
   const r = selRange();
   if (!r) return `<button class="btn block lg" id="bookBtn" data-act="new-booking">${I('bookStay','xl')}Verblijf boeken</button>
-    <button class="btn ev-btn" data-act="ev-new" aria-label="Afspraak inplannen" title="Afspraak inplannen">${I('event','xl')}</button>`;
+    <button class="btn ev-btn" data-act="ev-new" aria-label="Afspraak inplannen" title="Afspraak inplannen">${I('event','lg')}<span class="evl">Afspraak</span></button>`;
   const one = r[0]===r[1], n = one ? 0 : nights(r[0], r[1]), A = parse(r[0]);
   return `<button class="btn block lg book-sel" id="bookBtn" data-act="new-booking">${I('plus')}
       <span class="bs-txt"><b>${one ? `Boeken vanaf ${A.getDate()} ${MK[A.getMonth()]}` : `Boeken: ${rangeTxt(r[0], r[1])}`}</b><small>${one ? 'tik ook je vertrekdag, of ga door' : `${n} ${n===1?'nacht':'nachten'} · tik om door te gaan`}</small></span></button>
@@ -2722,7 +2889,7 @@ function dayCell(d){
   const deps = S.bookings.filter(b => activeBk(b) && b.end_date === d && b.end_date >= t).map(b => ({b, k:'dep'}));
   const chips = [...deps, ...bks.map(b => ({b, k: b.start_date===d && b.end_date>=t ? 'arr' : 'stay'}))];
   const hh = calHist(d), allChips = [...chips.map(chipHtml), ...hh.stays.map(histChip)], evs = calEvents(d);
-  return `<button class="day ${evs.length?'hasev':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
+  return `<button class="day ${evs.length?'hasev':''} ${d===t?'today':d<t?'past':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
     <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${parse(d).getDate()}</span>
     ${evDot(d, evs)}
     ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
@@ -2746,11 +2913,11 @@ function renderLegend(){
   const ttl = n ? `${n} nieuw: ${nv} ${nv===1?'verblijf':'verblijven'}, ${na} ${na===1?'afspraak':'afspraken'}` : 'Niets nieuws';
   return `<div class="legbox">
     <div class="leg-l"><div class="leg-g">${fam}
-        <span class="lgd"><i class="sw opt"></i>Optie</span>
+        <span class="lgd"><i class="sw opt"></i>Aanvraag</span>
         <span class="lgd"><i class="lgi">${I('luggage','xs')}</i>Gasten</span>
         <span class="lgd"><i class="lgi dk">${I('cal2','xs')}</i>Afspraak</span></div></div>
     <button type="button" class="inbox${n ? ' has' : ''}" data-act="inbox-open" title="${ttl}" aria-label="${ttl}">
-      <span class="tray">${I('inbox','xl')}${n ? `<b class="cnt">${n}</b>` : ''}</span></button></div>`;
+      <span class="tray">${I('inbox','xl')}${n ? `<b class="cnt">${n}</b>` : ''}</span><span class="inl">Nieuw</span></button></div>`;
 }
 function inboxOpen(){
   const v = getNew('verblijf').slice().sort((a,b) => a.start_date > b.start_date ? 1 : -1), a = getNew('agenda').slice().sort((x,y) => x.event_date > y.event_date ? 1 : -1);
@@ -2890,18 +3057,18 @@ async function evDel(id){
 function bookingItem(b){
   return `<button class="li" data-act="booking" data-id="${b.id}">${avatar(b.family)}
     <span class="body"><span class="ttl" style="display:block">${esc(famName(b.family))}${b.for_guests?` · ${esc(b.guest_name||'gasten')}`:''}</span>
-    <span class="meta" style="margin-top:2px"><span>${fShort(b.start_date)} – ${fShort(b.end_date)}</span><span>${I('users','xs')}${b.persons}</span>${kindOf(b)==='derden'?`<span>${I('key','xs')}derden</span>`:b.for_guests?`<span>${I('luggage','xs')}gasten</span>`:''}</span>
+    <span class="meta" style="margin-top:2px"><span>${fShort(b.start_date)} – ${fShort(b.end_date)}</span><span>${I('users','xs')}${b.persons}</span>${kindOf(b)==='derden'?`<span>${I('key','xs')}huurders</span>`:b.for_guests?`<span>${I('luggage','xs')}gasten</span>`:''}</span>
     <span class="tags">${tag(STATUS[b.status])}</span></span>${I('right','chev')}</button>`;
 }
 
 const fD = s => { const d = parse(s); return `${d.getDate()} ${MK[d.getMonth()]}`; };
 const famBlock = c => `<span class="abbr" style="background:${famCol(c)};color:${famDark(c)}">${esc(!c ? '—' : c==='ADMIN' ? 'BH' : c)}</span>`;
-const stayWho = b => { const nm = (b.guest_name || '').trim(); return kindOf(b)==='derden' ? (nm ? 'derden: ' + nm : 'derden') : b.for_guests ? (nm ? 'gasten: ' + nm : 'gasten') : 'zelf'; };
+const stayWho = b => { const nm = (b.guest_name || '').trim(); return kindOf(b)==='derden' ? (nm ? 'huurders: ' + nm : 'huurders') : b.for_guests ? (nm ? 'gasten: ' + nm : 'gasten') : 'zelf'; };
 function stayRow(b){
   const n = nights(b.start_date, b.end_date), opt = b.status==='optie';
   return `<button type="button" class="rowfix" data-act="booking" data-id="${b.id}">
     <span class="l">${famBlock(b.family)}<span class="t"><b>${n} ${n===1?'nacht':'nachten'}</b><small class="guestline" title="${esc(stayWho(b))}">${esc(stayWho(b))} · ${b.persons} pers.</small></span></span>
-    <span class="r"><span class="tx"><b>${fD(b.start_date)} – ${fD(b.end_date)}</b><small>${opt?'optie':'bevestigd'}</small></span>
+    <span class="r"><span class="tx"><b>${fD(b.start_date)} – ${fD(b.end_date)}</b><small>${opt?'aanvraag':'bevestigd'}</small></span>
       <span class="new-st ${opt?'o':''}" title="${opt?'Wacht op goedkeuring':'Bevestigd'}">${I(opt?'hourglass':'checkc','sm')}</span>${isNew('verblijf', b.id) ? newIcon() : ''}</span></button>`;
 }
 function evRow(e){
@@ -2983,8 +3150,8 @@ function bookingForm(date, end){
     <label class="lbl">Voor wie?</label>
     <div class="segctl seg3"><button class="on" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Onszelf</button>
       <button data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
-      <button data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Derden</button></div>
-    <p class="small muted" style="margin:6px 2px 0">Gasten zijn familie of vrienden die jullie uitnodigen. Derden huren zonder eigenaren erbij.</p>
+      <button data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Huurders</button></div>
+    <p class="small muted" style="margin:6px 2px 0">Gasten zijn familie of vrienden die jullie uitnodigen. Huurders huren zonder eigenaren erbij.</p>
     <div id="guestBox" class="hidden"><label class="lbl" for="fGuest">Naam van de gasten of huurders</label><input class="inp" id="fGuest" placeholder="Bijv. familie Jansen"></div>
     <div class="two"><div><label class="lbl" for="fStart">Aankomst</label><input class="inp" id="fStart" type="date" value="${s}"></div>
       <div><label class="lbl" for="fEnd">Vertrek</label><input class="inp" id="fEnd" type="date" value="${e}"></div></div>
@@ -3004,13 +3171,13 @@ async function saveBooking(){
   const { data:id, error } = await sb.rpc('create_booking', { p_start:s, p_end:e, p_for_guests:S.form.for_guests,
       p_guest_name:$('fGuest').value, p_persons:S.form.persons, p_note:$('fNote').value, p_family: isAdmin()?S.form.family:null });
   if (error) return fail(error);
-  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('Het verblijf staat erin, maar "derden" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
+  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('Het verblijf staat erin, maar "huurders" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
   S.selDay = null; S.selEnd = null; await reload(['bookings','approvals','notifs','kinds']);
   const b = S.bookings.find(x => x.id===id);
   if (b && b.status==='optie'){
     const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
-    const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een optie aangevraagd: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
-    openModal('Optie aangevraagd', `<div class="note ok" style="margin-top:6px">${I('checkc')}<span>${esc(who)} krijgt een melding in de app.</span></div>
+    const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een aanvraag gedaan: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
+    openModal('Aanvraag verstuurd', `<div class="note ok" style="margin-top:6px">${I('checkc')}<span>${esc(who)} krijgt een melding in de app.</span></div>
       <p class="muted">Wil je ze ook even een berichtje sturen?</p>
       <a class="btn wa block lg" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Stuur WhatsApp</a>
       <button class="btn ghost block" style="margin-top:10px" data-act="close">Klaar</button>`);
@@ -3031,7 +3198,7 @@ function bookingDetail(id){
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('login','sm')}</span><span class="body"><span class="sub">Aankomst</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.start_date)}</span></span></div>
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('logout','sm')}</span><span class="body"><span class="sub">Vertrek</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.end_date)}</span></span></div>
       <div class="meta"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
-        <span>${kindOf(b)==='derden'?I('key','sm')+'Derden: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
+        <span>${kindOf(b)==='derden'?I('key','sm')+'Huurders: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
       ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       ${costLine(b)}</div>
     ${aps.length?`<div class="block-h">${I('hourglass','sm')}Goedkeuring</div>${aps.map(a=>`<div class="li" style="cursor:default">${avatar(a.family,'sm')}<span class="body"><span class="ttl" style="display:block">${esc(famName(a.family))}</span>${a.note?`<span class="sub">“${esc(a.note)}”</span>`:''}</span>
@@ -3050,7 +3217,7 @@ function bookingEdit(id){
     <label class="lbl">Voor wie?</label>
     <div class="segctl seg3"><button class="${b.for_guests?'':'on'}" data-act="chip" data-g="for_guests" data-v="0">${I('home','sm')}Zelf</button>
       <button class="${b.for_guests && kindOf(b)!=='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="1">${I('luggage','sm')}Gasten</button>
-      <button class="${kindOf(b)==='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Derden</button></div>
+      <button class="${kindOf(b)==='derden'?'on':''}" data-act="chip" data-g="for_guests" data-v="2">${I('key','sm')}Huurders</button></div>
     <div id="guestBox" class="${b.for_guests?'':'hidden'}"><label class="lbl" for="fGuest">Naam van de gasten of huurders</label><input class="inp" id="fGuest" value="${esc(b.guest_name||'')}"></div>
     <div class="two"><div><label class="lbl" for="eStart">Aankomst</label><input class="inp" id="eStart" type="date" value="${b.start_date}"></div>
       <div><label class="lbl" for="eEnd">Vertrek</label><input class="inp" id="eEnd" type="date" value="${b.end_date}"></div></div>
@@ -3068,7 +3235,7 @@ async function bookingSave(id){
   const { error } = await sb.rpc('admin_update_booking', { p_booking:id, p_family:S.form.family, p_start:s, p_end:e, p_persons:S.form.persons,
     p_for_guests:S.form.for_guests, p_guest_name:$('fGuest').value, p_note:$('fNote').value, p_status:S.form.status });
   if (error) return fail(error);
-  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('"Derden" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
+  if (S.form.kind==='derden'){ const k = await sb.from('booking_kinds').upsert({ booking_id:id, kind:'derden' }); if (k.error) toast('"Huurders" kon niet worden vastgelegd. Voer eerst kosten.sql uit.', true); }
   else if (kindOf(S.bookings.find(x => x.id===id) || {}) === 'derden') await sb.from('booking_kinds').delete().eq('booking_id', id);
   closeModal(); await reload(['bookings','approvals','notifs','kinds']); toast('Verblijf aangepast'); bookingDetail(id);
 }
@@ -3118,7 +3285,7 @@ async function periodDel(id){
 }
 
 function rejectForm(id, fam){
-  openModal('Optie afwijzen', `<label class="lbl" for="rNote">Wil je een reden meegeven? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
+  openModal('Aanvraag afwijzen', `<label class="lbl" for="rNote">Wil je een reden meegeven? <span class="muted" style="font-weight:400">(mag leeg)</span></label>
     <textarea class="inp" id="rNote" placeholder="Bijv. we zijn er zelf die week"></textarea>
     <div class="btn-row" style="margin-top:16px"><button class="btn ghost" data-act="close">Terug</button>
     <button class="btn danger" data-act="confirm-reject" data-id="${id}" data-fam="${fam}">Afwijzen</button></div>`);
@@ -3129,7 +3296,7 @@ async function decide(id, fam, ok, note=null){
   if (error) return fail(error);
   await reload(['bookings','approvals','notifs']);
   const b = S.bookings.find(x=>x.id===id);
-  const txt = `Hoi ${famName(b.family)}! Jullie optie ${fShort(b.start_date)} t/m ${fShort(b.end_date)} is ${ok?'goedgekeurd 👍':'helaas afgewezen'}${note?` (${note})`:''}. ${appUrl()}`;
+  const txt = `Hoi ${famName(b.family)}! Jullie aanvraag ${fShort(b.start_date)} t/m ${fShort(b.end_date)} is ${ok?'goedgekeurd 👍':'helaas afgewezen'}${note?` (${note})`:''}. ${appUrl()}`;
   openModal(ok?'Goedgekeurd':'Afgewezen', `<div class="note ${ok?'ok':'warn'}" style="margin-top:6px">${I(ok?'checkc':'info')}<span>${esc(famName(b.family))} ziet dit in de app.</span></div>
     <p class="muted">Ook even laten weten via WhatsApp?</p>
     <a class="btn wa block lg" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Stuur WhatsApp</a>
@@ -3399,7 +3566,7 @@ function rxChips(m){
     return `<button type="button" class="rxc ${on?'on':''}" data-act="rx" data-id="${m.id}" data-k="${esc(k)}" aria-pressed="${on}" title="${esc(names)}" aria-label="${esc(RXEMO(k))} ${l.length}">${RXEMO(k)}<b>${l.length}</b></button>`; }).join('');
   return `<div class="rxrow">${chips}<button type="button" class="rxadd" data-act="msg-menu" data-id="${m.id}" aria-label="Reactie toevoegen">${I('smile','sm')}</button></div>`;
 }
-function renderPrikbord(){
+function renderPrikbordLegacy(){
   const guest = S.me.role==='gast';
   const board = guest ? 'gasten' : S.board;
   const nF = newMsgs('familie'), nG = newMsgs('gasten');
@@ -3514,12 +3681,12 @@ async function msgReply(pid){
   const ta = $('r_'+pid), t = (ta?.value||'').trim(); if (!t) return toast('Schrijf eerst een reactie', true);
   const parent = S.messages.find(m => m.id==pid); if (!parent) return;
   const guest = S.me.role==='gast';
-  const row = { author: guest ? 'GAST' : myCode(), text:t, board: msgBoard(parent), parent_id: parent.id };
+  const row = { author: guest ? 'GAST' : myCode(), text:t, board: msgBoard(parent), parent_id: parent.id }; if (parent.topic_id) row.topic_id = parent.topic_id;
   if (guest){ const nm = ($('mName')?.value||'').trim() || localStorage.getItem('gastNaam'); if (nm){ row.author_name = nm; localStorage.setItem('gastNaam', nm); } }
   busy(true); const {data, error} = await sb.from('messages').insert(row).select().single(); if (error) return fail(error);
   S.messages.unshift(data); S.open[pid] = true; busy(false); render(); toast('Reactie geplaatst');
 }
-async function msgPost(){
+async function msgPostLegacy(){
   const t = ($('mText').value||'').trim(), photo = S.draftPhoto;
   if (!t && !photo) return toast('Schrijf iets of voeg een foto toe', true);
   const guest = S.me.role==='gast';
@@ -3545,7 +3712,8 @@ async function msgPost(){
 function msgEdit(id){
   const m = S.messages.find(x => x.id==id); if (!m) return;
   openModal(m.parent_id ? 'Reactie aanpassen' : 'Bericht aanpassen', `
-    <label class="lbl" for="eText">Tekst</label>
+    ${!m.parent_id && !S.topicsMissing ? `<label class="lbl" for="eTitle">Titel <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="eTitle" maxlength="80" value="${esc(m.title || '')}">` : ''}
+      <label class="lbl" for="eText">Tekst</label>
     <textarea class="inp" id="eText" style="min-height:140px">${esc(m.text||'')}</textarea>
     <button class="btn block lg" style="margin-top:16px" data-act="msg-edit-save" data-id="${m.id}">${I('check','sm')}Opslaan</button>
     <button class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button>`);
@@ -3555,16 +3723,17 @@ async function msgEditSave(id){
   const m = S.messages.find(x => x.id==id); if (!m) return;
   const t = ($('eText')?.value || '').trim();
   if (!t && !m.photo_path) return toast('Het bericht mag niet leeg zijn', true);
-  if (t === (m.text||'').trim()){ closeModal(); return; }
+  const ttl = $('eTitle') ? ($('eTitle').value.trim() || null) : undefined, extra = ttl === undefined ? {} : { title:ttl };
+    if (t === (m.text||'').trim() && (ttl === undefined || ttl === (m.title || null))){ closeModal(); return; }
   busy(true);
   const now = new Date().toISOString();
-  let r = await sb.from('messages').update({ text:t, edited_at:now }).eq('id', id).select();
+  let r = await sb.from('messages').update(Object.assign({ text:t, edited_at:now }, extra)).eq('id', id).select();
   let noCol = false;
-  if (r.error && /edited_at/.test(r.error.message||'')){ noCol = true; r = await sb.from('messages').update({ text:t }).eq('id', id).select(); }
+  if (r.error && /edited_at/.test(r.error.message||'')){ noCol = true; r = await sb.from('messages').update(Object.assign({ text:t }, extra)).eq('id', id).select(); }
   busy(false);
   if (r.error) return fail(r.error);
   if (!r.data || !r.data.length) return toast('Opslaan is niet gelukt. Voer eerst prikbord_bewerken.sql uit in Supabase.', true);
-  m.text = t; if (!noCol) m.edited_at = now;
+  m.text = t; if (!noCol) m.edited_at = now; if (ttl !== undefined) m.title = ttl;
   closeModal(); render(); toast(noCol ? 'Aangepast (voer prikbord_bewerken.sql uit voor het label "aangepast")' : 'Bericht aangepast');
 }
 async function msgDel(id){
@@ -3649,7 +3818,7 @@ function costLine(b){
     : c.kind==='derden' ? ` (${c.n} ${c.n===1?'nacht':'nachten'} · ${eur(c.rate)} per week)`
     : ` (${c.n} ${c.n===1?'nacht':'nachten'} × ${b.persons} pers. × ${eur(c.rate)})`;
   return `<div class="costline">${I('receipt','sm')}<span>Kosten voor ${who}: <b>${eur(c.total)}</b>${calc}${b.status==='optie' ? ' · onder voorbehoud van goedkeuring' : ''}
-    ${c.kind==='derden' ? `<div class="small muted" style="font-weight:500;margin-top:2px">Verhuur aan derden${b.persons > d.max ? ` · let op: ${b.persons} personen, het tarief geldt tot ${d.max}` : ''}. ${who} betaalt dit en regelt zelf met de huurders dat het geld terugkomt.</div>`
+    ${c.kind==='derden' ? `<div class="small muted" style="font-weight:500;margin-top:2px">Verhuur aan huurders${b.persons > d.max ? ` · let op: ${b.persons} personen, het tarief geldt tot ${d.max}` : ''}. ${who} betaalt dit en regelt zelf met de huurders dat het geld terugkomt.</div>`
       : b.for_guests ? `<div class="small muted" style="font-weight:500;margin-top:2px">Gasten van ${who}: zelfde tarief. ${who} betaalt dit en regelt zelf met de gasten dat het geld terugkomt.</div>` : ''}</span></div>`;
 }
 function updateHint(){
@@ -3659,11 +3828,11 @@ function updateHint(){
   const o = othersFor(S.form.family, s, e), kind = S.form.kind==='derden' ? 'derden' : 'eigen', fam = esc(famName(S.form.family)), def = rateDefault();
   const c = stayCost({ start_date:s, end_date:e, persons:S.form.persons }, s, e, kind), nn = `${c.n} ${c.n===1?'nacht':'nachten'}`;
   const txt = kind==='derden'
-    ? `Verhuur aan derden: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} · ${eur(c.rate)} per week)` : '(tarief verschilt per periode)'}. Het tarief geldt tot ${def.max} personen${S.form.persons > def.max ? `; <b>voor ${S.form.persons} personen graag overleggen met Beheer</b>` : ''}. De kosten zijn voor ${fam}; regel met de huurders dat jullie het geld krijgen.`
+    ? `Verhuur aan huurders: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} · ${eur(c.rate)} per week)` : '(tarief verschilt per periode)'}. Het tarief geldt tot ${def.max} personen${S.form.persons > def.max ? `; <b>voor ${S.form.persons} personen graag overleggen met Beheer</b>` : ''}. De kosten zijn voor ${fam}; regel met de huurders dat jullie het geld krijgen.`
     : `Kosten: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} × ${S.form.persons} pers. × ${eur(c.rate)})` : '(tarief verschilt per periode)'}. De kosten zijn voor ${fam}${S.form.for_guests ? '; gasten die jullie uitnodigen betalen hetzelfde tarief. Regel met hen dat jullie het geld krijgen.' : '.'}`;
   el.innerHTML = (!o.length
     ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
-    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>optie</b> die zij eerst goedkeuren.</span></div>`)
+    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>aanvraag</b> die zij eerst goedkeuren.</span></div>`)
     + `<div class="note cost">${I('receipt')}<span>${txt}</span></div>`;
 }
 
@@ -3708,7 +3877,7 @@ function renderKosten(){
   const c = costYear(fam, Y), dark = famDark(fam), soft = famCol(fam), tot = c.total, pc = v => tot > 0 ? Math.max(0, v/tot*100) : 0;
   const bk = acctYear(Y), famAcct = Object.keys(ACCT_FAM).find(a => ACCT_FAM[a]===fam), bkUse = bk[famAcct], bkStort = bk[ACCT_DEP];
   const cmp = [y0, y0+1].map(y => costYear(fam, y));
-  const cmpRows = [['Eigenaarsbijdrage', x => x.fee], ['Gebruik, bevestigd', x => x.done + x.todo], ['Gebruik, in optie', x => x.opt], ['Verwacht totaal', x => x.total, true]];
+  const cmpRows = [['Eigenaarsbijdrage', x => x.fee], ['Gebruik, bevestigd', x => x.done + x.todo], ['Gebruik, aanvraag', x => x.opt], ['Verwacht totaal', x => x.total, true]];
   const special = (S.rates||[]).filter(x => x.start_date && x.start_date < `${Y+1}-01-01` && x.end_date >= `${Y}-01-01`).length;
   // grafiek per maand
   const mx = Math.max(1, ...c.months.map(m => m.conf + m.opt)), W = 360, H = 170, ch = 112, top = 22, bw = 18, step = (W-20)/12;
@@ -3716,17 +3885,17 @@ function renderKosten(){
   [0, .5, 1].forEach(f => { const y = top + ch - f*ch; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
   c.months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2, hc = m.conf/mx*ch, ho = m.opt/mx*ch; let y = top + ch;
     if (hc > 0){ y -= hc; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${hc}" rx="3" fill="${dark}"><title>${MK[i]}: ${eur(m.conf)} bevestigd</title></rect>`; }
-    if (ho > 0){ y -= ho; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${ho}" rx="3" fill="${soft}" stroke="${dark}" stroke-width="1" stroke-dasharray="3 2"><title>${MK[i]}: ${eur(m.opt)} in optie</title></rect>`; }
+    if (ho > 0){ y -= ho; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${ho}" rx="3" fill="${soft}" stroke="${dark}" stroke-width="1" stroke-dasharray="3 2"><title>${MK[i]}: ${eur(m.opt)} aanvraag</title></rect>`; }
     if (m.conf + m.opt > 0) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink2)">${Math.round(m.conf + m.opt)}</text>`;
     svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
   svg += `</svg>`;
   const fb = F.map(k => { const x = costYear(k, Y), m2 = Math.max(1, ...F.map(z => costYear(z, Y).total));
     return `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur0(x.total)}</span></div>
       <div class="track"><i style="width:${x.sure/m2*100}%;background:${famDark(k)}"></i><i style="width:${x.opt/m2*100}%;background:${famCol(k)}"></i></div>
-      <div class="sub">${eur0(x.fee)} eigenaarsbijdrage + ${eur0(x.use)} gebruik${x.opt ? ` (waarvan ${eur0(x.opt)} in optie)` : ''}</div></div>`; }).join('');
+      <div class="sub">${eur0(x.fee)} eigenaarsbijdrage + ${eur0(x.use)} gebruik${x.opt ? ` (waarvan ${eur0(x.opt)} aanvraag)` : ''}</div></div>`; }).join('');
   const stays = c.stays.map(({b, kind, isOpt, n, cost}) => `<button type="button" class="krow kbtn" data-act="booking" data-id="${b.id}">${famBlock(b.family)}
-      <div class="kl"><b>${fShort(b.start_date)} – ${fShort(b.end_date)}</b><small>${n} ${n===1?'nacht':'nachten'}${kind==='derden' ? ' · verhuur aan derden' : ` × ${b.persons} pers.${b.for_guests ? ' · gasten' : ''}`}</small></div>
-      <div class="kr"><b class="amt">${eur(cost)}</b><span class="tag ${isOpt?'t-warn':'t-ok'}">${isOpt?'Optie':'Bevestigd'}</span></div></button>`).join('');
+      <div class="kl"><b>${fShort(b.start_date)} – ${fShort(b.end_date)}</b><small>${n} ${n===1?'nacht':'nachten'}${kind==='derden' ? ' · verhuur aan huurders' : ` × ${b.persons} pers.${b.for_guests ? ' · gasten' : ''}`}</small></div>
+      <div class="kr"><b class="amt">${eur(cost)}</b><span class="tag ${isOpt?'t-warn':'t-ok'}">${isOpt?'Aanvraag':'Bevestigd'}</span></div></button>`).join('');
   return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('receipt','sm')}</span><div><h2>Kosten ${nm}</h2><div class="small muted">Wat jullie betalen in ${Y} en wat je nog kunt verwachten</div></div></div></div>
       ${isAdmin() ? `<div class="fchips" style="margin:0 0 8px">${F.map(k => `<button type="button" class="${k===fam?'on':''}" data-act="ins-fam" data-v="${k}"><i class="dot" style="background:${famDark(k)}"></i>${esc(famName(k))}</button>`).join('')}</div>` : ''}
       ${ychips(yrs, 'ins-year', Y)}
@@ -3736,7 +3905,7 @@ function renderKosten(){
       ${kRow('#94A3B8', 'Eigenaarsbijdrage', 'vaste lasten, per koppel per jaar', c.fee)}
       ${kRow(dark, 'Gebruik, al geweest', 'bevestigde nachten t/m gisteren', c.done)}
       ${kRow(`linear-gradient(${dark},${dark})`, 'Gebruik, nog gepland', 'bevestigde nachten vanaf vandaag', c.todo)}
-      ${kRow(soft, 'Gebruik, in optie', 'wacht nog op goedkeuring', c.opt)}
+      ${kRow(soft, 'Gebruik, aanvraag', 'wacht nog op goedkeuring', c.opt)}
       ${kRow('transparent', `Verwacht totaal ${Y}`, c.opt ? `${eur(c.sure)} zeker, ${eur(c.opt)} nog onder voorbehoud` : 'alles bevestigd', c.total, 'tot')}
       ${(bkUse || bkStort) ? `<div class="note cost" style="margin-top:12px">${I('file')}<span><b>Uit de boekhouding ${Y}</b> (Exploitatierekening): ${bkUse ? `gebruik ${nm} <b>${eur0(bkUse.actual)}</b>` : ''}${bkUse && bkStort ? ' · ' : ''}${bkStort ? `stortingen eigenaren samen <b>${eur0(bkStort.actual)}</b>` : ''}.</span></div>` : ''}</div>
     <div class="layout"><div>
@@ -3750,11 +3919,11 @@ function renderKosten(){
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><h3>Zo wordt het berekend</h3></div></div>
         ${kRow('#94A3B8', 'Eigenaarsbijdrage', 'vaste lasten, per koppel per jaar', feeFor(Y))}
         ${kRow(dark, 'Gebruik eigenaren', 'per nacht per persoon, ook voor gasten (familie, vrienden) die jullie uitnodigen', def.person)}
-        ${kRow(soft, 'Derden zonder eigenaren', `per week, tot ${def.max} personen`, def.week)}
+        ${kRow(soft, 'Huurders zonder eigenaren', `per week, tot ${def.max} personen`, def.week)}
         ${special ? `<p class="hint">In ${special} ${special===1?'periode':'periodes'} van ${Y} geldt een afwijkend tarief; dat is al verwerkt.</p>` : ''}
         <p class="hint">De kosten zijn voor de familie die boekt. Bij gasten of huurders regelt die familie zelf dat het geld terugkomt.</p></div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><div><h3>Gebruikskosten per maand</h3><div class="small muted">${nm} in ${Y}</div></div></div></div>${svg}
-        <div class="legend"><span><i class="sw" style="background:${dark}"></i>Bevestigd</span><span><i class="sw" style="background:${soft};border:1px dashed ${dark}"></i>In optie</span></div></div>
+        <div class="legend"><span><i class="sw" style="background:${dark}"></i>Bevestigd</span><span><i class="sw" style="background:${soft};border:1px dashed ${dark}"></i>Aanvraag</span></div></div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><div><h3>Alle families ${Y}</h3><div class="small muted">Eigenaarsbijdrage plus gebruik</div></div></div></div>${fb}</div>
     </div></div>
     <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Bedragen zijn berekend uit de verblijven in de app: nachten × personen × tarief. Het gaat om een verwachting, geen factuur.</p>`;
@@ -4090,12 +4259,12 @@ function renderRates(){
   return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('tag','sm')}</span><div><h2>Tarieven</h2><div class="small muted">De kosten zijn voor de familie die boekt</div></div></div></div>
     <div class="two"><div><label class="lbl" for="rFee">Eigenaarsbijdrage (€ per jaar)</label><input class="inp" id="rFee" type="number" inputmode="decimal" step="10" min="0" value="${d.fee}"></div>
       <div><label class="lbl" for="rPers">Eigenaren (€ per nacht p.p.)</label><input class="inp" id="rPers" type="number" inputmode="decimal" step="0.5" min="0" value="${d.person}"></div></div>
-    <div class="two"><div><label class="lbl" for="rWeek">Derden (€ per week)</label><input class="inp" id="rWeek" type="number" inputmode="decimal" step="10" min="0" value="${d.week}"></div>
-      <div><label class="lbl" for="rMax">Derden (max. personen)</label><input class="inp" id="rMax" type="number" inputmode="numeric" step="1" min="1" value="${d.max}"></div></div>
+    <div class="two"><div><label class="lbl" for="rWeek">Huurders (€ per week)</label><input class="inp" id="rWeek" type="number" inputmode="decimal" step="10" min="0" value="${d.week}"></div>
+      <div><label class="lbl" for="rMax">Huurders (max. personen)</label><input class="inp" id="rMax" type="number" inputmode="numeric" step="1" min="1" value="${d.max}"></div></div>
     <button type="button" class="btn block" style="margin-top:14px" data-act="rate-default-save">Standaardtarieven opslaan</button>
     <div class="block-h">${I('calendar','sm')}Afwijkend tarief per periode</div>
     ${per.length ? per.map(r => `<div class="period-row click" data-act="rate-edit" data-id="${r.id}"><span class="bar" style="background:var(--accent)"></span>
-      <div style="flex:1;min-width:0"><b>${esc(r.note || 'Afwijkend tarief')}</b><div class="small muted">${fShort(r.start_date)} – ${fShort(r.end_date)} · eigenaren ${eur(nv(r.rate_person, d.person))} · derden ${eur(nv(r.rate_week, d.week))}</div></div>${I('edit','sm')}</div>`).join('')
+      <div style="flex:1;min-width:0"><b>${esc(r.note || 'Afwijkend tarief')}</b><div class="small muted">${fShort(r.start_date)} – ${fShort(r.end_date)} · eigenaren ${eur(nv(r.rate_person, d.person))} · huurders ${eur(nv(r.rate_week, d.week))}</div></div>${I('edit','sm')}</div>`).join('')
       : `<p class="small muted" style="margin:0">Geen afwijkende periodes. Overal geldt het standaardtarief.</p>`}
     <button type="button" class="btn tonal block" style="margin-top:12px" data-act="rate-edit">${I('plus','sm')}Tarief voor een periode toevoegen</button>
     <div class="block-h">${I('receipt','sm')}Eigenaarsbijdrage per jaar</div>
@@ -4123,7 +4292,7 @@ function rateEdit(id){
       <div><label class="lbl" for="rEnd">Tot en met</label><input class="inp" type="date" id="rEnd" value="${r?.end_date || ''}"></div></div>
     <label class="lbl" for="rNote">Omschrijving <span class="muted" style="font-weight:400">(mag leeg)</span></label><input class="inp" id="rNote" placeholder="Bijv. hoogseizoen" value="${esc(r?.note || '')}">
     <div class="two"><div><label class="lbl" for="rP2">Eigenaren, per nacht p.p. (€)</label><input class="inp" id="rP2" type="number" inputmode="decimal" step="0.5" min="0" value="${nv(r?.rate_person, d.person)}"></div>
-      <div><label class="lbl" for="rW2">Derden, per week (€)</label><input class="inp" id="rW2" type="number" inputmode="decimal" step="10" min="0" value="${nv(r?.rate_week, d.week)}"></div></div>
+      <div><label class="lbl" for="rW2">Huurders, per week (€)</label><input class="inp" id="rW2" type="number" inputmode="decimal" step="10" min="0" value="${nv(r?.rate_week, d.week)}"></div></div>
     <div class="note warn">${I('info')}<span>Dit tarief geldt voor elke nacht in deze periode. Buiten de periode geldt het standaardtarief.</span></div>
     <button type="button" class="btn block lg" style="margin-top:18px" data-act="rate-save" data-id="${r?.id || ''}">${I('check')}Opslaan</button>
     ${r ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="rate-del" data-id="${r.id}">${I('trash','sm')}Verwijderen</button>` : ''}`);
@@ -4352,7 +4521,7 @@ function renderInzichtOverzicht(){
   const conf = S.bookings.filter(b => b.status==='bevestigd' && inYear(b));
   const opt  = S.bookings.filter(b => b.status==='optie' && inYear(b));
   const per = {}; F.forEach(c => per[c] = {n:0, g:0, st:0, pn:0, opt:0});
-  const months = Array.from({length:12}, () => ({HT:0, RP:0, CA:0}));
+  const months = Array.from({length:12}, () => Object.fromEntries(FAMS.map(c => [c, 0])));
   const occ = new Set();
   conf.forEach(b => { const o = per[b.family]; if (!o) return; const n = nightsIn(b,A,Z);
     o.n += n; o.st++; o.pn += n*(b.persons||0); if (b.for_guests) o.g += n;
@@ -4370,7 +4539,7 @@ function renderInzichtOverzicht(){
   // volgende verblijf
   const nxt = S.bookings.filter(b => b.family===fam && activeBk(b) && b.end_date > t).sort((a,b) => a.start_date > b.start_date ? 1 : -1)[0];
   const nxtV = !nxt ? '–' : nxt.start_date <= t ? 'Nu' : nights(t, nxt.start_date);
-  const nxtS = !nxt ? 'nog niets gepland' : nxt.start_date <= t ? `in huis t/m ${fShort(nxt.end_date)}` : `dagen tot ${fShort(nxt.start_date)}${nxt.status==='optie'?' (optie)':''}`;
+  const nxtS = !nxt ? 'nog niets gepland' : nxt.start_date <= t ? `in huis t/m ${fShort(nxt.end_date)}` : `dagen tot ${fShort(nxt.start_date)}${nxt.status==='optie'?' (aanvraag)':''}`;
   // klussen
   const inY = s => s && s.slice(0,4)===String(Y);
   const kOpen = S.chores.filter(c => c.status==='open' && c.assigned_family===fam).length;
@@ -4383,14 +4552,14 @@ function renderInzichtOverzicht(){
   const bars = F.map(c => { const o = per[c];
     return `<div class="hb"><div class="top"><b>${esc(famName(c))}</b>${c===fam?'<span class="me-t">jullie</span>':''}<span class="num">${o.n} <span class="small muted" style="font-weight:600">dagen</span></span></div>
       <div class="track"><i style="width:${o.n/maxN*100}%;background:${famDark(c)}"></i><i style="width:${o.opt/maxN*100}%;background:${famCol(c)}"></i></div>
-      <div class="sub">${total?Math.round(o.n/total*100):0}% van alle dagen · ${o.st} ${o.st===1?'verblijf':'verblijven'} · ${o.g} met gasten${o.opt?` · ${o.opt} in optie`:''}</div></div>`; }).join('');
+      <div class="sub">${total?Math.round(o.n/total*100):0}% van alle dagen · ${o.st} ${o.st===1?'verblijf':'verblijven'} · ${o.g} met gasten${o.opt?` · ${o.opt} aanvraag`:''}</div></div>`; }).join('');
   // maandgrafiek (gestapeld)
-  const mMax = Math.max(1, ...months.map(m => m.HT+m.RP+m.CA)), W = 360, H = 170, ch = 120, top = 18, bw = 18, step = (W-20)/12;
+  const mMax = Math.max(1, ...months.map(m => FAMS.reduce((t, c) => t + (m[c] || 0), 0))), W = 360, H = 170, ch = 120, top = 18, bw = 18, step = (W-20)/12;
   let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Geboekte dagen per maand">`;
   [0, .5, 1].forEach(f => { const y = top + ch - f*ch; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
   months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2; let y = top + ch;
     F.forEach(c => { const h = m[c]/mMax*ch; if (h > 0){ y -= h; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${famDark(c)}"${c===fam?'':' opacity=".55"'}><title>${famName(c)}: ${m[c]} dagen</title></rect>`; } });
-    const tot = m.HT+m.RP+m.CA; if (tot) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink2)">${tot}</text>`;
+    const tot = FAMS.reduce((t2, c2) => t2 + (m[c2] || 0), 0); if (tot) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink2)">${tot}</text>`;
     svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
   svg += `</svg>`;
   // donut eigen periodes
@@ -4404,13 +4573,13 @@ function renderInzichtOverzicht(){
       ${isAdmin()?`<div class="fchips" style="margin:0 0 8px">${F.map(c=>`<button class="${c===fam?'on':''}" data-act="ins-fam" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i>${esc(famName(c))}</button>`).join('')}</div>`:''}
       <div class="fchips" style="margin:0">${[y0-1, y0, y0+1].map(y=>`<button class="${y===Y?'on':''}" data-act="ins-year" data-v="${y}">${y}</button>`).join('')}</div></div>
     <div class="stats">
-      ${stat('calendar', me.n, 'dagen', `Geboekt in ${Y}`, `${me.st} ${me.st===1?'verblijf':'verblijven'}${me.opt?` · ${me.opt} in optie`:''}`)}
+      ${stat('calendar', me.n, 'dagen', `Geboekt in ${Y}`, `${me.st} ${me.st===1?'verblijf':'verblijven'}${me.opt?` · ${me.opt} aanvraag`:''}`)}
       ${stat('luggage', me.g, 'dagen', 'Met gasten', `${me.n?Math.round(me.g/me.n*100):0}% van jullie dagen`)}
       ${stat('users', me.pn, '', 'Persoonsnachten', me.st?`gem. ${(me.pn/Math.max(1,me.n)).toFixed(1)} personen`:'')}
       ${stat('hourglass', nxtV, '', 'Volgend verblijf', nxtS)}</div>
     <div class="layout"><div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h3>Geboekte dagen per familie</h3><div class="small muted">${total} dagen in ${Y} · huis ${occPct}% van het jaar in gebruik</div></div></div></div>
-        ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>In optie</span></div></div>
+        ${bars}<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--ink2)"></i>Bevestigd</span><span><i class="sw" style="background:#CBD5E1"></i>Aanvraag</span></div></div>
       <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('calendar','sm')}</span><h3>Dagen per maand</h3></div></div>${svg}
         <div class="legend">${F.map(c=>`<span><i class="sw" style="background:${famDark(c)};${c===fam?'':'opacity:.55'}"></i>${esc(famName(c))}</span>`).join('')}</div></div>
     </div><div>
@@ -4423,7 +4592,7 @@ function renderInzichtOverzicht(){
         ${stays.length ? stays.map(bookingItem).join('') : empty('calendar','Nog geen verblijven in dit jaar')}</div>
     </div></div>
     ${renderFamCards(fam)}
-    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Eén dag = één overnachting. Alleen bevestigde verblijven tellen mee in de totalen; opties staan er apart bij.</p>`;
+    <p class="small muted" style="margin:4px 4px 0">${I('info','xs')} Eén dag = één overnachting. Alleen bevestigde verblijven tellen mee in de totalen; aanvragen staan er apart bij.</p>`;
 }
 
 /* ---------- profiel ---------- */
@@ -4635,6 +4804,7 @@ function bAlgemeen(){
        ${bSave('set-guestwelcome')}`)}
   ${vTemplateCard()}
   ${kinderenCard()}
+    ${prikbordCard()}
   ${bCard('tag','Soorten klussen','De keuzes bij een nieuwe klus. Een soort die je verwijdert blijft zichtbaar bij klussen die hem al hebben.',
     `<div id="ccList">${S.bCats.map(([n,ic],i) => `<div class="ccrow"><span class="chore-ic">${I(ic)}</span><div class="ccf"><input class="inp ccn" data-i="${i}" value="${esc(n)}" aria-label="Naam van de soort"><select class="inp cci" data-i="${i}" aria-label="Icoon">${CICONS.map(([k,lab]) => `<option value="${k}" ${k===ic?'selected':''}>${lab}</option>`).join('')}</select></div><button type="button" class="iconbtn" data-act="cat-del" data-i="${i}" aria-label="Soort verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
      <button type="button" class="btn tonal block" style="margin-top:12px" data-act="cat-add">${I('plus','sm')}Soort toevoegen</button>${bSave('set-cats')}`)}
@@ -5314,7 +5484,9 @@ function bOverdracht(){
   ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
     `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
      <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()} · versie ${APP_BUILD}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
-  ${bCard('list','Regels per dag','Controleer of de betalingen per dag uit de Excel-bestanden in de database staan.',
+  ${bCard('checkc','Installatiecontrole','Kijkt of alle onderdelen in Supabase staan, geeft ontbrekende scripts om te kopi\u00ebren en laat zien welke instellingen nog op de standaardwaarde staan.',
+      `<button type="button" class="btn block" data-act="inst-check">${I('search','sm')}Controleren</button>`)}
+    ${bCard('list','Regels per dag','Controleer of de betalingen per dag uit de Excel-bestanden in de database staan.',
     `<button type="button" class="btn tonal block" data-act="yl-check">${I('search','sm')}Controleren</button>`)}
   ${bCard('download','Alles downloaden','Eén zipbestand met wat je kiest. Handig als back-up of om de app over te dragen.',
     `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
@@ -5332,11 +5504,13 @@ function bOverdracht(){
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
       <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
       <li><b>Jaarcijfers en de regels per dag</b><span>Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen (de Exploitatierekening per jaar).</span></li>
-      <li><b>Historie: verblijven, afspraken en gasten van eerdere jaren</b><span>Tab Agenda \u2192 Historie. Beheer kan alles corrigeren en gasten aan een familie koppelen.</span></li>
+      <li><b>Prikbord: onderwerpen en gastenboek</b><span>Onderwerpen maak je op het prikbord zelf aan. Wat families en gasten mogen en of gastenberichten eerst worden goedgekeurd: tab Algemeen.</span></li>
+        <li><b>Historie: verblijven, afspraken en gasten van eerdere jaren</b><span>Tab Agenda \u2192 Historie. Beheer kan alles corrigeren en gasten aan een familie koppelen.</span></li>
         <li><b>Vergaderingen: agenda, notulen, acties en standaardagenda</b><span>Tab Eigenaren \u2192 Vergadering. De standaardpunten van een nieuwe agenda staan in Beheer \u2192 Algemeen.</span></li>
         <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
       <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
-      <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
+      <li><b>Aantal families en hun afkortingen (H&T, R&P, C&A)</b><span>Staan vast in de app en de database. Namen, kleuren, afkortingen, e-mailadressen en rekeningnummers pas je wel zelf aan (tab Families). Een vierde familie toevoegen kan niet zonder aanpassing van de app.</span></li>
+        <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
       <li><b>Verbinding met de database</b><span>Alleen de twee regels <i>SUPABASE_URL</i> en <i>SUPABASE_KEY</i> bovenin index.html.</span></li>
      </ol>`)}
   </div></div>`;
@@ -6308,6 +6482,207 @@ notify pgrst, 'reload schema';
 -- Controle: moet 2 regels tonen
 select table_name from information_schema.tables
  where table_schema = 'public' and table_name in ('history_stays', 'history_events') order by table_name;
+`,
+  '10-prikbord-gastenboek.sql': `-- =====================================================================
+-- Prikbord met onderwerpen (zoals draadjes op Reddit) + Gastenboek
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Veilig om meerdere keren uit te voeren. Bestaande berichten blijven staan.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (app_is_admin() en app_settings bestaan).
+--
+-- Wat doet dit?
+--   * Onderwerpen: elk bericht hoort bij een onderwerp. De bestaande berichten worden
+--     ondergebracht bij twee onderwerpen die dit script aanmaakt:
+--       "Families onderling" (het oude familiebord) en "Voor iedereen" (het oude gastenbord).
+--   * Onderwerpen "Ook gasten" zijn zichtbaar voor gasten, de andere alleen voor de families.
+--   * Families mogen onderwerpen aanmaken en hun eigen onderwerpen aanpassen. Vastzetten, sluiten en
+--     verwijderen kan alleen Beheer.
+--   * Gastenboek: gasten (en families) laten een bericht met hooguit een foto achter.
+--     Of Beheer berichten van gasten eerst moet goedkeuren, stel je in via Beheer > Algemeen.
+--     Berichten van gasten zijn pas zichtbaar voor anderen nadat ze zijn goedgekeurd.
+--     Dat wordt hier in de database afgedwongen, niet alleen in de app.
+-- =====================================================================
+
+-- 0. Hulpfuncties (dezelfde als in andere scripts; hier opnieuw zodat dit script ook los werkt)
+create or replace function public.app_is_member()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text in ('familie', 'admin') limit 1), false)
+$$;
+grant execute on function public.app_is_member() to authenticated;
+
+create or replace function public.app_my_code()
+returns text
+language sql stable security definer
+set search_path = public
+as $$
+  select case when a.role::text = 'admin' then 'ADMIN'
+              when a.role::text = 'gast'  then 'GAST'
+              else a.family::text end
+    from public.my_account() a
+   limit 1
+$$;
+grant execute on function public.app_my_code() to authenticated;
+
+-- 1. Onderwerpen
+create table if not exists public.board_topics (
+  id          bigint generated always as identity primary key,
+  name        text not null check (char_length(trim(name)) between 2 and 60),
+  description text,
+  icon        text not null default 'chat',
+  color       text not null default 'blauw',
+  audience    text not null default 'familie' check (audience in ('familie', 'iedereen')),
+  pinned      boolean not null default false,
+  closed      boolean not null default false,
+  sort_order  int not null default 0,
+  created_by  text,
+  created_at  timestamptz not null default now()
+);
+
+alter table public.messages add column if not exists topic_id bigint references public.board_topics(id) on delete cascade;
+alter table public.messages add column if not exists title text;
+create index if not exists messages_topic_idx on public.messages (topic_id, created_at desc);
+
+-- Bewaker: families kunnen alleen de uiterlijke gegevens van hun eigen onderwerp aanpassen
+create or replace function public.board_topics_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then return new; end if;      -- SQL Editor
+  if tg_op = 'INSERT' then
+    new.created_by := public.app_my_code();
+    if not public.app_is_admin() then
+      new.pinned := false; new.closed := false; new.sort_order := 0;
+    end if;
+  elsif not public.app_is_admin() then
+    new.pinned := old.pinned; new.closed := old.closed; new.audience := old.audience;
+    new.sort_order := old.sort_order; new.created_by := old.created_by;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists board_topics_guard_t on public.board_topics;
+create trigger board_topics_guard_t before insert or update on public.board_topics
+  for each row execute function public.board_topics_guard();
+
+alter table public.board_topics enable row level security;
+grant select, insert, update, delete on public.board_topics to authenticated;
+revoke all on public.board_topics from anon;
+drop policy if exists "topics_lezen"   on public.board_topics;
+drop policy if exists "topics_toevoegen" on public.board_topics;
+drop policy if exists "topics_wijzigen"  on public.board_topics;
+drop policy if exists "topics_verwijderen" on public.board_topics;
+create policy "topics_lezen"       on public.board_topics for select to authenticated using (public.app_is_member() or audience = 'iedereen');
+create policy "topics_toevoegen"   on public.board_topics for insert to authenticated with check (public.app_is_member());
+create policy "topics_wijzigen"    on public.board_topics for update to authenticated
+  using (public.app_is_admin() or created_by = public.app_my_code())
+  with check (public.app_is_admin() or created_by = public.app_my_code());
+create policy "topics_verwijderen" on public.board_topics for delete to authenticated using (public.app_is_admin());
+
+-- Twee beginonderwerpen en de bestaande berichten daaronder zetten (alleen als er nog geen onderwerpen zijn)
+do $do$
+declare fam bigint; alle bigint;
+begin
+  if not exists (select 1 from public.board_topics) then
+    insert into public.board_topics (name, description, icon, color, audience, pinned, sort_order, created_by)
+    values ('Families onderling', 'Praktische afspraken en nieuws, alleen voor de families', 'home', 'blauw', 'familie', true, 1, 'ADMIN');
+    insert into public.board_topics (name, description, icon, color, audience, sort_order, created_by)
+    values ('Voor iedereen', 'Berichten die ook de gasten zien', 'users', 'groen', 'iedereen', 2, 'ADMIN');
+  end if;
+  select id into fam  from public.board_topics where audience = 'familie'  order by id limit 1;
+  select id into alle from public.board_topics where audience = 'iedereen' order by id limit 1;
+  update public.messages set topic_id = fam  where topic_id is null and coalesce(board, 'familie') <> 'gasten';
+  update public.messages set topic_id = alle where topic_id is null and board = 'gasten';
+end
+$do$;
+
+-- 2. Gastenboek
+create table if not exists public.guestbook (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  author      text not null,                  -- GAST, ADMIN of een familiecode (wordt hier bepaald, niet door de app)
+  author_name text not null check (char_length(trim(author_name)) between 1 and 60),
+  text        text not null check (char_length(trim("text")) between 1 and 1000),
+  photo_path  text,                           -- hooguit een foto per bericht
+  status      text not null default 'wacht' check (status in ('wacht', 'goedgekeurd', 'afgewezen')),
+  decided_at  timestamptz,
+  decided_by  text
+);
+create index if not exists guestbook_status_idx on public.guestbook (status, created_at desc);
+
+-- Bewaker: bepaalt wie het schreef en of het eerst goedgekeurd moet worden
+create or replace function public.guestbook_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me text := public.app_my_code();
+  moderate boolean;
+begin
+  if tg_op = 'INSERT' then
+    if auth.uid() is null then return new; end if;     -- SQL Editor
+    if me is null then
+      raise exception 'Geen toegang tot het gastenboek' using errcode = '42501';
+    end if;
+    new.author := me;
+    if me = 'GAST' then
+      -- hooguit 10 nieuwe gastenberichten per uur in totaal, tegen misbruik
+      if (select count(*) from public.guestbook g where g.author = 'GAST' and g.created_at > now() - interval '1 hour') >= 10 then
+        raise exception 'Er zijn net veel berichten geplaatst. Probeer het later nog eens.';
+      end if;
+      select coalesce((select (s.value ->> 'moderate')::boolean from public.app_settings s where s.key = 'guestbook'), true) into moderate;
+      new.status := case when moderate then 'wacht' else 'goedgekeurd' end;
+    else
+      new.status := 'goedgekeurd';
+    end if;
+    new.decided_at := case when new.status = 'goedgekeurd' then now() else null end;
+    new.decided_by := case when new.status = 'goedgekeurd' and me <> 'GAST' then me else null end;
+    new.created_at := now();
+  elsif new.status is distinct from old.status then
+    new.decided_at := now();
+    new.decided_by := public.app_my_code();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists guestbook_guard_t on public.guestbook;
+create trigger guestbook_guard_t before insert or update on public.guestbook
+  for each row execute function public.guestbook_guard();
+
+alter table public.guestbook enable row level security;
+grant select, insert, update, delete on public.guestbook to authenticated;
+revoke all on public.guestbook from anon;
+drop policy if exists "gb_lezen"        on public.guestbook;
+drop policy if exists "gb_toevoegen"    on public.guestbook;
+drop policy if exists "gb_beheer_u"     on public.guestbook;
+drop policy if exists "gb_beheer_d"     on public.guestbook;
+create policy "gb_lezen"     on public.guestbook for select to authenticated using (status = 'goedgekeurd' or public.app_is_admin());
+create policy "gb_toevoegen" on public.guestbook for insert to authenticated with check (public.app_my_code() is not null);
+create policy "gb_beheer_u"  on public.guestbook for update to authenticated using (public.app_is_admin()) with check (public.app_is_admin());
+create policy "gb_beheer_d"  on public.guestbook for delete to authenticated using (public.app_is_admin());
+
+-- 3. Opslag voor de foto's van het gastenboek (prive: alleen wie is ingelogd kan ze zien)
+insert into storage.buckets (id, name, public) values ('gastenboek', 'gastenboek', false)
+  on conflict (id) do update set public = false;
+drop policy if exists "gb_files_lezen"       on storage.objects;
+drop policy if exists "gb_files_toevoegen"   on storage.objects;
+drop policy if exists "gb_files_verwijderen" on storage.objects;
+create policy "gb_files_lezen"       on storage.objects for select to authenticated using (bucket_id = 'gastenboek');
+create policy "gb_files_toevoegen"   on storage.objects for insert to authenticated with check (bucket_id = 'gastenboek' and public.app_my_code() is not null);
+create policy "gb_files_verwijderen" on storage.objects for delete to authenticated using (bucket_id = 'gastenboek' and public.app_is_admin());
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 2 regels tonen (de twee tabellen), en daaronder het aantal onderwerpen
+select table_name from information_schema.tables
+ where table_schema = 'public' and table_name in ('board_topics', 'guestbook') order by table_name;
+select count(*) as onderwerpen from public.board_topics;
 `
 };
 
@@ -6349,7 +6724,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','history_stays','history_events','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','history_stays','history_events','board_topics','guestbook','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -6399,6 +6774,7 @@ async function dlAll(){
       (await T('profiles') || []).forEach(p => p.photo_path && jobs.push(['profielen', p.photo_path]));
       (await T('declarations') || []).forEach(d => (d.photos || []).forEach(p => p && jobs.push(['declaraties', p])));
         (await T('meeting_files') || []).forEach(f => f.path && jobs.push(['vergaderingen', f.path]));
+        (await T('guestbook') || []).forEach(g => g.photo_path && jobs.push(['gastenboek', g.photo_path]));
       try{ const l = await sb.storage.from('login_avatars').list('', { limit:100 }); (l.data || []).filter(f => f.name && f.id !== null && !/^\./.test(f.name)).forEach(f => jobs.push(['login_avatars', f.name])); }catch{}
       let done = 0, fails = 0; const q = jobs.slice();
       const worker = async () => { while (q.length && alive()){ const [b, p] = q.shift(); try{ const r = await sb.storage.from(b).download(p); if (r.error || !r.data) throw r.error || new Error('leeg'); add(`fotos/${b}/${p}`, new Uint8Array(await r.data.arrayBuffer())); }catch{ fails++; } done++; step(`Foto\u2019s ophalen… ${done}/${jobs.length}`, .68 + .26 * done / Math.max(1, jobs.length)); } };
@@ -6483,7 +6859,7 @@ function eigSub(cur){
     const m = vCur(); if (!m) return null;
     return { label:'Vergadering', act:'v-view', on:S.vView, items:[['agenda', 'Agenda', vItems(m.id).length], ['notulen', 'Notulen', 0], ['acties', 'Acties', vActs(m.id).filter(a => a.status === 'open').length]] };
   }
-  if (cur === 'cijfers') return { label:'Cijfers', act:'ins-tab', on:S.insTab || 'overzicht', items:[['overzicht', 'Overzicht', 0], ['kosten', 'Kosten', 0], ['jaren', 'Jaaroverzicht', 0]] };
+  if (cur === 'cijfers') return { label:'Cijfers', act:'ins-tab', on:S.insTab || 'overzicht', items:[['overzicht', 'Overzicht', 0], ['kosten', 'Kosten', 0], ['jaren', 'Boekhouding', 0]] };
   const dv = declViews();
   return dv.length > 1 ? { label:'Declaraties', act:'decl-view', on:S.declView, items:dv } : null;
 }
@@ -6843,7 +7219,7 @@ function hYears(){
 const hName = b => b.kind === 'eigen' && hFamOk(b.family) ? famName(b.family) : b.label;
 function hWho(b){
   if (b.kind === 'eigen') return b.guests ? 'met ' + b.guests : 'eigen verblijf';
-  if (b.kind === 'derden') return 'derden (huur)';
+  if (b.kind === 'derden') return 'huurders';
   return 'gasten' + (hFamOk(b.family) ? ' van ' + famAbbr(b.family) : '');
 }
 function hDates(a, b){            // "30 apr – 7 mei", met jaar erbij als het over de jaargrens gaat
@@ -6949,7 +7325,7 @@ function hGuestsHtml(){
   if (!groups.length) return empty('users', 'Nog geen gasten in de historie');
   const todo = groups.filter(g => g.state !== 'ok').length;
   const intro = admin
-    ? `<div class="note ${todo ? 'warn' : 'ok'}" style="margin:0 0 12px">${I(todo ? 'alert' : 'checkc')}<span>${todo ? `<b>${todo} ${todo === 1 ? 'gast' : 'gasten'} om te controleren.</b> Kies de familie die hen uitnodigde. Het geldt voor al hun verblijven. Waren het huurders, kies Derden. Kinderen worden herkend aan hun voornaam (Beheer → Algemeen → Kinderen per familie).` : '<b>Alle gasten zijn toegewezen.</b> Tik op een andere familie als er toch iets niet klopt.'}</span></div>`
+    ? `<div class="note ${todo ? 'warn' : 'ok'}" style="margin:0 0 12px">${I(todo ? 'alert' : 'checkc')}<span>${todo ? `<b>${todo} ${todo === 1 ? 'gast' : 'gasten'} om te controleren.</b> Kies de familie die hen uitnodigde. Het geldt voor al hun verblijven. Waren het huurders, kies Huurders. Kinderen worden herkend aan hun voornaam (Beheer → Algemeen → Kinderen per familie).` : '<b>Alle gasten zijn toegewezen.</b> Tik op een andere familie als er toch iets niet klopt.'}</span></div>`
     : `<p class="small muted" style="margin:0 2px 12px">Gasten horen bij de familie die hen uitnodigde.</p>`;
   const rows = groups.map(g => {
     const stat = g.state === 'unknown' ? `<span class="tag t-warn nodot">${I('alert', 'xs')}Nog toewijzen</span>`
@@ -6957,8 +7333,8 @@ function hGuestsHtml(){
       : g.state === 'check' ? `<span class="tag t-warn nodot">${I('hourglass', 'xs')}Klopt dit?</span>`
       : `<span class="tag t-ok nodot">${I('checkc', 'xs')}Bevestigd</span>`;
     const kidLine = g.guess ? `<small class="hkid">${I('heart', 'xs')}${esc(g.kids.join(', '))} ${g.kids.length === 1 ? 'is' : 'zijn'} kind van ${esc(famName(g.guess))}</small>` : '';
-    const chips = admin ? `<div class="hgc" role="group" aria-label="Familie van ${esc(g.label)}">${FAMS.map(c => `<button type="button" class="${g.fam === c ? 'on' : ''} ${g.guess === c && g.fam !== c ? 'sug' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i><span class="fl">${esc(famName(c))}</span><span class="fa">${esc(famAbbr(c))}</span>${g.guess === c && g.fam !== c ? '<em>voorstel</em>' : ''}</button>`).join('')}<button type="button" class="${g.derden ? 'on' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="derden">${I('key', 'xs')}Derden</button>${g.state === 'check' && (g.fam || g.derden) ? `<button type="button" class="ok" data-act="h-guest" data-g="${esc(g.label)}" data-v="${g.derden ? 'derden' : g.fam}">${I('check', 'xs')}Klopt</button>` : ''}</div>`
-      : `<div class="small muted" style="margin-top:6px">${g.derden ? 'Derden (huur)' : g.fam ? 'Gasten van ' + esc(famName(g.fam)) : 'Familie nog niet bekend'}</div>`;
+    const chips = admin ? `<div class="hgc" role="group" aria-label="Familie van ${esc(g.label)}">${FAMS.map(c => `<button type="button" class="${g.fam === c ? 'on' : ''} ${g.guess === c && g.fam !== c ? 'sug' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i><span class="fl">${esc(famName(c))}</span><span class="fa">${esc(famAbbr(c))}</span>${g.guess === c && g.fam !== c ? '<em>voorstel</em>' : ''}</button>`).join('')}<button type="button" class="${g.derden ? 'on' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="derden">${I('key', 'xs')}Huurders</button>${g.state === 'check' && (g.fam || g.derden) ? `<button type="button" class="ok" data-act="h-guest" data-g="${esc(g.label)}" data-v="${g.derden ? 'derden' : g.fam}">${I('check', 'xs')}Klopt</button>` : ''}</div>`
+      : `<div class="small muted" style="margin-top:6px">${g.derden ? 'Huurders' : g.fam ? 'Gasten van ' + esc(famName(g.fam)) : 'Familie nog niet bekend'}</div>`;
     const when = g.rows.slice().sort((a, b) => a.start_date < b.start_date ? -1 : 1).map(b => `${fD(b.start_date)} ${hYearOf(b.start_date)}`).join(' · ');
     return `<div class="hg ${g.state}"><div class="hg-h"><div style="min-width:0"><b>${esc(g.label)}</b><small>${g.rows.length} ${g.rows.length === 1 ? 'verblijf' : 'verblijven'} · ${g.nights} nachten</small><small>${esc(when)}</small>${kidLine}</div>${stat}</div>${g.mixed ? `<div class="small" style="color:#8A5A00;margin-top:6px">Verschillende families bij verschillende verblijven. Kies er één om gelijk te trekken.</div>` : ''}${chips}</div>`;
   }).join('');
@@ -6971,7 +7347,7 @@ async function hGuestSet(label, val){
   rows.forEach(b => Object.assign(b, patch)); hRefresh();
   const r = await sb.from('history_stays').update(patch).in('id', rows.map(b => b.id)).select();
   if (r.error || !r.data || r.data.length !== rows.length){ was.forEach(w => Object.assign(w.b, { kind:w.kind, family:w.family, needs_check:w.needs_check })); hRefresh(); return toast(r.error ? 'Opslaan lukte niet: ' + hErr(r.error).message : 'Opslaan lukte niet. Alleen Beheer mag dit.', true); }
-  toast(val === 'derden' ? `${label}: derden` : `${label}: gasten van ${famName(val)}`);
+  toast(val === 'derden' ? `${label}: huurders` : `${label}: gasten van ${famName(val)}`);
 }
 
 /* ---------- formulieren: verblijf ---------- */
@@ -6980,10 +7356,10 @@ function hStayForm(id){
   S.form = { id:b ? b.id : null, h_kind:b ? b.kind : 'gasten', h_fam:b ? (b.family || '') : '' };
   openModal(b ? 'Verblijf aanpassen' : 'Verblijf toevoegen', `<div class="pform">
     ${vTxt('hs_label', 'Naam (zoals in de agenda)', b ? b.label : '', 'maxlength="80" autocomplete="off" placeholder="Bijv. Marijn en Bianca"')}
-    <label class="lbl">Soort</label>${vChips('h_kind', S.form.h_kind, [['eigen', 'Eigen verblijf'], ['gasten', 'Gasten'], ['derden', 'Derden']])}
+    <label class="lbl">Soort</label>${vChips('h_kind', S.form.h_kind, [['eigen', 'Eigen verblijf'], ['gasten', 'Gasten'], ['derden', 'Huurders']])}
     <label class="lbl">Familie</label>${vChips('h_fam', S.form.h_fam, [...FAMS.map(c => [c, famName(c)]), ['', 'Nog niet bekend']])}
     <div id="hsSug"></div>
-    <p class="hint">Bij gasten: de familie die hen uitnodigde. Bij derden (huurders) hoort geen familie.</p>
+    <p class="hint">Bij gasten: de familie die hen uitnodigde. Bij huurders hoort geen familie.</p>
     ${vTxt('hs_guests', 'Wie waren er bij? <span class="muted" style="font-weight:400">(mag leeg)</span>', b ? b.guests : '', 'maxlength="120" autocomplete="off"')}
     <div class="two"><div><label class="lbl" for="hs_start">Aankomst</label><input class="inp" type="date" id="hs_start" value="${esc(b ? b.start_date : '')}"></div>
       <div><label class="lbl" for="hs_end">Vertrek</label><input class="inp" type="date" id="hs_end" value="${esc(b ? b.end_date : '')}"></div></div>
@@ -7107,7 +7483,7 @@ const histDayHas = d => { const h = calHist(d); return !!(h.stays.length || h.ev
 function histChip(h){
   const fam = hFamOk(h.family) ? h.family : '', col = fam ? famCol(fam) : '#E5E7EB', dk = fam ? famDark(fam) : '#64748B';
   const ic = h.kind === 'gasten' ? 'luggage' : h.kind === 'derden' ? 'key' : '';
-  return `<span class="bk bevestigd stay hist" style="color:${dk};--fc:${col};--fd:${dk}" title="${esc(hName(h))}"><span class="code">${esc(fam ? famInit(fam) : h.kind === 'derden' ? 'D' : '?')}</span>${ic ? `<span style="display:contents">${I(ic).replace('class="i ', 'class="i lug ')}</span>` : ''}</span>`;
+  return `<span class="bk bevestigd stay hist" style="color:${dk};--fc:${col};--fd:${dk}" title="${esc(hName(h))}"><span class="code">${esc(fam ? famInit(fam) : h.kind === 'derden' ? 'H' : '?')}</span>${ic ? `<span style="display:contents">${I(ic).replace('class="i ', 'class="i lug ')}</span>` : ''}</span>`;
 }
 function histDayInfo(d){
   const h = calHist(d); S.hFrom = 'cal'; S._pop = 'histday';
@@ -7124,12 +7500,446 @@ function calJumpHtml(){
     <div class="jgrid">${MND.map((nm, m) => `<button type="button" class="${jy === S.calY && m === S.calM ? 'on' : ''} ${jy === n.getFullYear() && m === n.getMonth() ? 'cur' : ''}" data-act="cal-jump-m" data-y="${jy}" data-m="${m}" ${have.has(jy + '-' + m) ? '' : 'disabled'}>${nm.slice(0, 3)}</button>`).join('')}</div>`;
 }
 
+/* ============================== TEKST EN WEERGAVE ============================== */
+const TS_MAP = { n:1, l:1.15, xl:1.3 };
+function weergaveApply(k){
+  const v = TS_MAP[k] || 1, r = document.documentElement;
+  r.style.setProperty('--ts', v); r.style.setProperty('--tsc', Math.min(v, 1.15));
+  try{ k === 'n' ? localStorage.removeItem('textScale') : localStorage.setItem('textScale', k); }catch{}
+}
+function weergaveOpen(){
+  let cur = 'n', calm = false; try{ cur = localStorage.getItem('textScale') || 'n'; calm = localStorage.getItem('calm') === '1'; }catch{}
+  openModal('Tekst en weergave', `<p class="muted" style="margin:6px 0 12px">Kies wat voor jou het prettigst leest. Dit onthoudt de app alleen op dit apparaat.</p>
+    <label class="lbl">Tekstgrootte</label>
+    <div class="sizepick" role="radiogroup" aria-label="Tekstgrootte">${[['n', 'Normaal', 'aa1'], ['l', 'Groot', 'aa2'], ['xl', 'Extra groot', 'aa3']].map(([k, l, c]) => `<button type="button" role="radio" aria-checked="${cur === k}" class="${cur === k ? 'on' : ''}" data-act="ts-set" data-v="${k}"><span class="${c}">Aa</span><span class="sl">${l}</span></button>`).join('')}</div>
+    <label class="tgl bf" style="margin-top:20px"><input type="checkbox" id="calmOn" data-change="calm-set" ${calm ? 'checked' : ''}><span class="trk"></span><span class="tx">Rustige weergave<small>Effen vlakken, sterker contrast en niets dat beweegt.</small></span></label>
+    <div class="wg-demo"><b>Zo ziet tekst eruit</b>Helen & Toon zijn in huis tot vrijdag 19 juni. Daarna komen Rita & Paul.</div>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="close">${I('check', 'sm')}Klaar</button>`);
+}
+function calmSet(on){
+  document.documentElement.classList.toggle('calm', !!on);
+  try{ on ? localStorage.setItem('calm', '1') : localStorage.removeItem('calm'); }catch{}
+}
+/* ============================== NU IN HUIS (bovenaan de agenda) ============================== */
+function nowHouse(){
+  if (!isMember()) return '';
+  const t = today(), act = S.bookings.filter(activeBk).sort((a, b) => a.start_date > b.start_date ? 1 : a.start_date < b.start_date ? -1 : 0);
+  const now = act.find(b => b.start_date <= t && b.end_date > t), next = act.find(b => b.start_date > t);
+  const dl = x => { const d = parse(x); return `${DAG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]}`; };
+  const who = b => `<b>${esc(famName(b.family))}</b>${b.for_guests && b.guest_name ? ` (gasten: ${esc(b.guest_name)})` : ''}`;
+  const l1 = now ? `Nu in huis: ${who(now)}, vertrek ${dl(now.end_date)}.` : 'Op dit moment is er niemand in huis.';
+  const l2 = next ? `Daarna: ${who(next)} vanaf ${dl(next.start_date)}${next.status === 'optie' ? ' (wacht op goedkeuring)' : ''}.` : 'Daarna staat er nog niets gepland.';
+  return `<div class="nowhouse" role="status">${I(now ? 'home' : 'moon', 'lg')}<div><div>${l1}</div><div>${l2}</div></div></div>`;
+}
+/* ============================== FOUTMELDINGEN ============================== */
+let LASTACT = null;
+const REC_ACT = /(save|del|post|send|done|reopen|approve|reject-go|paid|pay-all|undo|withdraw|submit|upload|klus|decide|import|gen-periods|login|clean|reset|add|^rx$|^mm-do$|^mm-rx$)/;
+function errInfo(e){
+  const raw = String((e && e.message) || e || ''), code = String((e && (e.code || e.status)) || ''), admin = !!(S.me && S.me.role === 'admin');
+  if (/Failed to fetch|NetworkError|Load failed|network request failed|timeout|ERR_INTERNET|ERR_NETWORK/i.test(raw)) return { msg:'Er is geen verbinding met internet. Controleer je wifi of mobiele data en probeer het daarna opnieuw.', det:raw };
+  if (/JWT|not authenticated|invalid.*token|refresh_token|session.*(expired|missing)/i.test(raw)) return { msg:'Je bent niet meer ingelogd. Log opnieuw in en probeer het nog eens.', det:raw };
+  if (/row-level security|permission denied|alleen beheer|not allowed/i.test(raw) || code === '42501') return { msg:'Dit mag je met dit account niet doen. Denk je dat het wel moet kunnen, vraag het dan aan Beheer.', det:raw };
+  if (/duplicate key|already exists|unique constraint/i.test(raw)) return { msg:'Dit staat er al. Controleer wat je hebt ingevuld.', det:raw };
+  if (/^Voer eerst/i.test(raw)) return admin ? { msg:raw, det:'' } : { msg:'Dit onderdeel is nog niet klaar voor gebruik. Vraag Beheer om het aan te zetten.', det:raw };
+  if (/^(Vul|Kies|Geen|Dit|Deze|Het|De|Er|Opslaan|Alleen|Je |Maak|Gebruik|Controleer|Een |Die |Zet|Minstens|Maximaal)/.test(raw) && !/[{}]|undefined|Error:/.test(raw)) return { msg:raw, det:'' };
+  return { msg:'Dat is niet gelukt. Probeer het nog eens. Blijft het misgaan, vraag het dan aan Beheer.', det:raw };
+}
+function showError(info){
+  let b = $('errbox'); if (!b){ b = document.createElement('div'); b.id = 'errbox'; b.setAttribute('role', 'alertdialog'); b.setAttribute('aria-live', 'assertive'); document.body.appendChild(b); }
+  const admin = !!(S.me && S.me.role === 'admin'), retry = LASTACT && Date.now() - LASTACT.t < 25000;
+  b.innerHTML = `<div class="eb-h">${I('alert')}<span>${esc(info.msg)}</span></div>${info.det && admin ? `<div class="eb-det">Technische melding: ${esc(info.det)}</div>` : ''}
+    <div class="eb-btns">${retry ? `<button type="button" class="btn" data-act="err-retry">${I('refresh', 'sm')}Probeer opnieuw</button>` : ''}<button type="button" class="btn ghost" data-act="err-close">Sluiten</button></div>`;
+  b.classList.remove('hidden');
+}
+function errRetry(){
+  const a = LASTACT, b0 = $('errbox'); if (b0) b0.classList.add('hidden'); if (!a) return;
+  const b = document.createElement('button'); Object.keys(a.ds).forEach(k => { b.dataset[k] = a.ds[k]; }); b.style.display = 'none'; document.body.appendChild(b); b.click(); setTimeout(() => b.remove(), 60);
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#toast')) $('toast').className = 'hidden'; });
+/* ============================== PRIKBORD: onderwerpen (zoals draadjes) en gastenboek ============================== */
+const TCOL = { blauw:['#DCEBFA','#1F4E79'], groen:['#DDF0DA','#2F6B2A'], roze:['#FBDDE4','#8A2E45'], oranje:['#FFE6C9','#9A4A22'], paars:['#E8E0F7','#5B3FA0'], geel:['#FBF0C4','#7A5A00'], turkoois:['#D2F0F0','#17707A'], grijs:['#E8ECF1','#475569'] };
+const TICONS = ['chat','home','wrench','tree','cart','car','heart','sun','flame','droplet','bolt','map','key','sparkle','luggage','smile','leaf','calendar'];
+const tCol = t => TCOL[t && t.color] || TCOL.blauw;
+const topicById = id => (S.topics || []).find(t => String(t.id) === String(id));
+const topicMsgs = id => S.messages.filter(m => String(m.topic_id) === String(id));
+const topicsVisible = () => (S.topics || []).filter(t => isMember() || t.audience === 'iedereen');
+const canMakeTopic = () => !!S.me && (isAdmin() || (S.me.role === 'familie' && setGet('prikbord').familiesCreate !== false));
+const canEditTopic = t => !!S.me && (isAdmin() || (S.me.role === 'familie' && t.created_by === S.me.family));
+const tErr = e => /board_topics|topic_id|guestbook|gastenboek|schema cache|does not exist|could not find/i.test((e && e.message) || '') ? new Error('Voer eerst het script voor onderwerpen en gastenboek uit (Beheer → Overdracht → Installatiecontrole).') : e;
+const pbSeenKey = id => 'pbSeen_' + id;
+function pbSeen(t){ try{ return localStorage.getItem(pbSeenKey(t.id)) || localStorage.getItem('prikbordGezien_' + (t.audience === 'iedereen' ? 'gasten' : 'familie')) || localStorage.getItem('prikbordGezien') || ''; }catch{ return ''; } }
+function topicStats(t){
+  const L = topicMsgs(t.id), seen = pbSeen(t), me = reactAuthor();
+  return { posts: L.filter(m => !m.parent_id).length, replies: L.filter(m => m.parent_id).length, last: L.reduce((a, m) => m.created_at > a ? m.created_at : a, ''), n: L.filter(m => m.created_at > seen && m.author !== me).length };
+}
+const pbNewTotal = () => S.topicsMissing ? 0 : topicsVisible().reduce((s, t) => s + topicStats(t).n, 0);
+/* ---- gastenboek: wat staat er, wie ziet wat ---- */
+const gbCfg = () => setGet('guestbook');
+const gbVisible = () => !!S.me && gbCfg().on !== false && (!S.gbMissing || isAdmin());
+const gbApproved = () => (S.gbook || []).filter(g => g.status === 'goedgekeurd').sort((a, b) => a.created_at < b.created_at ? 1 : -1);
+const gbPending = () => isAdmin() ? (S.gbook || []).filter(g => g.status === 'wacht').sort((a, b) => a.created_at < b.created_at ? -1 : 1) : [];
+const gbHidden = () => isAdmin() ? (S.gbook || []).filter(g => g.status === 'afgewezen').sort((a, b) => a.created_at < b.created_at ? 1 : -1) : [];
+function gbNewCount(){
+  if (!gbVisible() || S.gbMissing) return 0;
+  if (isAdmin()) return gbPending().length;
+  let s = null; try{ s = localStorage.getItem('gbGezien'); }catch{}
+  if (s === null){ try{ localStorage.setItem('gbGezien', new Date().toISOString()); }catch{} return 0; }
+  return gbApproved().filter(g => g.created_at > s && g.author !== reactAuthor()).length;
+}
+function pbBadge(){
+  if (!S.me || S.tab === 'prikbord') return 0;
+  if (S.topicsMissing) return S.me.role === 'gast' ? newMsgs('gasten') : newMsgs('familie') + newMsgs('gasten');
+  return pbNewTotal() + gbNewCount();
+}
+async function loadGbPhotos(){
+  const paths = (S.gbook || []).map(g => g.photo_path).filter(Boolean);
+  S.gbUrls = paths.length ? await signUrls('gastenboek', paths) : {};
+}
+const pbSetupNote = () => isAdmin() ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Onderwerpen en het gastenboek staan nog niet aan. Ga naar <b>Beheer → Overdracht → Installatiecontrole</b>, kopieer daar het ontbrekende script en voer het één keer uit in Supabase. Tot die tijd werkt het prikbord zoals het was.</span></div>` : '';
+
+/* ============================== PAGINA ============================== */
+function renderPrikbord(){
+  if (S.topicsMissing) return pbSetupNote() + renderPrikbordLegacy();
+  const guest = S.me.role === 'gast', gbOn = gbVisible();
+  if (!S.pbView) S.pbView = guest && gbOn ? 'gastenboek' : 'topics';
+  if (S.pbView === 'gastenboek' && !gbOn) S.pbView = 'topics';
+  const nT = pbNewTotal(), nG = gbNewCount(), cnt = n => n ? `<span class="cnt new">${n}</span>` : '';
+  const seg = gbOn ? `<div class="segctl" role="tablist" aria-label="Prikbord" style="margin-bottom:14px">
+      <button type="button" role="tab" aria-selected="${S.pbView === 'topics'}" class="${S.pbView === 'topics' ? 'on' : ''}" data-act="pb-view" data-v="topics">${I('chat', 'sm')}<span>Onderwerpen</span>${S.pbView !== 'topics' ? cnt(nT) : ''}</button>
+      <button type="button" role="tab" aria-selected="${S.pbView === 'gastenboek'}" class="${S.pbView === 'gastenboek' ? 'on' : ''}" data-act="pb-view" data-v="gastenboek">${I('heart', 'sm')}<span>${esc(gbCfg().title || 'Gastenboek')}</span>${S.pbView !== 'gastenboek' ? cnt(nG) : ''}</button></div>` : '';
+  let body;
+  if (S.pbView === 'gastenboek') body = renderGastenboek();
+  else {
+    const t = S.pbTopic && topicsVisible().find(x => String(x.id) === String(S.pbTopic));
+    if (S.pbTopic && !t) S.pbTopic = null;
+    body = t ? renderTopicPage(t) : renderTopicList();
+  }
+  return seg + body;
+}
+function renderTopicCard(t, st){
+  const [bg, fg] = tCol(t), meta = [];
+  meta.push(st.posts ? `${st.posts} ${st.posts === 1 ? 'bericht' : 'berichten'}${st.replies ? ` · ${st.replies} ${st.replies === 1 ? 'reactie' : 'reacties'}` : ''}` : 'nog geen berichten');
+  if (st.last) meta.push('laatst ' + fmtAgo(st.last));
+  return `<button type="button" class="tpc" data-act="topic-open" data-id="${t.id}">
+    <span class="tpi" style="background:${bg};color:${fg}">${I(t.icon || 'chat')}</span>
+    <span class="tpb"><b>${esc(t.name)}${t.pinned ? `<i class="tpn" title="Vastgezet">${I('pin', 'xs')}</i>` : ''}${t.closed ? `<i class="tpn" title="Gesloten">${I('lock', 'xs')}</i>` : ''}</b>
+      ${t.description ? `<small class="tpd">${esc(t.description)}</small>` : ''}
+      <small class="tpm">${meta.join(' · ')}${isMember() && t.audience === 'iedereen' ? ` · <span class="tag t-due nodot tsm">${I('luggage', 'xs')}Ook gasten</span>` : ''}</small></span>
+    ${st.n ? `<span class="cnt new">${st.n}</span>` : ''}${I('right', 'chev')}</button>`;
+}
+function renderTopicList(){
+  const list = topicsVisible().slice(), st = {}; list.forEach(t => st[t.id] = topicStats(t));
+  list.sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || ((st[b.id].last || '') > (st[a.id].last || '') ? 1 : (st[b.id].last || '') < (st[a.id].last || '') ? -1 : 0) || (a.sort_order - b.sort_order) || (a.id - b.id));
+  const guest = S.me.role === 'gast';
+  return `${canMakeTopic() ? `<button type="button" class="btn tonal block" style="margin-bottom:14px" data-act="topic-new">${I('plus', 'sm')}Nieuw onderwerp</button>` : ''}
+    ${guest ? `<div class="board-info">${I('users', 'xs')}Berichten hier zijn zichtbaar voor de families en alle gasten.</div>` : ''}
+    ${list.length ? `<div class="tlist">${list.map(t => renderTopicCard(t, st[t.id])).join('')}</div>` : `<div class="card">${empty('chat', 'Nog geen onderwerpen' + (canMakeTopic() ? '. Maak het eerste onderwerp aan.' : ''))}</div>`}`;
+}
+function pbComposer(t){
+  const guest = S.me.role === 'gast';
+  return `<div class="card pbcomp"><div class="composer">${avatar(guest ? 'GAST' : myCode())}<div class="grow">
+      ${guest ? `<input class="inp" id="mName" placeholder="Je naam (bijv. familie Jansen)" value="${esc(localStorage.getItem('gastNaam') || '')}" style="margin-bottom:10px">` : ''}
+      <input class="inp" id="mTitle" maxlength="80" placeholder="Titel (mag leeg)" value="${esc(S.draftTitle || '')}" style="margin-bottom:10px" autocomplete="off">
+      <textarea class="inp" id="mText" placeholder="Schrijf je bericht…" style="min-height:96px">${esc(S.draft || '')}</textarea>
+      <label class="filepick" style="margin-top:10px">${I('camera')}<span class="fn" data-ph="Foto toevoegen">${esc(S.draftPhoto ? S.draftPhoto.name : 'Foto toevoegen')}</span><input id="mPhoto" type="file" accept="image/*"></label>
+      <div class="btn-row" style="margin-top:12px"><button type="button" class="btn ghost" data-act="pb-compose-cancel">Annuleren</button><button type="button" class="btn" data-act="msg-post">${I('send', 'sm')}Plaatsen</button></div></div></div></div>`;
+}
+function renderTopicPage(t){
+  const guest = S.me.role === 'gast', [bg, fg] = tCol(t), seenBefore = pbSeen(t), sort = S.pbSort || 'activiteit';
+  try{ localStorage.setItem(pbSeenKey(t.id), new Date().toISOString()); }catch{}
+  const all = topicMsgs(t.id), kids = {};
+  all.filter(m => m.parent_id).forEach(m => (kids[m.parent_id] ||= []).push(m));
+  Object.values(kids).forEach(l => l.sort((a, b) => a.created_at > b.created_at ? 1 : -1));
+  const lastAct = m => { const k = kids[m.id]; return k && k.length ? k[k.length - 1].created_at : m.created_at; };
+  const rxN = m => S.reactions.filter(r => r.message_id == m.id).length, hot = m => rxN(m) + ((kids[m.id] || []).length) * 2;
+  const list = all.filter(m => !m.parent_id).sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (sort === 'nieuw' ? (a.created_at < b.created_at ? 1 : -1) : sort === 'populair' ? ((hot(b) - hot(a)) || (a.created_at < b.created_at ? 1 : -1)) : (lastAct(b) > lastAct(a) ? 1 : -1)));
+  const whoTxt = m => m.author === 'GAST' ? (m.author_name || 'Gast') : famName(m.author);
+  const who = m => m.author === 'GAST' ? `${esc(m.author_name || 'Gast')} <span class="gtag">${I('luggage', 'xs')}gast</span>` : esc(famName(m.author));
+  const edTag = m => m.edited_at ? ` <span class="edtag">(aangepast)</span>` : '';
+  const photoMsgs = list.filter(m => m.photo_path && S.msgUrls[m.photo_path]);
+  S._lbSets.pb = photoMsgs.map(m => ({ url:S.msgUrls[m.photo_path], title:`Foto van ${whoTxt(m)}`, sub:fTime(m.created_at), name:m.photo_path }));
+  const thread = m => {
+    const k = kids[m.id] || [], open = S.open[m.id], nNew = k.filter(r => r.created_at > seenBefore && r.author !== reactAuthor()).length, shown = open ? k : k.slice(-2);
+    return `<div class="thread">
+      ${k.length > 2 && !open ? `<button class="tlink" data-act="t-open" data-id="${m.id}">${I('chat', 'xs')}Alle ${k.length} reacties tonen${nNew ? ` <span class="nw">${nNew} nieuw</span>` : ''}</button>` : ''}
+      ${shown.map(r => `<div class="reply" data-msg="${r.id}">${avatar(r.author)}<div style="flex:1;min-width:0"><div class="h"><b>${who(r)}</b><span>${fTime(r.created_at)}${edTag(r)}</span></div><div class="txt">${esc(r.text)}</div>${rxChips(r)}</div>
+        <button type="button" class="mdots" data-act="msg-menu" data-id="${r.id}" aria-label="Opties voor deze reactie">${I('more', 'sm')}</button></div>`).join('')}
+      ${t.closed ? '' : open === 'r' ? `<div class="rbox"><textarea class="inp" id="r_${m.id}" placeholder="Schrijf een reactie…"></textarea><button class="btn" data-act="t-send" data-id="${m.id}" aria-label="Reactie plaatsen">${I('send', 'sm')}</button></div>`
+        : `<button class="tlink" data-act="t-reply" data-id="${m.id}">${I('reply', 'xs')}Reageren${k.length && k.length <= 2 ? ` · ${k.length} ${k.length === 1 ? 'reactie' : 'reacties'}` : ''}</button>`}
+    </div>`;
+  };
+  const sorts = [['activiteit', 'Laatste activiteit'], ['nieuw', 'Nieuwste'], ['populair', 'Populair']];
+  const posts = list.length ? list.map(m => `<div class="post ${m.pinned ? 'pinned' : ''}" data-msg="${m.id}">${avatar(m.author)}
+      <div class="body"><div class="h"><b>${who(m)}</b><span>${fTime(m.created_at)}${edTag(m)}</span>${m.pinned ? `<span class="tag t-warn nodot" style="height:24px">${I('pin', 'xs')}Vastgezet</span>` : ''}<button type="button" class="mdots" data-act="msg-menu" data-id="${m.id}" aria-label="Opties voor dit bericht">${I('more', 'sm')}</button></div>
+        ${m.title ? `<div class="ptitle">${esc(m.title)}</div>` : ''}${m.text ? `<div class="txt">${esc(m.text)}</div>` : ''}
+        ${m.photo_path && S.msgUrls[m.photo_path] ? `<button type="button" class="pimg" data-act="lb-open" data-set="pb" data-i="${photoMsgs.indexOf(m)}" aria-label="Foto bekijken"><img src="${S.msgUrls[m.photo_path]}" alt="Foto bij het bericht" loading="lazy" decoding="async"></button>` : ''}
+        ${rxChips(m)}${thread(m)}</div></div>`).join('')
+    : `<div class="card">${empty('chat', t.closed ? 'In dit onderwerp is niets geplaatst' : 'Nog geen berichten. Wees de eerste!')}</div>`;
+  return `<button type="button" class="al-back" data-act="topic-back">${I('left', 'sm')}Alle onderwerpen</button>
+    <div class="card tphead"><div class="tpt"><span class="tpi lg" style="background:${bg};color:${fg}">${I(t.icon || 'chat')}</span>
+      <div style="flex:1;min-width:0"><h2>${esc(t.name)}</h2>${t.description ? `<div class="small muted">${esc(t.description)}</div>` : ''}
+        <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${t.audience === 'iedereen' ? `<span class="tag t-due nodot">${I('luggage', 'xs')}Ook gasten</span>` : `<span class="tag t-mute nodot">${I('home', 'xs')}Alleen families</span>`}${t.closed ? `<span class="tag t-warn nodot">${I('lock', 'xs')}Gesloten</span>` : ''}</div></div>
+      ${canEditTopic(t) ? `<button type="button" class="iconbtn" data-act="topic-edit" data-id="${t.id}" aria-label="Onderwerp aanpassen">${I('edit', 'sm')}</button>` : ''}</div></div>
+    ${t.closed ? `<div class="note warn" style="margin:0 0 12px">${I('lock')}<span>Dit onderwerp is gesloten: er kunnen geen nieuwe berichten of reacties meer bij.</span></div>`
+      : S.pbCompose ? pbComposer(t) : `<button type="button" class="btn block lg" style="margin-bottom:12px" data-act="pb-compose">${I('plus')}Nieuw bericht</button>`}
+    ${list.length > 1 ? `<div class="fchips" role="group" aria-label="Sorteren">${sorts.map(([k, l]) => `<button type="button" class="${sort === k ? 'on' : ''}" data-act="pb-sort" data-v="${k}">${l}</button>`).join('')}</div>` : ''}
+    ${posts}`;
+}
+/* ---------- onderwerpen: aanmaken, aanpassen, sluiten, verwijderen ---------- */
+function topicForm(id){
+  const t = id ? topicById(id) : null, admin = isAdmin();
+  S.form = { id:t ? t.id : null, t_icon:t ? t.icon : 'chat', t_color:t ? t.color : 'blauw', t_aud:t ? t.audience : 'familie' };
+  openModal(t ? 'Onderwerp aanpassen' : 'Nieuw onderwerp', `<div class="pform">
+    ${vTxt('tf_name', 'Naam van het onderwerp', t ? t.name : '', 'maxlength="60" autocomplete="off" placeholder="Bijv. Klussen en materiaal"')}
+    ${vTxt('tf_desc', 'Waar gaat het over? <span class="muted" style="font-weight:400">(mag leeg)</span>', t ? t.description : '', 'maxlength="120" autocomplete="off" placeholder="Eén korte zin"')}
+    <label class="lbl">Icoon</label><div class="icon-pick">${TICONS.map(k => `<button type="button" class="${S.form.t_icon === k ? 'on' : ''}" data-act="chip" data-g="t_icon" data-v="${k}" aria-label="${k}">${I(k)}</button>`).join('')}</div>
+    <label class="lbl">Kleur</label><div class="tcols">${Object.keys(TCOL).map(k => `<button type="button" class="tcol ${S.form.t_color === k ? 'on' : ''}" data-act="chip" data-g="t_color" data-v="${k}" style="background:${TCOL[k][0]};color:${TCOL[k][1]}" aria-label="${k}">${I('check', 'sm')}</button>`).join('')}</div>
+    ${!t ? `<label class="lbl">Wie mag meelezen en meeschrijven?</label>${vChips('t_aud', S.form.t_aud, [['familie', 'Alleen families'], ['iedereen', 'Ook gasten']])}<p class="hint">Bij "Ook gasten" zien en schrijven de gasten mee. Dit kun je later niet meer wijzigen, Beheer kan dat wel.</p>`
+      : admin ? `<label class="lbl">Wie mag meelezen en meeschrijven?</label>${vChips('t_aud', S.form.t_aud, [['familie', 'Alleen families'], ['iedereen', 'Ook gasten']])}` : ''}
+    ${admin ? bSwitch('tf_pin', 'Bovenaan vastzetten', !!(t && t.pinned), 'Staat dan altijd boven de andere onderwerpen.') + bSwitch('tf_closed', 'Sluiten voor nieuwe berichten', !!(t && t.closed), 'Mensen kunnen het nog wel teruglezen.') : ''}
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="topic-save">${I('check', 'sm')}Opslaan</button>
+    ${t && admin ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="topic-del" data-id="${t.id}">${I('trash', 'sm')}Onderwerp verwijderen</button>` : ''}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div>`);
+  setTimeout(() => { if (!t && matchMedia('(pointer:fine)').matches && $('tf_name')) $('tf_name').focus(); }, 80);
+}
+async function topicSave(){
+  const f = S.form, name = $('tf_name').value.trim(), admin = isAdmin(), old = f.id ? topicById(f.id) : null;
+  if (name.length < 2) return toast('Geef het onderwerp een naam', true);
+  if ((S.topics || []).some(x => String(x.id) !== String(f.id) && x.name.trim().toLowerCase() === name.toLowerCase())) return toast('Dit onderwerp bestaat al', true);
+  const row = { name, description:$('tf_desc').value.trim() || null, icon:f.t_icon, color:f.t_color };
+  if (!old || admin) row.audience = f.t_aud;
+  if (admin){ row.pinned = $('tf_pin').checked; row.closed = $('tf_closed').checked; }
+  const widen = old && admin && old.audience === 'familie' && row.audience === 'iedereen';
+  if (widen && !await ask('Ook zichtbaar voor gasten?', `Alle berichten in "${old.name}" worden dan ook zichtbaar voor de gasten.`, 'Ja, zichtbaar maken')) return topicForm(f.id);
+  busy(true);
+  try{
+    const res = old ? await sb.from('board_topics').update(row).eq('id', old.id).select() : await sb.from('board_topics').insert(row).select();
+    if (res.error) throw tErr(res.error);
+    if (!res.data || !res.data.length) throw new Error('Opslaan lukte niet. Misschien mag je dit onderwerp niet aanpassen.');
+    if (old && admin && old.audience !== row.audience){ const r2 = await sb.from('messages').update({ board: row.audience === 'iedereen' ? 'gasten' : 'familie' }).eq('topic_id', old.id).select(); if (r2.error) throw r2.error; }
+    const nid = old ? old.id : res.data[0].id;
+    closeModal(); await loadAll(['topics', 'messages']); busy(false);
+    if (!old){ S.pbView = 'topics'; S.pbTopic = nid; }
+    render(); pageTop(); toast(old ? 'Opgeslagen' : 'Onderwerp aangemaakt');
+  }catch(e){ fail(e); }
+}
+async function topicDel(id){
+  const t = topicById(id); if (!t) return; const n = topicMsgs(id).length;
+  if (!await ask('Onderwerp verwijderen?', n ? `"${t.name}" en de ${n} ${n === 1 ? 'bericht' : 'berichten'} erin worden definitief verwijderd. Liever alleen sluiten? Zet dan "Sluiten voor nieuwe berichten" aan.` : `"${t.name}" wordt verwijderd.`, 'Verwijderen', true)) return topicForm(id);
+  busy(true);
+  try{
+    const paths = topicMsgs(id).map(m => m.photo_path).filter(Boolean);
+    const r = await sb.from('board_topics').delete().eq('id', id); if (r.error) throw tErr(r.error);
+    if (paths.length){ try{ await sb.storage.from('prikbord').remove(paths); }catch{} }
+    S.pbTopic = null; closeModal(); await loadAll(['topics', 'messages', 'reactions']); busy(false); render(); pageTop(); toast('Verwijderd');
+  }catch(e){ fail(e); }
+}
+/* ---------- bericht plaatsen in een onderwerp ---------- */
+async function msgPostTopic(){
+  const t = topicById(S.pbTopic); if (!t) return;
+  const txt = ($('mText').value || '').trim(), ttl = ($('mTitle') ? $('mTitle').value.trim() : ''), photo = S.draftPhoto;
+  if (!txt && !photo && !ttl) return toast('Schrijf iets of voeg een foto toe', true);
+  if (t.closed) return toast('Dit onderwerp is gesloten', true);
+  const guest = S.me.role === 'gast';
+  const row = { author: guest ? 'GAST' : myCode(), text:txt, board: t.audience === 'iedereen' ? 'gasten' : 'familie', topic_id:t.id };
+  if (ttl) row.title = ttl;
+  if (guest){ const nm = ($('mName') ? $('mName').value.trim() : '') || localStorage.getItem('gastNaam'); if (nm){ row.author_name = nm; localStorage.setItem('gastNaam', nm); } }
+  busy(true); let path = null;
+  try{
+    if (photo){
+      const f = await compress(photo, PHOTO.post);
+      const ext = f.type === 'image/jpeg' ? 'jpg' : ((f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, ''));
+      path = `${row.board}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const up = await sb.storage.from('prikbord').upload(path, f, { contentType:f.type || undefined });
+      if (up.error) throw new Error(/not found|bucket/i.test(up.error.message || '') ? SQL_HINT : up.error.message);
+      row.photo_path = path;
+    }
+    const { data, error } = await sb.from('messages').insert(row).select().single();
+    if (error){ if (path) sb.storage.from('prikbord').remove([path]); throw tErr(error); }
+    S.messages.unshift(data); S.draft = ''; S.draftTitle = ''; S.draftPhoto = null; S.pbCompose = false;
+    if (path) await loadMsgPhotos();
+    busy(false); render(); toast('Geplaatst');
+  }catch(e){ fail(e); }
+}
+
+/* ============================== GASTENBOEK ============================== */
+const gbName = g => g.author === 'GAST' || !FAMS.includes(g.author) ? (g.author_name || 'Gast') : famName(g.author);
+const gbDate = iso => { const d = new Date(iso); return `${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
+function gbEntry(g, mode){
+  const url = g.photo_path && (S.gbUrls || {})[g.photo_path], idx = gbApproved().filter(x => x.photo_path && (S.gbUrls || {})[x.photo_path]).findIndex(x => x.id === g.id);
+  const adm = isAdmin();
+  const acts = !adm ? '' : mode === 'wacht'
+    ? `<div class="btn-row" style="margin-top:12px"><button type="button" class="btn ok" data-act="gb-decide" data-id="${g.id}" data-v="1">${I('check', 'sm')}Goedkeuren</button><button type="button" class="btn danger-ghost" data-act="gb-decide" data-id="${g.id}" data-v="0">${I('x', 'sm')}Afwijzen</button></div>`
+    : mode === 'verborgen'
+      ? `<div class="btn-row" style="margin-top:12px"><button type="button" class="btn tonal" data-act="gb-decide" data-id="${g.id}" data-v="1">${I('eye', 'sm')}Toch tonen</button><button type="button" class="btn danger-ghost" data-act="gb-del" data-id="${g.id}">${I('trash', 'sm')}Verwijderen</button></div>`
+      : `<div class="gbmore"><button type="button" class="tlink" data-act="gb-decide" data-id="${g.id}" data-v="0">${I('x', 'xs')}Verbergen</button><button type="button" class="tlink" data-act="gb-del" data-id="${g.id}">${I('trash', 'xs')}Verwijderen</button></div>`;
+  return `<div class="card gbe ${mode === 'wacht' ? 'pend' : ''}">
+    ${url ? `<button type="button" class="gbph" data-act="lb-open" data-set="gb" data-i="${Math.max(0, idx)}" aria-label="Foto bekijken"><img src="${esc(url)}" alt="Foto van ${esc(gbName(g))}" loading="lazy" decoding="async"></button>` : (g.photo_path ? `<div class="small muted" style="margin-bottom:8px">${I('image', 'xs')} Foto wordt geladen…</div>` : '')}
+    <div class="gbq">${esc(g.text)}</div>
+    <div class="gbf"><span class="gbn">${I('heart', 'xs')}${esc(gbName(g))}</span><span class="gbd">${gbDate(g.created_at)}</span>${mode === 'wacht' ? `<span class="tag t-warn nodot">${I('hourglass', 'xs')}Wacht op goedkeuring</span>` : ''}</div>${acts}</div>`;
+}
+function renderGastenboek(){
+  const cfg = gbCfg(), admin = isAdmin();
+  try{ localStorage.setItem('gbGezien', new Date().toISOString()); }catch{}
+  if (S.gbMissing) return `<div class="card"><div class="note warn" style="margin:0">${I('info')}<span>Het gastenboek staat nog niet aan. Ga naar <b>Beheer → Overdracht → Installatiecontrole</b> en voer het script voor onderwerpen en gastenboek uit.</span></div></div>`;
+  const ok = gbApproved(), pend = gbPending(), hid = gbHidden();
+  S._lbSets.gb = ok.filter(x => x.photo_path && (S.gbUrls || {})[x.photo_path]).map(x => ({ url:S.gbUrls[x.photo_path], title:`Gastenboek · ${gbName(x)}`, sub:gbDate(x.created_at), name:x.photo_path }));
+  return `<div class="card gbhead"><div class="sec-h" style="margin-bottom:6px"><div class="lead"><span class="ic-tile">${I('heart', 'sm')}</span><h2>${esc(cfg.title || 'Gastenboek')}</h2></div></div>
+      <p class="gbintro">${esc(cfg.intro || '')}</p>
+      <button type="button" class="btn block lg" data-act="gb-new">${I('edit', 'sm')}Schrijf in het ${esc((cfg.title || 'gastenboek').toLowerCase())}</button></div>
+    ${pend.length ? `<div class="card decide-card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('hourglass')}</span><div><h3>Te beoordelen</h3><div class="small muted">Deze berichten zijn nog niet zichtbaar voor anderen</div></div></div><span class="badge">${pend.length}</span></div>${pend.map(g => gbEntry(g, 'wacht')).join('')}</div>` : ''}
+    ${ok.length ? ok.map(g => gbEntry(g, 'ok')).join('') : `<div class="card">${empty('heart', 'Nog geen berichten. Wees de eerste die iets achterlaat!')}</div>`}
+    ${hid.length ? `<details class="acc"><summary><span class="ic-tile">${I('eye', 'sm')}</span>Verborgen berichten (${hid.length})${I('down', 'chev')}</summary><div class="c">${hid.map(g => gbEntry(g, 'verborgen')).join('')}</div></details>` : ''}`;
+}
+function gbForm(){
+  const cfg = gbCfg(), guest = S.me.role === 'gast', d = S.gbDraft || (S.gbDraft = { name:localStorage.getItem('gastNaam') || '', text:'', file:null, url:'' });
+  openModal('Schrijf in het ' + esc((cfg.title || 'gastenboek').toLowerCase()), `<div id="gbBox"><p class="muted" style="margin:4px 0 0">${esc(cfg.intro || 'Laat een bericht achter. Je kunt één foto toevoegen.')}</p>
+    ${guest ? `<label class="lbl" for="gbName">Je naam</label><input class="inp" id="gbName" maxlength="60" autocomplete="off" placeholder="Bijv. familie Jansen" value="${esc(d.name)}">` : `<div class="note ok" style="margin:14px 0 0">${I('user')}<span>Je schrijft als <b>${esc(famName(myCode()))}</b>.</span></div>`}
+    <label class="lbl" for="gbText">Je bericht</label><textarea class="inp" id="gbText" maxlength="1000" style="min-height:150px" placeholder="Bijv. Wat een heerlijke week hebben we gehad…">${esc(d.text)}</textarea>
+    <div class="dfhelp" id="gbCount">${(d.text || '').length} van 1000 tekens</div>
+    <label class="lbl">Foto <span class="muted" style="font-weight:400">(mag leeg, maximaal één)</span></label>
+    <div id="gbPhotoBox">${gbPhotoHtml()}</div>
+    <div id="gbErr" class="derr hidden" role="alert"></div>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="gb-review">${I('check', 'sm')}Verder</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div><div id="gbReview" class="hidden"></div>`);
+}
+function gbPhotoHtml(){
+  const d = S.gbDraft || {};
+  return d.url ? `<div class="dphotos"><div class="dph" style="width:120px;height:120px"><img src="${esc(d.url)}" alt="Gekozen foto"><button type="button" class="rm" data-act="gb-photo-del" aria-label="Foto weghalen">${I('x', 'xs')}</button></div></div>`
+    : `<label class="filepick">${I('camera')}<span class="fn">Foto kiezen of maken</span><input id="gbPhoto" type="file" accept="image/*"></label>`;
+}
+async function gbPick(file){
+  if (!file) return; const d = S.gbDraft; if (!d) return;
+  if (!/^image\//.test(file.type)) return toast('Kies een foto', true);
+  busy(true); const f = await compress(file, PHOTO.post); busy(false);
+  if (d.url) URL.revokeObjectURL(d.url);
+  d.file = f; d.url = URL.createObjectURL(f); const b = $('gbPhotoBox'); if (b) b.innerHTML = gbPhotoHtml();
+}
+function gbReview(){
+  const d = S.gbDraft, guest = S.me.role === 'gast', name = guest ? ($('gbName').value || '').trim() : famName(myCode()), text = ($('gbText').value || '').trim(), err = $('gbErr');
+  d.name = guest ? name : d.name; d.text = text;
+  const bad = guest && !name ? 'Vul je naam in.' : !text ? 'Schrijf eerst een bericht.' : '';
+  if (bad){ err.textContent = bad; err.classList.remove('hidden'); toast(bad, true); const f = $(guest && !name ? 'gbName' : 'gbText'); if (f){ f.classList.add('bad'); f.focus(); } return; }
+  err.classList.add('hidden'); if (guest) try{ localStorage.setItem('gastNaam', name); }catch{}
+  const mod = guest && gbCfg().moderate !== false;
+  $('gbReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer je bericht. Zo komt het in het ${esc((gbCfg().title || 'gastenboek').toLowerCase())} te staan.</p>
+    <div class="card gbe" style="margin:0">${d.url ? `<div class="gbph static"><img src="${esc(d.url)}" alt="Je foto"></div>` : ''}<div class="gbq">${esc(text)}</div><div class="gbf"><span class="gbn">${I('heart', 'xs')}${esc(name)}</span><span class="gbd">${gbDate(new Date().toISOString())}</span></div></div>
+    ${mod ? `<div class="note warn" style="margin:12px 0 0">${I('hourglass')}<span>Beheer leest je bericht eerst. Daarna verschijnt het in het ${esc((gbCfg().title || 'gastenboek').toLowerCase())}.</span></div>` : ''}
+    <button type="button" class="btn block lg" style="margin-top:16px" data-act="gb-send">${I('send', 'sm')}Ja, plaatsen</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="gb-review-back">${I('left', 'sm')}Terug om aan te passen</button>`;
+  $('gbBox').classList.add('hidden'); $('gbReview').classList.remove('hidden'); $('sheet').scrollTop = 0;
+}
+async function gbSend(){
+  const d = S.gbDraft; if (!d || S._gbBusy) return; S._gbBusy = true; busy(true); let path = null;
+  try{
+    const row = { author_name: S.me.role === 'gast' ? d.name : famName(myCode()), text:d.text };
+    if (d.file){
+      path = `${new Date().getFullYear()}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const up = await sb.storage.from('gastenboek').upload(path, d.file, { contentType:d.file.type || 'image/jpeg' });
+      if (up.error) throw new Error(/not found|bucket/i.test(up.error.message || '') ? 'Het gastenboek is nog niet klaar voor foto\u2019s. Vraag Beheer om de installatiecontrole te doen.' : up.error.message);
+      row.photo_path = path;
+    }
+    const r = await sb.from('guestbook').insert(row).select();
+    if (r.error){ if (path) sb.storage.from('gastenboek').remove([path]); throw tErr(r.error); }
+    const st = r.data && r.data[0] && r.data[0].status;
+    if (d.url) URL.revokeObjectURL(d.url); S.gbDraft = null; S._gbBusy = false;
+    closeModal(); await loadAll(['gbook']); busy(false); render();
+    st === 'wacht' ? confirmPop('Bedankt voor je bericht!', 'Het verschijnt zodra Beheer het heeft goedgekeurd.') : confirmPop('Geplaatst', 'Je bericht staat in het ' + (gbCfg().title || 'gastenboek').toLowerCase() + '.');
+  }catch(e){ S._gbBusy = false; busy(false); if ($('gbReview') && !$('gbReview').classList.contains('hidden')){ $('gbReview').classList.add('hidden'); $('gbBox').classList.remove('hidden'); const er = $('gbErr'); if (er){ er.textContent = errInfo(e).msg; er.classList.remove('hidden'); } } else fail(e); }
+}
+async function gbDecide(id, ok){
+  const g = (S.gbook || []).find(x => String(x.id) === String(id)); if (!g) return;
+  const was = g.status; g.status = ok ? 'goedgekeurd' : 'afgewezen'; render();
+  const r = await sb.from('guestbook').update({ status:g.status }).eq('id', id).select();
+  if (r.error || !r.data || !r.data.length){ g.status = was; render(); return toast(r.error ? 'Opslaan lukte niet: ' + tErr(r.error).message : 'Opslaan lukte niet. Alleen Beheer mag dit.', true); }
+  toast(ok ? 'Goedgekeurd' : 'Verborgen');
+}
+async function gbDel(id){
+  const g = (S.gbook || []).find(x => String(x.id) === String(id)); if (!g) return;
+  if (!await ask('Bericht verwijderen?', `Het bericht van ${gbName(g)} wordt definitief verwijderd${g.photo_path ? ', met de foto' : ''}.`, 'Verwijderen', true)) return;
+  closeModal(); busy(true); const r = await sb.from('guestbook').delete().eq('id', id); if (r.error) return fail(tErr(r.error));
+  if (g.photo_path){ try{ await sb.storage.from('gastenboek').remove([g.photo_path]); }catch{} }
+  await loadAll(['gbook']); busy(false); render(); toast('Verwijderd');
+}
+
+/* ============================== BEHEER: prikbord en gastenboek ============================== */
+function prikbordCard(){
+  const pb = setGet('prikbord'), gb = gbCfg(), pend = gbPending().length;
+  return bCard('chat', 'Prikbord en gastenboek', 'Onderwerpen maken en sluiten doe je op het prikbord zelf. Hier stel je in wat families en gasten mogen.',
+    `${S.topicsMissing ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>Onderwerpen en gastenboek werken pas na het script (zie Overdracht → Installatiecontrole).</span></div>` : ''}
+     ${bSwitch('pbFam', 'Families mogen zelf onderwerpen aanmaken', pb.familiesCreate !== false, 'Uit: alleen Beheer maakt onderwerpen aan.')}
+     <div class="block-h">${I('heart', 'sm')}Gastenboek</div>
+     ${bSwitch('gbOn', 'Gastenboek tonen', gb.on !== false, 'Uit: het gastenboek verdwijnt voor iedereen. De berichten blijven bewaard.')}
+     ${bSwitch('gbMod', 'Berichten van gasten eerst laten goedkeuren', gb.moderate !== false, 'Aan: een gastenbericht is pas zichtbaar nadat jij het goedkeurt. Berichten van families staan er meteen. Dit wordt ook in de database afgedwongen.')}
+     ${bFld('gbTitle', 'Naam van het gastenboek', gb.title)}
+     <div class="bf"><label class="lbl" for="gbIntro">Tekst bovenaan</label><textarea class="inp" id="gbIntro" style="min-height:96px">${esc(gb.intro || '')}</textarea></div>
+     ${pend ? `<div class="note warn" style="margin:12px 0 0">${I('hourglass')}<span><b>${pend} ${pend === 1 ? 'bericht wacht' : 'berichten wachten'} op goedkeuring.</b> <button type="button" class="tlink" data-act="pb-goto-gb">Naar het gastenboek</button></span></div>` : ''}
+     ${bSave('set-prikbord')}`);
+}
+async function setPrikbord(){
+  const title = $('gbTitle').value.trim() || 'Gastenboek';
+  busy(true);
+  try{
+    await setSave('prikbord', { familiesCreate:$('pbFam').checked });
+    await setSave('guestbook', { on:$('gbOn').checked, moderate:$('gbMod').checked, title, intro:$('gbIntro').value.trim() });
+    busy(false); render(); toast('Opgeslagen');
+  }catch(e){ fail(e); }
+}
+
+/* ============================== BEHEER: installatiecontrole en standaardwaarden ============================== */
+const INST = [   // [naam, hoe te controleren, scriptsleutel in SQL_PACK of leeg]
+  ['Instellingen opslaan (Beheer)', ['t', 'app_settings'], '2-instellingen.sql'],
+  ['Wachtwoorden wijzigen', ['r', 'admin_set_password', { p_email:'', p_password:'x' }], '3-wachtwoorden.sql'],
+  ['Persoonlijk welkom voor gasten', ['r', 'guest_welcome', {}], '4-gastwelkom.sql'],
+  ['Logboek en wachtwoord vergeten', ['r', 'admin_login_overview', {}], '5-logboek.sql'],
+  ['Declaraties', ['t', 'declarations'], '6-declaraties.sql'],
+  ['Regels per dag (jaaroverzicht)', ['t', 'year_lines'], '7-jaarregels.sql'],
+  ['Vergaderingen', ['t', 'meetings'], '8-vergaderingen.sql'],
+  ['Historie', ['t', 'history_stays'], '9-historie.sql'],
+  ['Prikbord-onderwerpen', ['t', 'board_topics'], '10-prikbord-gastenboek.sql'],
+  ['Gastenboek', ['t', 'guestbook'], '10-prikbord-gastenboek.sql'],
+  ['Tarieven en jaarcijfers', ['t', 'rates'], ''],
+  ['Afspraken in de agenda', ['t', 'events'], ''],
+  ['Profielen van de families', ['t', 'profiles'], ''],
+  ['Reacties op het prikbord', ['t', 'message_reactions'], '']
+];
+const MISSRE = /does not exist|schema cache|could not find|relation .* does not exist|not found/i;
+async function instProbe(chk){
+  try{
+    if (chk[0] === 't'){ const r = await sb.from(chk[1]).select('*', { count:'exact', head:true }); return !(r.error && MISSRE.test(r.error.message || '')); }
+    const r = await sb.rpc(chk[1], chk[2]); return !(r.error && MISSRE.test(r.error.message || ''));
+  }catch(e){ return !MISSRE.test((e && e.message) || ''); }
+}
+const SET_STD = [['app', 'Naam van de app', 'algemeen'], ['location', 'Locatie van het huis en vertrekpunt', 'algemeen'], ['login', 'Inlogadressen van de accounts', 'families'], ['families', 'Namen, kleuren en afkortingen', 'families'], ['accounting', 'Rekeningnummers boekhouding', 'families'], ['notify', 'E-mailadres voor "wachtwoord vergeten"', 'log']];
+async function instCheck(){
+  openModal('Installatiecontrole', `<p class="muted" style="margin:4px 0 12px">Er wordt gekeken of alle onderdelen in Supabase staan en welke instellingen nog op de standaardwaarde staan.</p><div id="instBody"><div class="sk" style="height:120px"></div></div>${popFoot()}`, 'wide');
+  const res = await Promise.all(INST.map(async x => ({ x, ok:await instProbe(x[1]) })));
+  const box = $('instBody'); if (!box) return;
+  const miss = res.filter(r => !r.ok), scripts = [...new Set(miss.map(r => r.x[2]).filter(Boolean))], noScript = miss.filter(r => !r.x[2]);
+  const std = SET_STD.filter(([k]) => SET.raw[k] === undefined || SET.raw[k] === null);
+  box.innerHTML = `<div class="note ${miss.length ? 'warn' : 'ok'}" style="margin:0 0 12px">${I(miss.length ? 'alert' : 'checkc')}<span>${miss.length ? `<b>${miss.length} ${miss.length === 1 ? 'onderdeel staat' : 'onderdelen staan'} nog niet in Supabase.</b> Kopieer het script, plak het in Supabase \u2192 SQL Editor en voer het uit. Doe dit in de volgorde van de nummers.` : '<b>Alle onderdelen staan in Supabase.</b>'}</span></div>
+    <div class="dkvs">${res.map(r => `<div class="dkv"><span>${esc(r.x[0])}</span><b style="${r.ok ? 'color:#1E6B34' : 'color:var(--danger)'}">${r.ok ? 'Aan' : 'Ontbreekt'}</b></div>`).join('')}</div>
+    ${scripts.length ? `<div class="block-h">${I('copy', 'sm')}Ontbrekende scripts</div>${scripts.sort((a, b) => parseInt(a) - parseInt(b)).map(k => `<button type="button" class="btn tonal block" style="margin-bottom:8px" data-act="sql-copy" data-k="${esc(k)}">${I('copy', 'sm')}Kopieer ${esc(k)}</button>`).join('')}` : ''}
+    ${noScript.length ? `<p class="small muted" style="margin:8px 0 0">Voor ${noScript.map(r => esc(r.x[0])).join(', ')} zit het script niet in de app. Het staat in de downloads of in je GitHub-map.</p>` : ''}
+    <div class="block-h">${I('sliders', 'sm')}Instellingen die nog op de standaardwaarde staan</div>
+    ${std.length ? `<div class="note warn" style="margin:0 0 8px">${I('info')}<span>Deze zijn nog nooit opgeslagen. Controleer ze en tik op Opslaan, ook als ze al kloppen.</span></div><ul class="instl">${std.map(([k, l, tab]) => `<li><button type="button" class="tlink" data-act="inst-go" data-tab="${tab}">${esc(l)} \u203a</button></li>`).join('')}</ul>` : `<p class="small muted" style="margin:0">Alles is minstens één keer opgeslagen.</p>`}`;
+}
+async function sqlCopy(k){
+  const t = SQL_PACK[k]; if (!t) return toast('Dit script zit niet in de app', true);
+  try{ await navigator.clipboard.writeText(t); toast(k + ' gekopieerd. Plak het in Supabase.'); }
+  catch{ const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch{} ta.remove(); ok ? toast(k + ' gekopieerd') : toast('Kopiëren lukt niet. Open het zipbestand bij "Alles downloaden".', true); }
+}
+
+
+function msgPost(){ return S.topicsMissing ? msgPostLegacy() : msgPostTopic(); }
+
 /* ============================== EVENTS ============================== */
 document.addEventListener('click', async e => {
   if (e.target.id==='lbStage') return lbClose();
   if (e.target.id==='modal') return closeModal();
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, id = el.dataset.id;
+  if (REC_ACT.test(a) && !/view|year|tab/.test(a)) LASTACT = { ds:Object.assign({}, el.dataset), t:Date.now() };
   switch(a){
     case 'eig-tab': { const v = el.dataset.v; if (v !== eigTab()){ setEigTab(v); render(); pageTop(); if (v==='declaraties') declRefresh(); } break; }
       case 'v-year': { S.vYear = Number(el.dataset.v); const mm = vCur(); S.vView = mm && mm.status==='gepland' ? 'agenda' : 'notulen'; render(); break; }
@@ -7170,6 +7980,32 @@ document.addEventListener('click', async e => {
       case 'cal-jump': calJump(); break;
       case 'cal-jump-y': S._jy = Number(el.dataset.v); { const jb = $('jBody'); if (jb) jb.innerHTML = calJumpHtml(); } break;
       case 'cal-jump-m': closeModal(); scrollToMonth(Number(el.dataset.y), Number(el.dataset.m), false); break;
+      case 'weergave': weergaveOpen(); break;
+      case 'ts-set': weergaveApply(el.dataset.v); el.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-checked', String(b === el)); }); break;
+      case 'err-close': { const eb = $('errbox'); if (eb) eb.classList.add('hidden'); break; }
+      case 'err-retry': errRetry(); break;
+      case 'pb-view': S.pbView = el.dataset.v; render(); pageTop(); break;
+      case 'pb-sort': S.pbSort = el.dataset.v; render(); break;
+      case 'pb-compose': S.pbCompose = true; render(); setTimeout(() => { const ta = $('mText'); if (ta){ ta.focus(); ta.scrollIntoView({ block:'center', behavior:'smooth' }); } }, 60); break;
+      case 'pb-compose-cancel': S.pbCompose = false; render(); break;
+      case 'pb-goto-gb': S.tab = 'prikbord'; S.pbView = 'gastenboek'; try{ sessionStorage.setItem('tab', 'prikbord'); }catch{} render(); pageTop(); break;
+      case 'topic-open': S.pbTopic = el.dataset.id; S.pbCompose = false; try{ history.pushState({ tab:'prikbord', topic:el.dataset.id }, ''); }catch{} render(); pageTop(); break;
+      case 'topic-back': if (history.state && history.state.topic){ history.back(); } else { S.pbTopic = null; render(); pageTop(); } break;
+      case 'topic-new': topicForm(null); break;
+      case 'topic-edit': topicForm(id); break;
+      case 'topic-save': topicSave(); break;
+      case 'topic-del': topicDel(id); break;
+      case 'gb-new': S.gbDraft = null; gbForm(); break;
+      case 'gb-review': gbReview(); break;
+      case 'gb-review-back': $('gbReview').classList.add('hidden'); $('gbBox').classList.remove('hidden'); break;
+      case 'gb-send': gbSend(); break;
+      case 'gb-photo-del': { const d = S.gbDraft; if (d){ if (d.url) URL.revokeObjectURL(d.url); d.file = null; d.url = ''; $('gbPhotoBox').innerHTML = gbPhotoHtml(); } break; }
+      case 'gb-decide': gbDecide(id, el.dataset.v === '1'); break;
+      case 'gb-del': gbDel(id); break;
+      case 'set-prikbord': setPrikbord(); break;
+      case 'inst-check': instCheck(); break;
+      case 'inst-go': closeModal(); S.tab = 'beheer'; S.bTab = el.dataset.tab; try{ sessionStorage.setItem('tab', 'beheer'); sessionStorage.setItem('bTab', S.bTab); }catch{} render(); pageTop(); break;
+      case 'sql-copy': sqlCopy(el.dataset.k); break;
       case 'close': closeModal(); break;
     case 'ask': { const r = S._ask; S._ask = null; closeModal(); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
@@ -7274,7 +8110,6 @@ document.addEventListener('click', async e => {
     case 'mm-more': { const pal = document.querySelector('#mm .mm-pal'); pal.classList.toggle('hidden'); const c = document.querySelector('#mm .mm-card'); mmPlace(parseFloat(c.style.left) + c.offsetWidth/2, parseFloat(c.style.top) - 10); break; }
     case 'mm-do': { const k = el.dataset.do, mid = MM.id; mmClose(); if (k==='reply') msgReplyOpen(mid); else if (k==='copy') msgCopy(mid); else if (k==='edit') msgEdit(mid); else if (k==='pin') msgPin(mid); else if (k==='del') msgDel(mid); break; }
     case 'board': S.board = el.dataset.v; render(); break;
-    case 'weather-open': weatherOpen(); break;
     case 'rx': rxToggle(id, el.dataset.k); break;
     case 'csort': S.choreSort = el.dataset.v; render(); break;
     case 'cat-own': S.form.category = '__own'; el.parentElement.querySelectorAll('button').forEach(c=>c.classList.toggle('on', c===el));
@@ -7342,7 +8177,12 @@ document.addEventListener('click', async e => {
     case 'season': if (el.dataset.v) localStorage.setItem('seizoen', el.dataset.v); else localStorage.removeItem('seizoen'); render(); break;
   }
 });
-document.addEventListener('input', e => { if (e.target.id==='mText') S.draft = e.target.value; });
+document.addEventListener('input', e => {
+  if (e.target.id==='mText') S.draft = e.target.value;
+  if (e.target.id==='mTitle') S.draftTitle = e.target.value;
+  if (e.target.id==='gbText'){ const c = $('gbCount'); if (c) c.textContent = e.target.value.length + ' van 1000 tekens'; e.target.classList.remove('bad'); }
+  if (e.target.id==='gbName') e.target.classList.remove('bad');
+});
 document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id==='mPhoto'){ S.draftPhoto = t.files[0] || null; const s = t.closest('.filepick').querySelector('.fn'); s.textContent = S.draftPhoto ? S.draftPhoto.name : s.dataset.ph; return; }
@@ -7356,12 +8196,14 @@ document.addEventListener('change', async e => {
     if (tot && dn===tot) toast('Alles afgevinkt!');
     return;
   }
-  if (t.id==='dfFile'){ const fl = [...t.files]; t.value = ''; declAddFiles(fl); return; }
+      if (t.id==='gbPhoto'){ const fl = t.files[0]; t.value = ''; gbPick(fl); return; }
+    if (t.id==='dfFile'){ const fl = [...t.files]; t.value = ''; declAddFiles(fl); return; }
   if (t.id==='dfCat' || t.id==='dfDate'){ t.classList.remove('bad'); declDraftSave(); return; }
   if (t.id==='xlsFile' || (t.classList && t.classList.contains('xlsFile'))){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
   if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
   if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
   switch(t.dataset.change){
+    case 'calm-set': calmSet(t.checked); break;
     case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
     case 'log-acc': S.logA = t.value; S.logMore = 60; render(); break;
@@ -7487,7 +8329,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261212-2200';
+const APP_BUILD = '20261213-0010';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
