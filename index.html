@@ -1673,6 +1673,16 @@ button.hr:active{transform:scale(.99)}
 .hg.mismatch{border-left:4px solid #D6453C}
 .hgc button.sug{border-style:dashed;border-color:var(--accent);color:var(--accent)}
 .hgc button em{font-style:normal;font-size:12px;font-weight:700;opacity:.85}
+
+/* ===== Kalender: naar een maand springen en historie ===== */
+.cal-head .calt{background:none;border:0;padding:0;text-align:left;color:inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cal-head .calt::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.45}
+.cal-head .calt:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.jgrid button{height:54px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-size:17px;font-weight:650;color:var(--ink2);text-transform:capitalize;-webkit-tap-highlight-color:transparent}
+.jgrid button.cur{border-color:var(--accent);color:var(--accent)}
+.jgrid button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.jgrid button:disabled{opacity:.35}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -2698,7 +2708,7 @@ function paintSelection(){
 /* ---------- Doorlopende kalender (zoals op de iPhone): maanden onder elkaar, scrollen met je vinger ---------- */
 function calMonthList(){
   const n = new Date(), list = [];
-  for (let k=-3; k<=18; k++){ const d = new Date(n.getFullYear(), n.getMonth()+k, 1, 12); list.push([d.getFullYear(), d.getMonth()]); }
+  for (let k=calFirstOffset(); k<=18; k++){ const d = new Date(n.getFullYear(), n.getMonth()+k, 1, 12); list.push([d.getFullYear(), d.getMonth()]); }
   return list;
 }
 function chipHtml({b, k}){
@@ -2711,12 +2721,13 @@ function dayCell(d){
   // vertrek eerst, dan aankomst/verblijf; foto + pijltje bij begin en eind van komende verblijven
   const deps = S.bookings.filter(b => activeBk(b) && b.end_date === d && b.end_date >= t).map(b => ({b, k:'dep'}));
   const chips = [...deps, ...bks.map(b => ({b, k: b.start_date===d && b.end_date>=t ? 'arr' : 'stay'}))];
-  return `<button class="day ${eventsOn(d).length?'hasev':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
+  const hh = calHist(d), allChips = [...chips.map(chipHtml), ...hh.stays.map(histChip)], evs = calEvents(d);
+  return `<button class="day ${evs.length?'hasev':''} ${d===t?'today':''} ${inr?'inr':''} ${r&&d===r[0]?'rs':''} ${r&&d===r[1]?'re':''}" style="${p?`background:${famCol(p.family)}`:''}" data-date="${d}" aria-label="${fLong(d)}">
     <span class="n" style="color:${p?famDark(p.family):'var(--ink)'}">${parse(d).getDate()}</span>
-    ${evDot(d)}
+    ${evDot(d, evs)}
     ${p && p.start_date===d ? `<span class="chg" style="background:${famDark(p.family)}" title="Start periode ${p.family}"></span>`:''}
-    <span class="bks">${chips.slice(0,2).map(chipHtml).join('')}
-    ${chips.length>2?`<span class="bk" style="color:var(--muted)">+${chips.length-2}</span>`:''}</span></button>`;
+    <span class="bks">${allChips.slice(0,2).join('')}
+    ${allChips.length>2?`<span class="bk" style="color:var(--muted)">+${allChips.length-2}</span>`:''}</span></button>`;
 }
 function monthBlock(y, m){
   const first = new Date(y, m, 1, 12), lead = (first.getDay()+6)%7, days = new Date(y, m+1, 0).getDate();
@@ -2750,8 +2761,9 @@ function inboxOpen(){
   markSeen('verblijf', true); markSeen('agenda', true); render();
 }
 function renderCalendar(){
+  S._ch = null;
   return `<div class="card" style="position:relative">
-    <div class="cal-head"><div class="m" id="calTitle">${MND[S.calM]} ${S.calY}</div>
+    <div class="cal-head"><button type="button" class="m calt" id="calTitle" data-act="cal-jump" aria-label="Ga naar een maand">${MND[S.calM]} ${S.calY}</button>
       <button class="btn tonal sm" data-act="cal" data-d="0">Vandaag</button>
       <button class="iconbtn" data-act="cal" data-d="-1" aria-label="Vorige maand">${I('left')}</button>
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
@@ -2768,7 +2780,7 @@ function scrollToMonth(y, m, smooth){
   S.calY = y; S.calM = m; $('calTitle').textContent = `${MND[m]} ${y}`; applySeason();
 }
 function changeMonth(delta){
-  if (!delta){ const n = new Date(); return scrollToMonth(n.getFullYear(), n.getMonth(), true); }
+  if (!delta){ const n = new Date(); return scrollToMonth(n.getFullYear(), n.getMonth(), Math.abs((n.getFullYear() - S.calY) * 12 + n.getMonth() - S.calM) <= 4); }   // ver weg: direct springen
   const d = new Date(S.calY, S.calM + delta, 1, 12);
   scrollToMonth(d.getFullYear(), d.getMonth(), true);
 }
@@ -2803,8 +2815,8 @@ function evCat(k){
 const customEvCats = () => [...new Set(S.events.map(e=>e.category).filter(c => c && !EVCAT[c]))].sort((a,b)=>a.localeCompare(b,'nl'));
 const evEnd = e => e.end_date || e.event_date;
 const eventsOn = d => S.events.filter(e => e.event_date <= d && evEnd(e) >= d);
-function evDot(d){
-  const l = eventsOn(d); if (!l.length) return '';
+function evDot(d, pre){
+  const l = pre || eventsOn(d); if (!l.length) return '';
   const c = evCat(l[0].category), names = l.map(e=>e.title).join(', ');
   return `<span class="ev-b ${l.length>1?'n':''}" style="background:${c[2]}" title="${esc(names)}">${l.length>1?`<b>${l.length}</b>`:I('cal2')}</span>
     <span class="ev-t" style="background:${c[1]};color:${c[2]}">${esc(l[0].title)}${l.length>1?` +${l.length-1}`:''}</span>`;
@@ -6852,8 +6864,9 @@ function renderHistCard(){
 }
 
 /* ---------- venster ---------- */
+function hDone(){ if (S.hFrom === 'cal'){ S.hFrom = null; closeModal(); } else histOpen(); }
 function histOpen(){
-  S._pop = 'hist';
+  S.hFrom = null; S._pop = 'hist';
   openModal('Historie', `<div id="hBody">${histHtml()}</div>${popFoot()}`, 'wide');
 }
 function hRefresh(){ const b = $('hBody'); if (!b) return; const sc = $('sheet').scrollTop; b.innerHTML = histHtml(); $('sheet').scrollTop = sc; }
@@ -6979,7 +6992,7 @@ function hStayForm(id){
     ${bSwitch('hs_check', 'Nog controleren', b ? !!b.needs_check : false, 'Zet uit als alles klopt. Het blijft anders in het lijstje te controleren staan.')}
     <button type="button" class="btn block lg" style="margin-top:18px" data-act="h-stay-save">${I('check', 'sm')}Opslaan</button>
     ${b ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="h-stay-del" data-id="${b.id}">${I('trash', 'sm')}Verblijf verwijderen</button>` : ''}
-    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">Terug naar de historie</button></div>`);
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">${S.hFrom === 'cal' ? 'Annuleren' : 'Terug naar de historie'}</button></div>`);
   setTimeout(() => { const el = $('hs_label'); if (el){ el.addEventListener('input', hSugUpdate); hSugUpdate(); } }, 0);
 }
 function hSugUpdate(){
@@ -7002,13 +7015,13 @@ async function hStaySave(){
   const res = f.id ? await sb.from('history_stays').update(row).eq('id', f.id).select() : await sb.from('history_stays').insert(row).select();
   if (res.error) return fail(hErr(res.error));
   if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet. Alleen Beheer mag dit.'));
-  await loadAll(['hstays']); busy(false); render(); histOpen(); toast('Opgeslagen');
+  await loadAll(['hstays']); busy(false); render(); hDone(); toast('Opgeslagen');
 }
 async function hStayDel(id){
   const b = hStays().find(x => String(x.id) === String(id)); if (!b) return;
   if (!await ask('Verblijf verwijderen?', `${hName(b)} (${hDates(b.start_date, b.end_date)}) verdwijnt uit de historie.`, 'Verwijderen', true)) return hStayForm(id);
   busy(true); const r = await sb.from('history_stays').delete().eq('id', id); if (r.error) return fail(hErr(r.error));
-  await loadAll(['hstays']); busy(false); render(); histOpen(); toast('Verwijderd');
+  await loadAll(['hstays']); busy(false); render(); hDone(); toast('Verwijderd');
 }
 
 /* ---------- formulieren: afspraak ---------- */
@@ -7028,7 +7041,7 @@ function hEvForm(id){
     <label class="lbl" for="he_note">Notitie <span class="muted" style="font-weight:400">(mag leeg)</span></label><textarea class="inp" id="he_note" style="min-height:76px">${esc(e ? e.note || '' : '')}</textarea>
     <button type="button" class="btn block lg" style="margin-top:18px" data-act="h-ev-save">${I('check', 'sm')}Opslaan</button>
     ${e ? `<button type="button" class="btn danger-ghost block" style="margin-top:10px" data-act="h-ev-del" data-id="${e.id}">${I('trash', 'sm')}Afspraak verwijderen</button>` : ''}
-    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">Terug naar de historie</button></div>`);
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="h-back">${S.hFrom === 'cal' ? 'Annuleren' : 'Terug naar de historie'}</button></div>`);
 }
 async function hEvSave(){
   const f = S.form, title = $('he_title').value.trim(), d = $('he_date').value, end = $('he_end').value, st = $('he_st').value || null, et = $('he_et').value || null;
@@ -7042,13 +7055,13 @@ async function hEvSave(){
   const res = f.id ? await sb.from('history_events').update(row).eq('id', f.id).select() : await sb.from('history_events').insert(row).select();
   if (res.error) return fail(hErr(res.error));
   if (!res.data || !res.data.length) return fail(new Error('Opslaan lukte niet. Alleen Beheer mag dit.'));
-  await loadAll(['hevents']); busy(false); render(); histOpen(); toast('Opgeslagen');
+  await loadAll(['hevents']); busy(false); render(); hDone(); toast('Opgeslagen');
 }
 async function hEvDel(id){
   const e = hEvents().find(x => String(x.id) === String(id)); if (!e) return;
   if (!await ask('Afspraak verwijderen?', `${e.title} (${fD(e.event_date)} ${hYearOf(e.event_date)}) verdwijnt uit de historie.`, 'Verwijderen', true)) return hEvForm(id);
   busy(true); const r = await sb.from('history_events').delete().eq('id', id); if (r.error) return fail(hErr(r.error));
-  await loadAll(['hevents']); busy(false); render(); histOpen(); toast('Verwijderd');
+  await loadAll(['hevents']); busy(false); render(); hDone(); toast('Verwijderd');
 }
 
 
@@ -7066,6 +7079,49 @@ function setKinderen(){
     out[c] = list.join(', ');
   }
   return setSaveUI('kinderen', out, 'Kinderen opgeslagen');
+}
+
+/* ============================== KALENDER: historie tot en met het eerste jaar ============================== */
+function calFirstOffset(){          // maanden t.o.v. nu waar de kalender begint: januari van het eerste historiejaar, minimaal 3 maanden terug
+  const n = new Date(), all = hStays().map(b => b.start_date).concat(hEvents().map(e => e.event_date)).filter(Boolean).sort();
+  if (!all.length) return -3;
+  const y = Number(all[0].slice(0, 4)); if (!(y >= 1990)) return -3;
+  return Math.max(-240, Math.min(-3, (y - n.getFullYear()) * 12 - n.getMonth()));
+}
+function calHistBuild(){            // per datum: welke historie-verblijven en -afspraken staan er? (alleen lezen)
+  const stays = {}, evs = {}, real = (S.bookings || []).filter(activeBk);
+  hStays().forEach(h => {
+    if (real.some(b => b.family === h.family && b.start_date < h.end_date && h.start_date < b.end_date)) return;   // staat al als echte boeking in de agenda
+    let d = h.start_date, guard = 0;
+    do { (stays[d] = stays[d] || []).push(h); d = addDays(d, 1); } while (d < h.end_date && ++guard < 400);
+  });
+  hEvents().forEach(e => {
+    const end = e.end_date || e.event_date; let d = e.event_date, guard = 0;
+    while (d <= end && guard++ < 400){ (evs[d] = evs[d] || []).push(e); d = addDays(d, 1); }
+  });
+  return S._ch = { stays, evs };
+}
+const calHist = d => { const c = S._ch || calHistBuild(); return { stays: c.stays[d] || [], evs: c.evs[d] || [] }; };
+const calEvents = d => { const h = calHist(d).evs; return h.length ? [...eventsOn(d), ...h] : eventsOn(d); };
+const histDayHas = d => { const h = calHist(d); return !!(h.stays.length || h.evs.length); };
+function histChip(h){
+  const fam = hFamOk(h.family) ? h.family : '', col = fam ? famCol(fam) : '#E5E7EB', dk = fam ? famDark(fam) : '#64748B';
+  const ic = h.kind === 'gasten' ? 'luggage' : h.kind === 'derden' ? 'key' : '';
+  return `<span class="bk bevestigd stay hist" style="color:${dk};--fc:${col};--fd:${dk}" title="${esc(hName(h))}"><span class="code">${esc(fam ? famInit(fam) : h.kind === 'derden' ? 'D' : '?')}</span>${ic ? `<span style="display:contents">${I(ic).replace('class="i ', 'class="i lug ')}</span>` : ''}</span>`;
+}
+function histDayInfo(d){
+  const h = calHist(d); S.hFrom = 'cal'; S._pop = 'histday';
+  const ys = h.stays.map(hStayRow).join(''), es = h.evs.map(hEventRow).join('');
+  openModal(esc(fLong(d).replace(/^./, c => c.toUpperCase())), `<div class="small muted" style="margin:-4px 2px 12px">Uit de historie${isAdmin() ? '. Tik op een regel om te corrigeren.' : '.'}</div>
+    ${ys ? `<div class="block-h">${I('bookStay', 'sm')}Verblijf</div><div class="hlist">${ys}</div>` : ''}
+    ${es ? `<div class="block-h" style="margin-top:14px">${I('event', 'sm')}Afspraken</div><div class="hlist">${es}</div>` : ''}${popFoot()}`);
+}
+/* ---------- naar een maand springen ---------- */
+function calJump(){ S._jy = S.calY; openModal('Ga naar', `<div id="jBody">${calJumpHtml()}</div>${popFoot()}`); }
+function calJumpHtml(){
+  const list = calMonthList(), have = new Set(list.map(([y, m]) => y + '-' + m)), years = [...new Set(list.map(x => x[0]))], jy = years.includes(S._jy) ? S._jy : S.calY, n = new Date();
+  return `<div class="ychips" role="group" aria-label="Jaar">${years.map(y => `<button type="button" class="${y === jy ? 'on' : ''}" data-act="cal-jump-y" data-v="${y}">${y}</button>`).join('')}</div>
+    <div class="jgrid">${MND.map((nm, m) => `<button type="button" class="${jy === S.calY && m === S.calM ? 'on' : ''} ${jy === n.getFullYear() && m === n.getMonth() ? 'cur' : ''}" data-act="cal-jump-m" data-y="${jy}" data-m="${m}" ${have.has(jy + '-' + m) ? '' : 'disabled'}>${nm.slice(0, 3)}</button>`).join('')}</div>`;
 }
 
 /* ============================== EVENTS ============================== */
@@ -7108,9 +7164,12 @@ document.addEventListener('click', async e => {
       case 'h-ev-save': hEvSave(); break;
       case 'h-ev-del': hEvDel(id); break;
       case 'h-guest': hGuestSet(el.dataset.g, el.dataset.v); break;
-      case 'h-back': histOpen(); break;
+      case 'h-back': hDone(); break;
       case 'h-sug': { const bt = [...document.querySelectorAll('[data-act=chip][data-g=h_fam]')].find(x => x.dataset.v === el.dataset.v); if (bt) bt.click(); break; }
       case 'set-kinderen': setKinderen(); break;
+      case 'cal-jump': calJump(); break;
+      case 'cal-jump-y': S._jy = Number(el.dataset.v); { const jb = $('jBody'); if (jb) jb.innerHTML = calJumpHtml(); } break;
+      case 'cal-jump-m': closeModal(); scrollToMonth(Number(el.dataset.y), Number(el.dataset.m), false); break;
       case 'close': closeModal(); break;
     case 'ask': { const r = S._ask; S._ask = null; closeModal(); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
@@ -7360,6 +7419,7 @@ document.addEventListener('pointerup', e => {
   if (drag.moved){ paintSelection(); return; }
   if (Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) > 10) return;   // was scrollen, geen tik
   const d = drag.from, r = selRange();
+  if (d < today() && histDayHas(d)){ histDayInfo(d); return; }               // oude dag met historie: laat zien wat er was
   if (!r) { S.selDay = d; S.selEnd = null; }                                 // eerste tik: aankomstdag
   else if (!S.selEnd && d > S.selDay) S.selEnd = d;                          // tweede tik later: vertrekdag
   else if (d===r[0] && d===r[1]) { S.selDay = null; S.selEnd = null; }       // zelfde dag nog eens: wissen
@@ -7427,7 +7487,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261212-2130';
+const APP_BUILD = '20261212-2200';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
