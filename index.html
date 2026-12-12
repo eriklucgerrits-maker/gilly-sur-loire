@@ -1188,7 +1188,7 @@ html.standalone{--tb:env(safe-area-inset-top)}
   .agw .ag-cal #dayInfo:empty{display:none}
   .agw .cal-scroll{flex:1 1 0;height:auto;min-height:120px;max-height:none}
   .agw .ag-side{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px 2px 0}
-  .agw .ag-side>.card{margin:0;flex:1 1 0;min-height:150px;display:flex;flex-direction:column;overflow:hidden;padding:16px 18px 12px}
+  .agw .ag-side>.card{margin:0;flex:1 1 0;min-height:200px;display:flex;flex-direction:column;overflow:hidden;padding:16px 18px 12px}
   .agw .ag-side>.card:last-child{flex-grow:1.4}
   .agw .ag-side>.card.decide-card{flex:none}
   .agw .ag-side .sec-h{margin-bottom:10px;flex:none}
@@ -1372,28 +1372,123 @@ html.standalone{--tb:env(safe-area-inset-top)}
 .pw-forgot{display:block;margin:10px auto 0;padding:10px 14px;background:none;border:0;color:var(--ink2);font-size:15.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(51,65,85,.4)}
 .pw-forgot:hover{color:var(--ink)}.pw-forgot.hidden{display:none}
 
-/* ===== Log ===== */
-.lgreq,.lgacc,.lgrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
-.lgreq:first-of-type,.lgacc:first-of-type,.lgrow:first-child{border-top:0}
-.lgreq{flex-wrap:wrap}
-.lgreq .lgb{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-.lgw{flex:1 1 180px;min-width:0;line-height:1.3}
-.lgw b{font-size:16px}
-.lgw>span:not(.tag){display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
-.lgw>span b{font-size:inherit;color:var(--ink2)}
-.lgw .tag{vertical-align:2px;margin-left:4px}
-.lgav{position:relative;flex:none}
-.lgav .chore-ic{width:44px;height:44px;border-radius:50%}
-.lgdot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#CBD5E1;border:2px solid #fff}
-.lgdot.on{background:#22A05A}
-.lgn{flex:none;text-align:center;min-width:54px}
-.lgn b{display:block;font-size:20px;line-height:1.1}.lgn small{font-size:11.5px;color:var(--muted);font-weight:600}
-.lgi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}
-.lgi svg.i{width:19px;height:19px}
-.lgrow.warn .lgi{background:#FDEFC7;color:#8A5A00}
-.lgrow .lgw{flex:1 1 0}
-.lgchips{margin-bottom:8px;flex-wrap:wrap;overflow:visible}
-@media(min-width:1000px) and (min-height:640px){.lglist{max-height:none}}
+/* ===== Log (eigen klassenamen, los van de legenda) ===== */
+.lqreq,.lqacc,.lqrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.lqreq:first-of-type,.lqacc:first-of-type,.lqrow:first-child{border-top:0}
+.lqreq{flex-wrap:wrap}
+.lqreq .lqb{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.lqw{flex:1 1 180px;min-width:0;line-height:1.3}
+.lqw b{font-size:16px}
+.lqw>span:not(.tag){display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.lqw>span b{font-size:inherit;color:var(--ink2)}
+.lqw .tag{vertical-align:2px;margin-left:4px}
+.lqav{position:relative;flex:none}
+.lqav .chore-ic{width:44px;height:44px;border-radius:50%}
+.lqdot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#CBD5E1;border:2px solid #fff}
+.lqdot.on{background:#22A05A}
+.lqn{flex:none;text-align:center;min-width:54px}
+.lqn b{display:block;font-size:20px;line-height:1.1}.lqn small{font-size:11.5px;color:var(--muted);font-weight:600}
+.lqi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}
+.lqi svg.i{width:19px;height:19px}
+.lqrow.warn .lqi{background:#FDEFC7;color:#8A5A00}
+.lqrow .lqw{flex:1 1 0}
+.lqchips{margin-bottom:8px;flex-wrap:wrap;overflow:visible}
+
+/* ===== Grote weergave (popup) ===== */
+#modal .sheet.wide{max-width:780px}
+.expbtn{width:38px;height:38px;border-radius:12px}
+.expbtn svg.i{width:18px;height:18px}
+button.list-more{display:flex;align-items:center;gap:6px;margin:8px 2px 0;padding:6px 4px;background:none;border:0;font-size:14px;font-weight:650;color:var(--accent);cursor:pointer}
+.pop-sub{margin:0 2px 10px}
+.pop-list .rowfix{height:72px;font-size:17px;margin-bottom:10px}
+.pop-list .rowfix .r .tx b{font-size:16px}
+.pop-per{position:relative;max-height:min(56dvh,520px);overflow-y:auto;margin:0 -6px;padding:0 6px;overscroll-behavior:contain}
+.pop-per .period-row{padding:13px 0}
+.pop-per .period-row b{font-size:17px}
+.pop-foot{position:sticky;bottom:-24px;margin:14px -6px -4px;padding:12px 6px 4px;background:linear-gradient(to top,var(--bg) 70%,transparent);display:grid;gap:8px}
+@media(min-width:700px){.pop-foot{bottom:-26px}}
+
+/* ===== Tabbalk onderaan: 6 of 7 onderdelen ===== */
+.tabbar .tl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabbar.many button{font-size:10.5px;padding-left:0;padding-right:0}
+.tabbar.many7 button{font-size:10.5px;min-width:0}
+.tabbar.many7 button:not(.on) .tl{display:none}
+.tabbar.many7 button.on{flex:2.3}
+.tabbar.many7 button:not(.on){padding-bottom:8px}
+
+/* ===== Declaraties ===== */
+.li.decl .ttl,.li.decl .sub{display:block}
+.li.decl .ttl{white-space:normal;overflow:visible}
+.li.decl .damt{flex:none;font-size:18px;font-weight:800;letter-spacing:-.01em;margin-left:6px;text-align:right;white-space:nowrap}
+.li.decl .dic{position:relative}
+.li.decl.ok .dic{background:var(--ok-soft);color:#1E6B3D}
+.dchk{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#22A05A;color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.dchk svg.i{width:12px;height:12px;stroke-width:3.4}
+.dchk.big{position:static;display:inline-grid;width:30px;height:30px;margin-left:10px;vertical-align:4px;border-width:0}
+.dchk.big svg.i{width:18px;height:18px}
+.dmets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.dmets.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dmet{border-radius:16px;padding:12px 12px 11px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);min-width:0}
+.dmet span{display:block;font-size:13px;font-weight:650;color:var(--muted)}
+.dmet b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
+.dmet small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.dmet.pos{background:#EAF6EE;border-color:#CDE8D6}.dmet.warn{background:#FFF6E0;border-color:#F2E2B3}
+.dseg{overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.dseg::-webkit-scrollbar{display:none}
+.dseg button{flex:1 0 auto;white-space:nowrap;padding:0 12px;font-size:14.5px}
+.dchips{margin-bottom:12px}
+.dpay .sec-h .lead{gap:12px}
+.dpay .li{margin-bottom:8px}
+.dpaytot{font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.dpay>.btn{margin-top:6px}
+.dhead{text-align:center;padding:6px 0 4px}
+.dbig{font-size:38px;font-weight:850;letter-spacing:-.03em;line-height:1.1}
+.dbig.sm{font-size:32px}
+.dttl{font-size:18px;font-weight:650;margin-top:4px;overflow-wrap:anywhere}
+.dhead .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dkvs{display:grid;gap:0;margin-top:14px}
+.dkv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line2);font-size:15.5px}
+.dkv:first-child{border-top:0}.dkv span{color:var(--muted);flex:none}.dkv b{text-align:right;overflow-wrap:anywhere;font-weight:650}
+.dsum{padding:16px 16px 6px;text-align:center;margin:0}
+.dsum .dkvs{text-align:left}
+.dphotos{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.dphotos.view{margin-top:14px}
+.dph{position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;background:var(--line2);border:1px solid var(--line);padding:0;display:block}
+.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dph .rm{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,23,42,.74);color:#fff;display:grid;place-items:center}
+.dpdf{display:grid;place-items:center;height:100%;color:var(--ink2);font-size:12px;font-weight:700;align-content:center;gap:2px}
+.dpdf svg.i{width:26px;height:26px}
+.dadd{width:88px;height:88px;border:1.5px dashed #AEB8C4;border-radius:14px;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;color:var(--ink2);font-size:12px;font-weight:650;cursor:pointer;padding:6px;line-height:1.2}
+.dadd svg.i{width:24px;height:24px}
+.dform .lbl{margin-top:16px}
+.dform>.lbl:first-child,.dform>.note+.lbl{margin-top:8px}
+.amtwrap{position:relative}.amtwrap>span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);pointer-events:none}
+.amtwrap .inp{padding-left:34px;font-weight:700}
+.dfhelp{font-size:13.5px;color:var(--muted);margin:7px 2px 0;line-height:1.35}
+.dfhelp.bad{color:#C0352B;font-weight:600}
+.paygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-radius:16px}
+@media(min-width:520px){.paygrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.paygrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px 11px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:650;font-size:15px;color:var(--ink2)}
+.paygrid button svg.i{width:24px;height:24px}
+.paygrid button.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.paygrid.bad{outline:2px solid #E5484D;outline-offset:3px}
+.derr{background:var(--danger-soft);color:#A12A21;border-radius:12px;padding:11px 13px;font-size:15px;font-weight:600;margin:14px 0 0;line-height:1.4}
+.inp.bad{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.dsteps{display:grid;margin:8px 0 4px}
+.dstep{display:flex;gap:12px;padding:0 0 15px;position:relative}
+.dstep:last-child{padding-bottom:0}
+.dstep::before{content:"";position:absolute;left:13px;top:28px;bottom:-1px;width:2px;background:var(--line)}
+.dstep:last-child::before{display:none}
+.dstep.done::before{background:#22A05A}
+.dstep .dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line2);color:var(--muted);font-weight:800;font-size:13px;z-index:1}
+.dstep .dot svg.i{width:15px;height:15px;stroke-width:3.2}
+.dstep.done .dot{background:#22A05A;color:#fff}
+.dstep.now .dot{background:var(--accent);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.dstep.bad .dot{background:#E5484D;color:#fff}
+.dstep b{display:block;font-size:16px;line-height:1.3}.dstep small{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.dstep.todo b{color:var(--muted);font-weight:600}
+.dcrow{display:flex;gap:8px;align-items:center;margin-top:8px}.dcrow .inp{flex:1;height:50px}
+.block-h{margin-top:18px}
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -1585,6 +1680,9 @@ const P = {
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   sidebar:'<rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="M9.5 4v16"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  card:'<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2.5\"/><path d=\"M2 10h20M6 15h4\"/>',
+  cash:'<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6 12h.01M18 12h.01\"/>',
   houseLogo:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M16 5V3h2v3.5"/>'
 };
 const I = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.tag}</svg>`;
@@ -1654,6 +1752,7 @@ const DEF = clone({
   families:  { short:{ HT:'H&T', RP:'R&P', CA:'C&A' }, colors:CONFIG.COLORS },
   accounting:{ fam:{ HT:8005, RP:8010, CA:8000 }, deposit:8500 },
   notify:    { on:true, email:'eriklucgerrits@gmail.com' },
+  decl:      { on:true, approver:'HT', warn:250, max:5000, needPhoto:0, categories:['Onderhoud en reparaties','Tuin','Schoonmaak','Boodschappen en huishouden','Gas, water en licht','Gereedschap en materiaal','Verzekering en belasting','Overig'] },
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
   seasons:   {}
@@ -1720,9 +1819,12 @@ function toast(msg, err=false){ const t=$('toast'); t.innerHTML = I(err?'alert':
 function busy(on){ clearTimeout(busy._t); if (on) busy._t = setTimeout(() => $('busy').classList.remove('hidden'), 350); else $('busy').classList.add('hidden'); }   // korte acties tonen geen spinner
 function fail(e){ busy(false); console.error(e); toast('Er ging iets mis: ' + (e?.message || e), true); }
 /* ---------- terugknop / veegbeweging sluit eerst het open scherm, en wisselt anders van tab ---------- */
-const NAV = { stack:[], ignore:0 };
-function navPush(k){ NAV.stack.push(k); try{ history.pushState({ov:k}, ''); }catch{} }
-function navRelease(k){ const i = NAV.stack.lastIndexOf(k); if (i<0) return; NAV.stack.splice(i,1); NAV.ignore++; try{ history.back(); }catch{ NAV.ignore--; } }
+const NAV = { stack:[], ignore:0, pb:0 };
+/* Sluit je een venster en open je direct een ander (bijv. na een bevestiging), dan hergebruiken we dezelfde geschiedenisregel.
+   Zo blijft de terug-knop kloppen en raak je de pagina niet kwijt. */
+function navPush(k){ NAV.stack.push(k); if (NAV.pb){ clearTimeout(NAV.pb); NAV.pb = 0; NAV.ignore--; return; } try{ history.pushState({ov:k}, ''); }catch{} }
+function navBack(){ NAV.pb = 0; try{ history.back(); }catch{ NAV.ignore--; } }
+function navRelease(k){ const i = NAV.stack.lastIndexOf(k); if (i<0) return; NAV.stack.splice(i,1); if (NAV.pb){ clearTimeout(NAV.pb); navBack(); } NAV.ignore++; NAV.pb = setTimeout(navBack, 50); }
 window.addEventListener('popstate', e => {
   if (NAV.ignore > 0){ NAV.ignore--; return; }
   const k = NAV.stack.pop();
@@ -1730,21 +1832,23 @@ window.addEventListener('popstate', e => {
   const st = e.state; if (!st || st.ov || !st.tab || !S.me) return;
   if (st.tab !== S.tab && navTabs().some(t => t[0]===st.tab)){ leaveTab(S.tab); S.tab = st.tab; sessionStorage.setItem('tab', S.tab); render(); pageTop(); }
 });
-function openModal(title, html){
+function openModal(title, html, cls){
   if ($('modal').classList.contains('hidden')) navPush('modal');
+  $('sheet').className = 'sheet' + (cls ? ' ' + cls : '');
   $('sheet').innerHTML = `<div class="grab"></div><div class="sheet-h"><h2>${title}</h2><button class="iconbtn" data-act="close" aria-label="Sluiten">${I('x')}</button></div>${html}`;
   $('modal').classList.remove('hidden'); $('sheet').scrollTop = 0;
 }
 function closeModal(fromPop){
   const was = !$('modal').classList.contains('hidden');
-  $('modal').classList.add('hidden'); $('sheet').innerHTML='';
+  $('modal').classList.add('hidden'); $('sheet').innerHTML=''; S._pop = null;
   if (S._ask){ const r=S._ask; S._ask=null; r(false); }
   if (was && !fromPop) navRelease('modal');
 }
-function ask(title, text, okLabel='Ja', danger=false){
+function ask(title, text, okLabel='Ja', danger=false, cancelLabel){
+  const cl = cancelLabel || (/annuleren|intrekken/i.test(okLabel) ? 'Terug' : 'Annuleren');
   return new Promise(res => {
     openModal(title, `<p class="muted" style="margin:6px 0 20px">${esc(text)}</p>
-      <div class="btn-row"><button class="btn ghost" data-act="ask" data-v="0">Annuleren</button>
+      <div class="btn-row"><button class="btn ghost" data-act="ask" data-v="0">${esc(cl)}</button>
       <button class="btn ${danger?'danger':''}" data-act="ask" data-v="1">${esc(okLabel)}</button></div>`);
     S._ask = res;
   });
@@ -2021,8 +2125,8 @@ async function start(){
     if (!data || !data.length){ busy(false); toast('Dit account is niet bekend in de tabel "accounts".', true); await sb.auth.signOut(); return; }
     S.me = data[0]; sideLoad();
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-    const saved = sessionStorage.getItem('tab');
-    S.tab = S.me.role==='gast' ? (['huis','prikbord'].includes(saved) ? saved : 'huis') : (saved || 'agenda');
+    S.tab = S.me.role==='gast' ? 'huis' : 'agenda';          // de app opent altijd op de agenda (gasten: Huis)
+    try{ sessionStorage.setItem('tab', S.tab); }catch{}
     const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
     showSkeleton();
     await loadAll(); render(); loadWeather(); preloadSeasons();
@@ -2062,9 +2166,10 @@ const TBL = {
   rates:     () => sb.from('rates').select('*').order('id'),
   yearacc:   () => sb.from('year_accounts').select('*').order('year').order('account'),
   kinds:     () => sb.from('booking_kinds').select('*'),
-  logreq:    () => isAdmin() ? sb.from('app_log').select('*').eq('kind','pw_vergeten').is('handled_at',null).order('created_at',{ascending:false}) : Promise.resolve({ data:[] })
+  logreq:    () => isAdmin() ? sb.from('app_log').select('*').eq('kind','pw_vergeten').is('handled_at',null).order('created_at',{ascending:false}) : Promise.resolve({ data:[] }),
+  decls:     () => sb.from('declarations').select('*').order('created_at',{ascending:false}).limit(1000)
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions']).filter(has), jobs = [];
@@ -2078,6 +2183,7 @@ async function loadAll(only){
   })());
   keys.forEach(k => jobs.push((async () => {
     const r = await TBL[k]();
+    if (k==='decls') S.declMissing = !!r.error;
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
@@ -2174,6 +2280,7 @@ function navTabs(){
   if (S.me.role==='gast') return [['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('gasten')]];
   const t = [['agenda','calendar','Agenda', myPending().length], ['klussen','wrench','Klussen', S.chores.filter(c=>c.status==='open'&&c.priority==='dringend').length],
              ['huis','home','Huis',0], ['prikbord','chat','Prikbord', S.tab==='prikbord'?0:newMsgs('familie')+newMsgs('gasten')], ['inzicht','chart','Inzicht',0]];
+  if (declOn()) t.splice(4, 0, ['declaraties','receipt','Declaraties',declBadge()]);
   if (isAdmin()) t.push(['beheer','sliders','Beheer',(S.logreq || []).length]);
   return t;
 }
@@ -2293,10 +2400,11 @@ function render(){
   heroPlace(); sideApply(); requestAnimationFrame(sideMeasure);
   $('tabbar').classList.toggle('hidden', !tabs.length);
   $('tabbar').classList.toggle('many', tabs.length > 5);
+  $('tabbar').classList.toggle('many7', tabs.length > 6);
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
-     <span class="pillic">${I(ic)}</span>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
+     <span class="pillic">${I(ic)}</span><span class="tl">${l}</span>${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
-  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderInzicht, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
+  const fn = {agenda:renderAgenda, klussen:renderKlussen, prikbord:renderPrikbord, inzicht:renderInzicht, declaraties:renderDecl, huis:renderHuis, beheer:renderBeheer}[S.tab] || renderHuis;
   const oldSc = $('calScroll'), keep = oldSc ? oldSc.scrollTop : null;
   const oldPs = $('perScroll'), keepPs = oldPs && !S._perReset ? oldPs.scrollTop : null; S._perReset = false;
   $('main').dataset.tab = S.tab;
@@ -2359,7 +2467,7 @@ function renderMeters(){
   out.push(m('Open klussen', 'wrench', openK, '', urgK ? `${urgK} dringend` : 'niets dringends', '', 'tab', 'klussen'));
   return `<div class="meters">${out.join('')}</div>`;
 }
-/* selectie: S.selDay = eerste nacht, S.selEnd = laatste nacht (vertrek is de dag erna) */
+/* selectie: S.selDay = aankomstdag, S.selEnd = vertrekdag. Het verblijf loopt precies van de ene gekozen datum naar de andere. */
 function selRange(){
   if (!S.selDay) return null;
   const e = S.selEnd || S.selDay;
@@ -2373,9 +2481,9 @@ function bookBtn(){
   const r = selRange();
   if (!r) return `<button class="btn block lg" id="bookBtn" data-act="new-booking">${I('bookStay','xl')}Verblijf boeken</button>
     <button class="btn ev-btn" data-act="ev-new" aria-label="Afspraak inplannen" title="Afspraak inplannen">${I('event','xl')}</button>`;
-  const n = nights(r[0], addDays(r[1],1));
+  const one = r[0]===r[1], n = one ? 0 : nights(r[0], r[1]), A = parse(r[0]);
   return `<button class="btn block lg book-sel" id="bookBtn" data-act="new-booking">${I('plus')}
-      <span class="bs-txt"><b>Boeken: ${rangeTxt(r[0], addDays(r[1],1))}</b><small>${n} ${n===1?'nacht':'nachten'} · tik om door te gaan</small></span></button>
+      <span class="bs-txt"><b>${one ? `Boeken vanaf ${A.getDate()} ${MK[A.getMonth()]}` : `Boeken: ${rangeTxt(r[0], r[1])}`}</b><small>${one ? 'tik ook je vertrekdag, of ga door' : `${n} ${n===1?'nacht':'nachten'} · tik om door te gaan`}</small></span></button>
     <button class="iconbtn clear-sel" data-act="clear-sel" aria-label="Selectie wissen">${I('x')}</button>`;
 }
 function paintSelection(){
@@ -2387,7 +2495,6 @@ function paintSelection(){
     el.classList.toggle('re', !!r && d===r[1]);
   });
   const bar = document.querySelector('.book-bar'); if (bar) bar.innerHTML = bookBtn();
-  const di = $('dayInfo'); if (di) di.innerHTML = r ? renderDay(r[0]) : '';
 }
 /* ---------- Doorlopende kalender (zoals op de iPhone): maanden onder elkaar, scrollen met je vinger ---------- */
 function calMonthList(){
@@ -2451,9 +2558,9 @@ function renderCalendar(){
       <button class="iconbtn" data-act="cal" data-d="1" aria-label="Volgende maand">${I('right')}</button></div>
     <div class="dow">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div>
     <div class="cal-scroll" id="calScroll">${calMonthList().map(([y,m])=>monthBlock(y,m)).join('')}</div>
-    <p class="cal-tip">${I('info','xs')}Tik op aankomst en op je laatste nacht</p>
+    <p class="cal-tip">${I('info','xs')}Tik op je aankomstdag en daarna op je vertrekdag</p>
     ${renderLegend()}</div>
-    <div id="dayInfo">${S.selDay ? renderDay(selRange()[0]) : ''}</div>`;
+    <div id="dayInfo"></div>`;
 }
 function scrollToMonth(y, m, smooth){
   const sc = $('calScroll'); if (!sc) return;
@@ -2592,7 +2699,7 @@ function evRow(e){
     <span class="l">${famBlock(e.created_by)}<span class="t"><b>${esc(e.title)}</b><small>${esc(e.location || c[0])}</small></span></span>
     <span class="r"><span class="tx"><b>${fD(e.event_date)}${e.end_date && e.end_date!==e.event_date ? ' – '+fD(e.end_date) : ''}</b><small>${e.start_time ? hm(e.start_time) + (e.end_time ? '–'+hm(e.end_time) : '') : 'hele dag'}</small></span>${isNew('agenda', e.id) ? newIcon() : ''}</span></button>`;
 }
-const listBox = (arr, fn) => `<div class="list-scroll ls2">${arr.map(fn).join('')}</div>${arr.length>2 ? `<div class="list-more">${I('down','xs')}Scroll voor meer (${arr.length})</div>` : ''}`;
+const listBox = (arr, fn, k) => `<div class="list-scroll ls2">${arr.map(fn).join('')}</div>${arr.length>2 ? `<button type="button" class="list-more" data-act="list-pop" data-k="${k}">${I('expand','xs')}Alles tonen (${arr.length})</button>` : ''}`;
 function renderLists(){
   const t = today();
   const up = S.bookings.filter(b => activeBk(b) && b.end_date >= t).sort((a,b) => a.start_date > b.start_date ? 1 : a.start_date < b.start_date ? -1 : 0).slice(0,40);
@@ -2602,13 +2709,14 @@ function renderLists(){
       ${mine.map(bookingItem).join('')}</div>`:''}
     ${(() => { const ev = S.events.filter(e => evEnd(e) >= t).sort((a,b) => (a.event_date + (a.start_time||'')) > (b.event_date + (b.start_time||'')) ? 1 : -1).slice(0,40);
       return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('event','sm')}</span><h3>Komende afspraken</h3></div>
-        <div class="hd-r">${newCount('agenda','event')}<button class="btn ghost sm" data-act="ev-new">${I('plus','xs')}Nieuw</button></div></div>
-        ${ev.length ? listBox(ev, evRow) : empty('event','Nog geen afspraken ingepland')}</div>`; })()}
-    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('bookStay','sm')}</span><h3>Komende verblijven</h3></div>${newCount('verblijf','bookStay')}</div>
-      ${up.length ? listBox(up, stayRow) : empty('calendar','Nog niets gepland')}</div>
+        <div class="hd-r">${newCount('agenda','event')}<button class="btn ghost sm" data-act="ev-new">${I('plus','xs')}Nieuw</button>${expBtn('events','Komende afspraken')}</div></div>
+        ${ev.length ? listBox(ev, evRow, 'events') : empty('event','Nog geen afspraken ingepland')}</div>`; })()}
+    <div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('bookStay','sm')}</span><h3>Komende verblijven</h3></div><div class="hd-r">${newCount('verblijf','bookStay')}${expBtn('stays','Komende verblijven')}</div></div>
+      ${up.length ? listBox(up, stayRow, 'stays') : empty('calendar','Nog niets gepland')}</div>
     ${renderPeriodList()}`;
 }
-function renderPeriodList(){
+const expBtn = (k, label) => `<button type="button" class="iconbtn expbtn" data-act="list-pop" data-k="${k}" aria-label="${label} groot weergeven" title="Groot weergeven">${I('expand','sm')}</button>`;
+function periodData(){
   const t = today(), f = S.perFilter, mine = isAdmin() ? null : S.me.family;
   const opts = [['alle','Alle',null]];
   if (mine) opts.push(['eigen','Eigen',mine]);
@@ -2624,9 +2732,34 @@ function renderPeriodList(){
       <div style="flex:1;min-width:0"><b>${esc(famName(p.family))}</b>${p.family===mine?' <span class="small muted">(jullie)</span>':''}<div class="small muted">${fShort(p.start_date)} – ${fShort(p.end_date)} · ${nights(p.start_date, addDays(p.end_date,1))} dagen</div></div>
       ${now?`<span class="tag t-ok">Nu</span>`:''}${isAdmin()?I('edit','sm'):''}</div>`;
   });
-  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div><span class="small muted">${list.length}</span></div>
-    <div class="fchips">${opts.map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="pfilter" data-v="${k}">${c?`<i class="dot" style="background:${famDark(c)}"></i>`:''}${c?`<span class="fl">${esc(l)}</span><span class="fa">${esc(famAbbr(c))}</span>`:esc(l)}</button>`).join('')}</div>
+  const chips = `<div class="fchips">${opts.map(([k,l,c])=>`<button class="${f===k?'on':''}" data-act="pfilter" data-v="${k}">${c?`<i class="dot" style="background:${famDark(c)}"></i>`:''}${c?`<span class="fl">${esc(l)}</span><span class="fa">${esc(famAbbr(c))}</span>`:esc(l)}</button>`).join('')}</div>`;
+  return { list, rows, chips };
+}
+function renderPeriodList(){
+  const { list, rows, chips } = periodData();
+  return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('refresh','sm')}</span><h3>Wie heeft welke periode</h3></div><div class="hd-r"><span class="small muted">${list.length}</span>${expBtn('periods','Wie heeft welke periode')}</div></div>
+    ${chips}
     ${list.length ? `<div class="per-scroll" id="perScroll">${rows}</div>` : empty('refresh', S.periods.length ? 'Geen periodes voor dit filter' : 'Nog geen planning. Beheer kan die maken.')}</div>`;
+}
+
+/* ---------- grote weergave: een popup met de hele lijst, makkelijk te sluiten ---------- */
+const popFoot = extra => `<div class="pop-foot">${extra || ''}<button type="button" class="btn ${extra ? 'ghost' : ''} block" data-act="close">${I('x','sm')}Sluiten</button></div>`;
+const upcomingEvents = () => { const t = today(); return S.events.filter(e => evEnd(e) >= t).sort((a,b) => (a.event_date + (a.start_time||'')) > (b.event_date + (b.start_time||'')) ? 1 : -1); };
+const upcomingStays = () => { const t = today(); return S.bookings.filter(b => activeBk(b) && b.end_date >= t).sort((a,b) => a.start_date > b.start_date ? 1 : a.start_date < b.start_date ? -1 : 0); };
+function listPop(k){
+  S._pop = k;
+  if (k==='events'){
+    const l = upcomingEvents();
+    openModal('Komende afspraken', `<p class="small muted pop-sub">${l.length} ${l.length===1?'afspraak':'afspraken'}</p>${l.length ? `<div class="pop-list">${l.map(evRow).join('')}</div>` : empty('event','Nog geen afspraken ingepland')}
+      ${popFoot(`<button type="button" class="btn tonal block" data-act="ev-new">${I('plus','sm')}Nieuwe afspraak</button>`)}`, 'wide');
+  } else if (k==='stays'){
+    const l = upcomingStays();
+    openModal('Komende verblijven', `<p class="small muted pop-sub">${l.length} ${l.length===1?'verblijf':'verblijven'}</p>${l.length ? `<div class="pop-list">${l.map(stayRow).join('')}</div>` : empty('calendar','Nog niets gepland')}${popFoot()}`, 'wide');
+  } else if (k==='periods'){
+    const { list, rows, chips } = periodData();
+    openModal('Wie heeft welke periode', `${chips}<p class="small muted pop-sub">${list.length} ${list.length===1?'periode':'periodes'}</p>${list.length ? `<div class="pop-per" id="popPer">${rows}</div>` : empty('refresh', 'Geen periodes voor dit filter')}${popFoot()}`, 'wide');
+    setTimeout(() => { const sc = $('popPer'), cur = sc && sc.querySelector('.cur-p'); if (sc && cur) sc.scrollTop = Math.max(0, cur.offsetTop - 60); }, 60);
+  }
 }
 
 /* ---------- boeken ---------- */
@@ -2693,7 +2826,7 @@ function bookingDetail(id){
       ${tag(a.status==='goedgekeurd'?['Goedgekeurd','t-ok']:a.status==='afgewezen'?['Afgewezen','t-danger']:['Wacht nog','t-warn'])}</div>`).join('')}`:''}
     <a class="btn wa block" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Delen via WhatsApp</a>
     ${isAdmin()?`<button class="btn block" style="margin-top:10px" data-act="booking-edit" data-id="${b.id}">${I('edit','sm')}Verblijf wijzigen</button>`:''}
-    ${canCancel?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="cancel-booking" data-id="${b.id}">${I('x','sm')}${b.status==='optie'?'Aanvraag intrekken':'Verblijf annuleren'}</button>`:''}
+    ${canCancel?`<button class="btn danger-ghost block" style="margin-top:10px" data-act="cancel-booking" data-id="${b.id}">${I('x','sm')}${b.status==='optie'?'Aanvraag intrekken':'Boeking annuleren'}</button>`:''}
     ${isAdmin()?`<button class="btn ghost block" style="margin-top:10px;color:var(--danger)" data-act="booking-del" data-id="${b.id}">${I('trash','sm')}Definitief verwijderen</button>`:''}`);
 }
 /* ---------- beheer: verblijf wijzigen ---------- */
@@ -2792,7 +2925,7 @@ async function decide(id, fam, ok, note=null){
 }
 async function cancelBooking(id){
   const b = S.bookings.find(x=>x.id===id); const opt = b && b.status==='optie';
-  if (!await ask(opt?'Aanvraag intrekken?':'Verblijf annuleren?', `${b?fShort(b.start_date)+' – '+fShort(b.end_date)+'. ':''}Weet je het zeker? De andere families zien dat het niet doorgaat.`, opt?'Intrekken':'Annuleren', true)) return;
+  if (!await ask(opt?'Aanvraag intrekken?':'Boeking annuleren?', `${b?fShort(b.start_date)+' – '+fShort(b.end_date)+'. ':''}Weet je het zeker? De andere families zien dat het niet doorgaat.`, opt?'Aanvraag intrekken':'Boeking annuleren', true)) return bookingDetail(id);
   busy(true); const { error } = await sb.rpc('cancel_booking', { p_booking:id }); if (error) return fail(error);
   await reload(['bookings','approvals','notifs']); toast('Geannuleerd');
 }
@@ -2965,6 +3098,7 @@ const PHOTO = {
   post:  { max:960,  q:.55, target:60*1024 },     // prikbord
   klus:  { max:1024, q:.55, target:70*1024 },     // foto's/bonnetjes bij klussen
   thumb: { max:240,  q:.5,  target:9*1024, min:160 },
+  decl:  { max:1500, q:.7,  target:260*1024, min:1000 },   // bonnetjes: moeten leesbaar blijven
   avatar:{ max:256,  q:.6,  target:18*1024, min:128, square:true }
 };
 async function compress(file, o = {}){
@@ -3972,7 +4106,7 @@ async function clDel(id, list){ busy(true); const {error}=await sb.from('checkli
 
 /* ============================== BEHEER ============================== */
 /* ============================== BEHEER ============================== */
-const BTABS = [['planning','Planning','calendar'],['algemeen','Algemeen','sliders'],['families','Families','users'],['uiterlijk','Uiterlijk','palette'],['log','Log','clock'],['overdracht','Overdracht','key']];
+const BTABS = [['planning','Planning','calendar'],['algemeen','Algemeen','sliders'],['families','Families','users'],['declaraties','Declaraties','receipt'],['uiterlijk','Uiterlijk','palette'],['log','Log','clock'],['overdracht','Overdracht','key']];
 const bCard = (ic, title, sub, inner) => `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I(ic,'sm')}</span><div><h2>${title}</h2>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div></div>${inner}</div>`;
 const bFld = (id, label, val, attr='') => `<div class="bf"><label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" value="${esc(val ?? '')}" ${attr}></div>`;
 const bSwitch = (id, label, on, hint='') => `<label class="tgl bf"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><span class="trk"></span><span class="tx">${label}${hint ? `<small>${hint}</small>` : ''}</span></label>`;
@@ -3984,8 +4118,8 @@ function renderBeheer(){
   const tab = S.bTab || sessionStorage.getItem('bTab') || 'planning';
   const chips = `<div class="segctl bseg" role="tablist" aria-label="Beheer">${BTABS.map(([k,l,ic]) => `<button type="button" role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''}" data-act="b-tab" data-v="${k}">${I(ic,'sm')}<span>${l}</span></button>`).join('')}</div>`;
   const note = SET.ok === false ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Instellingen opslaan kan pas nadat je <b>instellingen.sql</b> één keer hebt uitgevoerd in Supabase (SQL Editor). Tot die tijd werkt de app met de standaardwaarden.</span></div>` : '';
-  const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='uiterlijk' ? bUiterlijk() : tab==='log' ? bLog() : tab==='overdracht' ? bOverdracht() : bPlanning();
-  return chips + (tab==='planning' || tab==='log' ? '' : note) + body;
+  const body = tab==='algemeen' ? bAlgemeen() : tab==='families' ? bFamilies() : tab==='declaraties' ? bDecl() : tab==='uiterlijk' ? bUiterlijk() : tab==='log' ? bLog() : tab==='overdracht' ? bOverdracht() : bPlanning();
+  return chips + (tab==='planning' || tab==='log' || tab==='declaraties' ? '' : note) + body;
 }
 function bPlanning(){
   const y0 = new Date().getFullYear(), yrs = [y0, y0+1, y0+2, y0+3];
@@ -4095,6 +4229,447 @@ function bUiterlijk(){
   </div></div>`;
 }
 
+/* ============================== DECLARATIES ============================== */
+const DECL_ST = {
+  concept:      { l:'Concept',              cls:'t-mute',   ic:'edit' },
+  ingediend:    { l:'Wacht op goedkeuring', cls:'t-warn',   ic:'hourglass' },
+  goedgekeurd:  { l:'Goedgekeurd',          cls:'t-ok',     ic:'check' },
+  afgewezen:    { l:'Afgewezen',            cls:'t-danger', ic:'x' },
+  terugbetaald: { l:'Terugbetaald',         cls:'t-ok',     ic:'check' }
+};
+const DECL_PAY = {
+  eigen:   ['Eigen pas', 'card', 'Je betaalde met je eigen pas. Je krijgt het bedrag terug.'],
+  huispas: ['Huispas',   'home', 'Betaald met de pas van het huis. Er hoeft niets terugbetaald te worden.'],
+  contant: ['Contant',   'cash', 'Je betaalde contant. Je krijgt het bedrag terug.'],
+  anders:  ['Anders',    'more', 'Vul in hoe er is betaald en of je het bedrag terug moet krijgen.']
+};
+const eur2 = v => '€\u00a0' + (Number(v) || 0).toLocaleString('nl-NL', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const dcfg = () => setGet('decl');
+const declApprover = () => dcfg().approver || 'HT';
+const isApprover = () => !!S.me && S.me.role==='familie' && S.me.family === declApprover();
+const canDecide = () => !!S.me && (S.me.role==='admin' || isApprover());
+const declOn = () => isMember() && dcfg().on !== false && (!S.declMissing || isAdmin());
+const declRows = () => S.decls || [];
+const declById = id => declRows().find(d => String(d.id) === String(id));
+const sumAmt = a => a.reduce((t, d) => t + Number(d.amount || 0), 0);
+function declStats(){
+  const rows = declRows(), y = today().slice(0, 4), my = S.me && S.me.family, mine = rows.filter(d => d.family === my);
+  return {
+    review: rows.filter(d => d.status === 'ingediend'),
+    rejectedMine: mine.filter(d => d.status === 'afgewezen'),
+    toPay: rows.filter(d => d.status === 'goedgekeurd' && d.payback),
+    myPending: mine.filter(d => d.status === 'ingediend'),
+    myOwed: mine.filter(d => d.status === 'goedgekeurd' && d.payback),
+    myYear: mine.filter(d => (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && String(d.spent_on).startsWith(y))
+  };
+}
+function declBadge(){ if (!declOn()) return 0; const st = declStats(); return canDecide() ? st.review.length : st.rejectedMine.length; }
+const declErr = e => { const m = (e && e.message) || String(e); return /declarations|schema cache|does not exist|could not find/i.test(m) ? 'Voer eerst declaraties.sql uit in Supabase (SQL Editor).' : /row-level security|42501|permission denied/i.test(m + ((e && e.code) || '')) ? 'Dit mag je niet doen met deze declaratie.' : m; };
+async function declRefresh(){ try{ await loadAll('decls'); if (S.tab === 'declaraties' && $('modal').classList.contains('hidden')) render(); }catch{} }
+
+/* ---- bedrag veilig lezen: 12,50 · 12.50 · € 12,5 · 1.250,00 · 1250 ---- */
+function parseAmount(raw){
+  const t = String(raw ?? '').replace(/€|euro|eur/gi, '').replace(/[\s\u00a0]/g, '');
+  if (!t) return { ok:false, err:'Vul het bedrag in, bijvoorbeeld 12,50.' };
+  if (!/^\d[\d.,]*$/.test(t)) return { ok:false, err:'Gebruik alleen cijfers, bijvoorbeeld 12,50.' };
+  const c = (t.match(/,/g) || []).length, d = (t.match(/\./g) || []).length, bad = { ok:false, err:'Dit bedrag begrijp ik niet. Typ bijvoorbeeld 1.250,00 of 12,50.' };
+  let ip, fr = '';
+  if (c && d){ const k = Math.max(t.lastIndexOf(','), t.lastIndexOf('.')); if (!/^\d{1,3}([.,]\d{3})*$/.test(t.slice(0, k))) return bad; ip = t.slice(0, k).replace(/[.,]/g, ''); fr = t.slice(k + 1); }
+  else if (c > 1 || d > 1){ if (!/^\d{1,3}([.,]\d{3})+$/.test(t)) return bad; ip = t.replace(/[.,]/g, ''); }
+  else if (c === 1){ [ip, fr] = t.split(','); }
+  else if (d === 1){ const [a, b] = t.split('.'); if (b.length === 3 && a.length <= 3 && Number(a) > 0){ ip = a + b; } else { ip = a; fr = b; } }
+  else ip = t;
+  if (fr.length > 2) return { ok:false, err:'Gebruik maximaal 2 cijfers achter de komma.' };
+  const v = Number(ip + (fr ? '.' + fr : ''));
+  if (!isFinite(v)) return { ok:false, err:'Dit bedrag begrijp ik niet. Typ bijvoorbeeld 12,50.' };
+  return { ok:true, v:Math.round(v * 100) / 100 };
+}
+
+/* ---- pagina ---- */
+const declRowBtn = (d, showFam) => {
+  const st = DECL_ST[d.status] || DECL_ST.concept, p = DECL_PAY[d.paid_with] || DECL_PAY.anders, ok = d.status === 'goedgekeurd' || d.status === 'terugbetaald', n = (d.photos || []).length;
+  return `<button type="button" class="li decl ${ok ? 'ok' : ''}" data-act="decl-open" data-id="${d.id}"><span class="chore-ic dic">${I('receipt')}${ok ? `<i class="dchk">${I('check','xs')}</i>` : ''}</span>
+    <span class="body"><span class="ttl">${esc(d.description)}</span><span class="sub">${fShort(d.spent_on)} · ${esc(d.category || 'Geen categorie')}</span>
+      <span class="tags"><span class="tag ${st.cls} nodot">${I(st.ic,'xs')}${st.l}</span><span class="tag t-mute nodot">${I(p[1],'xs')}${esc(d.paid_with === 'anders' ? (d.paid_other || 'Anders') : p[0])}</span>${showFam ? famTag(d.family) : ''}${n ? `<span class="meta"><span>${I('image','xs')}${n}</span></span>` : ''}</span></span>
+    <span class="damt">${eur2(d.amount)}</span></button>`;
+};
+function declInfoCard(){
+  const a = famName(declApprover());
+  const steps = [['Maak een declaratie', 'Vul in wat je kocht, het bedrag, de datum en waarmee je betaalde. Voeg een foto van het bonnetje toe. Je kunt hem eerst als concept bewaren.'],
+    ['Dien in', 'Controleer de samenvatting en dien in. Zolang hij nog niet is beoordeeld kun je hem intrekken en aanpassen.'],
+    [`${a} beoordeelt`, 'Goedkeuren (dan krijgt hij een vinkje) of afwijzen met een reden. Bij afwijzen pas je hem aan en dien je opnieuw in.'],
+    ['Terugbetalen', `Betaalde je met je eigen pas of contant, dan betaalt ${a} het bedrag terug en zet hem op terugbetaald. Betaalde je met de huispas, dan hoeft er niets terug.`]];
+  return `<details class="acc" ${MQ_SIDE.matches ? 'open' : ''}><summary><span class="ic-tile">${I('info','sm')}</span>Zo werkt het${I('down','chev')}</summary><div class="c"><ol class="ovl">${steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+    <p class="small muted" style="margin:14px 0 0"><b>Tip:</b> maak het bonnetje recht en leesbaar, en controleer het bedrag voordat je indient.</p></div></details>`;
+}
+function renderDecl(){
+  if (S.declMissing) return `<div class="card"><div class="note warn" style="margin:0">${I('info')}<span>${isAdmin() ? 'Declaraties staan nog niet aan. Voer <b>declaraties.sql</b> één keer uit in Supabase (SQL Editor) en ververs daarna de app.' : 'Declaraties zijn nog niet beschikbaar.'}</span></div></div>`;
+  const cd = canDecide(), ad = isAdmin(), st = declStats(), views = [];
+  if (cd) views.push(['beoordelen', 'Te beoordelen', st.review.length]);
+  if (!ad) views.push(['mijn', cd ? 'Mijn' : 'Mijn declaraties', null]);
+  if (cd){ views.push(['betalen', 'Terugbetalen', st.toPay.length]); views.push(['alle', 'Alle', null]); }
+  if (!S.declView || !views.some(v => v[0] === S.declView)) S.declView = (cd && st.review.length) ? 'beoordelen' : (ad ? 'alle' : 'mijn');
+  const view = S.declView, F = S.declF || 'alle';
+  let list = declRows().slice(), body = '';
+  if (view === 'beoordelen') list = list.filter(d => d.status === 'ingediend').sort((a, b) => String(a.submitted_at).localeCompare(String(b.submitted_at)));
+  else if (view === 'mijn') list = list.filter(d => d.family === S.me.family);
+  else if (view === 'alle' && S.declFam) list = list.filter(d => d.family === S.declFam);
+  if ((view === 'mijn' || view === 'alle') && F !== 'alle') list = list.filter(d => d.status === F);
+  const seg = views.length > 1 ? `<div class="segctl dseg" role="tablist" aria-label="Declaraties">${views.map(([k, l, n]) => `<button type="button" role="tab" aria-selected="${view === k}" class="${view === k ? 'on' : ''}" data-act="decl-view" data-v="${k}">${l}${n ? `<span class="cnt ${k === 'beoordelen' ? 'new' : ''}">${n}</span>` : ''}</button>`).join('')}</div>` : '';
+  const chip = (k, l) => `<button type="button" class="${F === k ? 'on' : ''}" data-act="decl-filter" data-v="${k}">${l}</button>`;
+  const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('afgewezen', 'Afgewezen')}${chip('terugbetaald', 'Terugbetaald')}</div>`;
+  const met = (l, v, sub, cls) => `<div class="dmet ${cls || ''}"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  if (view === 'mijn'){
+    body += `<div class="dmets">${met('In behandeling', eur2(sumAmt(st.myPending)), `${st.myPending.length} ingediend`)}${met('Nog terug te krijgen', eur2(sumAmt(st.myOwed)), `${st.myOwed.length} goedgekeurd`, st.myOwed.length ? 'pos' : '')}${met('Goedgekeurd dit jaar', eur2(sumAmt(st.myYear)), `${st.myYear.length} declaraties`)}</div>${chips}`;
+    if (st.rejectedMine.length) body += `<div class="note warn" style="margin:0 0 12px">${I('alert')}<span><b>${st.rejectedMine.length === 1 ? '1 declaratie is afgewezen' : st.rejectedMine.length + ' declaraties zijn afgewezen'}.</b> Open ${st.rejectedMine.length === 1 ? 'hem' : 'ze'}, pas aan en dien opnieuw in.</span></div>`;
+  } else if (view === 'beoordelen'){
+    body += `<div class="dmets two">${met('Te beoordelen', String(st.review.length), st.review.length === 1 ? 'declaratie' : 'declaraties', st.review.length ? 'warn' : '')}${met('Totaalbedrag', eur2(sumAmt(st.review)), 'wacht op jou')}</div>`;
+  } else if (view === 'alle'){
+    body += `${chips}<select class="inp" data-change="decl-fam" aria-label="Filter op familie" style="margin:0 0 12px"><option value="">Alle families</option>${FAMS.map(c => `<option value="${c}" ${S.declFam === c ? 'selected' : ''}>${esc(famName(c))}</option>`).join('')}</select>`;
+  }
+  if (view === 'betalen'){
+    const byF = {}; st.toPay.forEach(d => (byF[d.family] = byF[d.family] || []).push(d));
+    const fams = Object.keys(byF);
+    body += `<div class="dmets two">${met('Nog terug te betalen', eur2(sumAmt(st.toPay)), `${st.toPay.length} ${st.toPay.length === 1 ? 'declaratie' : 'declaraties'}`, st.toPay.length ? 'warn' : '')}${met('Aan', String(fams.length), fams.length === 1 ? 'familie' : 'families')}</div>`;
+    body += fams.length ? fams.map(c => `<div class="card dpay"><div class="sec-h"><div class="lead">${avatar(c)}<div><h3>${esc(famName(c))}</h3><div class="small muted">${byF[c].length} ${byF[c].length === 1 ? 'declaratie' : 'declaraties'}</div></div></div><b class="dpaytot">${eur2(sumAmt(byF[c]))}</b></div>
+      ${byF[c].map(d => declRowBtn(d, false)).join('')}
+      <button type="button" class="btn block" data-act="decl-pay-all" data-fam="${c}">${I('check','sm')}Alles terugbetaald (${eur2(sumAmt(byF[c]))})</button></div>`).join('') : empty('check', 'Niets terug te betalen. Alles is afgehandeld.');
+  } else {
+    body += list.length ? list.map(d => declRowBtn(d, view !== 'mijn')).join('') : empty('receipt', view === 'beoordelen' ? 'Niets te beoordelen. Goed bezig.' : (F !== 'alle' ? 'Geen declaraties met deze status' : 'Nog geen declaraties. Tik op Nieuwe declaratie.'));
+  }
+  return `<button class="btn block lg" style="margin-bottom:14px" data-act="decl-new">${I('plus')}Nieuwe declaratie</button>${seg}
+    <div class="layout"><div>${body}</div><div>${declInfoCard()}</div></div>`;
+}
+
+/* ---- detail met het proces ---- */
+function declSteps(d){
+  const appr = famName(declApprover()), st = d.status, byName = c => c ? logName(c) : appr;
+  const out = [['Aangemaakt', fTime(d.created_at) + (d.submitted_by ? ' · ' + byName(d.submitted_by) : ''), 'done']];
+  out.push(['Ingediend', d.submitted_at ? fTime(d.submitted_at) : 'Nog niet ingediend', st === 'concept' ? 'now' : 'done']);
+  if (st === 'afgewezen') out.push(['Afgewezen door ' + byName(d.decided_by), fTime(d.decided_at), 'bad']);
+  else if (st === 'goedgekeurd' || st === 'terugbetaald') out.push(['Goedgekeurd door ' + byName(d.decided_by), fTime(d.decided_at), 'done']);
+  else out.push([`Goedkeuring door ${appr}`, st === 'ingediend' ? 'Wacht op beoordeling' : 'Nog niet aan de beurt', st === 'ingediend' ? 'now' : 'todo']);
+  if (d.payback && st !== 'afgewezen') out.push(['Terugbetaald aan ' + famName(d.family), st === 'terugbetaald' ? fTime(d.paid_back_at) + (d.paid_back_by ? ' · ' + byName(d.paid_back_by) : '') : (st === 'goedgekeurd' ? 'Wacht op terugbetaling' : 'Na goedkeuring'), st === 'terugbetaald' ? 'done' : (st === 'goedgekeurd' ? 'now' : 'todo')]);
+  return `<div class="dsteps">${out.map(([t, sub, s], i) => `<div class="dstep ${s}"><span class="dot">${s === 'done' ? I('check','xs') : s === 'bad' ? I('x','xs') : i + 1}</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div>`).join('')}</div>`;
+}
+function declActions(d){
+  const ad = isAdmin(), own = d.family === S.me.family, cd = canDecide(), asOwner = own || ad, a = [], appr = famName(declApprover());
+  const btn = (act, ic, label, cls) => `<button type="button" class="btn ${cls || ''} block" style="margin-top:10px" data-act="${act}" data-id="${d.id}">${I(ic,'sm')}${label}</button>`;
+  let hint = '';
+  if (d.status === 'concept' && asOwner){ a.push(btn('decl-submit', 'send', 'Indienen', 'lg')); a.push(btn('decl-edit', 'edit', 'Aanpassen', 'tonal')); a.push(btn('decl-del', 'trash', 'Verwijderen', 'danger-ghost')); }
+  else if (d.status === 'ingediend'){
+    if (cd){ a.push(btn('decl-approve', 'check', 'Goedkeuren', 'ok lg')); a.push(btn('decl-reject', 'x', 'Afwijzen', 'danger-ghost')); }
+    else hint = `Wacht op goedkeuring van ${appr}. Je kunt hem intrekken om nog iets aan te passen.`;
+    if (asOwner) a.push(btn('decl-withdraw', 'refresh', 'Intrekken en aanpassen', 'tonal'));
+  } else if (d.status === 'afgewezen' && asOwner){ a.push(btn('decl-edit', 'edit', 'Aanpassen en opnieuw indienen', 'lg')); a.push(btn('decl-del', 'trash', 'Verwijderen', 'danger-ghost')); }
+  else if (d.status === 'goedgekeurd'){
+    if (cd){ if (d.payback) a.push(btn('decl-paid', 'check', 'Terugbetaald', 'lg')); a.push(btn('decl-undo', 'refresh', 'Terugzetten naar ingediend', 'tonal')); }
+    else hint = d.payback ? `Goedgekeurd. ${appr} betaalt het bedrag terug.` : 'Goedgekeurd. Er hoeft niets terugbetaald te worden.';
+  } else if (d.status === 'terugbetaald'){
+    if (cd) a.push(btn('decl-undo', 'refresh', 'Terugzetten naar goedgekeurd', 'tonal'));
+    else hint = 'Terugbetaald. Dit is afgehandeld.';
+  }
+  if (ad){ if (!a.some(x => x.includes('decl-edit'))) a.push(btn('decl-edit', 'edit', 'Aanpassen (Beheer)', 'tonal')); if (!a.some(x => x.includes('decl-del'))) a.push(btn('decl-del', 'trash', 'Verwijderen (Beheer)', 'danger-ghost')); }
+  return (hint ? `<div class="note ok" style="margin:14px 0 0">${I('info')}<span>${esc(hint)}</span></div>` : '') + a.join('');
+}
+function declDetailHtml(d){
+  const st = DECL_ST[d.status] || DECL_ST.concept, p = DECL_PAY[d.paid_with] || DECL_PAY.anders, ok = d.status === 'goedgekeurd' || d.status === 'terugbetaald', fam = famName(d.family);
+  S._lbSets = S._lbSets || {}; S._lbSets.decl = (d.photos || []).map(x => ({ url:(S.declUrls || {})[x] || '', title:d.description, sub:`${fam} · ${eur2(d.amount)}`, name:x }));
+  const kv = (k, v) => `<div class="dkv"><span>${k}</span><b>${v}</b></div>`;
+  return `<div class="dhead"><div class="dbig">${eur2(d.amount)}${ok ? `<i class="dchk big">${I('check','sm')}</i>` : ''}</div><div class="dttl">${esc(d.description)}</div><div class="tags" style="margin-top:8px"><span class="tag ${st.cls} nodot">${I(st.ic,'xs')}${st.l}</span>${famTag(d.family)}</div></div>
+    ${d.status === 'afgewezen' && d.reject_reason ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Afgewezen:</b> ${esc(d.reject_reason)}</span></div>` : ''}
+    <div class="dkvs">${kv('Datum aankoop', fShort(d.spent_on))}${kv('Categorie', esc(d.category || '–'))}${kv('Betaald met', esc(d.paid_with === 'anders' ? 'Anders: ' + (d.paid_other || '') : p[0]))}${kv('Terugbetalen', d.payback ? 'Ja, aan ' + esc(fam) : 'Nee')}${d.note ? kv('Opmerking', esc(d.note)) : ''}</div>
+    ${(d.photos || []).length ? `<div class="dphotos view">${d.photos.map((x, i) => /\.pdf$/i.test(x) ? `<button type="button" class="dph" data-act="lb-open" data-set="decl" data-i="${i}" aria-label="Pdf bekijken"><span class="dpdf">${I('file')}<small>pdf</small></span></button>` : `<button type="button" class="dph" data-act="lb-open" data-set="decl" data-i="${i}" aria-label="Foto bekijken">${(S.declUrls || {})[x] ? `<img src="${esc(S.declUrls[x])}" alt="Bonnetje" loading="lazy">` : `<span class="dpdf">${I('image')}</span>`}</button>`).join('')}</div>` : `<p class="small muted" style="margin:12px 0 0">Geen bonnetje of foto bijgevoegd.</p>`}
+    <div class="block-h">Het proces</div>${declSteps(d)}
+    ${declActions(d)}
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Sluiten</button>`;
+}
+async function declOpen(id){
+  const d = declById(id); if (!d) return;
+  S.declUrls = S.declUrls || {};
+  try{ if ((d.photos || []).length) Object.assign(S.declUrls, await signUrls('declaraties', d.photos)); }catch{}
+  openModal('Declaratie', declDetailHtml(d));
+}
+
+/* ---- formulier ---- */
+const declDraftKey = () => 'declDraft:' + acctCode();
+function declDraftSave(){
+  const f = S.dform; if (!f || f.id || !$('dfDesc')) return;
+  const v = { desc:$('dfDesc').value, amt:$('dfAmt').value, date:$('dfDate').value, cat:$('dfCat').value, paid:f.paid, other:$('dfOther').value, payback:f.payback, note:$('dfNote').value, family:f.family };
+  try{ if (v.desc.trim() || v.amt.trim() || v.other.trim() || v.note.trim()) localStorage.setItem(declDraftKey(), JSON.stringify(v)); else localStorage.removeItem(declDraftKey()); }catch{}
+}
+const declDraftClear = () => { try{ localStorage.removeItem(declDraftKey()); }catch{} };
+const phTile = (url, pdf, key) => `<div class="dph">${pdf ? `<span class="dpdf">${I('file')}<small>pdf</small></span>` : (url ? `<img src="${esc(url)}" alt="Bonnetje">` : `<span class="dpdf">${I('image')}</span>`)}<button type="button" class="rm" data-act="decl-ph-del" data-k="${key}" aria-label="Bestand verwijderen">${I('x','xs')}</button></div>`;
+function declPhotosHtml(){
+  const f = S.dform, out = [];
+  f.keep.forEach((p, i) => out.push(phTile((S.declUrls || {})[p], /\.pdf$/i.test(p), 'e' + i)));
+  f.add.forEach((a, i) => out.push(phTile(a.url, a.pdf, 'n' + i)));
+  if (f.keep.length + f.add.length < 4) out.push(`<label class="dadd">${I('camera')}<span>Foto of bon toevoegen</span><input id="dfFile" type="file" accept="image/*,application/pdf" multiple style="display:none"></label>`);
+  return out.join('');
+}
+function declFormHtml(v){
+  const cfg = dcfg(), cats = cfg.categories || [];
+  const catOpts = `<option value="">Kies een categorie</option>` + cats.map(c => `<option ${v.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('') + (v.cat && !cats.includes(v.cat) ? `<option selected>${esc(v.cat)}</option>` : '');
+  const famSel = isAdmin() ? `<label class="lbl">Voor welke familie?</label><div class="seg">${FAMS.map(c => `<button type="button" class="chip ${v.family === c ? 'on' : ''}" data-act="decl-formfam" data-v="${c}">${esc(famName(c))}</button>`).join('')}</div>` : '';
+  return `<div class="dform" id="dfBox">
+    ${S.dform.restored ? `<div class="note warn" style="margin:0 0 6px">${I('info')}<span>Je vorige invoer is teruggezet. <button type="button" class="tlink" data-act="decl-reset">Opnieuw beginnen</button></span></div>` : ''}
+    ${famSel}
+    <label class="lbl" for="dfDesc">Wat heb je gekocht of betaald?</label>
+    <input class="inp" id="dfDesc" maxlength="120" value="${esc(v.desc)}" placeholder="Bijv. verf voor de poort" autocomplete="off">
+    <div class="two"><div><label class="lbl" for="dfAmt">Bedrag</label><div class="amtwrap"><span>€</span><input class="inp" id="dfAmt" inputmode="decimal" autocomplete="off" value="${esc(v.amt)}" placeholder="0,00"></div><div class="dfhelp" id="dfAmtHint"></div></div>
+      <div><label class="lbl" for="dfDate">Datum van aankoop</label><input class="inp" id="dfDate" type="date" max="${today()}" value="${esc(v.date)}"></div></div>
+    <label class="lbl" for="dfCat">Categorie</label><select class="inp" id="dfCat">${catOpts}</select>
+    <label class="lbl" id="dfPayLbl">Waarmee heb je betaald?</label>
+    <div class="paygrid" role="radiogroup" aria-labelledby="dfPayLbl" id="dfPay">${Object.entries(DECL_PAY).map(([k, p]) => `<button type="button" role="radio" aria-checked="${v.paid === k}" class="${v.paid === k ? 'on' : ''}" data-act="decl-pay" data-v="${k}">${I(p[1])}<span>${p[0]}</span></button>`).join('')}</div>
+    <div class="dfhelp" id="dfPayHelp">${v.paid ? esc(DECL_PAY[v.paid][2]) : 'Kies hoe je hebt betaald.'}</div>
+    <div id="dfOtherBox" class="${v.paid === 'anders' ? '' : 'hidden'}">
+      <label class="lbl" for="dfOther">Hoe is er betaald?</label><input class="inp" id="dfOther" maxlength="80" value="${esc(v.other)}" placeholder="Bijv. bankoverschrijving, Tikkie, cadeaubon" autocomplete="off">
+      <label class="lbl">Moet je het bedrag terugkrijgen?</label>
+      <div class="seg" id="dfPayback"><button type="button" class="chip ${v.payback ? 'on' : ''}" data-act="decl-payback" data-v="1">Ja</button><button type="button" class="chip ${!v.payback ? 'on' : ''}" data-act="decl-payback" data-v="0">Nee</button></div></div>
+    <label class="lbl">Bonnetje of foto</label>
+    <div class="dphotos" id="dfPhotos">${declPhotosHtml()}</div>
+    <div class="dfhelp">Maak de foto recht en leesbaar. Een pdf mag ook. Maximaal 4 bestanden.</div>
+    <label class="lbl" for="dfNote">Opmerking (niet verplicht)</label>
+    <textarea class="inp" id="dfNote" maxlength="300" style="min-height:80px">${esc(v.note)}</textarea>
+    <div id="dfErr" class="derr hidden" role="alert"></div>
+    <button type="button" class="btn block lg" style="margin-top:18px" data-act="decl-review">${I('send','sm')}Indienen</button>
+    <button type="button" class="btn tonal block" style="margin-top:10px" data-act="decl-save-concept">${I('check','sm')}Opslaan als concept</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="close">Annuleren</button></div>
+    <div id="dfReview" class="hidden"></div>`;
+}
+async function declForm(id){
+  const d = id ? declById(id) : null, today0 = today();
+  if (d && isAdmin() && (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && !await ask('Goedgekeurde declaratie aanpassen?', 'Deze declaratie is al beoordeeld. Als Beheer mag je hem toch aanpassen.', 'Toch aanpassen')) return declOpen(id);
+  let v, restored = false;
+  if (d) v = { desc:d.description, amt:String(d.amount).replace('.', ','), date:d.spent_on, cat:d.category || '', paid:d.paid_with, other:d.paid_other || '', payback:!!d.payback, note:d.note || '', family:d.family };
+  else {
+    let dr = null; try{ dr = JSON.parse(localStorage.getItem(declDraftKey()) || 'null'); }catch{}
+    restored = !!dr;
+    v = Object.assign({ desc:'', amt:'', date:today0, cat:'', paid:'', other:'', payback:true, note:'', family:isAdmin() ? FAMS[0] : S.me.family }, dr || {});
+    if (!v.date || v.date > today0) v.date = today0;
+    if (!isAdmin()) v.family = S.me.family;
+  }
+  S.dform = { id:d ? d.id : null, status:d ? d.status : null, keep:d ? [...(d.photos || [])] : [], add:[], removed:[], paid:v.paid, payback:v.payback, family:v.family, restored };
+  S.declUrls = S.declUrls || {};
+  try{ if (S.dform.keep.length) Object.assign(S.declUrls, await signUrls('declaraties', S.dform.keep)); }catch{}
+  openModal(d ? 'Declaratie aanpassen' : 'Nieuwe declaratie', declFormHtml(v));
+  declAmtHint();
+  if (!restored && !d) setTimeout(() => { if (matchMedia('(pointer:fine)').matches) $('dfDesc') && $('dfDesc').focus(); }, 80);
+}
+function declAmtHint(){
+  const el = $('dfAmtHint'), inp = $('dfAmt'); if (!el || !inp) return;
+  const t = inp.value.trim(); if (!t){ el.textContent = ''; el.classList.remove('bad'); return; }
+  const a = parseAmount(t); el.classList.toggle('bad', !a.ok); el.textContent = a.ok ? '= ' + eur2(a.v) : a.err;
+}
+async function declAddFiles(files){
+  const f = S.dform; if (!f) return;
+  for (const file of files){
+    if (f.keep.length + f.add.length >= 4){ toast('Maximaal 4 bestanden', true); break; }
+    const pdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
+    if (!pdf && !/^image\//.test(file.type)){ toast('Kies een foto of een pdf', true); continue; }
+    if (pdf){ if (file.size > 6 * 1048576){ toast('Deze pdf is te groot (maximaal 6 MB)', true); continue; } f.add.push({ file, pdf:true, url:'' }); continue; }
+    busy(true); const c = await compress(file, PHOTO.decl); busy(false);
+    f.add.push({ file:c, pdf:false, url:URL.createObjectURL(c) });
+  }
+  const box = $('dfPhotos'); if (box) box.innerHTML = declPhotosHtml();
+}
+function declMark(id, on){ const el = $(id); if (el) el.classList.toggle('bad', !!on); }
+function declShowErr(errs){
+  const box = $('dfErr'); ['dfDesc', 'dfAmt', 'dfDate', 'dfCat', 'dfOther'].forEach(i => declMark(i, false)); $('dfPay') && $('dfPay').classList.remove('bad');
+  if (!errs.length){ box.classList.add('hidden'); return; }
+  errs.forEach(([i]) => i === 'dfPay' ? $('dfPay').classList.add('bad') : declMark(i, true));
+  box.innerHTML = errs.map(e => esc(e[1])).join('<br>'); box.classList.remove('hidden'); toast(errs[0][1], true);
+  const first = $(errs[0][0]); if (first){ first.scrollIntoView({ block:'center', behavior:'smooth' }); try{ first.focus({ preventScroll:true }); }catch{} }
+}
+function declRead(submit){
+  const f = S.dform, cfg = dcfg(), errs = [], warns = [], g = id => ($(id) ? $(id).value : '');
+  const desc = g('dfDesc').replace(/\s+/g, ' ').trim(), am = parseAmount(g('dfAmt')), date = g('dfDate'), cat = g('dfCat'), paid = f.paid, other = g('dfOther').replace(/\s+/g, ' ').trim(), note = g('dfNote').trim();
+  if (desc.length < 3) errs.push(['dfDesc', 'Vul in wat je hebt gekocht (minstens 3 letters).']);
+  if (!am.ok) errs.push(['dfAmt', am.err]);
+  else if (am.v <= 0) errs.push(['dfAmt', 'Het bedrag moet hoger zijn dan € 0,00.']);
+  else if (am.v > Number(cfg.max)) errs.push(['dfAmt', `Dit is meer dan het maximum van ${eur2(cfg.max)}. Klopt het bedrag? Overleg anders eerst met Beheer.`]);
+  if (!date) errs.push(['dfDate', 'Kies de datum van de aankoop.']); else if (date > today()) errs.push(['dfDate', 'Deze datum ligt in de toekomst. Kies de dag van de aankoop.']);
+  if (!paid) errs.push(['dfPay', 'Kies waarmee je hebt betaald.']);
+  if (paid === 'anders' && other.length < 2) errs.push(['dfOther', 'Vul in hoe er is betaald.']);
+  const nph = f.keep.length + f.add.length;
+  if (submit){
+    if (!cat) errs.push(['dfCat', 'Kies een categorie.']);
+    if (Number(cfg.needPhoto) > 0 && am.ok && am.v >= Number(cfg.needPhoto) && !nph) errs.push(['dfPhotos', `Vanaf ${eur2(cfg.needPhoto)} is een bonnetje of foto verplicht.`]);
+    if (!errs.length){
+      if (!nph) warns.push('Er is geen bonnetje of foto bijgevoegd.');
+      if (am.v >= Number(cfg.warn)) warns.push(`Het bedrag (${eur2(am.v)}) is hoger dan gebruikelijk. Staat de komma goed?`);
+      const days = Math.round((parse(today()) - parse(date)) / 864e5);
+      if (days > 90) warns.push(`Deze aankoop is van ${days} dagen geleden (${fShort(date)} ${parse(date).getFullYear()}). Klopt de datum?`);
+      const dup = declRows().find(d => d.family === f.family && d.status !== 'afgewezen' && String(d.id) !== String(f.id) && Math.abs(Number(d.amount) - am.v) < .005 && d.spent_on === date);
+      if (dup) warns.push(`Er staat al een declaratie van ${eur2(am.v)} op deze datum: “${dup.description}” (${(DECL_ST[dup.status] || {}).l || dup.status}). Is dit dezelfde?`);
+    }
+  }
+  const payback = paid === 'huispas' ? false : (paid === 'anders' ? !!f.payback : true);
+  return { errs, warns, nph, row:{ spent_on:date, description:desc, category:cat || null, amount:am.ok ? am.v : null, paid_with:paid, paid_other:paid === 'anders' ? other : null, payback, note:note || null } };
+}
+function declReview(){
+  if (S._declBusy) return;
+  const r = declRead(true); declShowErr(r.errs); if (r.errs.length) return;
+  const f = S.dform, row = r.row, appr = famName(declApprover()), p = DECL_PAY[row.paid_with], own = f.family === declApprover();
+  S.dform.pending = r;
+  $('dfReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer alles nog één keer. Na het indienen beoordeelt ${esc(appr)} de declaratie.</p>
+    <div class="card dsum"><div class="dbig sm">${eur2(row.amount)}</div><div class="dttl">${esc(row.description)}</div>
+      <div class="dkvs">${isAdmin() ? `<div class="dkv"><span>Familie</span><b>${esc(famName(f.family))}</b></div>` : ''}<div class="dkv"><span>Datum aankoop</span><b>${fShort(row.spent_on)}</b></div><div class="dkv"><span>Categorie</span><b>${esc(row.category)}</b></div><div class="dkv"><span>Betaald met</span><b>${esc(row.paid_with === 'anders' ? 'Anders: ' + row.paid_other : p[0])}</b></div><div class="dkv"><span>Terugbetalen</span><b>${row.payback ? 'Ja' : 'Nee'}</b></div><div class="dkv"><span>Bonnetjes</span><b>${r.nph ? r.nph + (r.nph === 1 ? ' bestand' : ' bestanden') : 'Geen'}</b></div></div></div>
+    ${r.warns.length ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Let op</b><br>${r.warns.map(w => '• ' + esc(w)).join('<br>')}</span></div>` : ''}
+    ${own ? `<p class="small muted" style="margin:12px 0 0">Dit is een declaratie van jezelf. Je beoordeelt hem daarna zelf via “Te beoordelen”, net als alle andere.</p>` : ''}
+    <button type="button" class="btn block lg" style="margin-top:16px" data-act="decl-submit-go">${I('send','sm')}${r.warns.length ? 'Toch indienen' : 'Ja, indienen'}</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="decl-review-back">${I('left','sm')}Terug om aan te passen</button>`;
+  const h = $('sheet').querySelector('.sheet-h h2'); if (h){ f.title = f.title || h.textContent; h.textContent = 'Controleer en dien in'; }
+  $('dfBox').classList.add('hidden'); $('dfReview').classList.remove('hidden'); $('sheet').scrollTop = 0;
+}
+function declReviewBack(){ const h = $('sheet').querySelector('.sheet-h h2'); if (h && S.dform && S.dform.title) h.textContent = S.dform.title; $('dfReview').classList.add('hidden'); $('dfBox').classList.remove('hidden'); }
+async function declPersist(status){
+  if (S._declBusy) return; const f = S.dform; if (!f) return;
+  let r = f.pending; if (status === 'concept'){ r = declRead(false); declShowErr(r.errs); if (r.errs.length) return; }
+  if (!r) return;
+  S._declBusy = true; busy(true);
+  const uploaded = [], fam = f.family;
+  try{
+    const photos = [...f.keep];
+    for (const a of f.add){
+      const path = `${fam}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${a.pdf ? 'pdf' : 'jpg'}`;
+      const up = await sb.storage.from('declaraties').upload(path, a.file, { contentType:a.file.type || undefined }); if (up.error) throw up.error;
+      uploaded.push(path); photos.push(path);
+    }
+    const row = Object.assign({}, r.row, { photos, status });
+    let res;
+    if (f.id) res = await sb.from('declarations').update(row).eq('id', f.id).select();
+    else res = await sb.from('declarations').insert(Object.assign({ family:fam }, row)).select();
+    if (res.error) throw res.error;
+    if (!res.data || !res.data.length) throw new Error('Opslaan is niet gelukt. Ververs de pagina en probeer het opnieuw.');
+    if (f.removed.length){ try{ await sb.storage.from('declaraties').remove(f.removed); }catch{} }
+    declDraftClear(); S.dform = null; S._declBusy = false;
+    closeModal(); await reload('decls');
+    if (status === 'ingediend') confirmPop('Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`); else toast('Concept opgeslagen');
+  }catch(e){
+    S._declBusy = false; busy(false);
+    if (uploaded.length){ try{ await sb.storage.from('declaraties').remove(uploaded); }catch{} }
+    if ($('dfReview')) declReviewBack();
+    const box = $('dfErr'); if (box){ box.innerHTML = esc(declErr(e)); box.classList.remove('hidden'); box.scrollIntoView({ block:'center' }); } else toast(declErr(e), true);
+  }
+}
+
+/* ---- stappen in het proces ---- */
+async function declSet(id, patch, msg, pop){
+  busy(true);
+  const r = await sb.from('declarations').update(patch).eq('id', id).select();
+  if (r.error){ busy(false); return toast(declErr(r.error), true); }
+  if (!r.data || !r.data.length){ busy(false); return toast('Dat lukte niet. Misschien is de declaratie net gewijzigd. Ververs de pagina en probeer het opnieuw.', true); }
+  closeModal(); await reload('decls');
+  pop ? confirmPop(pop[0], pop[1]) : toast(msg);
+}
+async function declSubmitExisting(id){
+  const d = declById(id); if (!d) return;
+  const warn = (d.photos || []).length ? '' : ' Er is geen bonnetje bijgevoegd.';
+  if (!await ask('Indienen?', `${eur2(d.amount)} voor “${d.description}”.${warn} Daarna beoordeelt ${famName(declApprover())} de declaratie.`, 'Indienen')) return declOpen(id);
+  declSet(id, { status:'ingediend' }, null, ['Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`]);
+}
+async function declApprove(id){
+  const d = declById(id); if (!d) return; const own = d.family === S.me.family;
+  if (!await ask('Goedkeuren?', `${eur2(d.amount)} voor “${d.description}” van ${famName(d.family)}.${own ? ' Dit is een declaratie van jezelf; hij doorloopt dezelfde stappen als alle andere.' : ''}`, 'Goedkeuren')) return declOpen(id);
+  declSet(id, { status:'goedgekeurd' }, null, ['Goedgekeurd', d.payback ? `${famName(d.family)} krijgt ${eur2(d.amount)} terug. Zet hem op terugbetaald zodra je hebt betaald.` : 'Er hoeft niets terugbetaald te worden.']);
+}
+const REJECT_WHY = ['Bonnetje ontbreekt', 'Bonnetje is onleesbaar', 'Bedrag klopt niet', 'Hoort niet bij het huis', 'Dubbel ingediend'];
+function declRejectForm(id){
+  const d = declById(id); if (!d) return;
+  openModal('Declaratie afwijzen', `<p class="muted" style="margin:6px 0 12px">Vertel kort waarom, zodat ${esc(famName(d.family))} het kan aanpassen en opnieuw kan indienen.</p>
+    <div class="seg">${REJECT_WHY.map(x => `<button type="button" class="chip" data-act="decl-reason" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <label class="lbl" for="rjText">Reden</label><textarea class="inp" id="rjText" maxlength="200" style="min-height:96px" placeholder="Bijv. het bonnetje ontbreekt"></textarea>
+    <button type="button" class="btn danger block lg" style="margin-top:16px" data-act="decl-reject-go" data-id="${d.id}">${I('x','sm')}Afwijzen</button>
+    <button type="button" class="btn ghost block" style="margin-top:10px" data-act="decl-open" data-id="${d.id}">Terug</button>`);
+}
+function declRejectGo(id){
+  const t = ($('rjText').value || '').trim(); if (t.length < 3) return toast('Vul een korte reden in', true);
+  declSet(id, { status:'afgewezen', reject_reason:t }, 'Afgewezen. De indiener kan hem aanpassen.');
+}
+async function declPaid(id){
+  const d = declById(id); if (!d) return;
+  if (!await ask('Terugbetaald?', `Heb je ${eur2(d.amount)} overgemaakt of contant betaald aan ${famName(d.family)}?`, 'Ja, terugbetaald')) return declOpen(id);
+  declSet(id, { status:'terugbetaald' }, null, ['Terugbetaald', `Afgehandeld voor ${famName(d.family)}.`]);
+}
+async function declPayAll(fam){
+  const l = declStats().toPay.filter(d => d.family === fam); if (!l.length) return;
+  if (!await ask('Alles terugbetaald?', `Heb je in totaal ${eur2(sumAmt(l))} betaald aan ${famName(fam)} voor ${l.length} ${l.length === 1 ? 'declaratie' : 'declaraties'}?`, 'Ja, alles terugbetaald')) return;
+  busy(true);
+  const r = await sb.from('declarations').update({ status:'terugbetaald' }).in('id', l.map(d => d.id)).select();
+  if (r.error){ busy(false); return toast(declErr(r.error), true); }
+  await reload('decls'); const nDone = r.data ? r.data.length : l.length; confirmPop('Terugbetaald', `${nDone} ${nDone === 1 ? 'declaratie' : 'declaraties'} afgehandeld voor ${famName(fam)}.`);
+}
+async function declUndo(id){
+  const d = declById(id); if (!d) return; const to = d.status === 'terugbetaald' ? 'goedgekeurd' : 'ingediend';
+  if (!await ask('Terugzetten?', to === 'goedgekeurd' ? 'De declaratie staat dan weer op goedgekeurd, nog niet terugbetaald.' : 'De goedkeuring wordt ingetrokken. De declaratie staat dan weer op ingediend en moet opnieuw worden beoordeeld.', 'Terugzetten')) return declOpen(id);
+  declSet(id, { status:to }, 'Teruggezet');
+}
+async function declWithdraw(id){
+  const d = declById(id); if (!d) return;
+  if (!await ask('Intrekken en aanpassen?', 'De declaratie gaat terug naar concept zodat je hem kunt aanpassen. Daarna dien je hem opnieuw in.', 'Intrekken')) return declOpen(id);
+  busy(true);
+  const r = await sb.from('declarations').update({ status:'concept' }).eq('id', id).select();
+  if (r.error){ busy(false); return toast(declErr(r.error), true); }
+  await loadAll('decls'); busy(false); render(); declForm(id);
+}
+async function declDelete(id){
+  const d = declById(id); if (!d) return;
+  if (!await ask('Declaratie verwijderen?', `“${d.description}” (${eur2(d.amount)}) wordt definitief verwijderd, met de bijgevoegde foto’s.`, 'Verwijderen', true)) return declOpen(id);
+  busy(true);
+  const r = await sb.from('declarations').delete().eq('id', id); if (r.error){ busy(false); return toast(declErr(r.error), true); }
+  if ((d.photos || []).length){ try{ await sb.storage.from('declaraties').remove(d.photos); }catch{} }
+  await reload('decls'); toast('Verwijderd');
+}
+
+/* ---- Beheer > Declaraties ---- */
+function readDcCats(){ const n = [...document.querySelectorAll('#dcList .dcn')]; if (n.length) S.bDcCats = n.map(x => x.value); }
+function readDcAll(){ readDcCats(); if ($('dcOn')) S.bDc = { on:$('dcOn').checked, approver:$('dcAppr').value, warn:$('dcWarn').value, max:$('dcMax').value, needPhoto:$('dcPhoto').value }; }
+function bDecl(){
+  const c = setGet('decl'), dv = S.bDc || null, val = k => dv ? dv[k] : String(c[k]).replace('.', ','); if (!S.bDcCats) S.bDcCats = [...(c.categories || [])];
+  const rows = declRows(), st = declStats(), years = [...new Set(rows.map(d => String(d.spent_on).slice(0, 4)))].sort().reverse(); if (!years.length) years.push(String(new Date().getFullYear()));
+  const miss = S.declMissing ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Voer <b>declaraties.sql</b> één keer uit in Supabase (SQL Editor) om declaraties te gebruiken.</span></div>` : '';
+  const cnt = k => rows.filter(d => d.status === k).length;
+  const byF = {}; st.toPay.forEach(d => (byF[d.family] = byF[d.family] || []).push(d));
+  const settings = bCard('receipt', 'Instellingen declaraties', 'Wie keurt goed, welke categorieën en welke grenzen. Dit geldt direct voor iedereen.',
+    `${miss}${bSwitch('dcOn', 'Declaraties aan', dv ? dv.on : c.on !== false, 'Uit: het tabblad Declaraties verdwijnt voor iedereen.')}
+     <div class="bf"><label class="lbl" for="dcAppr">Wie keurt declaraties goed?</label><select class="inp" id="dcAppr">${FAMS.map(f => `<option value="${f}" ${(dv ? dv.approver : c.approver) === f ? 'selected' : ''}>${esc(famName(f))}</option>`).join('')}</select></div>
+     <div class="two">${bFld('dcWarn', 'Waarschuwing vanaf (€)', val('warn'), 'inputmode="decimal"')}${bFld('dcMax', 'Maximum per declaratie (€)', val('max'), 'inputmode="decimal"')}</div>
+     ${bFld('dcPhoto', 'Bonnetje verplicht vanaf (€, 0 = nooit verplicht)', val('needPhoto'), 'inputmode="decimal"')}
+     <div class="block-h">Categorieën</div><div id="dcList">${S.bDcCats.map((n, i) => `<div class="dcrow"><input class="inp dcn" data-i="${i}" value="${esc(n)}" aria-label="Categorie" maxlength="40"><button type="button" class="iconbtn" data-act="dc-cat-del" data-i="${i}" aria-label="Categorie verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
+     <button type="button" class="btn tonal block" style="margin-top:12px" data-act="dc-cat-add">${I('plus','sm')}Categorie toevoegen</button>
+     ${bSave('dc-save')}
+     <p class="small muted" style="margin:12px 0 0">Wie een declaratie indient, kan de bedragen en datums controleren. Een categorie die je verwijdert blijft zichtbaar bij declaraties die hem al hebben.</p>`);
+  const over = bCard('chart', 'Overzicht', 'Alle declaraties van alle families.',
+    `<div class="dmets">${[['Concept', cnt('concept')], ['Te beoordelen', cnt('ingediend')], ['Goedgekeurd', cnt('goedgekeurd')], ['Afgewezen', cnt('afgewezen')], ['Terugbetaald', cnt('terugbetaald')]].map(([l, n]) => `<div class="dmet"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
+     <div class="block-h">Nog terug te betalen</div>
+     ${Object.keys(byF).length ? Object.keys(byF).map(f => `<div class="lqacc"><div class="lqav">${avatar(f)}</div><div class="lqw"><b>${esc(famName(f))}</b><span>${byF[f].length} ${byF[f].length === 1 ? 'declaratie' : 'declaraties'}</span></div><b class="dpaytot">${eur2(sumAmt(byF[f]))}</b><button type="button" class="btn tonal sm" data-act="decl-pay-all" data-fam="${f}">${I('check','sm')}Terugbetaald</button></div>`).join('') : '<p class="small muted" style="margin:6px 0 0">Niets terug te betalen.</p>'}
+     <button type="button" class="btn ghost block" style="margin-top:14px" data-act="tab" data-tab="declaraties">${I('receipt','sm')}Naar de declaraties</button>`);
+  const exp = bCard('download', 'Exporteren', 'Alle declaraties van een jaar als bestand voor Excel.',
+    `<div class="bf"><label class="lbl" for="dcYear">Jaar (datum van aankoop)</label><select class="inp" id="dcYear">${years.map(y => `<option>${y}</option>`).join('')}</select></div>
+     <button type="button" class="btn tonal block" style="margin-top:14px" data-act="dc-export">${I('download','sm')}Downloaden (.csv)</button>`);
+  return `<div class="layout"><div>${settings}</div><div>${over}${exp}</div></div>`;
+}
+function dcSave(){
+  readDcCats(); const num0 = id => num($(id).value.trim() === '' ? '0' : $(id).value);
+  const warn = num0('dcWarn'), max = num0('dcMax'), ph = num0('dcPhoto');
+  if (!(warn >= 0) || !(max > 0) || !(ph >= 0)) return toast('Vul geldige bedragen in', true);
+  if (max < warn) return toast('Het maximum moet hoger zijn dan de waarschuwing', true);
+  const seen = new Set(), cats = []; S.bDcCats.forEach(n => { n = n.replace(/\s+/g, ' ').trim(); if (n && !seen.has(n.toLowerCase())){ seen.add(n.toLowerCase()); cats.push(n); } });
+  if (!cats.length) return toast('Maak minstens één categorie', true);
+  return setSaveUI('decl', { on:$('dcOn').checked, approver:$('dcAppr').value, warn, max, needPhoto:ph, categories:cats }, 'Opgeslagen').then(ok => { if (ok){ S.bDcCats = null; S.bDc = null; } });
+}
+function dcExport(){
+  const y = $('dcYear').value, q = v => { const t = String(v ?? ''); return /[;"\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const rows = declRows().filter(d => String(d.spent_on).startsWith(y)).sort((a, b) => a.spent_on < b.spent_on ? -1 : 1);
+  const dt = x => x ? String(x).slice(0, 10) : '', n2 = v => String(Number(v).toFixed(2)).replace('.', ',');
+  const head = ['Nummer', 'Datum aankoop', 'Omschrijving', 'Categorie', 'Bedrag', 'Betaald met', 'Terugbetalen', 'Familie', 'Status', 'Ingediend op', 'Beoordeeld op', 'Beoordeeld door', 'Reden afwijzing', 'Terugbetaald op', 'Opmerking'];
+  const lines = [head.join(';')].concat(rows.map(d => [d.id, d.spent_on, d.description, d.category, n2(d.amount), d.paid_with === 'anders' ? 'Anders: ' + (d.paid_other || '') : (DECL_PAY[d.paid_with] || [d.paid_with])[0], d.payback ? 'Ja' : 'Nee', famName(d.family), (DECL_ST[d.status] || {}).l || d.status, dt(d.submitted_at), dt(d.decided_at), d.decided_by ? logName(d.decided_by) : '', d.reject_reason, dt(d.paid_back_at), d.note].map(q).join(';')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' }));
+  a.download = `declaraties-${y}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast(rows.length ? `${rows.length} declaraties geëxporteerd` : 'Geen declaraties in dit jaar');
+}
+
 /* ---- Log ---- */
 async function loadLog(silent){
   S._logLoading = true;
@@ -4127,21 +4702,21 @@ function bLog(){
   const f = S.logF || 'alle', fa = S.logA || '', more = S.logMore || 60;
   const list = S.logs.filter(x => (f==='alle' || (f==='pw' ? /^pw_/.test(x.kind) : x.kind===f)) && (!fa || x.account===fa));
   const reqCard = reqs.length ? `<div class="card decide-card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('lock')}</span><div><h2>Wachtwoord vergeten</h2><div class="small muted">Deze mensen wachten op een nieuw wachtwoord</div></div></div><span class="badge">${reqs.length}</span></div>
-    ${reqs.map(r => `<div class="lgreq">${logAv(r.account)}<div class="lgw"><b>${esc(logName(r.account))}</b><span>${fmtWhen(r.created_at)} · ${fmtAgo(r.created_at)}${r.device ? ' · ' + esc(r.device) : ''}</span></div>
-      <div class="lgb">${r.account!=='GAST' ? `<button type="button" class="btn sm" data-act="pw-open" data-k="${esc(r.account)}" data-req="${r.id}">${I('key','sm')}Wachtwoord instellen</button>` : ''}<button type="button" class="btn ghost sm" data-act="req-done" data-id="${r.id}">${I('check','sm')}Afgehandeld</button></div></div>`).join('')}</div>` : '';
+    ${reqs.map(r => `<div class="lqreq">${logAv(r.account)}<div class="lqw"><b>${esc(logName(r.account))}</b><span>${fmtWhen(r.created_at)} · ${fmtAgo(r.created_at)}${r.device ? ' · ' + esc(r.device) : ''}</span></div>
+      <div class="lqb">${r.account!=='GAST' ? `<button type="button" class="btn sm" data-act="pw-open" data-k="${esc(r.account)}" data-req="${r.id}">${I('key','sm')}Wachtwoord instellen</button>` : ''}<button type="button" class="btn ghost sm" data-act="req-done" data-id="${r.id}">${I('check','sm')}Afgehandeld</button></div></div>`).join('')}</div>` : '';
   const ovCard = `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('users','sm')}</span><div><h2>Wie was er het laatst?</h2><div class="small muted">Laatst ingelogd en laatst gebruikt, per account</div></div></div><button type="button" class="iconbtn" data-act="log-reload" aria-label="Opnieuw laden" title="Opnieuw laden">${I('refresh','sm')}</button></div>
     ${order.map(c => { const o = ovBy[c], seen = o?.last_seen, fresh = seen && (Date.now() - new Date(seen).getTime()) < 864e5;
-      return `<div class="lgacc"><div class="lgav">${logAv(c)}<i class="lgdot ${fresh ? 'on' : ''}" title="${fresh ? 'Afgelopen 24 uur actief' : ''}"></i></div><div class="lgw"><b>${esc(logName(c))}</b>
+      return `<div class="lqacc"><div class="lqav">${logAv(c)}<i class="lqdot ${fresh ? 'on' : ''}" title="${fresh ? 'Afgelopen 24 uur actief' : ''}"></i></div><div class="lqw"><b>${esc(logName(c))}</b>
         <span>${o?.last_login ? `Ingelogd: <b>${fmtWhen(o.last_login)}</b>${o.last_login_device ? ' · ' + esc(o.last_login_device) : ''}` : 'Nog niet ingelogd sinds het logboek aan staat'}</span>
         ${o?.last_seen ? `<span>Laatst actief: ${fmtWhen(o.last_seen)} (${fmtAgo(o.last_seen)})${o.last_seen_device ? ' · ' + esc(o.last_seen_device) : ''}</span>` : ''}</div>
-        <div class="lgn" title="Afgelopen 30 dagen"><b>${(Number(o?.logins_30d) || 0)}</b><small>inlog${(Number(o?.logins_30d) || 0) === 1 ? '' : 'gen'}</small></div></div>`; }).join('')}
+        <div class="lqn" title="Afgelopen 30 dagen"><b>${(Number(o?.logins_30d) || 0)}</b><small>inlog${(Number(o?.logins_30d) || 0) === 1 ? '' : 'gen'}</small></div></div>`; }).join('')}
     <p class="small muted" style="margin:12px 0 0">\u201cLaatst actief\u201d telt ook als iemand de app opent zonder opnieuw in te loggen. Het logboek begint op het moment dat logboek.sql is uitgevoerd.</p></div>`;
   const chip = (k, l) => `<button type="button" class="${f===k ? 'on' : ''}" data-act="log-filter" data-v="${k}">${l}</button>`;
   const actCard = `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('clock','sm')}</span><div><h2>Activiteit</h2><div class="small muted">${list.length} ${list.length===1 ? 'regel' : 'regels'}${f!=='alle' || fa ? ' (gefilterd)' : ''}</div></div></div></div>
-    <div class="ychips lgchips">${chip('alle','Alles')}${chip('login','Inloggen')}${chip('open','App geopend')}${chip('pw','Wachtwoord')}</div>
+    <div class="ychips lqchips">${chip('alle','Alles')}${chip('login','Inloggen')}${chip('open','App geopend')}${chip('pw','Wachtwoord')}</div>
     <select class="inp" data-change="log-acc" aria-label="Filter op account" style="margin:2px 0 6px"><option value="">Alle accounts</option>${accts.map(c => `<option value="${esc(c)}" ${fa===c ? 'selected' : ''}>${esc(logName(c))}</option>`).join('')}</select>
-    ${list.length ? `<div class="lglist">${list.slice(0, more).map(x => { const k = LOGK[x.kind] || ['info', x.kind, x.kind];
-      return `<div class="lgrow ${x.kind==='pw_vergeten' && !x.handled_at ? 'warn' : ''}"><span class="lgi">${I(k[0],'sm')}</span><div class="lgw"><b>${esc(logName(x.account))}</b> ${k[1]}${x.kind==='pw_gewijzigd' && x.detail ? ' (' + esc(x.detail) + ')' : ''}${x.kind==='pw_vergeten' && x.handled_at ? ' <span class="tag t-ok nodot">afgehandeld</span>' : ''}<span>${fmtWhen(x.created_at)}${x.device ? ' · ' + esc(x.device) : ''}</span></div></div>`; }).join('')}</div>
+    ${list.length ? `<div class="lqlist">${list.slice(0, more).map(x => { const k = LOGK[x.kind] || ['info', x.kind, x.kind];
+      return `<div class="lqrow ${x.kind==='pw_vergeten' && !x.handled_at ? 'warn' : ''}"><span class="lqi">${I(k[0],'sm')}</span><div class="lqw"><b>${esc(logName(x.account))}</b> ${k[1]}${x.kind==='pw_gewijzigd' && x.detail ? ' (' + esc(x.detail) + ')' : ''}${x.kind==='pw_vergeten' && x.handled_at ? ' <span class="tag t-ok nodot">afgehandeld</span>' : ''}<span>${fmtWhen(x.created_at)}${x.device ? ' · ' + esc(x.device) : ''}</span></div></div>`; }).join('')}</div>
       ${list.length > more ? `<button type="button" class="btn tonal block" style="margin-top:10px" data-act="log-more">Meer tonen (${list.length - more})</button>` : ''}` : empty('clock', 'Geen regels voor dit filter')}
     <button type="button" class="btn ghost block" style="margin-top:14px" data-act="log-clean">${I('trash','sm')}Regels ouder dan 90 dagen opschonen</button></div>`;
   return `<div class="layout"><div>${reqCard}${ovCard}${mail}</div><div>${actCard}</div></div>`;
@@ -4258,8 +4833,8 @@ function bOverdracht(){
   ${bCard('download','Alles downloaden','Eén zipbestand met wat je kiest. Handig als back-up of om de app over te dragen.',
     `${bSwitch('dlApp','App-bestanden', true, 'index.html, icons, afbeeldingen, manifest en de databasescripts')}
      ${bSwitch('dlSet','Instellingen', true, 'Alles uit Beheer, plus je eigen seizoensfoto\u2019s')}
-     ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, tarieven, jaarcijfers en meer, als JSON')}
-     ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord en profielen. Kan groot zijn.')}
+     ${bSwitch('dlData','Gegevens', true, 'Boekingen, periodes, klussen, berichten, declaraties, tarieven, jaarcijfers en meer, als JSON')}
+     ${bSwitch('dlFoto','Foto\u2019s', false, 'Van klussen, prikbord, profielen en declaraties. Kan groot zijn.')}
      <button type="button" class="btn block" style="margin-top:18px" data-act="dl-all">${I('download','sm')}Zipbestand maken</button>`)}
   ${bCard('upload','Instellingen bewaren','Alleen de instellingen uit Beheer, als klein bestand. Terugzetten kan hier ook.',
     `<button type="button" class="btn tonal block" data-act="set-export">${I('download','sm')}Instellingen downloaden</button>
@@ -4269,6 +4844,7 @@ function bOverdracht(){
     `<ol class="ovl">
       <li><b>Namen, teksten, locatie, kleuren, emoji\u2019s, soorten klussen, seizoensfoto\u2019s</b><span>Alles in dit Beheer-scherm.</span></li>
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
+      <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
       <li><b>Huisinformatie en afvinklijsten</b><span>Pagina Huis (als beheerder zie je de knoppen).</span></li>
       <li><b>Wachtwoorden en nieuwe accounts</b><span>Tab Families. Een nieuwe beheerder voeg je toe in Supabase \u2192 Authentication \u2192 Users en in de tabel <i>accounts</i> met de rol <i>admin</i>.</span></li>
       <li><b>App-icoon en installatienaam</b><span>De map <i>icons</i> en het bestand <i>manifest.json</i> in GitHub.</span></li>
@@ -4572,7 +5148,7 @@ select * from public.guest_welcome();
   '5-logboek.sql': `-- =====================================================================
 -- Logboek (wie heeft wanneer ingelogd) + "wachtwoord vergeten"
 -- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
--- Vereist: instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
 -- Veilig om meerdere keren uit te voeren.
 -- =====================================================================
 
@@ -4697,6 +5273,229 @@ notify pgrst, 'reload schema';
 -- Controle: moet 3 rijen geven (de drie functies)
 select proname from pg_proc
  where proname in ('log_event', 'request_password_reset', 'admin_login_overview') order by proname;
+`,
+  '6-declaraties.sql': `-- =====================================================================
+-- Declaraties: indienen, goedkeuren en terugbetalen
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (app_is_admin() en app_settings bestaan).
+-- Veilig om meerdere keren uit te voeren. Bestaande gegevens blijven staan.
+--
+-- Het proces zit hier in de database, niet alleen in de app:
+--   concept -> ingediend -> goedgekeurd of afgewezen -> (terugbetaald)
+--   * Wie een declaratie maakt (de familie, of Beheer namens een familie) mag hem aanpassen zolang hij
+--     concept of afgewezen is, hem indienen en hem intrekken zolang hij nog niet is beoordeeld.
+--   * Alleen de goedkeurder (standaard HT = Helen & Toon) en Beheer mogen goedkeuren, afwijzen en terugbetalen.
+--   * Ook de goedkeurder zelf doorloopt dezelfde stappen voor een eigen declaratie.
+--   * Families zien alleen hun eigen declaraties. De goedkeurder en Beheer zien alles.
+-- =====================================================================
+
+-- 1. Hulpfuncties (gebruiken de bestaande my_account())
+create or replace function public.app_my_code()
+returns text
+language sql stable security definer
+set search_path = public
+as $$
+  select case when a.role::text = 'admin' then 'ADMIN'
+              when a.role::text = 'gast'  then 'GAST'
+              else a.family::text end
+    from public.my_account() a
+   limit 1
+$$;
+grant execute on function public.app_my_code() to authenticated;
+
+create or replace function public.app_is_member()
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce((select true from public.my_account() a where a.role::text in ('familie', 'admin') limit 1), false)
+$$;
+grant execute on function public.app_is_member() to authenticated;
+
+-- Wie keurt declaraties goed? Instelbaar in Beheer > Declaraties; standaard HT.
+create or replace function public.decl_approver()
+returns text
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce(nullif((select s.value ->> 'approver' from public.app_settings s where s.key = 'decl'), ''), 'HT')
+$$;
+grant execute on function public.decl_approver() to authenticated;
+
+-- 2. Tabel
+create table if not exists public.declarations (
+  id            bigint generated always as identity primary key,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  family        text not null,                       -- van wie de declaratie is (HT, RP, CA)
+  submitted_by  text,                                -- welk account hem invoerde
+  spent_on      date not null,                       -- datum van de aankoop
+  description   text not null check (char_length(trim(description)) >= 3),
+  category      text,
+  amount        numeric(10,2) not null check (amount > 0 and amount <= 100000),
+  paid_with     text not null check (paid_with in ('eigen', 'huispas', 'contant', 'anders')),
+  paid_other    text,                                -- bij 'anders': hoe is er betaald
+  payback       boolean not null default true,       -- moet het bedrag worden terugbetaald?
+  note          text,
+  photos        text[] not null default '{}',        -- paden in de opslag 'declaraties'
+  status        text not null default 'concept'
+                check (status in ('concept', 'ingediend', 'goedgekeurd', 'afgewezen', 'terugbetaald')),
+  submitted_at  timestamptz,
+  decided_at    timestamptz,
+  decided_by    text,
+  reject_reason text,
+  paid_back_at  timestamptz,
+  paid_back_by  text,
+  constraint decl_anders_check check (paid_with <> 'anders' or char_length(trim(coalesce(paid_other, ''))) >= 2)
+);
+create index if not exists declarations_family_idx on public.declarations (family, created_at desc);
+create index if not exists declarations_status_idx on public.declarations (status);
+
+-- 3. Bewaker: dwingt de stappen van het proces af en zet de tijdstempels (niet door de app te vervalsen)
+create or replace function public.decl_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me   text    := public.app_my_code();
+  adm  boolean := public.app_is_admin();
+  appr text    := public.decl_approver();
+  own  boolean;
+  isap boolean;
+begin
+  if me is null or me = 'GAST' then
+    raise exception 'Geen toegang tot declaraties' using errcode = '42501';
+  end if;
+  new.updated_at := now();
+
+  if tg_op = 'INSERT' then
+    if not adm then new.family := me; end if;
+    new.submitted_by := me;
+    if new.status not in ('concept', 'ingediend') then
+      raise exception 'Een nieuwe declaratie begint als concept of wordt meteen ingediend';
+    end if;
+    new.submitted_at   := case when new.status = 'ingediend' then now() else null end;
+    new.decided_at     := null;  new.decided_by    := null;  new.reject_reason := null;
+    new.paid_back_at   := null;  new.paid_back_by  := null;
+    if new.paid_with = 'huispas' then new.payback := false; end if;
+    return new;
+  end if;
+
+  -- UPDATE
+  new.created_at   := old.created_at;
+  new.submitted_by := old.submitted_by;
+  if not adm then new.family := old.family; end if;
+
+  if not adm then
+    own  := (old.family = me);
+    isap := (me = appr);
+
+    if old.status = new.status then
+      -- alleen gegevens wijzigen: door de eigenaar, en alleen bij concept of afgewezen
+      if not (own and old.status in ('concept', 'afgewezen')) then
+        raise exception 'Deze declaratie kan nu niet meer worden aangepast';
+      end if;
+    elsif own and ((old.status = 'concept'   and new.status = 'ingediend')
+                or (old.status = 'ingediend' and new.status = 'concept')
+                or (old.status = 'afgewezen' and new.status in ('concept', 'ingediend'))) then
+      if old.status = 'ingediend' then       -- intrekken: gegevens blijven zoals ze waren
+        new.spent_on := old.spent_on; new.description := old.description; new.category := old.category;
+        new.amount := old.amount; new.paid_with := old.paid_with; new.paid_other := old.paid_other;
+        new.payback := old.payback; new.note := old.note; new.photos := old.photos;
+      end if;
+    elsif isap and ((old.status = 'ingediend'    and new.status in ('goedgekeurd', 'afgewezen'))
+                 or (old.status = 'goedgekeurd'  and new.status in ('ingediend', 'terugbetaald'))
+                 or (old.status = 'terugbetaald' and new.status = 'goedgekeurd')) then
+      -- de goedkeurder beoordeelt, maar past de gegevens niet aan
+      new.spent_on := old.spent_on; new.description := old.description; new.category := old.category;
+      new.amount := old.amount; new.paid_with := old.paid_with; new.paid_other := old.paid_other;
+      new.payback := old.payback; new.note := old.note; new.photos := old.photos;
+    else
+      raise exception 'Deze stap is niet toegestaan (% naar %)', old.status, new.status;
+    end if;
+  end if;
+
+  if new.paid_with = 'huispas' then new.payback := false; end if;
+
+  -- tijdstempels bij een statuswijziging
+  if new.status is distinct from old.status then
+    if new.status = 'concept' then
+      new.submitted_at := null; new.decided_at := null; new.decided_by := null; new.reject_reason := null;
+      new.paid_back_at := null; new.paid_back_by := null;
+    elsif new.status = 'ingediend' then
+      if old.status in ('concept', 'afgewezen') then new.submitted_at := now(); end if;
+      new.decided_at := null; new.decided_by := null; new.reject_reason := null;
+      new.paid_back_at := null; new.paid_back_by := null;
+    elsif new.status = 'goedgekeurd' then
+      if old.status = 'ingediend' or old.status = 'afgewezen' or old.status = 'concept' then
+        new.decided_at := now(); new.decided_by := me; new.reject_reason := null;
+      end if;
+      new.paid_back_at := null; new.paid_back_by := null;
+    elsif new.status = 'afgewezen' then
+      if char_length(trim(coalesce(new.reject_reason, ''))) < 3 then
+        raise exception 'Geef een reden bij het afwijzen';
+      end if;
+      new.decided_at := now(); new.decided_by := me;
+      new.paid_back_at := null; new.paid_back_by := null;
+    elsif new.status = 'terugbetaald' then
+      if not new.payback then
+        raise exception 'Voor deze declaratie is geen terugbetaling nodig';
+      end if;
+      new.paid_back_at := now(); new.paid_back_by := me;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists decl_guard_t on public.declarations;
+create trigger decl_guard_t before insert or update on public.declarations
+  for each row execute function public.decl_guard();
+
+-- 4. Wie mag wat zien en doen (de bewaker hierboven regelt de stappen)
+alter table public.declarations enable row level security;
+grant select, insert, update, delete on public.declarations to authenticated;
+revoke all on public.declarations from anon;
+
+drop policy if exists "decl_select" on public.declarations;
+drop policy if exists "decl_insert" on public.declarations;
+drop policy if exists "decl_update" on public.declarations;
+drop policy if exists "decl_delete" on public.declarations;
+create policy "decl_select" on public.declarations for select to authenticated
+  using (public.app_is_admin() or family = public.app_my_code() or public.app_my_code() = public.decl_approver());
+create policy "decl_insert" on public.declarations for insert to authenticated
+  with check (public.app_is_member());
+create policy "decl_update" on public.declarations for update to authenticated
+  using      (public.app_is_admin() or family = public.app_my_code() or public.app_my_code() = public.decl_approver())
+  with check (public.app_is_admin() or family = public.app_my_code() or public.app_my_code() = public.decl_approver());
+create policy "decl_delete" on public.declarations for delete to authenticated
+  using (public.app_is_admin() or (family = public.app_my_code() and status in ('concept', 'afgewezen')));
+
+-- 5. Opslag voor bonnetjes en foto's (prive: alleen de eigen familie, de goedkeurder en Beheer)
+insert into storage.buckets (id, name, public) values ('declaraties', 'declaraties', false)
+  on conflict (id) do update set public = false;
+
+drop policy if exists "decl_files_lezen"       on storage.objects;
+drop policy if exists "decl_files_toevoegen"   on storage.objects;
+drop policy if exists "decl_files_verwijderen" on storage.objects;
+create policy "decl_files_lezen" on storage.objects for select to authenticated
+  using (bucket_id = 'declaraties' and public.app_is_member()
+         and (public.app_is_admin() or (storage.foldername(name))[1] = public.app_my_code()
+              or public.app_my_code() = public.decl_approver()));
+create policy "decl_files_toevoegen" on storage.objects for insert to authenticated
+  with check (bucket_id = 'declaraties' and public.app_is_member()
+              and (public.app_is_admin() or (storage.foldername(name))[1] = public.app_my_code()));
+create policy "decl_files_verwijderen" on storage.objects for delete to authenticated
+  using (bucket_id = 'declaraties' and public.app_is_member()
+         and (public.app_is_admin() or (storage.foldername(name))[1] = public.app_my_code()));
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 3 hulpfuncties en 1 bewaker tonen; in de SQL Editor geeft decl_approver gewoon HT
+select proname from pg_proc
+ where proname in ('app_my_code', 'app_is_member', 'decl_approver', 'decl_guard') order by proname;
 `
 };
 
@@ -4738,7 +5537,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -4786,6 +5585,7 @@ async function dlAll(){
       (await T('chore_files') || []).forEach(f => f.path && jobs.push(['klussen', f.path]));
       (await T('messages') || []).forEach(m => m.photo_path && jobs.push(['prikbord', m.photo_path]));
       (await T('profiles') || []).forEach(p => p.photo_path && jobs.push(['profielen', p.photo_path]));
+      (await T('declarations') || []).forEach(d => (d.photos || []).forEach(p => p && jobs.push(['declaraties', p])));
       try{ const l = await sb.storage.from('login_avatars').list('', { limit:100 }); (l.data || []).filter(f => f.name && f.id !== null && !/^\./.test(f.name)).forEach(f => jobs.push(['login_avatars', f.name])); }catch{}
       let done = 0, fails = 0; const q = jobs.slice();
       const worker = async () => { while (q.length && alive()){ const [b, p] = q.shift(); try{ const r = await sb.storage.from(b).download(p); if (r.error || !r.data) throw r.error || new Error('leeg'); add(`fotos/${b}/${p}`, new Uint8Array(await r.data.arrayBuffer())); }catch{ fails++; } done++; step(`Foto\u2019s ophalen… ${done}/${jobs.length}`, .68 + .26 * done / Math.max(1, jobs.length)); } };
@@ -4802,8 +5602,8 @@ async function dlAll(){
       opt.app  ? '  index.html, manifest.json, sw.js, icons/ en images/   De app zelf. Zet deze bestanden in de hoofdmap van de website (GitHub Pages).' : '',
       opt.app  ? '  sql/                                                    Databasescripts van de uitbreidingen, in de volgorde van de nummers.' : '',
       opt.set  ? '  instellingen/                                           Alle instellingen uit Beheer. Terugzetten: Beheer > Overdracht > Instellingen terugzetten.' : '',
-      opt.data ? '  gegevens/                                               Alle gegevens uit de database als JSON (boekingen, periodes, klussen, berichten, tarieven, jaarcijfers, ...).' : '',
-      opt.foto ? '  fotos/                                                  Foto\u2019s van klussen, prikbord en profielen.' : '', '',
+      opt.data ? '  gegevens/                                               Alle gegevens uit de database als JSON (boekingen, periodes, klussen, berichten, declaraties, tarieven, jaarcijfers, ...).' : '',
+      opt.foto ? '  fotos/                                                  Foto\u2019s van klussen, prikbord, profielen en declaraties.' : '', '',
       'Niet in dit bestand:',
       '  - Wachtwoorden (die staan versleuteld in Supabase > Authentication).',
       '  - De opzet van de database zelf (tabellen en rechten). De scripts in sql/ bevatten alleen de uitbreidingen op de basis.',
@@ -4861,7 +5661,7 @@ document.addEventListener('click', async e => {
     case 'side-scrim': sideSet({ ov:false, hov:false }); break;
     case 'side-collapse': { SIDE.pinned = false; sideSet({ full:false, ov:false, hov:false }); break; }
     case 'side-pin': sidePin(); break;
-    case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); break; }
+    case 'tab': { const nt = el.dataset.tab; if (nt !== S.tab){ leaveTab(S.tab); S.tab = nt; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} } render(); pageTop(); sideAfterNav(); if (S.tab==='declaraties') declRefresh(); break; }
     case 'cal': changeMonth(Number(el.dataset.d)); break;
     case 'new-open': newOpen(el.dataset.k); break;
     case 'inbox-open': inboxOpen(); break;
@@ -4880,7 +5680,35 @@ document.addEventListener('click', async e => {
     case 'fee-edit': feeEdit(id); break;
     case 'fee-save': feeSave(id); break;
     case 'new-post-go': { const bd = el.dataset.board; closeModal(); setTimeout(() => { if (bd && isMember()) S.board = bd; S.tab = 'prikbord'; sessionStorage.setItem('tab', S.tab); try{ history.pushState({tab:S.tab}, ''); }catch{} render(); pageTop(); }, 150); break; }
-    case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], addDays(r[1],1)) : bookingForm(); break; }
+    case 'decl-new': declForm(null); break;
+    case 'decl-open': declOpen(id); break;
+    case 'decl-view': S.declView = el.dataset.v; render(); break;
+    case 'decl-filter': S.declF = el.dataset.v; render(); break;
+    case 'decl-edit': declForm(id); break;
+    case 'decl-pay': { const k = el.dataset.v; if (!S.dform) break; S.dform.paid = k; el.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b===el); b.setAttribute('aria-checked', String(b===el)); }); $('dfPayHelp').textContent = DECL_PAY[k][2]; $('dfOtherBox').classList.toggle('hidden', k !== 'anders'); $('dfPay').classList.remove('bad'); declDraftSave(); break; }
+    case 'decl-payback': if (!S.dform) break; S.dform.payback = el.dataset.v==='1'; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b===el)); declDraftSave(); break;
+    case 'decl-formfam': if (!S.dform) break; S.dform.family = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b===el)); declDraftSave(); break;
+    case 'decl-ph-del': { const k = el.dataset.k, f = S.dform; if (!f) break; if (k[0]==='e'){ const p = f.keep.splice(Number(k.slice(1)), 1)[0]; if (p) f.removed.push(p); } else { const a = f.add.splice(Number(k.slice(1)), 1)[0]; if (a && a.url) URL.revokeObjectURL(a.url); } $('dfPhotos').innerHTML = declPhotosHtml(); break; }
+    case 'decl-reset': declDraftClear(); declForm(null); break;
+    case 'decl-review': declReview(); break;
+    case 'decl-review-back': declReviewBack(); break;
+    case 'decl-save-concept': declPersist('concept'); break;
+    case 'decl-submit-go': declPersist('ingediend'); break;
+    case 'decl-submit': declSubmitExisting(id); break;
+    case 'decl-withdraw': declWithdraw(id); break;
+    case 'decl-del': declDelete(id); break;
+    case 'decl-approve': declApprove(id); break;
+    case 'decl-reject': declRejectForm(id); break;
+    case 'decl-reject-go': declRejectGo(id); break;
+    case 'decl-reason': { const ta = $('rjText'); ta.value = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b===el)); break; }
+    case 'decl-paid': declPaid(id); break;
+    case 'decl-undo': declUndo(id); break;
+    case 'decl-pay-all': declPayAll(el.dataset.fam); break;
+    case 'dc-cat-add': readDcAll(); S.bDcCats.push(''); render(); setTimeout(() => { const l = document.querySelectorAll('#dcList .dcn'); l.length && l[l.length-1].focus(); }, 30); break;
+    case 'dc-cat-del': readDcAll(); S.bDcCats.splice(Number(el.dataset.i), 1); render(); break;
+    case 'dc-save': dcSave(); break;
+    case 'dc-export': dcExport(); break;
+    case 'new-booking': { const r = selRange(); r ? bookingForm(r[0], r[1] !== r[0] ? r[1] : null) : bookingForm(); break; }
     case 'booking-edit': bookingEdit(id); break;
     case 'booking-save': bookingSave(id); break;
     case 'booking-del': bookingDel(id); break;
@@ -4937,7 +5765,8 @@ document.addEventListener('click', async e => {
     case 'prof-save': profSave(el.dataset.v); break;
     case 'prof-photo': profPhoto(el.dataset.v); break;
     case 'prof-photo-reset': profPhotoReset(el.dataset.v); break;
-    case 'pfilter': S.perFilter = el.dataset.v; S._perReset = true; render(); break;
+    case 'pfilter': S.perFilter = el.dataset.v; S._perReset = true; render(); if (S._pop==='periods' && !$('modal').classList.contains('hidden')) listPop('periods'); break;
+    case 'list-pop': listPop(el.dataset.k); break;
     case 'ins-fam': S.insFam = el.dataset.v; render(); break;
     case 'ins-year': S.insYear = Number(el.dataset.v); render(); break;
     case 'lb-open': lbOpen(S._lbSets[el.dataset.set], Number(el.dataset.i)); break;
@@ -4953,7 +5782,7 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
-    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; if (S.bTab==='log') S.logs = undefined; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
+    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; S.bDcCats = null; S.bDc = null; if (S.bTab==='log') S.logs = undefined; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
     case 'set-app': setApp(); break;
     case 'set-welcome': setWelcome(); break;
     case 'set-guestwelcome': setGuestWelcome(); break;
@@ -4998,6 +5827,8 @@ document.addEventListener('change', async e => {
     if (tot && dn===tot) toast('Alles afgevinkt!');
     return;
   }
+  if (t.id==='dfFile'){ const fl = [...t.files]; t.value = ''; declAddFiles(fl); return; }
+  if (t.id==='dfCat' || t.id==='dfDate'){ t.classList.remove('bad'); declDraftSave(); return; }
   if (t.id==='xlsFile' || (t.classList && t.classList.contains('xlsFile'))){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
   if (t.type==='file' && t.closest('.filepick')){ const s = t.closest('.filepick').querySelector('.fn'); s.textContent = t.files[0]?.name || s.dataset.ph; return; }
   if (t.id==='fStart' || t.id==='fEnd'){ if (t.id==='fStart' && $('fEnd').value <= t.value) $('fEnd').value = addDays(t.value, 7); updateHint(); return; }
@@ -5005,6 +5836,7 @@ document.addEventListener('change', async e => {
     case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
     case 'log-acc': S.logA = t.value; S.logMore = 60; render(); break;
+    case 'decl-fam': S.declFam = t.value; render(); break;
     case 'season-photo': { const f = t.files[0]; t.value = ''; seasonPhoto(t.dataset.v, f); break; }
     case 'set-import': { const f = t.files[0]; t.value = ''; setImport(f); break; }
     case 'period-fam': { busy(true); const {error} = await sb.from('periods').update({family:t.value}).eq('id', t.dataset.id); if (error) return fail(error); await reload('periods'); toast('Aangepast'); break; }
@@ -5012,7 +5844,7 @@ document.addEventListener('change', async e => {
 });
 /* ---------- kalender: tikken, slepen en automatisch doorscrollen ----------
    - Scrollen met je vinger = gewoon scrollen door de maanden (zoals iPhone-agenda)
-   - Tik = aankomstdag, tweede tik = laatste nacht
+   - Tik = aankomstdag, tweede tik = vertrekdag
    - Sleep vanaf een geselecteerde dag (of met de muis) = selectie aanpassen; bij de rand scrollt hij vanzelf door */
 const drag = { on:false, id:null, moved:false, extend:false, raf:0, speed:0 };
 const dayAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest('#calScroll .day'); };
@@ -5059,13 +5891,19 @@ document.addEventListener('pointerup', e => {
   if (Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) > 10) return;   // was scrollen, geen tik
   const d = drag.from, r = selRange();
   if (!r) { S.selDay = d; S.selEnd = null; }                                 // eerste tik: aankomstdag
-  else if (!S.selEnd && d > S.selDay) S.selEnd = d;                          // tweede tik later: laatste nacht
+  else if (!S.selEnd && d > S.selDay) S.selEnd = d;                          // tweede tik later: vertrekdag
   else if (d===r[0] && d===r[1]) { S.selDay = null; S.selEnd = null; }       // zelfde dag nog eens: wissen
   else { S.selDay = d; S.selEnd = null; }                                    // anders: opnieuw beginnen
   paintSelection();
 });
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || !S.dform || !t.id || t.id.indexOf('df') !== 0) return;
+  if (t.id === 'dfAmt') declAmtHint();
+  t.classList.remove('bad');
+  clearTimeout(declDraftSave._t); declDraftSave._t = setTimeout(declDraftSave, 400);
+});
 document.addEventListener('keydown', e => {
   if (e.key==='Escape' && sideMode()==='ov' && !$('mm') && $('modal').classList.contains('hidden')){ sideSet({ ov:false, hov:false }); return; }
   if (e.key==='Enter' && (e.target.id==='pw1' || e.target.id==='pw2')){ e.preventDefault(); if (e.target.id==='pw1') $('pw2').focus(); else document.querySelector('[data-act="pw-save"]').click(); return; }
