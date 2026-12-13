@@ -2952,6 +2952,98 @@ html.dark .day[style*="--fc"] .chg{background:color-mix(in srgb,var(--fc) 80%,#f
 html.dark .day.past{opacity:.82}
 html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc) 85%,#fff)!important}
 
+/* ---- bank verdelen ---- */
+.bv-tl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.bv-all{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:650;position:relative}
+.bv-all input{position:absolute;opacity:0;width:44px;height:44px;left:-8px;top:0;margin:0;cursor:pointer}
+.bv-bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);background:var(--surface);display:grid;place-items:center;transition:background .12s,border-color .12s}
+input:checked+.bv-bx,input:indeterminate+.bv-bx{background:var(--accent);border-color:var(--accent)}
+input:checked+.bv-bx::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:indeterminate+.bv-bx::after{content:"";width:11px;height:0;border-top:2.5px solid #fff}
+input:focus-visible+.bv-bx{outline:3px solid var(--accent);outline-offset:2px}
+.bvl{display:block}
+.bv-hd{display:none}
+.bv-r{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"cb dt am" "cb ds ds" "cb as as" "cb st st";gap:2px 8px;align-items:center;padding:8px 12px 10px 2px;margin:0 0 8px;border-radius:12px;border:1px solid var(--line2);background:var(--surface)}
+.bv-r::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:transparent}
+.bv-r.d::before{background:color-mix(in srgb,#C2410C 45%,transparent)}
+.bv-r.c::before{background:color-mix(in srgb,#15803D 45%,transparent)}
+.bv-r.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.bv-r.s-goedgekeurd,.bv-r.s-gepubliceerd{opacity:.92}
+.bv-cb{grid-area:cb;align-self:start;position:relative;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.bv-cb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.bv-dt{grid-area:dt;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);font-weight:650}
+.bv-dt em{font-style:normal;font-size:13px;font-weight:750;background:var(--soft);color:var(--ink);border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.bv-ds{grid-area:ds;min-width:0;cursor:pointer;padding:2px 0;border-radius:8px}
+.bv-ds .dsc{display:block;font-weight:650;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
+.bv-ds small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.bv-ds:focus-visible,.bv-as:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bv-why{display:flex!important;gap:5px;align-items:flex-start;color:var(--warn-t,#8A5A00)!important}
+.bv-why .i{flex:none;margin-top:2px}
+.bv-am{grid-area:am;justify-self:end;font-weight:800;font-size:16.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bv-r.d .bv-am{color:#B3311A}.bv-r.c .bv-am{color:#1B6B33}
+html.dark .bv-r.d .bv-am{color:#FF9A86}html.dark .bv-r.c .bv-am{color:#86DDA6}
+.bv-as{grid-area:as;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font:inherit;width:100%}
+.bv-as:hover{background:var(--soft)}
+.bv-pick{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1;flex-wrap:wrap}
+.bv-pick b{font-size:16px;font-variant-numeric:tabular-nums}
+.bv-pick span{font-size:14.5px;color:var(--ink2);overflow-wrap:anywhere}
+.bv-pick.none{color:var(--muted);font-weight:600}
+.bv-pick.sug{font-style:normal}
+.bv-as:has(.bv-pick.sug){border-style:dashed;border-color:color-mix(in srgb,var(--warn-t,#8A5A00) 55%,var(--line))}
+.bv-as:has(.bv-pick.none){border-style:dashed}
+.bv-st{grid-area:st;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+.bv-r .tag{white-space:normal;height:auto;min-height:28px;padding:4px 10px;line-height:1.25}
+.bv-lv{font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;background:var(--soft);color:var(--ink2)}
+.bv-lv.hoog{background:var(--ok-soft);color:#1E6B3D}
+html.dark .bv-lv.hoog{color:rgb(159,228,187)}
+.bv-tot{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-top:10px;font-variant-numeric:tabular-nums}
+.bv-tot span{color:var(--ink2)}
+#bvBar{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:15}
+#bvBar:empty{display:none}
+.bv-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--surface);border:1.5px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.bv-act .n{display:flex;flex-direction:column;font-weight:750;margin-right:auto;min-width:130px}
+.bv-act .n small{font-weight:500;color:var(--ink2);font-size:13px}
+.bv-act .btn[disabled]{opacity:.45}
+@media(min-width:1000px){#bvBar{bottom:14px}}
+.bv-mini{display:flex!important;gap:5px;align-items:center;color:var(--warn-t,#8A5A00)!important;font-weight:600}
+.bv-mini.ok{color:var(--ok-t,#1E6B34)!important}
+.bv-mini .i{flex:none}
+.bv-pt{padding:2px 0 6px}
+.bv-pt.multi{border:1px solid var(--line2);border-radius:14px;padding:10px 12px 8px;margin:0 0 10px;background:color-mix(in srgb,var(--soft) 50%,transparent)}
+.bv-sum{padding:0}
+.bv-sum>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;min-height:56px}
+.bv-sum>summary::-webkit-details-marker{display:none}
+.bv-sum>summary small{margin-left:auto;color:var(--ink2)}
+.bv-sum[open]>summary{border-bottom:1px solid var(--line2)}
+.bv-sumt{display:grid;gap:0;padding:6px 16px 4px}
+.bv-sumt .h,.bv-sumt .rw{display:grid;grid-template-columns:minmax(0,1fr) 98px 98px;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.bv-sumt .h{font-size:13px;font-weight:700;color:var(--ink2);text-transform:none}
+.bv-sumt .n{text-align:right;font-variant-numeric:tabular-nums}
+.bv-sumt .rw .n{font-weight:650}
+.bv-sum p{padding:0 16px 14px}
+.bv-sum.card{padding:0}
+@container (min-width:640px){.bv-sumt .h,.bv-sumt .rw{grid-template-columns:minmax(0,1fr) 130px 150px}}
+@media(min-width:760px){.bv-sumt .h,.bv-sumt .rw{grid-template-columns:minmax(0,1fr) 120px 140px}}
+@container (min-width:900px){
+  .bv-hd{display:grid;grid-template-columns:44px 100px minmax(210px,1.7fr) 100px minmax(210px,1fr) 142px;gap:0 12px;padding:6px 12px 8px 2px;font-size:13px;font-weight:700;color:var(--ink2)}
+  .bv-hd .r{text-align:right}
+  .bv-r{grid-template-columns:44px 100px minmax(210px,1.7fr) 100px minmax(210px,1fr) 142px;grid-template-areas:"cb dt ds am as st";gap:0 12px;align-items:start;padding:8px 12px 8px 2px;margin:0 0 6px}
+  .bv-dt{flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px}
+  .bv-ds{padding-top:10px}
+  .bv-ds small{font-size:13px}
+  .bv-am{padding-top:12px;justify-self:end}
+  .bv-as{min-height:44px;margin-top:0}
+  .bv-st{padding-top:8px;flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:560px){.bv-act{gap:8px}.bv-act .n{order:-2;flex:0 0 calc(100% - 58px);min-width:0;margin-right:0}.bv-act .iconbtn{order:-1;margin-left:auto}.bv-act .btn{flex:1 1 calc(50% - 4px);justify-content:center;min-height:46px;font-size:15px;padding:0 8px;line-height:1.15}.bv-act .btn:not(.tonal):not(.ghost){flex-basis:100%}}
+
+.bv-two{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 10px}
+@media(max-width:420px){.bv-two{grid-template-columns:110px minmax(0,1fr)}}
+
+.bv-sumt.f4 .h,.bv-sumt.f4 .rw{grid-template-columns:minmax(0,1fr) 96px 96px 96px}
+.bv-sumt .n.bad{color:var(--danger,#B3311A);font-weight:750}
+@media(max-width:520px){.bv-sumt .h,.bv-sumt .rw{grid-template-columns:minmax(0,1fr) 84px 84px;font-size:14px}.bv-sumt.f4 .h,.bv-sumt.f4 .rw{grid-template-columns:minmax(0,1fr) 78px 78px 78px;font-size:13.5px}}
+
 </style>
 <script>
 /* Kleine tablet (iPad mini e.d.): dezelfde indeling als de iPhone, met het menu onderaan.
@@ -3650,9 +3742,11 @@ const TBL = {
   ledger:    () => isTreasurer() ? bkPaged(() => sb.from('ledger_items').select('*').order('id', { ascending:false })) : Promise.resolve({ data:[] }),
   ledpubs:   () => isTreasurer() ? sb.from('ledger_publications').select('*').order('published_at', { ascending:false }).limit(300) : Promise.resolve({ data:[] }),
   bank:      () => isTreasurer() ? bkPaged(() => sb.from('bank_lines').select('*').order('id', { ascending:true })) : Promise.resolve({ data:[] }),
-  ledyears:  () => sb.from('ledger_years').select('*')
+  ledyears:  () => sb.from('ledger_years').select('*'),
+  balloc:    () => isTreasurer() ? bkPaged(() => sb.from('bank_alloc').select('*').order('id', { ascending:true })) : Promise.resolve({ data:[] }),
+  brules:    () => isTreasurer() ? sb.from('bank_rules').select('*').order('id') : Promise.resolve({ data:[] })
 };
-const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents','topics','gbook','ledger','ledpubs','bank','ledyears']);   // werken pas na de bijbehorende SQL
+const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents','topics','gbook','ledger','ledpubs','bank','ledyears','balloc','brules']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
   const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions','topics','gbook']).filter(has), jobs = [];
@@ -3674,6 +3768,7 @@ async function loadAll(only){
       if (k==='ledger') S.ledMissing = !!r.error;
       if (k==='bank') S.bankMissing = !!r.error;
       if (k==='ledyears') S.ledYearsMissing = !!r.error;
+      if (k==='balloc') S.ballocMissing = !!r.error;
     if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
@@ -5345,7 +5440,7 @@ async function impSave(){
       }
       res.push(r);
     }
-    S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; S.ylc = {}; closeModal(); await reload('yearacc');
+    S.jarYear = Math.max(...ok.map(x => x.year)); S.imp = []; S.ylc = {}; S.ylAll = undefined; closeModal(); await reload('yearacc');
     impResult(res);
   }catch(e){ fail(e); }
 }
@@ -9265,6 +9360,499 @@ select proname from pg_proc
  order by proname;
 -- Controle 2: de beginsaldi van de bankrekeningen (1025 en 1026)
 select account, opening from public.bank_openings order by account;
+`,
+  '15-bankverdeling.sql': `-- =====================================================================
+-- 15-bankverdeling.sql  ·  Bankregels verdelen over de exploitatierekeningen
+--   * elke regel van 1025 (CM Courant) en 1026 (CM Livret Bleu) kan worden toegekend aan
+--     een exploitatierekening (4200 ... 8500), of verdeeld over meer rekeningen (splitsen)
+--   * een regel kan ook "geen exploitatie" zijn: overboeking tussen 1025 en 1026,
+--     terugbetaling van een declaratie (al geboekt) of overig
+--   * toekennen kan iedereen met toegang tot de boekhouding; goedkeuren gebeurt per regel of per groep
+--   * goedgekeurde regels uit een lopend boekjaar worden als bevestigde post (bron: bank)
+--     klaargezet bij Exploitatierekeningen; daarna publiceer je ze zoals gewoonlijk
+--   * boekjaren tot en met 2025 (instelling finalThrough) zijn definitief: daar legt de verdeling
+--     alleen vast welke bankregel bij welke jaarregel hoort (herleiding). Er verandert niets aan de cijfers.
+--   * verdeelregels: tekst in de omschrijving van de bank -> rekening (lerende voorstellen)
+--
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run.
+-- Volgorde: 11, 12, 13, 14, daarna dit script. Veilig om meerdere keren uit te voeren.
+-- =====================================================================
+
+do $$
+begin
+  if to_regclass('public.bank_lines') is null or to_regclass('public.ledger_items') is null
+     or to_regclass('public.ledger_changes') is null or to_regclass('public.ledger_years') is null then
+    raise exception 'Voer eerst 11-boekhouding.sql, 12-bankrekeningen.sql en 14-boekjaren.sql uit.';
+  end if;
+end $$;
+
+-- 1. Posten mogen ook uit de bank komen (bron "bank")
+do $$
+declare c text;
+begin
+  for c in
+    select conname from pg_constraint
+     where conrelid = 'public.ledger_items'::regclass and contype = 'c'
+       and pg_get_constraintdef(oid) ilike '%source%' and pg_get_constraintdef(oid) ilike '%declaratie%'
+  loop
+    execute format('alter table public.ledger_items drop constraint %I', c);
+  end loop;
+  alter table public.ledger_items add constraint ledger_items_source_check
+    check (source in ('declaratie', 'import', 'handmatig', 'bank'));
+end $$;
+
+-- 2. Verdeling per bankregel (een regel kan meer delen hebben)
+create table if not exists public.bank_alloc (
+  id             bigint generated always as identity primary key,
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now(),
+  line_id        bigint not null references public.bank_lines (id) on delete cascade,
+  year           int  not null,                         -- boekjaar van de bankregel
+  target         text not null default 'exploitatie' check (target in ('exploitatie', 'overboeking', 'declaratie', 'overig')),
+  account        int,                                   -- exploitatierekening; leeg bij overboeking, declaratie of overig
+  amount         numeric(12,2) not null check (amount > 0),
+  status         text not null default 'toegekend' check (status in ('toegekend', 'goedgekeurd')),
+  source         text not null default 'handmatig',     -- handmatig, voorstel, regel, historie, geleerd, declaratie, overboeking, tekst
+  year_line_id   bigint,                                -- bij herleiding: de jaarregel uit het Excel-bestand
+  ledger_item_id bigint,                                -- de post bij Exploitatierekeningen (alleen lopende boekjaren)
+  note           text,
+  assigned_by    text,
+  assigned_at    timestamptz,
+  approved_by    text,
+  approved_at    timestamptz,
+  constraint bank_alloc_target_ok check ((target = 'exploitatie' and account is not null) or (target <> 'exploitatie' and account is null))
+);
+create index if not exists bank_alloc_line_idx on public.bank_alloc (line_id);
+create index if not exists bank_alloc_year_idx on public.bank_alloc (year, status);
+
+-- 3. Verdeelregels: als de omschrijving deze tekst bevat, dan dit voorstel
+create table if not exists public.bank_rules (
+  id         bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  pattern    text not null check (char_length(trim(pattern)) >= 2),
+  target     text not null default 'exploitatie' check (target in ('exploitatie', 'overboeking', 'declaratie', 'overig')),
+  account    int,
+  side       text check (side in ('debit', 'credit')),   -- leeg = bij af en bij
+  note       text,
+  active     boolean not null default true,
+  created_by text,
+  constraint bank_rules_target_ok check ((target = 'exploitatie' and account is not null) or (target <> 'exploitatie' and account is null))
+);
+
+-- 4. Rechten: lezen mogen de penningmeesters en Beheer; schrijven op de verdeling gaat via de functies hieronder
+alter table public.bank_alloc enable row level security;
+grant select on public.bank_alloc to authenticated;
+revoke insert, update, delete on public.bank_alloc from authenticated;
+revoke all on public.bank_alloc from anon;
+drop policy if exists "bank_alloc_select" on public.bank_alloc;
+create policy "bank_alloc_select" on public.bank_alloc for select to authenticated using (public.app_is_treasurer());
+
+alter table public.bank_rules enable row level security;
+grant select, insert, update, delete on public.bank_rules to authenticated;
+revoke all on public.bank_rules from anon;
+drop policy if exists "bank_rules_select" on public.bank_rules;
+drop policy if exists "bank_rules_insert" on public.bank_rules;
+drop policy if exists "bank_rules_update" on public.bank_rules;
+drop policy if exists "bank_rules_delete" on public.bank_rules;
+create policy "bank_rules_select" on public.bank_rules for select to authenticated using (public.app_is_treasurer());
+create policy "bank_rules_insert" on public.bank_rules for insert to authenticated with check (public.app_is_treasurer());
+create policy "bank_rules_update" on public.bank_rules for update to authenticated
+  using (public.app_is_treasurer()) with check (public.app_is_treasurer());
+create policy "bank_rules_delete" on public.bank_rules for delete to authenticated using (public.app_is_treasurer());
+
+create or replace function public.bank_rules_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then new.created_by := public.app_my_code(); end if;
+  new.pattern := trim(new.pattern);
+  if new.target = 'exploitatie' and (new.account is null or new.account < 100 or new.account > 9999 or new.account in (910, 1025, 1026)) then
+    raise exception 'Kies een exploitatierekening';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists bank_rules_guard_t on public.bank_rules;
+create trigger bank_rules_guard_t before insert or update on public.bank_rules
+  for each row execute function public.bank_rules_guard();
+
+-- 5. Hulpfuncties
+-- wordt een lopend boekjaar (na finalThrough) en niet definitief: dan komen goedgekeurde regels als post in de boekhouding
+create or replace function public.bank_alloc_books(p_year int)
+returns boolean
+language sql stable security definer
+set search_path = public
+as $$
+  select not public.ledger_year_final(p_year)
+     and p_year > coalesce(nullif((select s.value ->> 'finalThrough' from public.app_settings s where s.key = 'boekhouding'), '')::int, 2025)
+$$;
+revoke all on function public.bank_alloc_books(int) from public, anon, authenticated;
+
+create or replace function public.bank_alloc_date(p_op date, p_year int)
+returns date
+language sql immutable
+as $$
+  select least(greatest(p_op, make_date(p_year, 1, 1)), make_date(p_year, 12, 31))
+$$;
+revoke all on function public.bank_alloc_date(date, int) from public, anon, authenticated;
+
+create or replace function public.bank_alloc_label(p_account int, p_year int)
+returns text
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce(
+    (select ya.label from public.year_accounts ya where ya.account = p_account and ya.year = p_year and ya.kind in ('kosten', 'opbrengst')),
+    (select ya.label from public.year_accounts ya where ya.account = p_account and ya.kind in ('kosten', 'opbrengst') order by ya.year desc limit 1),
+    p_account::text)
+$$;
+revoke all on function public.bank_alloc_label(int, int) from public, anon, authenticated;
+
+create or replace function public.bank_alloc_text(p_line bigint)
+returns text
+language sql stable security definer
+set search_path = public
+as $$
+  select coalesce(string_agg(
+           case a.target when 'exploitatie' then a.account::text || ' (' || a.amount::text || ')'
+                         when 'overboeking' then 'overboeking'
+                         when 'declaratie'  then 'declaratie'
+                         else 'geen exploitatie' end,
+           '; ' order by a.id), 'geen')
+    from public.bank_alloc a where a.line_id = p_line
+$$;
+revoke all on function public.bank_alloc_text(bigint) from public, anon, authenticated;
+
+-- goedkeuring ongedaan maken: de bijbehorende posten verdwijnen weer (niet als ze al gepubliceerd zijn)
+create or replace function public.bank_alloc_unbook(p_line bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if exists (
+    select 1 from public.bank_alloc a join public.ledger_items li on li.id = a.ledger_item_id
+     where a.line_id = p_line and li.published_at is not null
+  ) then
+    raise exception 'Deze verdeling is al gepubliceerd naar het jaaroverzicht en staat vast' using errcode = '42501';
+  end if;
+  perform set_config('app.ledger_audit_off', '1', true);
+  delete from public.ledger_items li
+   where li.id in (select a.ledger_item_id from public.bank_alloc a where a.line_id = p_line and a.ledger_item_id is not null)
+     and li.published_at is null;
+  perform set_config('app.ledger_audit_off', '0', true);
+  update public.bank_alloc
+     set status = 'toegekend', ledger_item_id = null, approved_by = null, approved_at = null, updated_at = now()
+   where line_id = p_line;
+end;
+$$;
+revoke all on function public.bank_alloc_unbook(bigint) from public, anon, authenticated;
+
+-- een regel goedkeuren: alle delen op goedgekeurd, en in een lopend boekjaar een bevestigde post per deel
+create or replace function public.bank_alloc_approve_line(p_line bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     text := public.app_my_code();
+  v_line public.bank_lines%rowtype;
+  v_amt  numeric(12,2);
+  v_sum  numeric(12,2);
+  v_books boolean;
+  a      public.bank_alloc%rowtype;
+  v_item bigint;
+  v_desc text;
+begin
+  select * into v_line from public.bank_lines where id = p_line;
+  if not found then raise exception 'Deze bankregel bestaat niet meer'; end if;
+  if not exists (select 1 from public.bank_alloc x where x.line_id = p_line and x.status = 'toegekend') then
+    return false;                                           -- niets te doen (al goedgekeurd of nog niet toegekend)
+  end if;
+  v_amt := case when v_line.credit > 0 then v_line.credit else v_line.debit end;
+  select coalesce(sum(x.amount), 0) into v_sum from public.bank_alloc x where x.line_id = p_line;
+  if abs(v_sum - v_amt) > 0.005 then
+    raise exception 'De verdeling van "%" is niet compleet (% van %)', left(v_line.label, 40), v_sum, v_amt;
+  end if;
+  v_books := public.bank_alloc_books(v_line.year);
+  v_desc := left(coalesce(nullif(trim(v_line.label), ''), 'Bankregel ' || v_line.account::text), 200);
+  if char_length(trim(v_desc)) < 2 then v_desc := 'Bankregel ' || v_line.account::text; end if;
+  perform set_config('app.ledger_audit_off', '1', true);
+  for a in select * from public.bank_alloc x where x.line_id = p_line order by x.id loop
+    v_item := null;
+    if v_books and a.target = 'exploitatie' then
+      insert into public.ledger_items
+        (year, item_date, description, side, amount, account, account_label, match_status, source, note, batch)
+      values
+        (v_line.year, public.bank_alloc_date(v_line.op_date, v_line.year), v_desc,
+         case when v_line.credit > 0 then 'credit' else 'debet' end,
+         a.amount, a.account, public.bank_alloc_label(a.account, v_line.year), 'bevestigd', 'bank',
+         left('Bank ' || v_line.account::text || coalesce(' · ' || nullif(trim(a.note), ''), ''), 200),
+         'Bankverdeling ' || v_line.account::text)
+      returning id into v_item;
+    end if;
+    update public.bank_alloc
+       set status = 'goedgekeurd', ledger_item_id = v_item, approved_by = me, approved_at = now(), updated_at = now()
+     where id = a.id;
+  end loop;
+  perform set_config('app.ledger_audit_off', '0', true);
+  perform public.ledger_log(v_line.year, 'bank_alloc', 'approve', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                            jsonb_build_object('status', jsonb_build_array('toegekend', 'goedgekeurd')));
+  return true;
+end;
+$$;
+revoke all on function public.bank_alloc_approve_line(bigint) from public, anon, authenticated;
+
+-- 6. Toekennen (en eventueel meteen goedkeuren). p_rows = [{ line_id, parts: [{ target, account, amount, note, source, year_line_id }] }]
+create or replace function public.bank_alloc_save(p_rows jsonb, p_approve boolean default false, p_reason text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     text := public.app_my_code();
+  r      jsonb;
+  part   jsonb;
+  v_line public.bank_lines%rowtype;
+  v_amt  numeric(12,2);
+  v_sum  numeric(12,2);
+  v_n    int := 0;
+  v_ok   int := 0;
+  v_np   int;
+  v_t    text;
+  v_acc  int;
+  v_pa   numeric(12,2);
+  v_old  text;
+  v_src  text;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' then raise exception 'Verwacht een lijst met bankregels'; end if;
+  perform set_config('app.ledger_reason', coalesce(nullif(trim(p_reason), ''), ''), true);
+
+  for r in select * from jsonb_array_elements(p_rows) loop
+    select * into v_line from public.bank_lines where id = (r ->> 'line_id')::bigint;
+    if not found then raise exception 'Een bankregel bestaat niet meer. Ververs de pagina.'; end if;
+    v_amt := case when v_line.credit > 0 then v_line.credit else v_line.debit end;
+    if r -> 'parts' is null or jsonb_typeof(r -> 'parts') <> 'array' or jsonb_array_length(r -> 'parts') = 0 then
+      raise exception 'Kies een rekening voor "%"', left(v_line.label, 40);
+    end if;
+
+    -- controle van de delen
+    v_sum := 0; v_np := 0;
+    for part in select * from jsonb_array_elements(r -> 'parts') loop
+      v_t := coalesce(nullif(part ->> 'target', ''), 'exploitatie');
+      v_acc := nullif(part ->> 'account', '')::int;
+      v_pa := round((part ->> 'amount')::numeric, 2);
+      if v_t not in ('exploitatie', 'overboeking', 'declaratie', 'overig') then raise exception 'Onbekende soort verdeling'; end if;
+      if v_pa is null or v_pa <= 0 then raise exception 'Elk deel moet een bedrag groter dan 0 hebben'; end if;
+      if v_t = 'exploitatie' and (v_acc is null or v_acc < 100 or v_acc > 9999 or v_acc in (910, 1025, 1026)) then
+        raise exception 'Kies een exploitatierekening voor "%"', left(v_line.label, 40);
+      end if;
+      v_sum := v_sum + v_pa; v_np := v_np + 1;
+    end loop;
+    if abs(v_sum - v_amt) > 0.005 then
+      raise exception 'De delen van "%" tellen op tot % en de bankregel is %', left(v_line.label, 40), v_sum, v_amt;
+    end if;
+
+    v_old := public.bank_alloc_text(v_line.id);
+    perform public.bank_alloc_unbook(v_line.id);             -- raakt een gepubliceerde regel niet aan: fout
+    delete from public.bank_alloc where line_id = v_line.id;
+
+    for part in select * from jsonb_array_elements(r -> 'parts') loop
+      v_t := coalesce(nullif(part ->> 'target', ''), 'exploitatie');
+      v_src := coalesce(nullif(part ->> 'source', ''), 'handmatig');
+      if v_src not in ('handmatig', 'voorstel', 'regel', 'historie', 'geleerd', 'declaratie', 'overboeking', 'tekst') then v_src := 'handmatig'; end if;
+      insert into public.bank_alloc (line_id, year, target, account, amount, status, source, year_line_id, note, assigned_by, assigned_at)
+      values (v_line.id, v_line.year, v_t,
+              case when v_t = 'exploitatie' then nullif(part ->> 'account', '')::int else null end,
+              round((part ->> 'amount')::numeric, 2), 'toegekend', v_src,
+              nullif(part ->> 'year_line_id', '')::bigint,
+              left(nullif(trim(coalesce(part ->> 'note', '')), ''), 200), me, now());
+    end loop;
+    v_n := v_n + 1;
+    perform public.ledger_log(v_line.year, 'bank_alloc', 'assign', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                              jsonb_build_object('verdeling', jsonb_build_array(v_old, public.bank_alloc_text(v_line.id))));
+    if coalesce(p_approve, false) then
+      if public.bank_alloc_approve_line(v_line.id) then v_ok := v_ok + 1; end if;
+    end if;
+  end loop;
+  return jsonb_build_object('count', v_n, 'approved', v_ok);
+end;
+$$;
+revoke all on function public.bank_alloc_save(jsonb, boolean, text) from public, anon;
+grant execute on function public.bank_alloc_save(jsonb, boolean, text) to authenticated;
+
+-- 7. Groep goedkeuren
+create or replace function public.bank_alloc_approve(p_lines bigint[], p_reason text default null)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  id_ bigint;
+  n   int := 0;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  perform set_config('app.ledger_reason', coalesce(nullif(trim(p_reason), ''), ''), true);
+  foreach id_ in array coalesce(p_lines, array[]::bigint[]) loop
+    if public.bank_alloc_approve_line(id_) then n := n + 1; end if;
+  end loop;
+  return n;
+end;
+$$;
+revoke all on function public.bank_alloc_approve(bigint[], text) from public, anon;
+grant execute on function public.bank_alloc_approve(bigint[], text) to authenticated;
+
+-- 8. Goedkeuring intrekken (de regel blijft toegekend)
+create or replace function public.bank_alloc_reopen(p_lines bigint[], p_reason text default null)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  id_ bigint;
+  v_line public.bank_lines%rowtype;
+  n   int := 0;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  perform set_config('app.ledger_reason', coalesce(nullif(trim(p_reason), ''), ''), true);
+  foreach id_ in array coalesce(p_lines, array[]::bigint[]) loop
+    select * into v_line from public.bank_lines where id = id_;
+    if not found then continue; end if;
+    if exists (select 1 from public.bank_alloc a where a.line_id = id_ and a.status = 'goedgekeurd') then
+      perform public.bank_alloc_unbook(id_);
+      perform public.ledger_log(v_line.year, 'bank_alloc', 'unapprove', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                                jsonb_build_object('status', jsonb_build_array('goedgekeurd', 'toegekend')));
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end;
+$$;
+revoke all on function public.bank_alloc_reopen(bigint[], text) from public, anon;
+grant execute on function public.bank_alloc_reopen(bigint[], text) to authenticated;
+
+-- 9. Toewijzing wissen (de regel is weer "nader te bepalen")
+create or replace function public.bank_alloc_clear(p_lines bigint[], p_reason text default null)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  id_ bigint;
+  v_line public.bank_lines%rowtype;
+  v_old text;
+  n   int := 0;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  perform set_config('app.ledger_reason', coalesce(nullif(trim(p_reason), ''), ''), true);
+  foreach id_ in array coalesce(p_lines, array[]::bigint[]) loop
+    select * into v_line from public.bank_lines where id = id_;
+    if not found then continue; end if;
+    if exists (select 1 from public.bank_alloc a where a.line_id = id_) then
+      v_old := public.bank_alloc_text(id_);
+      perform public.bank_alloc_unbook(id_);
+      delete from public.bank_alloc where line_id = id_;
+      perform public.ledger_log(v_line.year, 'bank_alloc', 'clear', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                                jsonb_build_object('verdeling', jsonb_build_array(v_old, null)));
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end;
+$$;
+revoke all on function public.bank_alloc_clear(bigint[], text) from public, anon;
+grant execute on function public.bank_alloc_clear(bigint[], text) to authenticated;
+
+-- 10. Bewakers
+-- een bankregel verwijderen (ook via "Inladen ongedaan maken"): de bijbehorende post verdwijnt mee, tenzij hij al gepubliceerd is
+create or replace function public.bank_alloc_cleanup()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.ledger_item_id is not null then
+    if exists (select 1 from public.ledger_items li where li.id = old.ledger_item_id and li.published_at is not null) then
+      raise exception 'Deze bankregel is al gepubliceerd naar het jaaroverzicht en kan niet worden verwijderd' using errcode = '42501';
+    end if;
+    perform set_config('app.ledger_audit_off', '1', true);
+    delete from public.ledger_items li where li.id = old.ledger_item_id and li.published_at is null;
+    perform set_config('app.ledger_audit_off', '0', true);
+  end if;
+  return old;
+end;
+$$;
+drop trigger if exists bank_alloc_cleanup_t on public.bank_alloc;
+create trigger bank_alloc_cleanup_t before delete on public.bank_alloc
+  for each row execute function public.bank_alloc_cleanup();
+
+-- een bankregel wijzigen: bij een ander bedrag of jaar vervalt de goedkeuring (en een gesplitste verdeling), omschrijving en datum volgen
+create or replace function public.bank_alloc_sync()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  if not exists (select 1 from public.bank_alloc a where a.line_id = new.id) then return new; end if;
+  if new.debit is distinct from old.debit or new.credit is distinct from old.credit or new.year is distinct from old.year then
+    perform public.bank_alloc_unbook(new.id);
+    select count(*) into n from public.bank_alloc a where a.line_id = new.id;
+    if n = 1 then
+      update public.bank_alloc
+         set amount = case when new.credit > 0 then new.credit else new.debit end, year = new.year, updated_at = now()
+       where line_id = new.id;
+    else
+      delete from public.bank_alloc where line_id = new.id;
+    end if;
+  elsif new.label is distinct from old.label or new.op_date is distinct from old.op_date then
+    perform set_config('app.ledger_audit_off', '1', true);
+    update public.ledger_items li
+       set item_date = public.bank_alloc_date(new.op_date, new.year),
+           description = left(coalesce(nullif(trim(new.label), ''), li.description), 200)
+      from public.bank_alloc a
+     where a.line_id = new.id and a.ledger_item_id = li.id and li.published_at is null;
+    perform set_config('app.ledger_audit_off', '0', true);
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists bank_alloc_sync_t on public.bank_lines;
+create trigger bank_alloc_sync_t after update of debit, credit, label, op_date, value_date, year on public.bank_lines
+  for each row execute function public.bank_alloc_sync();
+
+notify pgrst, 'reload schema';
+
+-- Controle 1: moet 13 regels tonen (alle functies hierboven)
+select proname from pg_proc
+ where proname in ('bank_rules_guard', 'bank_alloc_books', 'bank_alloc_date', 'bank_alloc_label', 'bank_alloc_text', 'bank_alloc_unbook',
+                   'bank_alloc_approve_line', 'bank_alloc_save', 'bank_alloc_approve', 'bank_alloc_reopen', 'bank_alloc_clear',
+                   'bank_alloc_cleanup', 'bank_alloc_sync')
+ order by proname;
+-- Controle 2: de twee nieuwe tabellen
+select table_name from information_schema.tables
+ where table_schema = 'public' and table_name in ('bank_alloc', 'bank_rules') order by table_name;
 `
 };
 
@@ -9306,7 +9894,7 @@ async function dlTable(t){
   }
   return all;
 }
-const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','history_stays','history_events','board_topics','guestbook','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','ledger_items','ledger_publications','bank_lines','ledger_years','ledger_changes','house_info','checklist_items','app_settings'];
+const DL_TABLES = ['app_log','declarations','year_lines','meetings','meeting_items','meeting_actions','meeting_files','history_stays','history_events','board_topics','guestbook','accounts','families','periods','bookings','booking_approvals','booking_kinds','chores','chore_files','events','messages','message_reactions','notifications','profiles','rates','year_accounts','ledger_items','ledger_publications','bank_lines','bank_alloc','bank_rules','ledger_years','ledger_changes','house_info','checklist_items','app_settings'];
 const fmtMB = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' kB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
 async function dlAll(){
   const opt = { app:$('dlApp').checked, set:$('dlSet').checked, data:$('dlData').checked, foto:$('dlFoto').checked };
@@ -9442,7 +10030,7 @@ function eigSub(cur){
     return { label:'Vergadering', act:'v-view', on:S.vView, items:[['agenda', 'Agenda', vItems(m.id).length], ['notulen', 'Notulen', 0], ['acties', 'Acties', vActs(m.id).filter(a => a.status === 'open').length]] };
   }
   if (cur === 'cijfers') return { label:'Cijfers', act:'ins-tab', on:S.insTab || 'overzicht', items:[['overzicht', 'Overzicht', 0], ['kosten', 'Kosten', 0], ['jaren', 'Jaarcijfers', 0]] };
-  if (cur === 'boekhouding') return { label:'Boekhouding', act:'bk-tab', on:bkTabNow(), items:[['jaar', 'Jaaroverzicht / Bijlage', 0], ['expl', 'Exploitatierekeningen', bkTodo()], ['bank', 'Bankrekeningen', 0], ['jaren', 'Boekjaren', 0]] };
+  if (cur === 'boekhouding') return { label:'Boekhouding', act:'bk-tab', on:bkTabNow(), items:[['jaar', 'Jaaroverzicht / Bijlage', 0], ['expl', 'Exploitatierekeningen', bkTodo()], ['bank', 'Bankrekeningen', 0], ['verdeel', 'Bank verdelen', bvTodo()], ['jaren', 'Boekjaren', 0]] };
   const dv = declViews();
   return dv.length > 1 ? { label:'Declaraties', act:'decl-view', on:S.declView, items:dv } : null;
 }
@@ -10083,8 +10671,9 @@ const bkSigned = v => v == null || !isFinite(v) ? '' : (v > 0.004 ? '+' : v < -0
 const bkWrap = s => esc(s).replace(/\//g, '/&#8203;');
 const bkNL = s => s ? String(s).slice(8, 10) + '-' + String(s).slice(5, 7) + '-' + String(s).slice(0, 4) : '';
 const bkKind = a => a >= 8000 ? 'opbrengst' : 'kosten';
-const bkTabNow = () => { let v = S.bkTab; if (!v){ try{ v = sessionStorage.getItem('bkTab'); }catch{} } return v === 'expl' ? 'expl' : v === 'bank' ? 'bank' : v === 'jaren' ? 'jaren' : 'jaar'; };
+const bkTabNow = () => { let v = S.bkTab; if (!v){ try{ v = sessionStorage.getItem('bkTab'); }catch{} } return v === 'expl' ? 'expl' : v === 'bank' ? 'bank' : v === 'verdeel' ? 'verdeel' : v === 'jaren' ? 'jaren' : 'jaar'; };
 const bkErr = e => { const m = (e && e.message) || String(e || ''), c = (e && e.code) || '';
+  if (/bank_alloc|bank_rules/i.test(m) && /schema cache|could not find|does not exist|relation/i.test(m)) return 'Het verdelen van bankregels staat nog niet aan in de database. Voer 15-bankverdeling.sql uit in Supabase (Beheer kan dat).';
   if (/ledger_(account|line|start|archive|restore|reopen|purge|years|changes)|bank_line_|bank_openings|p_reason|p_confirm|p_copy_/i.test(m)) return 'De boekjaren staan nog niet aan in de database. Voer 14-boekjaren.sql uit in Supabase (Beheer kan dat).';
   if (/ledger_|app_is_treasurer|schema cache|could not find|does not exist/i.test(m)) return 'De boekhouding staat nog niet aan in de database. Voer 11-boekhouding.sql uit in Supabase (Beheer kan dat).';
   if (/row-level security|42501|permission denied|alleen de penningmeesters|gepubliceerd/i.test(m + c)) return /gepubliceerd/i.test(m) ? m : 'Alleen de penningmeesters en Beheer mogen dit.';
@@ -10190,7 +10779,7 @@ function bkPending(Y){      // bevestigd, nog niet gepubliceerd: wat er bij het 
   return m;
 }
 const bkCounts = Y => { const c = { alle:0, nader:0, voorstel:0, bevestigd:0, gepubliceerd:0, definitief:0, wacht:0 }; bkYearItems(Y).forEach(x => { c.alle++; c[x.state]++; }); return c; };
-const bkTodo = () => { if (!isTreasurer()) return 0; const c = bkCounts(bkYearNow()); return c.nader + c.voorstel; };
+const bkTodo = () => { if (!isTreasurer()) return 0; const c = bkCounts(bkYearNow()); return c.nader + c.voorstel + bvTodo(); };
 function bkYears(){
   const set = new Set([new Date().getFullYear()]);
   (S.yearacc || []).forEach(r => set.add(r.year)); bkAllItems().forEach(x => set.add(x.year)); (S.bank || []).forEach(l => set.add(l.year));
@@ -10310,7 +10899,7 @@ const BK_STATE = {
 };
 function bkSrcTxt(it){
   if (it.src === 'declaratie') return it.decl ? `Declaratie \u00b7 ${famName(it.fam)} \u00b7 ${(DECL_PAY[it.decl.paid_with] || [''])[0]}` : 'Declaratie';
-  return it.src === 'import' ? 'Excel-import' : 'Handmatig';
+  return it.src === 'import' ? 'Excel-import' : it.src === 'bank' ? 'Bankregel' : 'Handmatig';
 }
 function bkRowHtml(it){
   const st = BK_STATE[it.state], dc = it.side === 'credit' ? 'c' : 'd', acc = it.account;
@@ -10384,7 +10973,7 @@ function renderBkDetail(){
   const pend = fin ? 0 : (bkPending(Y)[acc] || 0), items = bkYearItems(Y).filter(x => x.account === acc && x.state !== 'wacht');
   const lines = S.ylc[String(acc)];
   if (lines === undefined){ ylLoad(acc).then(() => { if (S.bkAcct === acc && S.tab === 'eigenaren' && eigTab() === 'boekhouding') render(); }); }
-  const xl = (lines || []).filter(l => l.year === Y).map(l => { const neg = l.amount < 0; return { date:l.spent_on, desc:l.description || (l.date_note ? '(datum: ' + l.date_note + ')' : ''), src:'Jaaroverzicht', side:(cost ? !neg : neg) ? 'debet' : 'credit', amount:Math.abs(l.amount), state:'xl', lbl:l.col_label || '', lid:l.id }; });
+  const xl = (lines || []).filter(l => l.year === Y).map(l => { const neg = l.amount < 0; return { date:l.spent_on, desc:l.description || (l.date_note ? '(datum: ' + l.date_note + ')' : ''), src:'Jaaroverzicht' + bvYlTag(l.id), side:(cost ? !neg : neg) ? 'debet' : 'credit', amount:Math.abs(l.amount), state:'xl', lbl:l.col_label || '', lid:l.id }; });
   const it = items.map(x => ({ date:x.date, desc:x.desc, src:bkSrcTxt(x), side:x.side, amount:x.amount, state:x.state, key:x.key }));
   const rows = [...xl, ...it].sort((a, b) => (a.date || '') < (b.date || '') ? 1 : (a.date || '') > (b.date || '') ? -1 : 0);
   const counted = rows.filter(r => r.state === 'xl' || r.state === 'gepubliceerd' || r.state === 'definitief' || r.state === 'bevestigd');
@@ -10413,11 +11002,11 @@ function renderBoekhouding(){
   if (S.bkAcct != null) return renderBkDetail();
   const t = bkTabNow();
   setTimeout(() => { const a = document.querySelector('.fold-panel .fsub.on'); if (a && a.scrollIntoView) try{ a.scrollIntoView({ inline:'center', block:'nearest' }); }catch{} }, 60);
-  return t === 'expl' ? renderBkExpl() : t === 'bank' ? renderBkBank() : t === 'jaren' ? renderBkYears() : renderBkJaar();
+  return t === 'expl' ? renderBkExpl() : t === 'bank' ? renderBkBank() : t === 'verdeel' ? renderBkVerdeel() : t === 'jaren' ? renderBkYears() : renderBkJaar();
 }
 async function bkRefresh(){
   if (!isTreasurer()) return;
-  try{ await loadAll(['ledger', 'ledpubs', 'decls', 'yearacc', 'bank', 'ledyears']); if (S.tab === 'eigenaren' && eigTab() === 'boekhouding' && $('modal').classList.contains('hidden')) render(); }catch{}
+  try{ await loadAll(['ledger', 'ledpubs', 'decls', 'yearacc', 'bank', 'ledyears', 'balloc', 'brules']); if (S.tab === 'eigenaren' && eigTab() === 'boekhouding' && $('modal').classList.contains('hidden')) render(); }catch{}
 }
 function bkListRefresh(){ const b = $('bkList'); if (b) b.innerHTML = bkListHtml(bkYearNow()); }
 
@@ -10431,7 +11020,7 @@ function bkEdit(key){
   const isNew = key === 'new', it = isNew ? { key:'new', src:'handmatig', date:`${bkYearNow()}-${today().slice(5)}`, desc:'', amount:0, side:'debet', account:null, note:'', state:'nader', sug:null } : bkAllItems().find(x => x.key === key);
   if (!it) return;
   if (isNew && bkFinal(bkYearNow())) return toast(`Boekjaar ${bkYearNow()} is definitief`, true);
-  const locked = it.state === 'gepubliceerd' || it.state === 'definitief', fixed = it.state === 'definitief', wacht = it.state === 'wacht', own = it.src !== 'declaratie', ro = locked || wacht;
+  const locked = it.state === 'gepubliceerd' || it.state === 'definitief', fixed = it.state === 'definitief', wacht = it.state === 'wacht', bankSrc = it.src === 'bank', own = it.src !== 'declaratie' && !bankSrc, ro = locked || wacht || bankSrc;
   S._bkE = { key, side:it.side, account:it.account };
   const sug = it.sug && it.sug.account ? it.sug : null, hint = sug ? `<div class="note ok" style="margin:10px 0"><span>${I('sparkle')}</span><span>Voorstel: <b>${sug.account} ${esc(bkAccLabel(sug.account))}</b><br><small>${esc(sug.reason)}</small></span></div>`
     : (it.sug && it.sug.conflict ? `<div class="note warn" style="margin:10px 0">${I('info')}<span>Geen duidelijk voorstel. Mogelijk <b>${it.sug.conflict.map(a => a + ' ' + esc(bkAccLabel(a))).join('</b> of <b>')}</b>.</span></div>` : `<div class="note" style="margin:10px 0">${I('info')}<span>Geen voorstel mogelijk. Kies zelf een rekening.</span></div>`);
@@ -10439,13 +11028,13 @@ function bkEdit(key){
   const fields = (own && !ro) ? `<div class="bk-f"><label class="lbl" for="bkDate">Datum</label><input class="inp" id="bkDate" type="date" value="${esc(it.date)}"></div>
       <div class="bk-f"><label class="lbl" for="bkDesc">Omschrijving</label><input class="inp" id="bkDesc" type="text" maxlength="200" value="${esc(it.desc)}" autocomplete="off"></div>
       <div class="bk-f"><label class="lbl" for="bkAmt">Bedrag (\u20ac)</label><input class="inp" id="bkAmt" type="text" inputmode="decimal" value="${it.amount ? String(it.amount).replace('.', ',') : ''}" placeholder="0,00" autocomplete="off"></div>` : '';
-  const stateTxt = locked ? `<div class="note" style="margin:0 0 10px">${I('lock')}<span>${fixed ? 'Dit boekjaar is definitief. De post is alleen te bekijken.' : 'Deze post is gepubliceerd naar het jaaroverzicht en staat vast.'}</span></div>` : wacht ? `<div class="note warn" style="margin:0 0 10px">${I('hourglass')}<span>Deze declaratie wacht nog op goedkeuring. Daarna kun je hem hier toewijzen.</span></div>` : '';
+  const stateTxt = locked ? `<div class="note" style="margin:0 0 10px">${I('lock')}<span>${fixed ? 'Dit boekjaar is definitief. De post is alleen te bekijken.' : 'Deze post is gepubliceerd naar het jaaroverzicht en staat vast.'}</span></div>` : wacht ? `<div class="note warn" style="margin:0 0 10px">${I('hourglass')}<span>Deze declaratie wacht nog op goedkeuring. Daarna kun je hem hier toewijzen.</span></div>` : bankSrc ? `<div class="note ok" style="margin:0 0 10px">${I('cash')}<span>Deze post komt uit een bankregel. Je wijzigt hem bij <b>Bank verdelen</b>.</span></div>` : '';
   openModal(isNew ? 'Post toevoegen' : (ro ? 'Post' : 'Rekening kiezen'), `<div class="bk-es">${stateTxt}${isNew ? '' : head}${ro ? '' : (isNew ? '' : hint)}
     ${fields}
     <div class="bk-f"><label class="lbl" for="bkAcctSel">Rekeningnummer en exploitatie</label><select class="inp" id="bkAcctSel" ${ro ? 'disabled' : ''}>${bkAccOptions(it.account || (sug ? sug.account : null))}</select></div>
     <div class="bk-f"><span class="lbl">Debet of credit</span><div class="segctl" role="group" aria-label="Debet of credit"><button type="button" class="${it.side !== 'credit' ? 'on' : ''}" data-act="bk-side" data-v="debet" ${ro ? 'disabled' : ''}>Debet</button><button type="button" class="${it.side === 'credit' ? 'on' : ''}" data-act="bk-side" data-v="credit" ${ro ? 'disabled' : ''}>Credit</button></div><small class="muted">Kosten zijn meestal debet, opbrengsten credit. Een retour of terugbetaling is het omgekeerde.</small></div>
     <div class="bk-f"><label class="lbl" for="bkNote">Opmerking (optioneel)</label><input class="inp" id="bkNote" type="text" maxlength="200" value="${esc(it.note || '')}" ${ro ? 'disabled' : ''} autocomplete="off"></div>
-    ${ro ? `<button type="button" class="btn block" data-act="close" style="margin-top:12px">Sluiten</button>` : `<button type="button" class="btn block lg" data-act="bk-save" style="margin-top:14px">${I('check')}${isNew ? 'Toevoegen' : 'Bevestigen'}</button>
+    ${ro ? `${bankSrc && !locked ? `<button type="button" class="btn block lg" data-act="bv-from-item" data-k="${it.key}" style="margin-top:12px">${I('edit')}Verdeling wijzigen</button>` : ''}<button type="button" class="btn block" data-act="close" style="margin-top:12px">Sluiten</button>` : `<button type="button" class="btn block lg" data-act="bk-save" style="margin-top:14px">${I('check')}${isNew ? 'Toevoegen' : 'Bevestigen'}</button>
       ${!isNew && it.state !== 'nader' ? `<button type="button" class="btn ghost block" data-act="bk-reset" style="margin-top:10px">Terug naar ${it.src === 'declaratie' ? 'voorstel' : 'nader te bepalen'}</button>` : ''}
       ${!isNew && own && it.id ? `<button type="button" class="btn danger-ghost block" data-act="bk-del" style="margin-top:10px">${I('trash', 'sm')}Post verwijderen</button>` : ''}`}</div>`);
 }
@@ -10843,7 +11432,7 @@ function bkBankBalances(Y){    // saldi die bij het publiceren worden meegestuur
 const bkBankRow = (l, ed) => {
   const d = Number(l.debit) || 0, c = Number(l.credit) || 0;
   return `<div class="bkr bkb-r ${c ? 'c' : 'd'}${ed ? ' clk' : ''}" role="row"${ed ? ` data-act="bk-bank-edit" data-id="${l.id}" tabindex="0"` : ''}><div class="c-dt" data-l="Date">${bkNL(l.op_date)}</div><div class="c-vd" data-l="Date de valeur">${bkNL(l.value_date)}</div>
-    <div class="c-ds" data-l="Libellé"><span class="dsc">${l.label ? esc(l.label) : '<span class="muted">(geen omschrijving)</span>'}${ed ? `<span class="pen">${I('edit', 'xs')}</span>` : ''}</span>${l.note ? `<small>${esc(l.note)}</small>` : ''}</div>
+    <div class="c-ds" data-l="Libellé"><span class="dsc">${l.label ? esc(l.label) : '<span class="muted">(geen omschrijving)</span>'}${ed ? `<span class="pen">${I('edit', 'xs')}</span>` : ''}</span>${l.note ? `<small>${esc(l.note)}</small>` : ''}${bvMiniTag(l)}</div>
     <div class="c-db" data-l="Débit">${d ? bkFmt(d) : ''}</div><div class="c-cr" data-l="Crédit">${c ? bkFmt(c) : ''}</div><div class="c-sl" data-l="Solde">${l.balance != null ? bkFmt(Number(l.balance)) : ''}</div></div>`;
 };
 function bkBankListHtml(acc, Y){
@@ -11065,7 +11654,7 @@ async function bkBankSave(){
     for (let i = 0; i < pl.length; i += 200){ const r = await sb.from('bank_lines').insert(pl.slice(i, i + 200)); if (r.error) throw r.error; }
     const yrs = pl.map(p => p.year), accs = [...new Set(pl.map(p => p.account))];
     S.bkBankImp = []; S.bkYear = Math.max(...yrs); S.bkBankAcct = accs[0]; S.bkTab = 'bank'; try{ sessionStorage.setItem('bkTab', 'bank'); }catch{}
-    closeModal(); await reload('bank'); toast(`${pl.length} ${pl.length === 1 ? 'regel' : 'regels'} opgeslagen`);
+    closeModal(); await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(`${pl.length} ${pl.length === 1 ? 'regel' : 'regels'} opgeslagen`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 function bkBankUndoOpen(){
@@ -11080,8 +11669,549 @@ async function bkBankUndoGo(i){
   const acc = bkBankAcctNow(), Y = bkYearNow();
   if (!await ask('Regels verwijderen?', `${b.n} ${b.n === 1 ? 'regel' : 'regels'} uit \u201c${b.batch}\u201d worden verwijderd.`, 'Verwijderen', true)) return;
   busy(true);
-  try{ const r = await sb.from('bank_lines').delete().eq('account', acc).eq('year', Y).eq('batch', b.batch); if (r.error) throw r.error; closeModal(); await reload('bank'); toast('Verwijderd'); }
+  try{ const r = await sb.from('bank_lines').delete().eq('account', acc).eq('year', Y).eq('batch', b.batch); if (r.error) throw r.error; closeModal(); await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast('Verwijderd'); }
   catch(x){ fail(new Error(bkErr(x))); }
+}
+
+/* BV-ENGINE-START */
+/* ---- het voorstel per bankregel: overboeking, declaratie, jaarregel uit het Excel-bestand, eigen regel, geleerd, standaard ---- */
+const BV_STOP = new Set('paiement cb vir virement inst sepa prlv prelevement achat retrait dab carte facture fact ref mandat motif payment pay des les sur par pour sas sarl eurl ste mme van het een den aan bij nummer date pmt tpe ech echeance num cpt compte eur euro euros credit mutuel courant livret bleu libelle debit solde'.split(' '));
+const BV_BUILTIN = [      // [rekening, tekst in de omschrijving, af of bij, uitleg]
+  [4230, /\b(frais|cotisation|tenue de compte|commission|agios|bankkosten|rekeningkosten|kosten bank|carte bancaire)\b/, 'debit', 'bankkosten'],
+  [8400, /\b(interets?|rente)\b/, 'credit', 'rente'],
+  [8500, /(eigenaars ?bijdrage|bijdrage eigenaar|vaste lasten|appel de fonds)/, 'credit', 'eigenaarsbijdrage'],
+  [4200, /(assurance|groupama|\bmma\b|\bmaif\b|\baxa\b|generali|allianz|pacifica|macif|verzeker)/, 'debit', 'verzekering'],
+  [4210, /(impots?|dgfip|tresor public|taxe fonciere|\btaxe\b|redevance|spanc|ordures|belasting)/, 'debit', 'belasting'],
+  [4290, /(\bedf\b|engie|enedis|\bsaur\b|veolia|\borange\b|\bsfr\b|bouygues|antargaz|butagaz|primagaz|propane|electricite|elektr|telefoon|internet|\bgas\b|\bwater\b|haardhout|bois de chauffage)/, 'debit', 'gas, licht, water of telefoon'],
+  [4310, /(jardin|jardi|truffaut|gamm vert|pepinier|paysag|tondeuse|motoculture|espaces verts|tronconneuse|\btuin)/, 'debit', 'tuin'],
+  [4300, /(brico|leroy merlin|castorama|gedimat|point p|weldom|plomb|electricien|peintur|menuis|couvreur|macon|quincaill|onderhoud|reparat)/, 'debit', 'onderhoud'],
+  [4320, /(\bikea\b|maisons du monde|conforama|\bgifi\b|alinea|literie|mobilier|meuble)/, 'debit', 'inrichting'],
+  [4400, /(intermarche|leclerc|carrefour|super u|\blidl\b|auchan|casino|\baldi\b|monoprix|netto|colruyt|boulanger|boucher|pharmacie|tabac)/, 'debit', 'boodschappen en gebruiksartikelen'],
+  [8300, /(\bhuur\b|location|airbnb|abritel|vrbo|gites? de france)/, 'credit', 'huur derden']
+];
+const bvCents = v => Math.round(Math.abs(Number(v) || 0) * 100);
+const bvDay = iso => { if (!iso) return null; const t = Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? null : Math.round(t / 864e5); };
+const bvSideOf = l => Number(l.credit) > 0 ? 'credit' : 'debit';
+const bvAmtOf = l => Number(l.credit) > 0 ? Number(l.credit) : Number(l.debit);
+/* past een jaarregel (kosten: plus = af, min = retour; opbrengst: plus = bij, min = terug) bij een bankregel af of bij? */
+const bvFit = (acc, amount, side) => { const cost = acc < 8000, pos = amount > 0; return side === 'debit' ? (cost ? pos : !pos) : (cost ? !pos : pos); };
+function bvTokens(label){
+  const seen = new Set(), out = [];
+  bkNorm(label).replace(/[^a-z0-9]+/g, ' ').split(' ').forEach(t => {
+    if (t.length < 3 || BV_STOP.has(t) || /^\d+$/.test(t) || /\d.*\d.*\d/.test(t) || seen.has(t)) return;
+    seen.add(t); out.push(t);
+  });
+  return out;
+}
+const bvKey = label => bvTokens(label).sort().join(' ');
+function bvInc(map, k, a, w){ let m = map.get(k); if (!m){ m = new Map(); map.set(k, m); } m.set(a, (m.get(a) || 0) + w); }
+function bvCount(map, k){ let n = 0; const m = map.get(k); if (m) m.forEach(w => n += w); return n; }
+function bvTop(m){ let tot = 0, best = null, bw = 0; m.forEach((w, a) => { tot += w; if (w > bw){ bw = w; best = a; } }); return best == null ? null : { account:best, weight:bw, total:tot, share:bw / tot }; }
+
+function bvEngine(ctx){
+  const bank = ctx.bank || [], alloc = ctx.alloc || [], yl = ctx.yl || [], decls = ctx.decls || [], accs = ctx.accounts || new Set();
+  const rules = (ctx.rules || []).filter(r => r.active !== false), famName = ctx.famName || (c => c), lbl = ctx.accLabel || (a => String(a));
+  const lineById = new Map(bank.map(l => [Number(l.id), l]));
+  const stored = new Set(alloc.map(a => Number(a.line_id)));
+  const takenYl = new Set(alloc.filter(a => a.year_line_id != null).map(a => Number(a.year_line_id)));
+  const free = bank.filter(l => !stored.has(Number(l.id)));
+  const sug = new Map(), hist = new Map();
+  const put = (l, extra, level, reason, source) => sug.set(Number(l.id), { parts:[Object.assign({ target:'exploitatie', amount:bvAmtOf(l), source }, extra)], level, reason, source });
+  const fmtD = iso => iso ? iso.slice(8, 10) + '-' + iso.slice(5, 7) : '';
+
+  /* 1. overboeking tussen de twee bankrekeningen: zelfde bedrag, tegengestelde kant, binnen 5 dagen */
+  const credByCents = new Map(); free.filter(l => bvSideOf(l) === 'credit').forEach(l => { const k = bvCents(l.credit); (credByCents.get(k) || credByCents.set(k, []).get(k)).push(l); });
+  const tp = [];
+  free.filter(l => bvSideOf(l) === 'debit').forEach(a => (credByCents.get(bvCents(a.debit)) || []).forEach(b => {
+    if (a.account === b.account) return; const d = Math.abs(bvDay(a.op_date) - bvDay(b.op_date)); if (d <= 5) tp.push({ a, b, d }); }));
+  tp.sort((x, y) => x.d - y.d || Number(x.a.id) - Number(y.a.id));
+  tp.forEach(p => {
+    if (sug.has(Number(p.a.id)) || sug.has(Number(p.b.id))) return;
+    put(p.a, { target:'overboeking' }, 'hoog', `Tegenboeking op ${p.b.account} (${fmtD(p.b.op_date)}): overboeking tussen de bankrekeningen`, 'overboeking');
+    put(p.b, { target:'overboeking' }, 'hoog', `Tegenboeking op ${p.a.account} (${fmtD(p.a.op_date)}): overboeking tussen de bankrekeningen`, 'overboeking');
+  });
+
+  /* 2. declaraties: de aankoop of terugbetaling is al geboekt via de declaratie */
+  const dc = decls.filter(d => ['ingediend', 'goedgekeurd', 'terugbetaald'].includes(d.status) && Number(d.amount) > 0);
+  const byDay = new Map();
+  dc.forEach(d => { if (d.status === 'terugbetaald' && d.paid_back_at){ const k = d.family + '|' + String(d.paid_back_at).slice(0, 10); (byDay.get(k) || byDay.set(k, []).get(k)).push(d); } });
+  free.filter(l => bvSideOf(l) === 'debit' && !sug.has(Number(l.id))).forEach(l => {
+    const c = bvCents(l.debit), o = bvDay(l.op_date); let best = null;
+    dc.forEach(d => {
+      if (bvCents(d.amount) !== c) return;
+      const sp = bvDay(d.spent_on), pb = d.paid_back_at ? bvDay(d.paid_back_at) : null;
+      let lvl = null, why = '';
+      if (d.paid_with === 'huispas' && sp != null && Math.abs(sp - o) <= 10){ lvl = 'hoog'; why = 'betaald met de huispas'; }
+      else if (pb != null && Math.abs(pb - o) <= 10){ lvl = 'hoog'; why = 'terugbetaald op ' + fmtD(String(d.paid_back_at).slice(0, 10)); }
+      else if (d.paid_with !== 'huispas' && sp != null && o >= sp && o - sp <= 180){ lvl = 'middel'; why = 'zelfde bedrag, de datum van de terugbetaling is niet bekend'; }
+      if (lvl && (!best || (lvl === 'hoog' && best.lvl !== 'hoog'))) best = { d, lvl, why };
+    });
+    if (best) put(l, { target:'declaratie' }, best.lvl, `Declaratie ${famName(best.d.family)} \u201c${String(best.d.description).slice(0, 40)}\u201d (${best.why}): al geboekt via de declaratie`, 'declaratie');
+  });
+  byDay.forEach(L => { if (L.length < 2) return;
+    const sum = bvCents(L.reduce((t, d) => t + Number(d.amount), 0)), day = bvDay(String(L[0].paid_back_at).slice(0, 10));
+    const m = free.find(l => bvSideOf(l) === 'debit' && !sug.has(Number(l.id)) && bvCents(l.debit) === sum && Math.abs(bvDay(l.op_date) - day) <= 10);
+    if (m) put(m, { target:'declaratie' }, 'hoog', `Terugbetaling van ${L.length} declaraties ${famName(L[0].family)}: al geboekt via de declaraties`, 'declaratie');
+  });
+
+  /* 3. jaarregels uit de Excel-bestanden: zelfde bedrag, bijna dezelfde dag, passende kant */
+  const ylBy = new Map(); yl.forEach(y => { if (!Number(y.amount) || takenYl.has(Number(y.id))) return; const k = bvCents(y.amount); (ylBy.get(k) || ylBy.set(k, []).get(k)).push(y); });
+  const cand = [], per = new Map();
+  free.filter(l => !sug.has(Number(l.id))).forEach(l => {
+    const o = bvDay(l.op_date), v = bvDay(l.value_date), side = bvSideOf(l), list = [];
+    (ylBy.get(bvCents(bvAmtOf(l))) || []).forEach(y => {
+      if (!bvFit(Number(y.account), Number(y.amount), side)) return;
+      let d;
+      if (y.spent_on){ const s = bvDay(y.spent_on); d = Math.min(Math.abs(s - o), v == null ? 999 : Math.abs(s - v)); if (d > 45) return; }
+      else { if (Number(y.year) !== Number(l.year)) return; d = 60; }
+      list.push({ l, y, d });
+    });
+    if (list.length){ per.set(Number(l.id), list); list.forEach(x => cand.push(x)); }
+  });
+  cand.sort((x, y) => x.d - y.d || Number(x.l.id) - Number(y.l.id) || Number(x.y.id) - Number(y.y.id));
+  const usedY = new Set();
+  cand.forEach(c => {
+    const lid = Number(c.l.id); if (hist.has(lid) || usedY.has(Number(c.y.id))) return;
+    usedY.add(Number(c.y.id));
+    const alts = new Set((per.get(lid) || []).filter(x => x.d <= c.d + 3).map(x => Number(x.y.account)));
+    hist.set(lid, { y:c.y, d:c.d, alt:alts.size > 1 });
+  });
+  hist.forEach((h, lid) => {
+    const l = lineById.get(lid), y = h.y, level = h.d <= 10 && !h.alt ? 'hoog' : 'middel';
+    const when = y.spent_on ? (h.d === 0 ? 'zelfde dag' : h.d + (h.d === 1 ? ' dag' : ' dagen') + ' verschil') : 'datum in het jaaroverzicht onbekend';
+    put(l, { account:Number(y.account), year_line_id:Number(y.id), note:y.col_label || '' }, level,
+      `Zelfde bedrag in ${y.account} ${lbl(Number(y.account))}: \u201c${String(y.description || '').slice(0, 40)}\u201d (${when}${h.alt ? ', ook mogelijk een andere rekening' : ''})`, 'historie');
+  });
+
+  /* 4. wat we kunnen leren: bevestigde verdelingen en de jaarregels waar een bankregel aan hangt */
+  const N = new Map(), K = new Map(), NC = new Map();      // N: gewicht per woord en rekening, NC: in hoeveel regels het woord voorkwam
+  const learn = (label, account, w) => { const t = bvTokens(label); if (!t.length || !accs.has(account)) return; bvInc(K, t.slice().sort().join(' '), account, w); t.forEach(x => { bvInc(N, x, account, w); bvInc(NC, x, account, 1); }); };
+  alloc.forEach(a => { if (a.target !== 'exploitatie' || a.account == null) return; const l = lineById.get(Number(a.line_id)); if (l) learn(l.label, Number(a.account), a.status === 'goedgekeurd' ? 3 : 1); });
+  hist.forEach((h, lid) => { const l = lineById.get(lid); if (l) learn(l.label, Number(h.y.account), h.d <= 10 ? 2 : 1); });
+
+  /* 5. eigen regels, geleerd, en tot slot de standaardherkenning */
+  const norm = bkNorm;
+  free.filter(l => !sug.has(Number(l.id))).forEach(l => {
+    const t = norm(l.label), side = bvSideOf(l);
+    const r = rules.find(x => (!x.side || x.side === side) && norm(x.pattern) && t.includes(norm(x.pattern)) && (x.target !== 'exploitatie' || accs.has(Number(x.account))));
+    if (r){ put(l, r.target === 'exploitatie' ? { account:Number(r.account), note:r.note || '' } : { target:r.target, note:r.note || '' }, 'hoog', `Verdeelregel \u201c${r.pattern}\u201d`, 'regel'); return; }
+    const tok = bvTokens(l.label); let top = null, why = '', lvl = 'middel';
+    const ex = tok.length ? K.get(tok.slice().sort().join(' ')) : null;
+    if (ex){ const x = bvTop(ex); if (x && x.share >= .75){ top = x.account; lvl = x.total >= 2 ? 'hoog' : 'middel'; why = 'Dezelfde omschrijving eerder verdeeld'; } }
+    if (top == null){
+      const score = new Map(); let best = null;
+      tok.forEach(x => { const m = N.get(x); if (!m || bvCount(NC, x) < 2) return;      // een woord dat maar in een regel voorkwam, zegt weinig (bijv. een plaatsnaam)
+        let tot = 0; m.forEach(w => tot += w); const spec = Math.max(...m.values()) / tot;
+        m.forEach((w, a) => score.set(a, (score.get(a) || 0) + (w / tot) * spec * Math.log(1 + tot))); });
+      let sum = 0; score.forEach((s, a) => { sum += s; if (!best || s > best.s) best = { a, s }; });
+      if (best && best.s / sum >= .7 && best.s >= .5){ top = best.a; why = 'Lijkt op eerder verdeelde regels'; }
+    }
+    if (top != null){ put(l, { account:Number(top) }, lvl, `${why}: ${top} ${lbl(Number(top))}`, 'geleerd'); return; }
+    const b = BV_BUILTIN.find(x => x[2] === side && accs.has(x[0]) && x[1].test(t));
+    if (b) put(l, { account:b[0] }, 'middel', `Herkend aan de omschrijving (${b[3]})`, 'tekst');
+  });
+  return { sug, hist };
+}
+/* BV-ENGINE-END */
+
+/* ============================== BANK VERDELEN: bankregels van 1025 en 1026 toekennen aan de exploitatierekeningen ============================== */
+const BV_SPECIAL = { overboeking:'Overboeking tussen 1025 en 1026', declaratie:'Declaratie (al geboekt)', overig:'Geen exploitatie (overig)' };
+const BV_SHORT = { overboeking:'Overboeking', declaratie:'Declaratie', overig:'Geen exploitatie' };
+const BV_STATE = {
+  nader:        { l:'Nader te bepalen', cls:'t-danger', ic:'alert' },
+  voorstel:     { l:'Voorstel',         cls:'t-warn',   ic:'sparkle' },
+  toegekend:    { l:'Toegekend',        cls:'t-due',    ic:'hourglass' },
+  goedgekeurd:  { l:'Goedgekeurd',      cls:'t-ok',     ic:'check' },
+  gepubliceerd: { l:'Gepubliceerd',     cls:'t-mute',   ic:'lock' }
+};
+const BV_LVL = { hoog:'zeker', middel:'waarschijnlijk' };
+const bvAmtVal = v => (Number(v) || 0).toFixed(2).replace('.', ',');
+const bvBooks = Y => Y > bkFinalThrough() && !bkFinal(Y);            // lopend boekjaar: goedgekeurd = bevestigde post bij Exploitatierekeningen
+const bvScope = () => { const v = S.bvAcct; return v === 1025 || v === 1026 ? v : 0; };
+const bvFilterNow = () => ['todo', 'nader', 'voorstel', 'toegekend', 'goedgekeurd', 'alle'].includes(S.bvFilter) ? S.bvFilter : 'todo';
+const bvPartTxt = p => p.target === 'exploitatie' || (p.account != null && !p.target) ? `${p.account} ${bkAccLabel(Number(p.account))}` : (BV_SHORT[p.target] || '');
+
+/* ---- gegevens: alle jaarregels (voor de voorstellen), indexen en het model per boekjaar ---- */
+async function bvYlLoad(){
+  if (S._ylBusy || S.ylAll) return; S._ylBusy = true;
+  try{
+    const r = await bkPaged(() => sb.from('year_lines').select('id,year,account,spent_on,description,amount,col_label').order('id'));
+    S.ylAll = r.error ? [] : r.data; S.ylAllErr = r.error ? r.error.message : null;
+  }catch(e){ S.ylAll = []; S.ylAllErr = String((e && e.message) || e); }
+  S._ylBusy = false;
+  if (S.tab === 'eigenaren' && eigTab() === 'boekhouding' && bkTabNow() === 'verdeel' && S.bkAcct == null && $('modal').classList.contains('hidden')) render();
+}
+function bvAllocIdx(){
+  if (S._bvAI && S._bvAIs === S.balloc) return S._bvAI;
+  const m = new Map(); (S.balloc || []).forEach(a => { const k = Number(a.line_id); if (!m.has(k)) m.set(k, []); m.get(k).push(a); });
+  m.forEach(v => v.sort((a, b) => a.id - b.id)); S._bvAIs = S.balloc; return S._bvAI = m;
+}
+function bvLedMap(){
+  if (S._bvLM && S._bvLMs === S.ledger) return S._bvLM;
+  const m = new Map(); (S.ledger || []).forEach(x => m.set(Number(x.id), x)); S._bvLMs = S.ledger; return S._bvLM = m;
+}
+function bvEng(){
+  const k = [S.bank, S.balloc, S.ylAll, S.decls, S.brules, S.yearacc];
+  if (S._bvEng && S._bvEngK.every((x, i) => x === k[i])) return S._bvEng;
+  const eng = bvEngine({ bank:S.bank || [], alloc:S.balloc || [], yl:S.ylAll || [], decls:declRows(), rules:S.brules || [],
+    accounts:new Set(bkAccList().map(a => a.account)), famName, accLabel:bkAccLabel });
+  S._bvEngK = k; return S._bvEng = eng;
+}
+function bvModel(Y){
+  const key = [S.bank, S.balloc, S.ylAll, S.decls, S.brules, S.yearacc, S.ledger, Y];
+  if (S._bvMod && S._bvModK.every((x, i) => x === key[i])) return S._bvMod;
+  const eng = bvEng(), idx = bvAllocIdx(), led = bvLedMap();
+  const rows = (S.bank || []).filter(l => l.year === Y).map(l => {
+    const amount = bvAmtOf(l), parts = idx.get(Number(l.id)) || [], sum = r2(parts.reduce((t, p) => t + Number(p.amount), 0)), good = parts.length && Math.abs(sum - amount) < 0.006;
+    const row = { id:Number(l.id), l, acc:l.account, side:bvSideOf(l), amount, parts:good ? parts : [], broken:!!parts.length && !good, sug:null, state:'nader' };
+    if (row.parts.length){
+      const pub = row.parts.some(p => { const it = p.ledger_item_id != null ? led.get(Number(p.ledger_item_id)) : null; return !!(it && it.published_at); });
+      row.state = pub ? 'gepubliceerd' : row.parts.every(p => p.status === 'goedgekeurd') ? 'goedgekeurd' : 'toegekend';
+    } else { row.sug = eng.sug.get(Number(l.id)) || null; row.state = row.sug ? 'voorstel' : 'nader'; }
+    row.shown = row.parts.length ? row.parts : (row.sug ? row.sug.parts : []);
+    return row;
+  }).sort((a, b) => (a.l.op_date < b.l.op_date ? -1 : a.l.op_date > b.l.op_date ? 1 : 0) || a.acc - b.acc || (a.l.seq - b.l.seq) || a.id - b.id);
+  S._bvModK = key; return S._bvMod = rows;
+}
+const bvRowsNow = () => { const Y = bkYearNow(), sc = bvScope(); return bvModel(Y).filter(r => !sc || r.acc === sc); };
+const bvPass = (r, f) => f === 'alle' || (f === 'todo' ? ['nader', 'voorstel', 'toegekend'].includes(r.state) : f === 'goedgekeurd' ? ['goedgekeurd', 'gepubliceerd'].includes(r.state) : r.state === f);
+function bvVisible(){
+  const f = bvFilterNow(), q = bkNorm(S.bvQ || '').replace(',', '.');
+  return bvRowsNow().filter(r => bvPass(r, f) && (!q || bkNorm(r.l.label).includes(q) || String(r.amount).includes(q) || bkNL(r.l.op_date).includes(q) || r.shown.some(p => bkNorm(bvPartTxt(p)).includes(q))));
+}
+const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().filter(r => sel.has(r.id)); };
+function bvTodo(){
+  if (!isTreasurer() || S.ballocMissing) return 0;
+  const Y = bkYearNow(); if (!bvBooks(Y)) return 0;
+  const idx = bvAllocIdx();      // zonder de voorstellen te berekenen: regels waarvan de verdeling nog niet is goedgekeurd
+  return (S.bank || []).filter(l => { if (l.year !== Y) return false; const p = idx.get(Number(l.id)); return !(p && p.length && p.every(x => x.status === 'goedgekeurd')); }).length;
+}
+const bvMiniTag = l => { const p = bvAllocIdx().get(Number(l.id)); if (!p || !p.length) return ''; const ok = p.every(x => x.status === 'goedgekeurd');
+  return `<small class="bv-mini ${ok ? 'ok' : ''}">${I(ok ? 'check' : 'hourglass', 'xs')}${esc(p.length > 1 ? `Verdeeld over ${p.length} rekeningen` : bvPartTxt(p[0]))} \u00b7 ${ok ? 'goedgekeurd' : 'toegekend'}</small>`; };
+function bvYlTag(id){
+  if (!S._bvYL || S._bvYLs !== S.balloc){ const m = new Map(); (S.balloc || []).forEach(a => { if (a.year_line_id != null) m.set(Number(a.year_line_id), a); }); S._bvYL = m; S._bvYLs = S.balloc; }
+  const a = S._bvYL.get(Number(id)); if (!a) return '';
+  const l = (S.bank || []).find(x => Number(x.id) === Number(a.line_id)); return l ? ` \u00b7 bank ${l.account}${a.status === 'goedgekeurd' ? '' : ' (nog niet goedgekeurd)'}` : '';
+}
+const bvLineOfItem = itemId => { const a = (S.balloc || []).find(x => x.ledger_item_id != null && Number(x.ledger_item_id) === Number(itemId)); return a ? Number(a.line_id) : null; };
+
+/* ---- de pagina ---- */
+function bvAssignHtml(r){
+  const sh = r.shown, ds = r.state === 'voorstel' ? ' sug' : '';
+  if (!sh.length) return `<span class="bv-pick none">Kies een rekening\u2026</span>`;
+  if (sh.length > 1) return `<span class="bv-pick${ds}"><b>Gesplitst</b><span>${sh.length} delen: ${esc(sh.map(p => p.target === 'exploitatie' ? p.account : BV_SHORT[p.target]).join(', '))}</span></span>`;
+  const p = sh[0];
+  return p.target === 'exploitatie' ? `<span class="bv-pick${ds}"><b>${p.account}</b><span>${bkWrap(bkAccLabel(Number(p.account)))}</span></span>` : `<span class="bv-pick sp${ds}"><b>${esc(BV_SHORT[p.target])}</b></span>`;
+}
+function bvRowHtml(r){
+  const st = BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
+  const why = r.state === 'voorstel' && r.sug ? `<small class="bv-why">${I('sparkle', 'xs')}${esc(r.sug.reason)}</small>`
+    : r.broken ? `<small class="bv-why">${I('alert', 'xs')}De verdeling klopte niet meer met het bedrag. Verdeel opnieuw.</small>`
+    : r.parts.length && r.parts[0].note && r.parts.length === 1 ? `<small>${esc(r.parts[0].note)}</small>` : '';
+  const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>` : '';
+  return `<div class="bv-r ${r.side === 'credit' ? 'c' : 'd'} s-${r.state}${sel ? ' sel' : ''}" role="row" data-id="${r.id}">
+    <label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>
+    <div class="bv-dt"><span>${bkNL(r.l.op_date)}</span><em>${r.acc}</em></div>
+    <div class="bv-ds" data-act="bv-open" data-id="${r.id}"><span class="dsc">${r.l.label ? esc(r.l.label) : '<span class="muted">(geen omschrijving)</span>'}</span>${why}</div>
+    <div class="bv-am">${r.side === 'credit' ? '+' : '\u2212'}${bkFmt(r.amount)}</div>
+    <button type="button" class="bv-as" data-act="bv-open" data-id="${r.id}" aria-label="Rekening kiezen of wijzigen">${bvAssignHtml(r)}${I('right', 'xs')}</button>
+    <div class="bv-st"><span class="tag ${st.cls}">${I(st.ic, 'xs')}${esc(st.l)}</span>${lvl}</div></div>`;
+}
+function bvListHtml(){
+  const L = bvVisible(), all = bvRowsNow();
+  if (!all.length) return empty('receipt', `Voor ${bkYearNow()} zijn er nog geen bankregels. Laad ze in bij Bankrekeningen.`);
+  if (!L.length) return empty('search', (S.bvQ || bvFilterNow() !== 'alle') ? 'Niets gevonden voor dit filter' : 'Geen regels');
+  let d = 0, c = 0; L.forEach(r => r.side === 'credit' ? c += r.amount : d += r.amount);
+  return `<div class="bv-hd" role="row"><div></div><div>Datum</div><div>Omschrijving bank</div><div class="r">Bedrag</div><div>Exploitatierekening</div><div>Status</div></div>
+    ${L.map(bvRowHtml).join('')}
+    <div class="bv-tot"><b>${L.length} ${L.length === 1 ? 'regel' : 'regels'}</b><span>af ${bkFmt(r2(d))}</span><span>bij ${bkFmt(r2(c))}</span></div>`;
+}
+function bvBarHtml(){
+  const S1 = bvSelRows(); if (!S1.length) return '';
+  const tot = r2(S1.reduce((t, r) => t + (r.side === 'credit' ? r.amount : -r.amount), 0));
+  const can = S1.filter(r => ['voorstel', 'toegekend'].includes(r.state)).length, sug = S1.filter(r => r.state === 'voorstel').length;
+  const ap = S1.filter(r => r.state === 'goedgekeurd').length, ed = S1.filter(r => r.state !== 'gepubliceerd').length;
+  return `<div class="bv-act" role="region" aria-label="Acties voor de geselecteerde regels"><span class="n">${S1.length} ${S1.length === 1 ? 'regel' : 'regels'} geselecteerd<small>${bkSigned(tot)} netto</small></span>
+    <button type="button" class="btn sm" data-act="bv-approve" ${can ? '' : 'disabled'}>${I('check', 'sm')}Goedkeuren${can ? ` (${can})` : ''}</button>
+    <button type="button" class="btn tonal sm" data-act="bv-assign" ${ed ? '' : 'disabled'}>${I('edit', 'sm')}Toekennen aan\u2026</button>
+    ${sug ? `<button type="button" class="btn tonal sm" data-act="bv-take">${I('sparkle', 'sm')}Voorstel overnemen (${sug})</button>` : ''}
+    ${ap ? `<button type="button" class="btn ghost sm" data-act="bv-reopen">Goedkeuring intrekken (${ap})</button>` : ''}
+    <button type="button" class="btn ghost sm" data-act="bv-clear">Wissen</button>
+    <button type="button" class="iconbtn" data-act="bv-desel" aria-label="Selectie opheffen">${I('x')}</button></div>`;
+}
+function bvSummaryHtml(rows, Y){
+  const sum = {}; const add = (acc, k, v) => { (sum[acc] = sum[acc] || { ok:0, open:0 })[k] += v; };
+  rows.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie' || p.account == null) return;
+    const a = Number(p.account), sg = (a >= 8000 ? (r.side === 'credit' ? 1 : -1) : (r.side === 'debit' ? 1 : -1)) * Number(p.amount);
+    add(a, ['goedgekeurd', 'gepubliceerd'].includes(r.state) ? 'ok' : 'open', sg); }));
+  const keys = Object.keys(sum).map(Number).sort((a, b) => a - b); if (!keys.length) return '';
+  const fin = !bvBooks(Y), ya = a => (S.yearacc || []).find(x => x.year === Y && Number(x.account) === a && (x.kind === 'kosten' || x.kind === 'opbrengst'));
+  return `<details class="bv-sum card"><summary><span class="ic-tile">${I('list', 'sm')}</span><b>Totalen per exploitatierekening</b><small>${keys.length} ${keys.length === 1 ? 'rekening' : 'rekeningen'}</small></summary>
+    <div class="bv-sumt${fin ? ' f4' : ''}"><div class="h"><span>Rekening</span><span class="n">Goedgekeurd</span><span class="n">Nog goed te keuren</span>${fin ? '<span class="n">Jaaroverzicht</span>' : ''}</div>
+    ${keys.map(a => { const s = sum[a], y = ya(a), act = y ? Number(y.actual) || 0 : null;
+      return `<div class="rw"><span><b>${a}</b> ${bkWrap(bkAccLabel(a))}</span><span class="n">${bkFmt(r2(s.ok)) || '0,00'}</span><span class="n">${bkFmt(r2(s.open)) || '0,00'}</span>${fin ? `<span class="n${act != null && Math.abs(act - r2(s.ok + s.open)) > 0.005 ? ' bad' : ''}">${act == null ? '\u2013' : bkFmt(act)}</span>` : ''}</div>`; }).join('')}</div>
+    <p class="small muted" style="margin:8px 2px 0">${fin ? 'In dit boekjaar is de verdeling een herleiding: de cijfers van het jaaroverzicht veranderen niet. Een verschil kan komen door declaraties, contante betalingen of regels die niet via de bank liepen.' : 'Bedragen zijn kosten (af min bij) of opbrengsten (bij min af).'}</p></details>`;
+}
+function renderBkVerdeel(){
+  const Y = bkYearNow(), ys = bkYears(), fin = !bvBooks(Y), miss = S.ballocMissing, adm = isAdmin(), all = bvModel(Y), sc = bvScope(), f = bvFilterNow();
+  const rows = all.filter(r => !sc || r.acc === sc), cnt = k => rows.filter(r => bvPass(r, k)).length, amt = k => r2(rows.filter(r => bvPass(r, k)).reduce((t, r) => t + r.amount, 0));
+  if (S.ylAll === undefined && !miss) bvYlLoad();
+  const chip = (k, l) => `<button type="button" class="${f === k ? 'on' : ''}" data-act="bv-filter" data-v="${k}">${l}${cnt(k) ? ` <span class="cnt">${cnt(k)}</span>` : ''}</button>`;
+  const seg = `<div class="segctl bk-seg bk-seg2" role="group" aria-label="Bankrekening">${[[0, 'Beide'], [1025, '1025 <span class="cm">CM </span>Courant'], [1026, '1026 <span class="cm">CM </span>Livret Bleu']].map(([a, l]) => `<button type="button" class="${a === sc ? 'on' : ''}" data-act="bv-acct" data-acc="${a}">${l}</button>`).join('')}</div>`;
+  const done = cnt('goedgekeurd'), tot = rows.length, pct = tot ? Math.round(done / tot * 100) : 0;
+  const missNote = miss ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${adm ? 'Het verdelen van bankregels staat nog niet aan. Voer <b>15-bankverdeling.sql</b> \u00e9\u00e9n keer uit in Supabase (SQL Editor, via Beheer \u2192 Overdracht) en ververs de app.' : 'Het verdelen van bankregels staat nog niet aan in de database. Vraag Beheer om <b>15-bankverdeling.sql</b> uit te voeren.'}</span></div>` : '';
+  const info = fin ? `<div class="note" style="margin:0 0 12px">${I('info')}<span><b>Boekjaar ${Y} is definitief.</b> Je legt hier vast bij welke rekening een bankregel hoort. De cijfers veranderen niet.</span></div>`
+    : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span>Een goedgekeurde regel komt als bevestigde post bij <button type="button" class="tlink" data-act="bk-tab" data-v="expl">Exploitatierekeningen</button>. Daar publiceer je ze.</span></div>`;
+  const loading = S.ylAll === undefined && !miss ? `<div class="note" style="margin:0 0 12px">${I('clock')}<span>De jaarregels van eerdere jaren worden opgehaald voor de voorstellen\u2026</span></div>` : '';
+  const sure = rows.filter(r => r.state === 'voorstel' && r.sug && r.sug.level === 'hoog').length;
+  setTimeout(() => { if ($('bvAll')) bvBarRefresh(); }, 30);
+  return `<div class="bkx"><div class="card bk-head"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('cash', 'sm')}</span><div><h2>Bank verdelen ${Y}</h2><div class="small muted">Elke bankregel toekennen aan een exploitatierekening</div></div></div>${bkPubPill(Y)}</div>
+      ${ychips(ys, 'bk-year', Y)}<div class="bk-bar">${seg}</div>
+      <div class="bk-tools" role="group" aria-label="Verdelen beheren"><button type="button" class="btn tonal sm" data-act="bv-rules">${I('sliders', 'sm')}Verdeelregels</button><button type="button" class="btn tonal sm" data-act="bv-xlsx">${I('download', 'sm')}Excel</button></div>
+      <div class="bk-stats"><div class="stat"><div class="l">Nader te bepalen</div><div class="v">${cnt('nader')}</div><div class="s">${eur0(amt('nader'))}</div></div>
+        <div class="stat"><div class="l">Voorstel</div><div class="v">${cnt('voorstel')}</div><div class="s">${sure ? sure + ' zeker' : 'nog niet toegekend'}</div></div>
+        <div class="stat"><div class="l">Toegekend</div><div class="v">${cnt('toegekend')}</div><div class="s">wacht op goedkeuring</div></div>
+        <div class="stat"><div class="l">Goedgekeurd</div><div class="v">${done}<small>van ${tot}</small></div><div class="s">${pct}% klaar</div></div></div></div>
+    ${missNote}${loading}${miss ? '' : info}
+    ${miss ? '' : bvSummaryHtml(rows, Y)}
+    <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
+        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
+        <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
+          ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
+      <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
+      <p class="small muted bk-hint">${I('info', 'xs')}Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen.</p></div></div>`;
+}
+function bvListRefresh(){ const b = $('bvList'); if (b) b.innerHTML = bvListHtml(); bvBarRefresh(); }
+function bvBarRefresh(){
+  const b = $('bvBar'); if (b) b.innerHTML = bvBarHtml();
+  const vis = bvVisible(), sel = S.bvSel || new Set(), n = vis.filter(r => sel.has(r.id)).length, a = $('bvAll');
+  if (a){ a.checked = vis.length > 0 && n === vis.length; a.indeterminate = n > 0 && n < vis.length; }
+}
+function bvToggle(id, on){
+  const s = S.bvSel || (S.bvSel = new Set()); on ? s.add(id) : s.delete(id);
+  const row = document.querySelector(`.bv-r[data-id="${id}"]`); if (row) row.classList.toggle('sel', on);
+  bvBarRefresh();
+}
+function bvSelAll(on){ const s = S.bvSel || (S.bvSel = new Set()); bvVisible().forEach(r => on ? s.add(r.id) : s.delete(r.id)); bvListRefresh(); }
+function bvPickSure(){ const s = S.bvSel || (S.bvSel = new Set()); s.clear(); bvVisible().filter(r => r.state === 'voorstel' && r.sug && r.sug.level === 'hoog').forEach(r => s.add(r.id)); bvListRefresh(); }
+
+/* ---- één regel verdelen ---- */
+function bvOptions(p){
+  const L = bkAccList(), sel = p.target && p.target !== 'exploitatie' ? 't:' + p.target : (p.account ? 'a:' + p.account : ''), o = (v, t) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`;
+  return `<option value="">Kies een rekening\u2026</option><optgroup label="Kosten">${L.filter(a => a.kind === 'kosten').map(a => o('a:' + a.account, a.account + ' ' + a.label)).join('')}</optgroup>
+    <optgroup label="Opbrengsten">${L.filter(a => a.kind === 'opbrengst').map(a => o('a:' + a.account, a.account + ' ' + a.label)).join('')}</optgroup>
+    <optgroup label="Geen exploitatie">${Object.keys(BV_SPECIAL).map(k => o('t:' + k, BV_SPECIAL[k])).join('')}</optgroup>`;
+}
+function bvPartsHtml(){
+  const e = S._bvE, multi = e.parts.length > 1;
+  return e.parts.map((p, i) => `<div class="bv-pt${multi ? ' multi' : ''}">
+    <div class="bk-f"><label class="lbl" for="bvA${i}">${multi ? `Deel ${i + 1}: rekening` : 'Rekeningnummer en exploitatie'}</label><select class="inp bvSel" id="bvA${i}" data-i="${i}" ${e.lock ? 'disabled' : ''}>${bvOptions(p)}</select></div>
+    <div class="${multi ? 'bv-two' : ''}">${multi ? `<div class="bk-f"><label class="lbl" for="bvM${i}">Bedrag (\u20ac)</label><input class="inp bvAmt" id="bvM${i}" inputmode="decimal" value="${bvAmtVal(p.amount)}" autocomplete="off" ${e.lock ? 'disabled' : ''}></div>` : ''}
+    <div class="bk-f"><label class="lbl" for="bvN${i}">Opmerking (optioneel)</label><input class="inp" id="bvN${i}" maxlength="200" value="${esc(p.note || '')}" autocomplete="off" ${e.lock ? 'disabled' : ''}></div></div>
+    ${multi && !e.lock ? `<button type="button" class="btn danger-ghost sm" data-act="bv-part-del" data-i="${i}">${I('trash', 'sm')}Dit deel verwijderen</button>` : ''}</div>`).join('');
+}
+function bvRestHtml(){
+  const e = S._bvE; if (e.parts.length < 2) return '';
+  const rest = r2(e.amount - e.parts.reduce((t, p) => t + (Number(p.amount) || 0), 0));
+  return `<p class="bk-check ${Math.abs(rest) < 0.006 ? 'ok' : 'warn'}" id="bvRest">${I(Math.abs(rest) < 0.006 ? 'checkc' : 'alert', 'xs')}${Math.abs(rest) < 0.006 ? 'Alles is verdeeld.' : `Nog te verdelen: ${eur2(rest)}`}</p>`;
+}
+function bvReadParts(keepEmpty){       // leest het scherm terug in S._bvE.parts; geeft de delen of null bij een fout
+  const e = S._bvE, multi = e.parts.length > 1, out = [];
+  for (let i = 0; i < e.parts.length; i++){
+    const old = e.parts[i], v = $('bvA' + i) ? $('bvA' + i).value : '', p = { target:'exploitatie', amount:old.amount, note:($('bvN' + i) ? $('bvN' + i).value.trim() : old.note) || '', source:'handmatig' };
+    if (v.startsWith('a:')) p.account = Number(v.slice(2)); else if (v.startsWith('t:')) p.target = v.slice(2); else { p.target = 'exploitatie'; p.account = null; }
+    if (old.source !== 'handmatig' && ((old.target === p.target && (p.target !== 'exploitatie' || Number(old.account) === p.account)))){ p.source = old.source; if (old.year_line_id != null) p.year_line_id = old.year_line_id; }
+    if (multi && $('bvM' + i)){ const a = parseAmount($('bvM' + i).value); if (a.ok) p.amount = a.v; else if (!keepEmpty) { toast(`Deel ${i + 1}: ${a.err}`, true); return null; } else p.amount = 0; }
+    else if (!multi) p.amount = e.amount;
+    out.push(p);
+  }
+  return out;
+}
+function bvOpen(id){
+  if (!isTreasurer()) return;
+  const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r) return;
+  const lock = r.state === 'gepubliceerd', Y = r.l.year, books = bvBooks(Y);
+  const base = r.parts.length ? r.parts : (r.sug ? r.sug.parts : []);
+  const parts = (base.length ? base : [{ target:'exploitatie', account:null }]).map(p => ({ target:p.target || 'exploitatie', account:p.account != null ? Number(p.account) : null, amount:Number(p.amount) || r.amount, note:p.note || '', source:r.parts.length ? (p.source || 'handmatig') : (p.source || 'voorstel'), year_line_id:p.year_line_id != null ? p.year_line_id : null }));
+  const tok = bvTokens(r.l.label).slice().sort((a, b) => b.length - a.length)[0] || '';
+  S._bvE = { id:r.id, amount:r.amount, side:r.side, parts, lock, tok, state:r.state, books };
+  const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
+  const stored = r.parts[0];
+  const stTxt = r.state === 'goedgekeurd' || r.state === 'gepubliceerd' ? `Goedgekeurd${stored && stored.approved_by ? ' door ' + esc(who(stored.approved_by)) : ''}${stored && stored.approved_at ? ' op ' + bkDT(stored.approved_at) : ''}.`
+    : r.state === 'toegekend' ? `Toegekend${stored && stored.assigned_by ? ' door ' + esc(who(stored.assigned_by)) : ''}${stored && stored.assigned_at ? ' op ' + bkDT(stored.assigned_at) : ''}. Wacht op goedkeuring.` : '';
+  const hint = r.state === 'voorstel' && r.sug ? `<div class="note ok" style="margin:10px 0"><span>${I('sparkle')}</span><span><b>Voorstel (${BV_LVL[r.sug.level]}):</b> ${esc(bvPartTxt(r.sug.parts[0]))}<br><small>${esc(r.sug.reason)}</small></span></div>`
+    : r.state === 'nader' ? `<div class="note" style="margin:10px 0">${I('info')}<span>Geen voorstel mogelijk. Kies zelf een rekening.</span></div>` : '';
+  const lockTxt = lock ? `<div class="note" style="margin:0 0 10px">${I('lock')}<span>Deze regel is gepubliceerd naar het jaaroverzicht en staat vast.</span></div>` : '';
+  const yearTxt = books ? '' : `<div class="note" style="margin:0 0 10px">${I('info')}<span>Boekjaar ${Y} is definitief. Dit legt alleen vast bij welke rekening de regel hoort.</span></div>`;
+  const info = bkBankAccInfo(r.acc);
+  openModal(lock ? 'Bankregel' : 'Bankregel verdelen', `<div class="bk-es">${lockTxt}${yearTxt}
+    <div class="dkvs" style="margin:6px 0 10px"><div class="dkv"><span>Datum</span><b>${bkNL(r.l.op_date)}</b></div><div class="dkv"><span>Rekening</span><b>${r.acc} ${esc(info.label)}</b></div>
+      <div class="dkv"><span>Omschrijving</span><b>${esc(r.l.label || '(geen)')}</b></div><div class="dkv"><span>${r.side === 'credit' ? 'Bij (crédit)' : 'Af (débit)'}</span><b>${eur2(r.amount)}</b></div></div>
+    ${stTxt ? `<p class="small" style="margin:0 0 8px;color:var(--ink2)">${stTxt}</p>` : ''}${hint}
+    <div id="bvParts">${bvPartsHtml()}</div><div id="bvRestBox">${bvRestHtml()}</div>
+    ${lock ? '' : `<div class="bk-tools" style="margin:2px 0 8px"><button type="button" class="btn ghost sm" data-act="bv-part-add">${I('plus', 'sm')}Verdelen over meer rekeningen</button></div>
+    <label class="tgl bf" style="margin:8px 0 0"><input type="checkbox" id="bvRem"><span class="trk"></span><span class="tx">Onthoud voor vergelijkbare regels<small>Volgende keer stelt de app deze rekening voor als de omschrijving dit bevat.</small></span></label>
+    <div class="bk-f" id="bvRemBox" style="margin:10px 0 0;display:none"><label class="lbl" for="bvRemT">Tekst in de omschrijving</label><input class="inp" id="bvRemT" maxlength="60" value="${esc(tok)}" autocomplete="off"></div>
+    ${r.state === 'goedgekeurd' ? `<p class="small muted" style="margin:10px 2px 0">Opslaan van een wijziging trekt de goedkeuring in. Keur daarna opnieuw goed.</p>` : ''}
+    <button type="button" class="btn block lg" data-act="bv-save" data-ap="1" style="margin-top:14px">${I('check')}Toekennen en goedkeuren</button>
+    <button type="button" class="btn tonal block" data-act="bv-save" data-ap="0" style="margin-top:10px">Toekennen, nog niet goedkeuren</button>
+    ${r.state === 'goedgekeurd' ? `<button type="button" class="btn ghost block" data-act="bv-line-reopen" style="margin-top:10px">Goedkeuring intrekken</button>` : ''}
+    ${r.parts.length ? `<button type="button" class="btn danger-ghost block" data-act="bv-line-clear" style="margin-top:10px">${I('trash', 'sm')}Toewijzing wissen</button>` : ''}`}
+    <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">${lock ? 'Sluiten' : 'Annuleren'}</button></div>`, 'wide');
+}
+function bvPartsRefresh(){ const a = $('bvParts'), b = $('bvRestBox'); if (a) a.innerHTML = bvPartsHtml(); if (b) b.innerHTML = bvRestHtml(); }
+function bvPartAdd(){
+  const e = S._bvE; if (!e) return; const cur = bvReadParts(true); if (!cur) return; e.parts = cur;
+  if (e.parts.length === 1){ const h = r2(e.amount / 2); e.parts[0].amount = h; e.parts.push({ target:'exploitatie', account:null, amount:r2(e.amount - h), note:'', source:'handmatig' }); }
+  else { const rest = r2(e.amount - e.parts.reduce((t, p) => t + p.amount, 0)); e.parts.push({ target:'exploitatie', account:null, amount:rest > 0 ? rest : 0, note:'', source:'handmatig' }); }
+  bvPartsRefresh();
+}
+function bvPartDel(i){ const e = S._bvE; if (!e) return; const cur = bvReadParts(true); if (!cur) return; e.parts = cur; e.parts.splice(i, 1);
+  if (e.parts.length === 1) e.parts[0].amount = e.amount; bvPartsRefresh(); }
+function bvRestLive(){ const e = S._bvE; if (!e) return; const cur = bvReadParts(true); if (!cur) return; const rest = r2(e.amount - cur.reduce((t, p) => t + (Number(p.amount) || 0), 0)), b = $('bvRest'); if (!b) return;
+  b.className = 'bk-check ' + (Math.abs(rest) < 0.006 ? 'ok' : 'warn'); b.innerHTML = I(Math.abs(rest) < 0.006 ? 'checkc' : 'alert', 'xs') + (Math.abs(rest) < 0.006 ? 'Alles is verdeeld.' : `Nog te verdelen: ${eur2(rest)}`); }
+const bvPayload = p => ({ target:p.target, account:p.target === 'exploitatie' ? p.account : null, amount:p.amount, note:p.note || '', source:p.source || 'handmatig', year_line_id:p.year_line_id != null ? p.year_line_id : null });
+async function bvSave(approve){
+  const e = S._bvE; if (!e || !isTreasurer() || e.lock) return;
+  const parts = bvReadParts(false); if (!parts) return;
+  for (let i = 0; i < parts.length; i++){
+    const p = parts[i]; if (p.target === 'exploitatie' && !p.account) return toast(parts.length > 1 ? `Kies een rekening bij deel ${i + 1}` : 'Kies een rekeningnummer', true);
+    if (!(p.amount > 0)) return toast(`Deel ${i + 1}: vul een bedrag groter dan 0 in`, true);
+  }
+  const sum = r2(parts.reduce((t, p) => t + p.amount, 0)); if (Math.abs(sum - e.amount) > 0.006) return toast(`De delen tellen op tot ${eur2(sum)}. De bankregel is ${eur2(e.amount)}.`, true);
+  const rem = $('bvRem') && $('bvRem').checked && parts.length === 1 ? ($('bvRemT').value || '').trim() : '';
+  if ($('bvRem') && $('bvRem').checked && rem.length < 2) return toast('Vul bij \u201cOnthoud\u201d minstens 2 tekens in', true);
+  busy(true);
+  try{
+    const { error } = await sb.rpc('bank_alloc_save', { p_rows:[{ line_id:e.id, parts:parts.map(bvPayload) }], p_approve:!!approve, p_reason:null });
+    if (error) throw error;
+    if (rem && !(S.brules || []).some(x => bkNorm(x.pattern) === bkNorm(rem) && x.target === parts[0].target && Number(x.account || 0) === Number(parts[0].account || 0))){
+      const r = await sb.from('bank_rules').insert({ pattern:rem, target:parts[0].target, account:parts[0].target === 'exploitatie' ? parts[0].account : null, side:e.side });
+      if (r.error) console.warn('regel niet opgeslagen', r.error.message);
+    }
+    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs', 'brules']); toast(approve ? 'Toegekend en goedgekeurd' : 'Toegekend');
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+async function bvLineAct(kind){
+  const e = S._bvE; if (!e || !isTreasurer()) return;
+  if (kind === 'clear' && !await ask('Toewijzing wissen?', 'De regel is daarna weer \u201cnader te bepalen\u201d. Een bijbehorende bevestigde post bij Exploitatierekeningen verdwijnt ook.', 'Wissen', true)) return;
+  busy(true);
+  try{
+    const { error } = await sb.rpc(kind === 'clear' ? 'bank_alloc_clear' : 'bank_alloc_reopen', { p_lines:[e.id], p_reason:null }); if (error) throw error;
+    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast(kind === 'clear' ? 'Toewijzing gewist' : 'Goedkeuring ingetrokken');
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+
+/* ---- groepen: goedkeuren, toekennen, overnemen, wissen, intrekken ---- */
+const bvRowParts = r => (r.parts.length ? r.parts : (r.sug ? r.sug.parts : [])).map(bvPayload);
+async function bvApprove(){
+  if (!isTreasurer()) return;
+  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
+  const skip = sel.length - L.length, books = L.filter(r => bvBooks(r.l.year));
+  let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
+  const na = L.filter(r => r.state === 'voorstel').length;
+  const txt = `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
+  if (!await ask('Goedkeuren?', txt, 'Goedkeuren')) return;
+  busy(true);
+  try{
+    const sug = L.filter(r => r.state === 'voorstel'), st = L.filter(r => r.state === 'toegekend');
+    if (sug.length){ const r = await sb.rpc('bank_alloc_save', { p_rows:sug.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), p_approve:true, p_reason:null }); if (r.error) throw r.error; }
+    if (st.length){ const r = await sb.rpc('bank_alloc_approve', { p_lines:st.map(x => x.id), p_reason:null }); if (r.error) throw r.error; }
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} goedgekeurd`);
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+async function bvTake(){
+  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel'); if (!L.length) return;
+  busy(true);
+  try{
+    const r = await sb.rpc('bank_alloc_save', { p_rows:L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), p_approve:false, p_reason:null }); if (r.error) throw r.error;
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc']); toast(`${L.length} ${L.length === 1 ? 'voorstel overgenomen' : 'voorstellen overgenomen'}`);
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+function bvAssignOpen(){
+  const L = bvSelRows().filter(r => r.state !== 'gepubliceerd'); if (!L.length) return;
+  S._bvA = { ids:L.map(r => r.id) };
+  const d = L.filter(r => r.side === 'debit').length, c = L.length - d;
+  openModal('Toekennen aan\u2026', `<div class="bk-es"><p class="small" style="margin:0 0 12px;color:var(--ink2)">${L.length} ${L.length === 1 ? 'regel' : 'regels'} (${d} af, ${c} bij) krijgen dezelfde rekening. Een eerdere toewijzing of goedkeuring van deze regels wordt vervangen.</p>
+    <div class="bk-f"><label class="lbl" for="bvAsA">Rekeningnummer en exploitatie</label><select class="inp" id="bvAsA">${bvOptions({})}</select></div>
+    <div class="bk-f"><label class="lbl" for="bvAsN">Opmerking (optioneel)</label><input class="inp" id="bvAsN" maxlength="200" autocomplete="off"></div>
+    <button type="button" class="btn block lg" data-act="bv-assign-go" data-ap="1" style="margin-top:14px">${I('check')}Toekennen en goedkeuren</button>
+    <button type="button" class="btn tonal block" data-act="bv-assign-go" data-ap="0" style="margin-top:10px">Toekennen, nog niet goedkeuren</button>
+    <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">Annuleren</button></div>`);
+}
+async function bvAssignGo(approve){
+  const a = S._bvA; if (!a || !isTreasurer()) return; const v = $('bvAsA').value; if (!v) return toast('Kies een rekening', true);
+  const note = $('bvAsN').value.trim(), rows = bvModel(bkYearNow()).filter(r => a.ids.includes(r.id));
+  const tg = v.startsWith('t:') ? v.slice(2) : 'exploitatie', ac = v.startsWith('a:') ? Number(v.slice(2)) : null;
+  busy(true);
+  try{
+    const r = await sb.rpc('bank_alloc_save', { p_rows:rows.map(x => ({ line_id:x.id, parts:[{ target:tg, account:ac, amount:x.amount, note, source:'handmatig' }] })), p_approve:!!approve, p_reason:null }); if (r.error) throw r.error;
+    S.bvSel = new Set(); S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast(`${rows.length} ${rows.length === 1 ? 'regel' : 'regels'} ${approve ? 'toegekend en goedgekeurd' : 'toegekend'}`);
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+async function bvGroupAct(kind){
+  if (!isTreasurer()) return;
+  const sel = bvSelRows(), L = kind === 'clear' ? sel.filter(r => r.parts.length && r.state !== 'gepubliceerd') : sel.filter(r => r.state === 'goedgekeurd');
+  if (!L.length) return toast(kind === 'clear' ? 'In je selectie staat niets dat gewist kan worden' : 'In je selectie staat niets goedgekeurds', true);
+  const ok = kind === 'clear' ? await ask('Toewijzing wissen?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} weer \u201cnader te bepalen\u201d. Bijbehorende bevestigde posten bij Exploitatierekeningen verdwijnen ook (gepubliceerde regels blijven staan).`, 'Wissen', true)
+    : await ask('Goedkeuring intrekken?', `${L.length} ${L.length === 1 ? 'regel blijft' : 'regels blijven'} toegekend, maar ${L.length === 1 ? 'is' : 'zijn'} niet meer goedgekeurd.`, 'Intrekken');
+  if (!ok) return;
+  busy(true);
+  try{
+    const r = await sb.rpc(kind === 'clear' ? 'bank_alloc_clear' : 'bank_alloc_reopen', { p_lines:L.map(x => x.id), p_reason:null }); if (r.error) throw r.error;
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(kind === 'clear' ? 'Toewijzing gewist' : 'Goedkeuring ingetrokken');
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+
+/* ---- verdeelregels ---- */
+function bvRulesOpen(){
+  if (!isTreasurer()) return;
+  const L = (S.brules || []).slice().sort((a, b) => b.id - a.id);
+  const tgt = r => r.target === 'exploitatie' ? `${r.account} ${bkAccLabel(Number(r.account))}` : BV_SHORT[r.target];
+  openModal('Verdeelregels', `<div class="bk-es"><p class="small" style="margin:0 0 12px;color:var(--ink2)">Staat de tekst in de omschrijving van de bank, dan stelt de app deze rekening voor. Een regel gaat v\u00f3\u00f3r op wat de app zelf leert van eerdere jaren. Regels maak je ook bij het verdelen van een bankregel (\u201cOnthoud voor vergelijkbare regels\u201d).</p>
+    ${S.ballocMissing ? `<div class="note warn" style="margin:0 0 10px">${I('info')}<span>Voer eerst <b>15-bankverdeling.sql</b> uit.</span></div>` : ''}
+    ${L.length ? L.map(r => `<div class="krow" style="padding:8px 0${r.active === false ? ';opacity:.55' : ''}"><div class="kl">\u201c${esc(r.pattern)}\u201d \u2192 ${esc(tgt(r))}<small style="display:block;font-weight:500;color:var(--ink2)">${r.side === 'debit' ? 'alleen af' : r.side === 'credit' ? 'alleen bij' : 'af en bij'}${r.note ? ' \u00b7 ' + esc(r.note) : ''}${r.active === false ? ' \u00b7 uitgezet' : ''}</small></div>
+      <button type="button" class="btn ghost sm" data-act="bv-rule-tgl" data-id="${r.id}">${r.active === false ? 'Aanzetten' : 'Uitzetten'}</button><button type="button" class="btn danger-ghost sm" data-act="bv-rule-del" data-id="${r.id}" aria-label="Regel verwijderen">${I('trash', 'sm')}</button></div>`).join('') : `<p class="small muted" style="margin:0 0 6px">Nog geen eigen regels.</p>`}
+    <div class="block-h">${I('plus', 'sm')}Nieuwe regel</div>
+    <div class="bk-f"><label class="lbl" for="bvRlT">Tekst in de omschrijving</label><input class="inp" id="bvRlT" maxlength="60" placeholder="bijvoorbeeld INTERMARCHE" autocomplete="off"></div>
+    <div class="bk-f"><label class="lbl" for="bvRlA">Rekening</label><select class="inp" id="bvRlA">${bvOptions({})}</select></div>
+    <div class="bk-f"><label class="lbl" for="bvRlS">Geldt voor</label><select class="inp" id="bvRlS"><option value="">Af en bij</option><option value="debit">Alleen af (d\u00e9bit)</option><option value="credit">Alleen bij (cr\u00e9dit)</option></select></div>
+    <button type="button" class="btn block lg" data-act="bv-rule-add" style="margin-top:10px">${I('check')}Regel toevoegen</button>
+    <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">Sluiten</button></div>`, 'wide');
+}
+async function bvRuleAdd(){
+  if (!isTreasurer()) return; const t = $('bvRlT').value.trim(), v = $('bvRlA').value, s = $('bvRlS').value;
+  if (t.length < 2) return toast('Vul minstens 2 tekens in', true); if (!v) return toast('Kies een rekening', true);
+  busy(true);
+  try{
+    const r = await sb.from('bank_rules').insert({ pattern:t, target:v.startsWith('t:') ? v.slice(2) : 'exploitatie', account:v.startsWith('a:') ? Number(v.slice(2)) : null, side:s || null }); if (r.error) throw r.error;
+    await reload('brules'); bvRulesOpen(); toast('Regel toegevoegd');
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+async function bvRuleTgl(id){ const r = (S.brules || []).find(x => String(x.id) === String(id)); if (!r) return; busy(true);
+  try{ const q = await sb.from('bank_rules').update({ active:r.active === false }).eq('id', r.id); if (q.error) throw q.error; await reload('brules'); bvRulesOpen(); }catch(x){ fail(new Error(bkErr(x))); } }
+async function bvRuleDel(id){ if (!await ask('Regel verwijderen?', 'De app stelt deze rekening dan niet meer voor op basis van deze tekst.', 'Verwijderen', true)) return; busy(true);
+  try{ const q = await sb.from('bank_rules').delete().eq('id', Number(id)); if (q.error) throw q.error; await reload('brules'); bvRulesOpen(); toast('Verwijderd'); }catch(x){ fail(new Error(bkErr(x))); } }
+
+/* ---- downloaden: bankregels met hun exploitatierekening ---- */
+async function bvXlsx(){
+  if (!isTreasurer()) return; const Y = bkYearNow(), rows = bvModel(Y); if (!rows.length) return toast(`Geen bankregels voor ${Y}`, true);
+  busy(true);
+  try{
+    await loadSheetJS();
+    const dcell = iso => iso ? { t:'n', v:bkSerial(iso), z:'dd/mm/yyyy' } : '', who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
+    const aoa = [['Rekening', 'Date', 'Date de valeur', 'Libell\u00e9', 'D\u00e9bit', 'Cr\u00e9dit', 'Exploitatie', 'Omschrijving exploitatie', 'Bedrag deel', 'Status', 'Toegekend door', 'Goedgekeurd door', 'Opmerking']];
+    rows.forEach(r => { const L = r.l, head = [L.account, dcell(L.op_date), dcell(L.value_date), L.label || '', Number(L.debit) || '', Number(L.credit) || ''];
+      const P = r.shown.length ? r.shown : [null], stt = r.state === 'voorstel' ? 'Voorstel (nog niet opgeslagen)' : BV_STATE[r.state].l;
+      P.forEach(p => aoa.push([...head, p ? (p.target === 'exploitatie' ? Number(p.account) : BV_SHORT[p.target]) : '', p ? (p.target === 'exploitatie' ? bkAccLabel(Number(p.account)) : '') : '', p ? Number(p.amount) : '', stt, p ? who(p.assigned_by) : '', p ? who(p.approved_by) : '', p ? (p.note || '') : ''])); });
+    const w = XLSX.utils.aoa_to_sheet(aoa); w['!cols'] = [{ wch:10 }, { wch:12 }, { wch:14 }, { wch:60 }, { wch:11 }, { wch:11 }, { wch:12 }, { wch:34 }, { wch:12 }, { wch:26 }, { wch:16 }, { wch:16 }, { wch:30 }]; bkMoneyCells(w);
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, w, 'Verdeling ' + Y); XLSX.writeFile(wb, `Bankverdeling Gilly-${Y}.xlsx`); busy(false); toast('Excel gedownload');
+  }catch(e){ fail(e); }
+}
+function bvFromItem(key){
+  const it = bkAllItems().find(x => x.key === key); if (!it || !it.id) return; const lid = bvLineOfItem(it.id); if (!lid){ toast('De bankregel van deze post is niet gevonden', true); return; }
+  const l = (S.bank || []).find(x => Number(x.id) === lid); if (!l) return;
+  closeModal(); S.bkTab = 'verdeel'; S.bkYear = l.year; S.bkAcct = null; S.bvAcct = 0; S.bvFilter = 'alle'; S.bvQ = ''; try{ sessionStorage.setItem('bkTab', 'verdeel'); }catch{} render(); pageTop(); setTimeout(() => bvOpen(lid), 120);
 }
 
 /* ============================== BOEKJAREN BEHEREN: wijzigen, starten, archiveren, heropenen, verwijderen ============================== */
@@ -11186,14 +12316,14 @@ async function bkLineSave(){
   try{
     const { error } = await sb.rpc('ledger_line_save', { p_id:e.id, p_year:Y, p_account:e.acc, p_date:date, p_desc:desc, p_amount:a.v, p_col_label:e.col || null, p_reason:$('leReason').value.trim() || null });
     if (error) throw error;
-    S.changes = undefined; S.ylc = {}; closeModal(); await reload('yearacc'); toast(e.id ? 'Opgeslagen' : 'Regel toegevoegd');
+    S.changes = undefined; S.ylc = {}; S.ylAll = undefined; closeModal(); await reload('yearacc'); toast(e.id ? 'Opgeslagen' : 'Regel toegevoegd');
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bkLineDelete(){
   const e = S._bkLE; if (!e || !e.id || !isTreasurer()) return;
   if (!await ask('Regel verwijderen?', 'Het bedrag bij \u201cwerkelijk\u201d van deze rekening gaat met dit bedrag omlaag. Dit staat in het wijzigingslogboek.', 'Verwijderen', true)) return;
   busy(true);
-  try{ const { error } = await sb.rpc('ledger_line_delete', { p_id:e.id, p_reason:null }); if (error) throw error; S.changes = undefined; S.ylc = {}; await reload('yearacc'); toast('Verwijderd'); }
+  try{ const { error } = await sb.rpc('ledger_line_delete', { p_id:e.id, p_reason:null }); if (error) throw error; S.changes = undefined; S.ylc = {}; S.ylAll = undefined; await reload('yearacc'); toast('Verwijderd'); }
   catch(x){ fail(new Error(bkErr(x))); }
 }
 
@@ -11227,14 +12357,14 @@ async function bkBankEditSave(){
   try{
     const { error } = await sb.rpc('bank_line_save', { p_id:e.id, p_account:e.acc, p_op:op, p_val:val, p_debit:e.side === 'debit' ? a.v : 0, p_credit:e.side === 'credit' ? a.v : 0, p_label:lab, p_year:y, p_reason:$('beReason').value.trim() || null });
     if (error) throw error;
-    S.changes = undefined; closeModal(); await reload('bank'); toast(y !== bkYearNow() ? `Opgeslagen in boekjaar ${y}` : 'Opgeslagen');
+    S.changes = undefined; closeModal(); await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(y !== bkYearNow() ? `Opgeslagen in boekjaar ${y}` : 'Opgeslagen');
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bkBankEditDelete(){
   const e = S._bkBE; if (!e || !e.id || !isTreasurer()) return;
   if (!await ask('Bankregel verwijderen?', 'De saldi van de volgende regels worden opnieuw uitgerekend. Dit staat in het wijzigingslogboek.', 'Verwijderen', true)) return;
   busy(true);
-  try{ const { error } = await sb.rpc('bank_line_delete', { p_id:e.id, p_reason:null }); if (error) throw error; S.changes = undefined; await reload('bank'); toast('Verwijderd'); }
+  try{ const { error } = await sb.rpc('bank_line_delete', { p_id:e.id, p_reason:null }); if (error) throw error; S.changes = undefined; await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast('Verwijderd'); }
   catch(x){ fail(new Error(bkErr(x))); }
 }
 
@@ -11281,9 +12411,9 @@ function bkAllYears(){
 const bkYCounts = Y => ({ acc:BK_YA_ALL().filter(r => r.year === Y && r.kind !== 'balans').length, items:(S.ledger || []).filter(l => l.year === Y).length, bank:(S.bank || []).filter(l => l.year === Y).length });
 const bkWho = c => !c ? '' : c === 'ADMIN' ? 'Beheer' : c === 'SYSTEEM' ? 'Systeem' : famName(c);
 const bkDT = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-const BK_FLD = { label:'Omschrijving', kind:'Soort', budget:'Begroting', actual:'Werkelijk', note:'Opmerking', account:'Rekening', spent_on:'Datum', description:'Omschrijving', amount:'Bedrag', col_label:'Soort', op_date:'Date', value_date:'Date de valeur', debit:'D\u00e9bit (af)', credit:'Cr\u00e9dit (bij)', item_date:'Datum', side:'Debet/credit', rekeningen:'Rekeningen', jaarregels:'Jaarregels', posten:'Posten', bankregels:'Bankregels', begroting_meegenomen:'Begroting overgenomen' };
-const BK_ACT = { insert:'Toegevoegd', update:'Gewijzigd', delete:'Verwijderd', start:'Boekjaar gestart', archive:'Gearchiveerd', restore:'Hersteld', reopen:'Heropend', purge:'Definitief verwijderd' };
-const BK_TBL = { year_accounts:'Rekening', year_lines:'Jaarregel', bank_lines:'Bankregel', ledger_items:'Post', ledger_years:'Boekjaar' };
+const BK_FLD = { label:'Omschrijving', kind:'Soort', budget:'Begroting', actual:'Werkelijk', note:'Opmerking', account:'Rekening', spent_on:'Datum', description:'Omschrijving', amount:'Bedrag', col_label:'Soort', op_date:'Date', value_date:'Date de valeur', debit:'D\u00e9bit (af)', credit:'Cr\u00e9dit (bij)', item_date:'Datum', side:'Debet/credit', rekeningen:'Rekeningen', jaarregels:'Jaarregels', posten:'Posten', bankregels:'Bankregels', begroting_meegenomen:'Begroting overgenomen', verdeling:'Verdeling', status:'Status' };
+const BK_ACT = { assign:'Toegekend', approve:'Goedgekeurd', unapprove:'Goedkeuring ingetrokken', clear:'Toewijzing gewist', insert:'Toegevoegd', update:'Gewijzigd', delete:'Verwijderd', start:'Boekjaar gestart', archive:'Gearchiveerd', restore:'Hersteld', reopen:'Heropend', purge:'Definitief verwijderd' };
+const BK_TBL = { year_accounts:'Rekening', year_lines:'Jaarregel', bank_lines:'Bankregel', ledger_items:'Post', ledger_years:'Boekjaar', bank_alloc:'Verdeling bankregel' };
 function bkChVal(k, v){
   if (v == null || v === '') return '\u2014';
   if (['budget', 'actual', 'amount', 'debit', 'credit'].includes(k)) return isFinite(Number(v)) ? bkFmt(Number(v)) : String(v);
@@ -12004,6 +13134,7 @@ const INST = [   // [naam, hoe te controleren, scriptsleutel in SQL_PACK of leeg
   ['Boekhouding (penningmeesters)', ['t', 'ledger_items'], '11-boekhouding.sql'],
   ['Bankrekeningen (penningmeesters)', ['t', 'bank_lines'], '12-bankrekeningen.sql'],
   ['Boekjaren beheren (penningmeesters)', ['t', 'ledger_years'], '14-boekjaren.sql'],
+  ['Bankregels verdelen (penningmeesters)', ['t', 'bank_alloc'], '15-bankverdeling.sql'],
   ['Gastenboek', ['t', 'guestbook'], '10-prikbord-gastenboek.sql'],
   ['Tarieven en jaarcijfers', ['t', 'rates'], ''],
   ['Afspraken in de agenda', ['t', 'events'], ''],
@@ -12117,7 +13248,7 @@ document.addEventListener('click', async e => {
       case 'inst-go': closeModal(); S.tab = 'beheer'; S.bTab = el.dataset.tab; try{ sessionStorage.setItem('tab', 'beheer'); sessionStorage.setItem('bTab', S.bTab); }catch{} render(); pageTop(); break;
       case 'sql-copy': sqlCopy(el.dataset.k); break;
       case 'close': closeModal(); break;
-      case 'bk-tab': S.bkTab = ['expl', 'bank', 'jaren'].includes(el.dataset.v) ? el.dataset.v : 'jaar'; S.bkAcct = null; try{ sessionStorage.setItem('bkTab', S.bkTab); }catch{} render(); pageTop(); break;
+      case 'bk-tab': S.bkTab = ['expl', 'bank', 'verdeel', 'jaren'].includes(el.dataset.v) ? el.dataset.v : 'jaar'; S.bkAcct = null; try{ sessionStorage.setItem('bkTab', S.bkTab); }catch{} render(); pageTop(); break;
       case 'bk-bank': if (!isTreasurer()) break; S.bkTab = 'bank'; S.bkBankAcct = Number(el.dataset.acc) === 1026 ? 1026 : 1025; S.bkAcct = null; try{ sessionStorage.setItem('bkTab', 'bank'); }catch{} render(); pageTop(); break;
       case 'bk-editmode': S.bkEdit = !S.bkEdit; if (S.bkEdit) S.bkView = 'pub'; render(); break;
       case 'bk-acct-edit': bkAcctEditOpen(Number(el.dataset.acc), false); break;
@@ -12155,6 +13286,28 @@ document.addEventListener('click', async e => {
       case 'bk-bank-save': bkBankSave(); break;
       case 'bk-bank-undo': bkBankUndoOpen(); break;
       case 'bk-bank-undo-go': bkBankUndoGo(Number(el.dataset.i)); break;
+      case 'bv-acct': S.bvAcct = Number(el.dataset.acc) || 0; render(); break;
+      case 'bv-filter': S.bvFilter = el.dataset.v; render(); break;
+      case 'bv-open': bvOpen(el.dataset.id); break;
+      case 'bv-approve': bvApprove(); break;
+      case 'bv-assign': bvAssignOpen(); break;
+      case 'bv-assign-go': bvAssignGo(el.dataset.ap === '1'); break;
+      case 'bv-take': bvTake(); break;
+      case 'bv-reopen': bvGroupAct('reopen'); break;
+      case 'bv-clear': bvGroupAct('clear'); break;
+      case 'bv-desel': S.bvSel = new Set(); bvListRefresh(); break;
+      case 'bv-pick-sure': bvPickSure(); break;
+      case 'bv-part-add': bvPartAdd(); break;
+      case 'bv-part-del': bvPartDel(Number(el.dataset.i)); break;
+      case 'bv-save': bvSave(el.dataset.ap === '1'); break;
+      case 'bv-line-reopen': bvLineAct('reopen'); break;
+      case 'bv-line-clear': bvLineAct('clear'); break;
+      case 'bv-rules': bvRulesOpen(); break;
+      case 'bv-rule-add': bvRuleAdd(); break;
+      case 'bv-rule-tgl': bvRuleTgl(id); break;
+      case 'bv-rule-del': bvRuleDel(id); break;
+      case 'bv-xlsx': bvXlsx(); break;
+      case 'bv-from-item': bvFromItem(el.dataset.k); break;
       case 'bk-acct-sw': { const n = Number(el.dataset.acc); if (!isTreasurer() || !n) break; S.bkAcct = n; try{ history.replaceState({ tab:'eigenaren', bkAcct:n }, ''); }catch{} render(); break; }
       case 'bk-year': S.bkYear = Number(el.dataset.v); render(); break;
       case 'bk-view': S.bkView = el.dataset.v === 'concept' ? 'concept' : 'pub'; render(); break;
@@ -12376,6 +13529,10 @@ document.addEventListener('change', async e => {
       if (t.id==='gbPhoto'){ const fl = t.files[0]; t.value = ''; gbPick(fl); return; }
     if (t.id==='dfFile'){ const fl = [...t.files]; t.value = ''; declAddFiles(fl); return; }
   if (t.id==='dfCat' || t.id==='dfDate'){ t.classList.remove('bad'); declDraftSave(); return; }
+  if (t.classList && t.classList.contains('bvCb')){ bvToggle(Number(t.dataset.id), t.checked); return; }
+  if (t.id === 'bvAll'){ bvSelAll(t.checked); return; }
+  if (t.id === 'bvRem'){ const b = $('bvRemBox'); if (b) b.style.display = t.checked ? '' : 'none'; return; }
+  if (t.classList && t.classList.contains('bvSel')) return;
   if (t.classList && t.classList.contains('bkBankFile')){ const fl = [...t.files]; t.value = ''; bkBankPick(fl); return; }
   if (t.classList && t.classList.contains('bkFile')){ const fl = [...t.files]; t.value = ''; bkImpPick(fl); return; }
   if (t.id==='xlsFile' || (t.classList && t.classList.contains('xlsFile'))){ const fl = [...t.files]; t.value = ''; impPick(fl); return; }
@@ -12454,6 +13611,8 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => { drag.on = false; drag.speed = 0; });
 
 document.addEventListener('input', e => { if (e.target && e.target.id === 'alQ'){ S._al.q = e.target.value; alRefresh(); } if (e.target && e.target.id === 'bkQ'){ S.bkQ = e.target.value; bkListRefresh(); } if (e.target && e.target.id === 'bkBq'){ S.bkBq = e.target.value; bkBankListRefresh(); }
+  if (e.target && e.target.id === 'bvQ'){ S.bvQ = e.target.value; bvListRefresh(); }
+  if (e.target && e.target.classList && e.target.classList.contains('bvAmt')) bvRestLive();
   if (e.target && e.target.id === 'bkChQ'){ S.bkChQ = e.target.value; bkChListRefresh(); }
   const di = e.target && e.target.dataset && e.target.dataset.input;
   if (di === 'bk-ro'){ const g = $('roGo'); if (g) g.disabled = $('roReason').value.trim().length < 5; }
@@ -12536,7 +13695,7 @@ async function hardReload(){          // zelfde als "App verversen" voor Beheer,
 }
 async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je aan het typen was blijft staan
   const keep = {}; document.querySelectorAll('main textarea[id], main input[id]').forEach(el => { if (el.type !== 'file' && el.value) keep[el.id] = el.value; });
-  await loadAll(); S.ylc = {};
+  await loadAll(); S.ylc = {}; S.ylAll = undefined;
   if (S.me && S.me.role === 'admin' && S.tab === 'beheer' && (S.bTab || sessionStorage.getItem('bTab')) === 'log') await loadLog(true);
   render(); try{ loadWeather(); }catch{}
   Object.keys(keep).forEach(id => { const el = $(id); if (el && !el.value) el.value = keep[id]; });
