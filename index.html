@@ -3210,6 +3210,7 @@ const P = {
   flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>',
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  flag:'<path d="M5 21V4m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>',
   checkc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
   send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   list:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
@@ -6094,8 +6095,8 @@ function bUiterlijk(){
 /* ============================== DECLARATIES ============================== */
 const DECL_ST = {
   concept:      { l:'Concept',              cls:'t-mute',   ic:'edit' },
-  ingediend:    { l:'Wacht op goedkeuring', cls:'t-warn',   ic:'hourglass' },
-  goedgekeurd:  { l:'Goedgekeurd',          cls:'t-ok',     ic:'check' },
+  ingediend:    { l:'Ingediend', cls:'t-warn',   ic:'hourglass' },
+  goedgekeurd:  { l:'Verwerkt',          cls:'t-ok',     ic:'check' },
   afgewezen:    { l:'Afgewezen',            cls:'t-danger', ic:'x' },
   terugbetaald: { l:'Terugbetaald',         cls:'t-ok',     ic:'check' }
 };
@@ -6125,7 +6126,7 @@ function declStats(){
     myYear: mine.filter(d => (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && String(d.spent_on).startsWith(y))
   };
 }
-function declBadge(){ if (!declOn()) return 0; const st = declStats(); return canDecide() ? st.review.length : st.rejectedMine.length; }
+function declBadge(){ if (!declOn()) return 0; const st = declStats(); return canDecide() ? st.review.length : 0; }
 const declErr = e => { const m = (e && e.message) || String(e); return /declarations|schema cache|does not exist|could not find/i.test(m) ? 'Voer eerst declaraties.sql uit in Supabase (SQL Editor).' : /row-level security|42501|permission denied/i.test(m + ((e && e.code) || '')) ? 'Dit mag je niet doen met deze declaratie.' : m; };
 async function declRefresh(){ try{ await loadAll('decls'); if (S.tab === 'eigenaren' && eigTab() === 'declaraties' && $('modal').classList.contains('hidden')) render(); }catch{} }
 
@@ -6158,16 +6159,16 @@ const declRowBtn = (d, showFam) => {
 function declInfoCard(){
   const a = famName(declApprover());
   const steps = [['Maak een declaratie', 'Vul in wat je kocht, het bedrag, de datum en waarmee je betaalde. Voeg een foto van het bonnetje toe. Je kunt hem eerst als concept bewaren.'],
-    ['Dien in', 'Controleer de samenvatting en dien in. Zolang hij nog niet is beoordeeld kun je hem intrekken en aanpassen.'],
-    [`${a} beoordeelt`, 'Goedkeuren (dan krijgt hij een vinkje) of afwijzen met een reden. Bij afwijzen pas je hem aan en dien je opnieuw in.'],
-    ['Terugbetalen', `Betaalde je met je eigen pas of contant, dan betaalt ${a} het bedrag terug en zet hem op terugbetaald. Betaalde je met de huispas, dan hoeft er niets terug.`]];
+    ['Dien in', 'Controleer de samenvatting en dien in. Zolang hij nog niet is verwerkt kun je hem intrekken en aanpassen.'],
+    [`${a} verwerkt`, 'Toon kan een vlaggetje zetten zodra hij de declaratie administratief heeft verwerkt. Er is geen goedkeuring of afwijzing.'],
+    ['Terugbetalen', `Als terugbetaling nodig is, kan ${a} die na verwerking apart registreren. Een verwerking is geen goedkeuring van de uitgave.`]];
   return `<details class="acc info-mini" ${MQ_SIDE.matches ? 'open' : ''}><summary aria-label="Zo werkt het" title="Zo werkt het"><span class="ic-tile">${I('info','sm')}</span><span class="lbl">Zo werkt het</span>${I('down','chev')}</summary><div class="c"><ol class="ovl">${steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
     <p class="small muted" style="margin:14px 0 0"><b>Tip:</b> maak het bonnetje recht en leesbaar, en controleer het bedrag voordat je indient.</p></div></details>`;
 }
 function renderDecl(){
   if (S.declMissing) return `<div class="card"><div class="note warn" style="margin:0">${I('info')}<span>${isAdmin() ? 'Declaraties staan nog niet aan. Voer <b>declaraties.sql</b> één keer uit in Supabase (SQL Editor) en ververs daarna de app.' : 'Declaraties zijn nog niet beschikbaar.'}</span></div></div>`;
   const cd = canDecide(), ad = isAdmin(), st = declStats(), views = [];
-  if (cd) views.push(['beoordelen', 'Te beoordelen', st.review.length]);
+  if (cd) views.push(['beoordelen', 'Nog te verwerken', st.review.length]);
   if (!ad) views.push(['mijn', cd ? 'Mijn' : 'Mijn declaraties', null]);
   if (cd){ views.push(['betalen', 'Terugbetalen', st.toPay.length]); views.push(['alle', 'Alle', null]); }
   if (!S.declView || !views.some(v => v[0] === S.declView)) S.declView = (cd && st.review.length) ? 'beoordelen' : (ad ? 'alle' : 'mijn');
@@ -6178,13 +6179,12 @@ function renderDecl(){
   else if (view === 'alle' && S.declFam) list = list.filter(d => d.family === S.declFam);
   if ((view === 'mijn' || view === 'alle') && F !== 'alle') list = list.filter(d => d.status === F);
   const chip = (k, l) => `<button type="button" class="${F === k ? 'on' : ''}" data-act="decl-filter" data-v="${k}">${l}</button>`;
-  const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('afgewezen', 'Afgewezen')}${chip('terugbetaald', 'Terugbetaald')}</div>`;
+  const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Verwerkt')}}${chip('terugbetaald', 'Terugbetaald')}</div>`;
   const met = (l, v, sub, cls) => `<div class="dmet ${cls || ''}"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
   if (view === 'mijn'){
-    body += `<div class="dmets">${met('In behandeling', eur2(sumAmt(st.myPending)), `${st.myPending.length} ingediend`)}${met('Nog terug te krijgen', eur2(sumAmt(st.myOwed)), `${st.myOwed.length} goedgekeurd`, st.myOwed.length ? 'pos' : '')}${met('Goedgekeurd dit jaar', eur2(sumAmt(st.myYear)), `${st.myYear.length} declaraties`)}</div>${chips}`;
-    if (st.rejectedMine.length) body += `<div class="note warn" style="margin:0 0 12px">${I('alert')}<span><b>${st.rejectedMine.length === 1 ? '1 declaratie is afgewezen' : st.rejectedMine.length + ' declaraties zijn afgewezen'}.</b> Open ${st.rejectedMine.length === 1 ? 'hem' : 'ze'}, pas aan en dien opnieuw in.</span></div>`;
+    body += `<div class="dmets">${met('In behandeling', eur2(sumAmt(st.myPending)), `${st.myPending.length} ingediend`)}${met('Nog terug te krijgen', eur2(sumAmt(st.myOwed)), `${st.myOwed.length} verwerkt`, st.myOwed.length ? 'pos' : '')}${met('Verwerkt dit jaar', eur2(sumAmt(st.myYear)), `${st.myYear.length} declaraties`)}</div>${chips}`;
   } else if (view === 'beoordelen'){
-    body += `<div class="dmets two">${met('Te beoordelen', String(st.review.length), st.review.length === 1 ? 'declaratie' : 'declaraties', st.review.length ? 'warn' : '')}${met('Totaalbedrag', eur2(sumAmt(st.review)), 'wacht op jou')}</div>`;
+    body += `<div class="dmets two">${met('Nog te verwerken', String(st.review.length), st.review.length === 1 ? 'declaratie' : 'declaraties', st.review.length ? 'warn' : '')}${met('Totaalbedrag', eur2(sumAmt(st.review)), 'nog niet verwerkt')}</div>`;
   } else if (view === 'alle'){
     body += `${chips}<select class="inp" data-change="decl-fam" aria-label="Filter op familie" style="margin:0 0 12px"><option value="">Alle families</option>${FAMS.map(c => `<option value="${c}" ${S.declFam === c ? 'selected' : ''}>${esc(famName(c))}</option>`).join('')}</select>`;
   }
@@ -6208,16 +6208,16 @@ function declSteps(d){
   const out = [['Aangemaakt', fTime(d.created_at) + (d.submitted_by ? ' · ' + byName(d.submitted_by) : ''), 'done']];
   out.push(['Ingediend', d.submitted_at ? fTime(d.submitted_at) : 'Nog niet ingediend', st === 'concept' ? 'now' : 'done']);
   if (st === 'afgewezen') out.push(['Afgewezen door ' + byName(d.decided_by), fTime(d.decided_at), 'bad']);
-  else if (st === 'goedgekeurd' || st === 'terugbetaald') out.push(['Goedgekeurd door ' + byName(d.decided_by), fTime(d.decided_at), 'done']);
-  else out.push([`Goedkeuring door ${appr}`, st === 'ingediend' ? 'Wacht op beoordeling' : 'Nog niet aan de beurt', st === 'ingediend' ? 'now' : 'todo']);
-  if (d.payback && st !== 'afgewezen') out.push(['Terugbetaald aan ' + famName(d.family), st === 'terugbetaald' ? fTime(d.paid_back_at) + (d.paid_back_by ? ' · ' + byName(d.paid_back_by) : '') : (st === 'goedgekeurd' ? 'Wacht op terugbetaling' : 'Na goedkeuring'), st === 'terugbetaald' ? 'done' : (st === 'goedgekeurd' ? 'now' : 'todo')]);
+  else if (st === 'goedgekeurd' || st === 'terugbetaald') out.push(['Verwerkt door ' + byName(d.decided_by), fTime(d.decided_at), 'done']);
+  else out.push([`Verwerking door ${appr}`, st === 'ingediend' ? 'Nog niet verwerkt' : 'Nog niet aan de beurt', st === 'ingediend' ? 'now' : 'todo']);
+  if (d.payback && st !== 'afgewezen') out.push(['Terugbetaald aan ' + famName(d.family), st === 'terugbetaald' ? fTime(d.paid_back_at) + (d.paid_back_by ? ' · ' + byName(d.paid_back_by) : '') : (st === 'goedgekeurd' ? 'Wacht op terugbetaling' : 'Na verwerking'), st === 'terugbetaald' ? 'done' : (st === 'goedgekeurd' ? 'now' : 'todo')]);
   return `<div class="dsteps">${out.map(([t, sub, s], i) => `<div class="dstep ${s}"><span class="dot">${s === 'done' ? I('check','xs') : s === 'bad' ? I('x','xs') : i + 1}</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div>`).join('')}</div>`;
 }
 /* Welke knoppen horen bij welke stap? Dit is dezelfde tabel als in de database (declaraties.sql). */
 function declActionList(d, ctx){
   const ad = ctx.admin, own = d.family === ctx.family, cd = ctx.decide, asOwner = own || ad, a = [];
   if (d.status === 'concept' && asOwner){ a.push('decl-submit', 'decl-edit', 'decl-del'); }
-  else if (d.status === 'ingediend'){ if (cd) a.push('decl-approve', 'decl-reject'); if (asOwner) a.push('decl-withdraw'); }
+  else if (d.status === 'ingediend'){ if (cd) a.push('decl-approve'); if (asOwner) a.push('decl-withdraw'); }
   else if (d.status === 'afgewezen' && asOwner){ a.push('decl-edit', 'decl-del'); }
   else if (d.status === 'goedgekeurd'){ if (cd){ if (d.payback) a.push('decl-paid'); a.push('decl-undo'); } }
   else if (d.status === 'terugbetaald'){ if (cd) a.push('decl-undo'); }
@@ -6231,16 +6231,16 @@ function declActions(d){
     'decl-submit':   ['send', 'Indienen', 'lg'],
     'decl-edit':     ['edit', (ad && !['concept','afgewezen'].includes(d.status)) ? 'Aanpassen (Beheer)' : d.status === 'afgewezen' ? 'Aanpassen en opnieuw indienen' : 'Aanpassen', d.status === 'afgewezen' ? 'lg' : 'tonal'],
     'decl-del':      ['trash', ad && !['concept','afgewezen'].includes(d.status) ? 'Verwijderen (Beheer)' : 'Verwijderen', 'danger-ghost'],
-    'decl-approve':  ['check', 'Goedkeuren', 'ok lg'],
-    'decl-reject':   ['x', 'Afwijzen', 'danger-ghost'],
+    'decl-approve':  ['flag', 'Markeer als verwerkt', 'ok lg'],
+    
     'decl-withdraw': ['refresh', 'Intrekken en aanpassen', 'tonal'],
     'decl-paid':     ['check', 'Terugbetaald', 'lg'],
-    'decl-undo':     ['refresh', d.status === 'terugbetaald' ? 'Terugzetten naar goedgekeurd' : 'Terugzetten naar ingediend', 'tonal']
+    'decl-undo':     ['refresh', d.status === 'terugbetaald' ? 'Terugzetten naar verwerkt' : 'Verwerkingsvlag verwijderen', 'tonal']
   };
   const list = declActionList(d, { admin:ad, family:S.me.family, decide:cd });
   let hint = '';
-  if (d.status === 'ingediend' && !cd) hint = `Wacht op goedkeuring van ${appr}. Je kunt hem intrekken om nog iets aan te passen.`;
-  else if (d.status === 'goedgekeurd' && !cd) hint = d.payback ? `Goedgekeurd. ${appr} betaalt het bedrag terug.` : 'Goedgekeurd. Er hoeft niets terugbetaald te worden.';
+  if (d.status === 'ingediend' && !cd) hint = `Ingediend. ${appr} kan aangeven wanneer dit administratief verwerkt is. Je kunt hem intrekken om iets aan te passen.`;
+  else if (d.status === 'goedgekeurd' && !cd) hint = d.payback ? `Administratief verwerkt door ${appr}. Terugbetaling staat nog open.` : 'Administratief verwerkt. Geen terugbetaling nodig.';
   else if (d.status === 'terugbetaald' && !cd) hint = 'Terugbetaald. Dit is afgehandeld.';
   return (hint ? `<div class="note ok" style="margin:14px 0 0">${I('info')}<span>${esc(hint)}</span></div>` : '') + list.map(k => btn(k, spec[k][0], spec[k][1], spec[k][2])).join('');
 }
@@ -6315,7 +6315,7 @@ function declFormHtml(v){
 }
 async function declForm(id){
   const d = id ? declById(id) : null, today0 = today();
-  if (d && isAdmin() && (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && !await ask('Goedgekeurde declaratie aanpassen?', 'Deze declaratie is al beoordeeld. Als Beheer mag je hem toch aanpassen. De status blijft zoals die is.', 'Toch aanpassen')) return declOpen(id);
+  if (d && isAdmin() && (d.status === 'goedgekeurd' || d.status === 'terugbetaald') && !await ask('Verwerkte declaratie aanpassen?', 'Deze declaratie is al verwerkt. Als Beheer mag je hem toch aanpassen. De status blijft zoals die is.', 'Toch aanpassen')) return declOpen(id);
   let v, restored = false;
   if (d) v = { desc:d.description, amt:String(d.amount).replace('.', ','), date:d.spent_on, cat:d.category || '', paid:d.paid_with, other:d.paid_other || '', payback:!!d.payback, note:d.note || '', family:d.family };
   else {
@@ -6388,11 +6388,11 @@ function declReview(){
   const r = declRead(true); declShowErr(r.errs); if (r.errs.length) return;
   const f = S.dform, row = r.row, appr = famName(declApprover()), p = DECL_PAY[row.paid_with], own = f.family === declApprover();
   S.dform.pending = r;
-  $('dfReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer alles nog één keer. Na het indienen beoordeelt ${esc(appr)} de declaratie.</p>
+  $('dfReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer alles nog één keer. Na het indienen kan Toon de declaratie administratief als verwerkt markeren.</p>
     <div class="card dsum"><div class="dbig sm">${eur2(row.amount)}</div><div class="dttl">${esc(row.description)}</div>
       <div class="dkvs">${isAdmin() ? `<div class="dkv"><span>Familie</span><b>${esc(famName(f.family))}</b></div>` : ''}<div class="dkv"><span>Datum aankoop</span><b>${fShort(row.spent_on)}</b></div><div class="dkv"><span>Categorie</span><b>${esc(row.category)}</b></div><div class="dkv"><span>Betaald met</span><b>${esc(row.paid_with === 'anders' ? 'Anders: ' + row.paid_other : p[0])}</b></div><div class="dkv"><span>Terugbetalen</span><b>${row.payback ? 'Ja' : 'Nee'}</b></div><div class="dkv"><span>Bonnetjes</span><b>${r.nph ? r.nph + (r.nph === 1 ? ' bestand' : ' bestanden') : 'Geen'}</b></div></div></div>
     ${r.warns.length ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Let op</b><br>${r.warns.map(w => '• ' + esc(w)).join('<br>')}</span></div>` : ''}
-    ${own ? `<p class="small muted" style="margin:12px 0 0">Dit is een declaratie van jezelf. Je beoordeelt hem daarna zelf via “Te beoordelen”, net als alle andere.</p>` : ''}
+    ${own ? `<p class="small muted" style="margin:12px 0 0">Dit is een declaratie van jezelf. Je verwerkt hem later via “Te beoordelen”, net als alle andere.</p>` : ''}
     <button type="button" class="btn block lg" style="margin-top:16px" data-act="decl-submit-go">${I('send','sm')}${r.warns.length ? 'Toch indienen' : 'Ja, indienen'}</button>
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="decl-review-back">${I('left','sm')}Terug om aan te passen</button>`;
   const h = $('sheet').querySelector('.sheet-h h2'); if (h){ f.title = f.title || h.textContent; h.textContent = 'Controleer en dien in'; }
@@ -6424,7 +6424,7 @@ async function declPersist(mode){
     if (f.removed.length){ try{ await sb.storage.from('declaraties').remove(f.removed); }catch{} }
     declDraftClear(); S.dform = null; S._declBusy = false;
     closeModal(); await reload('decls');
-    if (mode === 'keep') toast('Wijzigingen opgeslagen'); else if (status === 'ingediend') confirmPop('Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`); else toast('Concept opgeslagen');
+    if (mode === 'keep') toast('Wijzigingen opgeslagen'); else if (status === 'ingediend') confirmPop('Ingediend', `De declaratie is ingediend. Toon kan hem later als verwerkt markeren.`); else toast('Concept opgeslagen');
   }catch(e){
     S._declBusy = false; busy(false);
     if (uploaded.length){ try{ await sb.storage.from('declaraties').remove(uploaded); }catch{} }
@@ -6445,13 +6445,13 @@ async function declSet(id, patch, msg, pop){
 async function declSubmitExisting(id){
   const d = declById(id); if (!d) return;
   const warn = (d.photos || []).length ? '' : ' Er is geen bonnetje bijgevoegd.';
-  if (!await ask('Indienen?', `${eur2(d.amount)} voor “${d.description}”.${warn} Daarna beoordeelt ${famName(declApprover())} de declaratie.`, 'Indienen')) return declOpen(id);
-  declSet(id, { status:'ingediend' }, null, ['Ingediend', `${famName(declApprover())} kan de declaratie nu beoordelen.`]);
+  if (!await ask('Indienen?', `${eur2(d.amount)} voor “${d.description}”.${warn} Er is geen goedkeuring nodig. Toon kan de verwerking later afvinken.`, 'Indienen')) return declOpen(id);
+  declSet(id, { status:'ingediend' }, null, ['Ingediend', `De declaratie is ingediend. Toon kan hem later als verwerkt markeren.`]);
 }
 async function declApprove(id){
   const d = declById(id); if (!d) return; const own = d.family === S.me.family;
-  if (!await ask('Goedkeuren?', `${eur2(d.amount)} voor “${d.description}” van ${famName(d.family)}.${own ? ' Dit is een declaratie van jezelf; hij doorloopt dezelfde stappen als alle andere.' : ''}`, 'Goedkeuren')) return declOpen(id);
-  declSet(id, { status:'goedgekeurd' }, null, ['Goedgekeurd', d.payback ? `${famName(d.family)} krijgt ${eur2(d.amount)} terug. Zet hem op terugbetaald zodra je hebt betaald.` : 'Er hoeft niets terugbetaald te worden.']);
+  if (!await ask('Als verwerkt markeren?', `${eur2(d.amount)} voor “${d.description}” van ${famName(d.family)}.${own ? ' Ook eigen declaraties hebben geen goedkeuring nodig.' : ''}`, 'Markeer verwerkt')) return declOpen(id);
+  declSet(id, { status:'goedgekeurd' }, null, ['Verwerkt', d.payback ? `${famName(d.family)} krijgt ${eur2(d.amount)} terug. Zet hem op terugbetaald zodra je hebt betaald.` : 'Er hoeft niets terugbetaald te worden.']);
 }
 const REJECT_WHY = ['Bonnetje ontbreekt', 'Bonnetje is onleesbaar', 'Bedrag klopt niet', 'Hoort niet bij het huis', 'Dubbel ingediend'];
 function declRejectForm(id){
@@ -6481,7 +6481,7 @@ async function declPayAll(fam){
 }
 async function declUndo(id){
   const d = declById(id); if (!d) return; const to = d.status === 'terugbetaald' ? 'goedgekeurd' : 'ingediend';
-  if (!await ask('Terugzetten?', to === 'goedgekeurd' ? 'De declaratie staat dan weer op goedgekeurd, nog niet terugbetaald.' : 'De goedkeuring wordt ingetrokken. De declaratie staat dan weer op ingediend en moet opnieuw worden beoordeeld.', 'Terugzetten')) return declOpen(id);
+  if (!await ask('Terugzetten?', to === 'goedgekeurd' ? 'De declaratie blijft verwerkt, maar de terugbetaling staat weer open.' : 'De verwerkingsvlag wordt verwijderd. De declaratie blijft ingediend.', 'Terugzetten')) return declOpen(id);
   declSet(id, { status:to }, 'Teruggezet');
 }
 async function declWithdraw(id){
@@ -6520,7 +6520,7 @@ function bDecl(){
      ${bSave('dc-save')}
      <p class="small muted" style="margin:12px 0 0">Wie een declaratie indient, kan de bedragen en datums controleren. Een categorie die je verwijdert blijft zichtbaar bij declaraties die hem al hebben.</p>`);
   const over = bCard('chart', 'Overzicht', 'Alle declaraties van alle families.',
-    `<div class="dmets">${[['Concept', cnt('concept')], ['Te beoordelen', cnt('ingediend')], ['Goedgekeurd', cnt('goedgekeurd')], ['Afgewezen', cnt('afgewezen')], ['Terugbetaald', cnt('terugbetaald')]].map(([l, n]) => `<div class="dmet"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
+    `<div class="dmets">${[['Concept', cnt('concept')], ['Nog te verwerken', cnt('ingediend')], ['Goedgekeurd', cnt('goedgekeurd')], ['Afgewezen', cnt('afgewezen')], ['Terugbetaald', cnt('terugbetaald')]].map(([l, n]) => `<div class="dmet"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
      <div class="block-h">Nog terug te betalen</div>
      ${Object.keys(byF).length ? Object.keys(byF).map(f => `<div class="lqacc"><div class="lqav">${avatar(f)}</div><div class="lqw"><b>${esc(famName(f))}</b><span>${byF[f].length} ${byF[f].length === 1 ? 'declaratie' : 'declaraties'}</span></div><b class="dpaytot">${eur2(sumAmt(byF[f]))}</b><button type="button" class="btn tonal sm" data-act="decl-pay-all" data-fam="${f}">${I('check','sm')}Terugbetaald</button></div>`).join('') : '<p class="small muted" style="margin:6px 0 0">Niets terug te betalen.</p>'}
      <button type="button" class="btn ghost block" style="margin-top:14px" data-act="tab" data-tab="declaraties">${I('receipt','sm')}Naar de declaraties</button>`);
@@ -10017,7 +10017,7 @@ function setEigTab(v){ S.eigTab = v; if (v !== 'boekhouding') S.bkAcct = null; t
 function declViews(){
   if (S.declMissing) return [];
   const cd = canDecide(), ad = isAdmin(), st = declStats(), v = [];
-  if (cd) v.push(['beoordelen', 'Te beoordelen', st.review.length]);
+  if (cd) v.push(['beoordelen', 'Nog te verwerken', st.review.length]);
   if (!ad) v.push(['mijn', cd ? 'Mijn' : 'Mijn declaraties', null]);
   if (cd){ v.push(['betalen', 'Terugbetalen', st.toPay.length]); v.push(['alle', 'Alle', null]); }
   if (!S.declView || !v.some(x => x[0] === S.declView)) S.declView = (cd && st.review.length) ? 'beoordelen' : (ad ? 'alle' : 'mijn');
@@ -10895,7 +10895,7 @@ const BK_STATE = {
   bevestigd:    { l:'Bevestigd',            cls:'t-ok',     ic:'check' },
   gepubliceerd: { l:'Gepubliceerd',         cls:'t-mute',   ic:'lock' },
   definitief:   { l:'Definitief',           cls:'t-mute',   ic:'lock' },
-  wacht:        { l:'Wacht op goedkeuring', cls:'t-mute',   ic:'hourglass' }
+  wacht:        { l:'Ingediend', cls:'t-mute',   ic:'hourglass' }
 };
 function bkSrcTxt(it){
   if (it.src === 'declaratie') return it.decl ? `Declaratie \u00b7 ${famName(it.fam)} \u00b7 ${(DECL_PAY[it.decl.paid_with] || [''])[0]}` : 'Declaratie';
@@ -11821,7 +11821,7 @@ const BV_STATE = {
   nader:        { l:'Nader te bepalen', cls:'t-danger', ic:'alert' },
   voorstel:     { l:'Voorstel',         cls:'t-warn',   ic:'sparkle' },
   toegekend:    { l:'Toegekend',        cls:'t-due',    ic:'hourglass' },
-  goedgekeurd:  { l:'Goedgekeurd',      cls:'t-ok',     ic:'check' },
+  goedgekeurd:  { l:'Verwerkt',      cls:'t-ok',     ic:'check' },
   gepubliceerd: { l:'Gepubliceerd',     cls:'t-mute',   ic:'lock' }
 };
 const BV_LVL = { hoog:'zeker', middel:'waarschijnlijk' };
@@ -12111,7 +12111,7 @@ async function bvApprove(){
   let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
   const na = L.filter(r => r.state === 'voorstel').length;
   const txt = `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
-  if (!await ask('Goedkeuren?', txt, 'Goedkeuren')) return;
+  if (!await ask('Als verwerkt markeren?', txt, 'Markeer verwerkt')) return;
   busy(true);
   try{
     const sug = L.filter(r => r.state === 'voorstel'), st = L.filter(r => r.state === 'toegekend');
@@ -13387,8 +13387,8 @@ document.addEventListener('click', async e => {
     case 'decl-withdraw': declWithdraw(id); break;
     case 'decl-del': declDelete(id); break;
     case 'decl-approve': declApprove(id); break;
-    case 'decl-reject': declRejectForm(id); break;
-    case 'decl-reject-go': declRejectGo(id); break;
+    case 'decl-reject': toast('Declaraties kunnen niet worden afgekeurd.', true); break;
+    case 'decl-reject-go': toast('Declaraties kunnen niet worden afgekeurd.', true); break;
     case 'decl-reason': { const ta = $('rjText'); ta.value = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b===el)); break; }
     case 'decl-paid': declPaid(id); break;
     case 'decl-undo': declUndo(id); break;
