@@ -340,6 +340,8 @@ button.li:hover,.li.click:hover{border-color:#D3D8DF;box-shadow:0 2px 10px rgba(
 .note{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:var(--r-md);font-size:16px;font-weight:550}
 .note .i{margin-top:2px}
 .note.ok{background:var(--ok-soft);color:#1E5B35}.note.warn{background:var(--warn-soft);color:#6E4700}
+.hbdot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:5px;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}.hbdot.bad{background:var(--danger);box-shadow:0 0 0 4px color-mix(in srgb,var(--danger) 22%,transparent)}
+.hbstat{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-md);font-size:16px}.hbstat b{display:block;font-size:17px}.hbstat small{display:block;margin-top:2px;font-size:14.5px;font-weight:500;opacity:.9}.hbstat.ok{background:var(--ok-soft);color:#1E5B35}.hbstat.bad{background:var(--danger-soft);color:#A12A21}
 
 /* ============================== KLUSSEN ============================== */
 .chore-ic{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
@@ -1982,6 +1984,7 @@ html.dark .badge{background:rgb(229, 72, 77);color:rgb(255, 255, 255);box-shadow
 html.dark .card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
 html.dark .ic-tile{background:var(--soft);color:var(--accent-t)}
 html.dark .tag::before{background:currentcolor}
+html.dark .hbstat.bad{color:var(--danger-t)}html.dark .hbstat.ok{color:rgb(159,228,187)}
 html.dark .t-ok{background:var(--ok-soft);color:rgb(159,228,187)}
 html.dark .t-warn{background:var(--warn-soft);color:rgb(239,207,146)}
 html.dark .t-danger{background:var(--danger-soft);color:rgb(227,127,120)}
@@ -3210,7 +3213,7 @@ const P = {
   flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>',
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
-  flag:'<path d="M5 21V4m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
   checkc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
   send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   list:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
@@ -3339,7 +3342,7 @@ const DEF = clone({
   families:  { short:{ HT:'H&T', RP:'R&P', CA:'C&A' }, colors:CONFIG.COLORS },
   accounting:{ fam:{ HT:8005, RP:8010, CA:8000 }, deposit:8500 },
   notify:    { on:true, email:'eriklucgerrits@gmail.com' },
-  decl:      { on:true, approver:'HT', warn:250, max:5000, needPhoto:0, categories:['Onderhoud en reparaties','Tuin','Schoonmaak','Boodschappen en huishouden','Gas, water en licht','Gereedschap en materiaal','Verzekering en belasting','Overig'] },
+  decl:      { on:true, approver:'HT', who:'Toon', warn:250, max:5000, needPhoto:0, categories:['Onderhoud en reparaties','Tuin','Schoonmaak','Boodschappen en huishouden','Gas, water en licht','Gereedschap en materiaal','Verzekering en belasting','Overig'] },
   reactions: ['\uD83D\uDC4D','❤️','\uD83D\uDE02','\uD83D\uDE2E','\uD83D\uDE22','\uD83D\uDE4F'],
   chorecats: CATS,
   kinderen:{ HT:'Toon jr, Wouter, Eva', RP:'Sofie, Bart, Lotte', CA:'Jeroen, Joppe, Marijn' },
@@ -6095,9 +6098,9 @@ function bUiterlijk(){
 /* ============================== DECLARATIES ============================== */
 const DECL_ST = {
   concept:      { l:'Concept',              cls:'t-mute',   ic:'edit' },
-  ingediend:    { l:'Ingediend', cls:'t-warn',   ic:'hourglass' },
-  goedgekeurd:  { l:'Verwerkt',          cls:'t-ok',     ic:'check' },
-  afgewezen:    { l:'Afgewezen',            cls:'t-danger', ic:'x' },
+  ingediend:    { l:'Ingediend',            cls:'t-warn',   ic:'hourglass' },
+  goedgekeurd:  { l:'Verwerkt',             cls:'t-ok',     ic:'flag' },   // in de database blijft dit 'goedgekeurd': het betekent alleen nog 'verwerkt'
+  afgewezen:    { l:'Eerder afgewezen',     cls:'t-mute',   ic:'x' },       // alleen nog oude declaraties; nieuwe afwijzingen bestaan niet meer
   terugbetaald: { l:'Terugbetaald',         cls:'t-ok',     ic:'check' }
 };
 const DECL_PAY = {
@@ -6109,6 +6112,7 @@ const DECL_PAY = {
 const eur2 = v => '€\u00a0' + (Number(v) || 0).toLocaleString('nl-NL', { minimumFractionDigits:2, maximumFractionDigits:2 });
 const dcfg = () => setGet('decl');
 const declApprover = () => dcfg().approver || 'HT';
+const declWho = () => String(dcfg().who || '').trim() || 'Toon';   // naam zoals die in de teksten staat (het account is gedeeld door Helen & Toon)
 const isApprover = () => !!S.me && S.me.role==='familie' && S.me.family === declApprover();
 const canDecide = () => !!S.me && (S.me.role==='admin' || isApprover());
 const declOn = () => isMember() && dcfg().on !== false && (!S.declMissing || isAdmin());
@@ -6157,13 +6161,13 @@ const declRowBtn = (d, showFam) => {
     <span class="damt">${eur2(d.amount)}</span></button>`;
 };
 function declInfoCard(){
-  const a = famName(declApprover());
-  const steps = [['Maak een declaratie', 'Vul in wat je kocht, het bedrag, de datum en waarmee je betaalde. Voeg een foto van het bonnetje toe. Je kunt hem eerst als concept bewaren.'],
-    ['Dien in', 'Controleer de samenvatting en dien in. Zolang hij nog niet is verwerkt kun je hem intrekken en aanpassen.'],
-    [`${a} verwerkt`, 'Toon kan een vlaggetje zetten zodra hij de declaratie administratief heeft verwerkt. Er is geen goedkeuring of afwijzing.'],
-    ['Terugbetalen', `Als terugbetaling nodig is, kan ${a} die na verwerking apart registreren. Een verwerking is geen goedkeuring van de uitgave.`]];
+  const w = declWho();
+  const steps = [['Maak een declaratie', 'Vul in wat je hebt gekocht, het bedrag en de datum, en waarmee je betaalde. Een foto van het bonnetje is fijn. Je kunt hem eerst als concept bewaren en later rustig afmaken.'],
+    ['Dien in', `Kijk de samenvatting nog even na en dien in. Er hoeft niemand iets goed te keuren. Zolang ${esc(w)} hem nog niet heeft verwerkt, kun je hem intrekken en aanpassen.`],
+    [`${esc(w)} verwerkt`, `${esc(w)} verwerkt de declaratie en zet daarna een vlaggetje. Zo zie jij meteen dat het geregeld is.`],
+    ['Terugbetaling', 'Betaalde je met je eigen pas of contant? Dan krijg je het bedrag terug en wordt dat afgevinkt. Betaalde je met de huispas, dan hoeft er niets terug.']];
   return `<details class="acc info-mini" ${MQ_SIDE.matches ? 'open' : ''}><summary aria-label="Zo werkt het" title="Zo werkt het"><span class="ic-tile">${I('info','sm')}</span><span class="lbl">Zo werkt het</span>${I('down','chev')}</summary><div class="c"><ol class="ovl">${steps.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
-    <p class="small muted" style="margin:14px 0 0"><b>Tip:</b> maak het bonnetje recht en leesbaar, en controleer het bedrag voordat je indient.</p></div></details>`;
+    <p class="small muted" style="margin:14px 0 0"><b>Tip:</b> een recht en goed leesbaar bonnetje en een bedrag dat klopt maken het verwerken een stuk makkelijker. Alvast bedankt!</p></div></details>`;
 }
 function renderDecl(){
   if (S.declMissing) return `<div class="card"><div class="note warn" style="margin:0">${I('info')}<span>${isAdmin() ? 'Declaraties staan nog niet aan. Voer <b>declaraties.sql</b> één keer uit in Supabase (SQL Editor) en ververs daarna de app.' : 'Declaraties zijn nog niet beschikbaar.'}</span></div></div>`;
@@ -6179,7 +6183,7 @@ function renderDecl(){
   else if (view === 'alle' && S.declFam) list = list.filter(d => d.family === S.declFam);
   if ((view === 'mijn' || view === 'alle') && F !== 'alle') list = list.filter(d => d.status === F);
   const chip = (k, l) => `<button type="button" class="${F === k ? 'on' : ''}" data-act="decl-filter" data-v="${k}">${l}</button>`;
-  const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Verwerkt')}}${chip('terugbetaald', 'Terugbetaald')}</div>`;
+  const chips = `<div class="ychips dchips">${chip('alle', 'Alles')}${chip('concept', 'Concept')}${chip('ingediend', 'Ingediend')}${chip('goedgekeurd', 'Verwerkt')}${chip('terugbetaald', 'Terugbetaald')}${declRows().some(d => d.status === 'afgewezen') ? chip('afgewezen', 'Eerder afgewezen') : ''}</div>`;
   const met = (l, v, sub, cls) => `<div class="dmet ${cls || ''}"><span>${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
   if (view === 'mijn'){
     body += `<div class="dmets">${met('In behandeling', eur2(sumAmt(st.myPending)), `${st.myPending.length} ingediend`)}${met('Nog terug te krijgen', eur2(sumAmt(st.myOwed)), `${st.myOwed.length} verwerkt`, st.myOwed.length ? 'pos' : '')}${met('Verwerkt dit jaar', eur2(sumAmt(st.myYear)), `${st.myYear.length} declaraties`)}</div>${chips}`;
@@ -6196,7 +6200,7 @@ function renderDecl(){
       ${byF[c].map(d => declRowBtn(d, false)).join('')}
       <button type="button" class="btn block" data-act="decl-pay-all" data-fam="${c}">${I('check','sm')}Alles terugbetaald (${eur2(sumAmt(byF[c]))})</button></div>`).join('') : empty('check', 'Niets terug te betalen. Alles is afgehandeld.');
   } else {
-    body += list.length ? list.map(d => declRowBtn(d, view !== 'mijn')).join('') : empty('receipt', view === 'beoordelen' ? 'Niets te beoordelen. Goed bezig.' : (F !== 'alle' ? 'Geen declaraties met deze status' : 'Nog geen declaraties. Tik op Nieuwe declaratie.'));
+    body += list.length ? list.map(d => declRowBtn(d, view !== 'mijn')).join('') : empty('receipt', view === 'beoordelen' ? 'Alles is verwerkt. Goed bezig!' : (F !== 'alle' ? 'Geen declaraties met deze status' : 'Nog geen declaraties. Tik op Nieuwe declaratie.'));
   }
   return `<button class="btn block lg" style="margin-bottom:14px" data-act="decl-new">${I('plus')}Nieuwe declaratie</button>
     <div class="layout"><div>${body}</div><div>${declInfoCard()}</div></div>`;
@@ -6204,12 +6208,12 @@ function renderDecl(){
 
 /* ---- detail met het proces ---- */
 function declSteps(d){
-  const appr = famName(declApprover()), st = d.status, byName = c => c ? logName(c) : appr;
+  const appr = declWho(), st = d.status, byName = c => c ? logName(c) : appr;
   const out = [['Aangemaakt', fTime(d.created_at) + (d.submitted_by ? ' · ' + byName(d.submitted_by) : ''), 'done']];
   out.push(['Ingediend', d.submitted_at ? fTime(d.submitted_at) : 'Nog niet ingediend', st === 'concept' ? 'now' : 'done']);
-  if (st === 'afgewezen') out.push(['Afgewezen door ' + byName(d.decided_by), fTime(d.decided_at), 'bad']);
+  if (st === 'afgewezen') out.push(['Eerder afgewezen', fTime(d.decided_at), 'bad']);
   else if (st === 'goedgekeurd' || st === 'terugbetaald') out.push(['Verwerkt door ' + byName(d.decided_by), fTime(d.decided_at), 'done']);
-  else out.push([`Verwerking door ${appr}`, st === 'ingediend' ? 'Nog niet verwerkt' : 'Nog niet aan de beurt', st === 'ingediend' ? 'now' : 'todo']);
+  else out.push([`Verwerken door ${appr}`, st === 'ingediend' ? 'Wacht op het vlaggetje' : 'Nog niet aan de beurt', st === 'ingediend' ? 'now' : 'todo']);
   if (d.payback && st !== 'afgewezen') out.push(['Terugbetaald aan ' + famName(d.family), st === 'terugbetaald' ? fTime(d.paid_back_at) + (d.paid_back_by ? ' · ' + byName(d.paid_back_by) : '') : (st === 'goedgekeurd' ? 'Wacht op terugbetaling' : 'Na verwerking'), st === 'terugbetaald' ? 'done' : (st === 'goedgekeurd' ? 'now' : 'todo')]);
   return `<div class="dsteps">${out.map(([t, sub, s], i) => `<div class="dstep ${s}"><span class="dot">${s === 'done' ? I('check','xs') : s === 'bad' ? I('x','xs') : i + 1}</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div>`).join('')}</div>`;
 }
@@ -6225,23 +6229,22 @@ function declActionList(d, ctx){
   return a;
 }
 function declActions(d){
-  const ad = isAdmin(), cd = canDecide(), own = d.family === S.me.family, asOwner = own || ad, appr = famName(declApprover());
+  const ad = isAdmin(), cd = canDecide(), own = d.family === S.me.family, asOwner = own || ad, appr = declWho();
   const btn = (act, ic, label, cls) => `<button type="button" class="btn ${cls || ''} block" style="margin-top:10px" data-act="${act}" data-id="${d.id}">${I(ic,'sm')}${label}</button>`;
   const spec = {
     'decl-submit':   ['send', 'Indienen', 'lg'],
     'decl-edit':     ['edit', (ad && !['concept','afgewezen'].includes(d.status)) ? 'Aanpassen (Beheer)' : d.status === 'afgewezen' ? 'Aanpassen en opnieuw indienen' : 'Aanpassen', d.status === 'afgewezen' ? 'lg' : 'tonal'],
     'decl-del':      ['trash', ad && !['concept','afgewezen'].includes(d.status) ? 'Verwijderen (Beheer)' : 'Verwijderen', 'danger-ghost'],
-    'decl-approve':  ['flag', 'Markeer als verwerkt', 'ok lg'],
-    
+    'decl-approve':  ['flag', 'Zet vlaggetje: verwerkt', 'ok lg'],
     'decl-withdraw': ['refresh', 'Intrekken en aanpassen', 'tonal'],
     'decl-paid':     ['check', 'Terugbetaald', 'lg'],
-    'decl-undo':     ['refresh', d.status === 'terugbetaald' ? 'Terugzetten naar verwerkt' : 'Verwerkingsvlag verwijderen', 'tonal']
+    'decl-undo':     ['refresh', d.status === 'terugbetaald' ? 'Terugzetten naar verwerkt' : 'Vlaggetje weghalen', 'tonal']
   };
   const list = declActionList(d, { admin:ad, family:S.me.family, decide:cd });
   let hint = '';
-  if (d.status === 'ingediend' && !cd) hint = `Ingediend. ${appr} kan aangeven wanneer dit administratief verwerkt is. Je kunt hem intrekken om iets aan te passen.`;
-  else if (d.status === 'goedgekeurd' && !cd) hint = d.payback ? `Administratief verwerkt door ${appr}. Terugbetaling staat nog open.` : 'Administratief verwerkt. Geen terugbetaling nodig.';
-  else if (d.status === 'terugbetaald' && !cd) hint = 'Terugbetaald. Dit is afgehandeld.';
+  if (d.status === 'ingediend' && !cd) hint = `Ingediend. ${appr} zet een vlaggetje zodra hij verwerkt is. Wil je nog iets aanpassen? Trek hem dan eerst in.`;
+  else if (d.status === 'goedgekeurd' && !cd) hint = d.payback ? `Verwerkt. Je krijgt het bedrag nog terug van ${appr}.` : 'Verwerkt. Er hoeft niets terugbetaald te worden.';
+  else if (d.status === 'terugbetaald' && !cd) hint = 'Terugbetaald. Alles is afgehandeld.';
   return (hint ? `<div class="note ok" style="margin:14px 0 0">${I('info')}<span>${esc(hint)}</span></div>` : '') + list.map(k => btn(k, spec[k][0], spec[k][1], spec[k][2])).join('');
 }
 function declDetailHtml(d){
@@ -6249,7 +6252,7 @@ function declDetailHtml(d){
   S._lbSets = S._lbSets || {}; S._lbSets.decl = (d.photos || []).map(x => ({ url:(S.declUrls || {})[x] || '', title:d.description, sub:`${fam} · ${eur2(d.amount)}`, name:x }));
   const kv = (k, v) => `<div class="dkv"><span>${k}</span><b>${v}</b></div>`;
   return `<div class="dhead"><div class="dbig">${eur2(d.amount)}${ok ? `<i class="dchk big">${I('check','sm')}</i>` : ''}</div><div class="dttl">${esc(d.description)}</div><div class="tags" style="margin-top:8px"><span class="tag ${st.cls} nodot">${I(st.ic,'xs')}${st.l}</span>${famTag(d.family)}</div></div>
-    ${d.status === 'afgewezen' && d.reject_reason ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Afgewezen:</b> ${esc(d.reject_reason)}</span></div>` : ''}
+    ${d.status === 'afgewezen' && d.reject_reason ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Eerder afgewezen:</b> ${esc(d.reject_reason)}</span></div>` : ''}
     <div class="dkvs">${kv('Datum aankoop', fShort(d.spent_on))}${kv('Categorie', esc(d.category || '–'))}${kv('Betaald met', esc(d.paid_with === 'anders' ? 'Anders: ' + (d.paid_other || '') : p[0]))}${kv('Terugbetalen', d.payback ? 'Ja, aan ' + esc(fam) : 'Nee')}${d.note ? kv('Opmerking', esc(d.note)) : ''}</div>
     ${(d.photos || []).length ? `<div class="dphotos view">${d.photos.map((x, i) => /\.pdf$/i.test(x) ? `<button type="button" class="dph" data-act="lb-open" data-set="decl" data-i="${i}" aria-label="Pdf bekijken"><span class="dpdf">${I('file')}<small>pdf</small></span></button>` : `<button type="button" class="dph" data-act="lb-open" data-set="decl" data-i="${i}" aria-label="Foto bekijken">${(S.declUrls || {})[x] ? `<img src="${esc(S.declUrls[x])}" alt="Bonnetje" loading="lazy">` : `<span class="dpdf">${I('image')}</span>`}</button>`).join('')}</div>` : `<p class="small muted" style="margin:12px 0 0">Geen bonnetje of foto bijgevoegd.</p>`}
     <div class="block-h">Het proces</div>${declSteps(d)}
@@ -6386,13 +6389,13 @@ function declRead(submit){
 function declReview(){
   if (S._declBusy) return;
   const r = declRead(true); declShowErr(r.errs); if (r.errs.length) return;
-  const f = S.dform, row = r.row, appr = famName(declApprover()), p = DECL_PAY[row.paid_with], own = f.family === declApprover();
+  const f = S.dform, row = r.row, appr = declWho(), p = DECL_PAY[row.paid_with], own = f.family === declApprover();
   S.dform.pending = r;
-  $('dfReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer alles nog één keer. Na het indienen kan Toon de declaratie administratief als verwerkt markeren.</p>
+  $('dfReview').innerHTML = `<p class="muted" style="margin:6px 0 12px">Controleer alles nog één keer. Na het indienen zet ${esc(appr)} een vlaggetje zodra hij verwerkt is.</p>
     <div class="card dsum"><div class="dbig sm">${eur2(row.amount)}</div><div class="dttl">${esc(row.description)}</div>
       <div class="dkvs">${isAdmin() ? `<div class="dkv"><span>Familie</span><b>${esc(famName(f.family))}</b></div>` : ''}<div class="dkv"><span>Datum aankoop</span><b>${fShort(row.spent_on)}</b></div><div class="dkv"><span>Categorie</span><b>${esc(row.category)}</b></div><div class="dkv"><span>Betaald met</span><b>${esc(row.paid_with === 'anders' ? 'Anders: ' + row.paid_other : p[0])}</b></div><div class="dkv"><span>Terugbetalen</span><b>${row.payback ? 'Ja' : 'Nee'}</b></div><div class="dkv"><span>Bonnetjes</span><b>${r.nph ? r.nph + (r.nph === 1 ? ' bestand' : ' bestanden') : 'Geen'}</b></div></div></div>
     ${r.warns.length ? `<div class="note warn" style="margin:12px 0 0">${I('alert')}<span><b>Let op</b><br>${r.warns.map(w => '• ' + esc(w)).join('<br>')}</span></div>` : ''}
-    ${own ? `<p class="small muted" style="margin:12px 0 0">Dit is een declaratie van jezelf. Je verwerkt hem later via “Te beoordelen”, net als alle andere.</p>` : ''}
+    ${own ? `<p class="small muted" style="margin:12px 0 0">Ook een eigen declaratie hoeft niet goedgekeurd te worden. Je zet later zelf het vlaggetje als hij verwerkt is.</p>` : ''}
     <button type="button" class="btn block lg" style="margin-top:16px" data-act="decl-submit-go">${I('send','sm')}${r.warns.length ? 'Toch indienen' : 'Ja, indienen'}</button>
     <button type="button" class="btn ghost block" style="margin-top:10px" data-act="decl-review-back">${I('left','sm')}Terug om aan te passen</button>`;
   const h = $('sheet').querySelector('.sheet-h h2'); if (h){ f.title = f.title || h.textContent; h.textContent = 'Controleer en dien in'; }
@@ -6424,7 +6427,7 @@ async function declPersist(mode){
     if (f.removed.length){ try{ await sb.storage.from('declaraties').remove(f.removed); }catch{} }
     declDraftClear(); S.dform = null; S._declBusy = false;
     closeModal(); await reload('decls');
-    if (mode === 'keep') toast('Wijzigingen opgeslagen'); else if (status === 'ingediend') confirmPop('Ingediend', `De declaratie is ingediend. Toon kan hem later als verwerkt markeren.`); else toast('Concept opgeslagen');
+    if (mode === 'keep') toast('Wijzigingen opgeslagen'); else if (status === 'ingediend') confirmPop('Ingediend', `Dank je wel! ${declWho()} zet een vlaggetje zodra hij verwerkt is.`); else toast('Concept opgeslagen');
   }catch(e){
     S._declBusy = false; busy(false);
     if (uploaded.length){ try{ await sb.storage.from('declaraties').remove(uploaded); }catch{} }
@@ -6445,12 +6448,12 @@ async function declSet(id, patch, msg, pop){
 async function declSubmitExisting(id){
   const d = declById(id); if (!d) return;
   const warn = (d.photos || []).length ? '' : ' Er is geen bonnetje bijgevoegd.';
-  if (!await ask('Indienen?', `${eur2(d.amount)} voor “${d.description}”.${warn} Er is geen goedkeuring nodig. Toon kan de verwerking later afvinken.`, 'Indienen')) return declOpen(id);
-  declSet(id, { status:'ingediend' }, null, ['Ingediend', `De declaratie is ingediend. Toon kan hem later als verwerkt markeren.`]);
+  if (!await ask('Indienen?', `${eur2(d.amount)} voor “${d.description}”.${warn} Er is geen goedkeuring nodig; ${declWho()} zet later een vlaggetje als hij verwerkt is.`, 'Indienen')) return declOpen(id);
+  declSet(id, { status:'ingediend' }, null, ['Ingediend', `Dank je wel! ${declWho()} zet een vlaggetje zodra hij verwerkt is.`]);
 }
 async function declApprove(id){
   const d = declById(id); if (!d) return; const own = d.family === S.me.family;
-  if (!await ask('Als verwerkt markeren?', `${eur2(d.amount)} voor “${d.description}” van ${famName(d.family)}.${own ? ' Ook eigen declaraties hebben geen goedkeuring nodig.' : ''}`, 'Markeer verwerkt')) return declOpen(id);
+  if (!await ask('Is deze declaratie verwerkt?', `${eur2(d.amount)} voor “${d.description}” van ${famName(d.family)}. Zet het vlaggetje als je hem hebt verwerkt.`, 'Ja, verwerkt')) return declOpen(id);
   declSet(id, { status:'goedgekeurd' }, null, ['Verwerkt', d.payback ? `${famName(d.family)} krijgt ${eur2(d.amount)} terug. Zet hem op terugbetaald zodra je hebt betaald.` : 'Er hoeft niets terugbetaald te worden.']);
 }
 const REJECT_WHY = ['Bonnetje ontbreekt', 'Bonnetje is onleesbaar', 'Bedrag klopt niet', 'Hoort niet bij het huis', 'Dubbel ingediend'];
@@ -6481,7 +6484,7 @@ async function declPayAll(fam){
 }
 async function declUndo(id){
   const d = declById(id); if (!d) return; const to = d.status === 'terugbetaald' ? 'goedgekeurd' : 'ingediend';
-  if (!await ask('Terugzetten?', to === 'goedgekeurd' ? 'De declaratie blijft verwerkt, maar de terugbetaling staat weer open.' : 'De verwerkingsvlag wordt verwijderd. De declaratie blijft ingediend.', 'Terugzetten')) return declOpen(id);
+  if (!await ask('Terugzetten?', to === 'goedgekeurd' ? 'De declaratie staat dan weer op verwerkt, nog niet terugbetaald.' : 'Het vlaggetje wordt weggehaald. De declaratie staat dan weer op ingediend.', 'Terugzetten')) return declOpen(id);
   declSet(id, { status:to }, 'Teruggezet');
 }
 async function declWithdraw(id){
@@ -6503,16 +6506,17 @@ async function declDelete(id){
 
 /* ---- Beheer > Declaraties ---- */
 function readDcCats(){ const n = [...document.querySelectorAll('#dcList .dcn')]; if (n.length) S.bDcCats = n.map(x => x.value); }
-function readDcAll(){ readDcCats(); if ($('dcOn')) S.bDc = { on:$('dcOn').checked, approver:$('dcAppr').value, warn:$('dcWarn').value, max:$('dcMax').value, needPhoto:$('dcPhoto').value }; }
+function readDcAll(){ readDcCats(); if ($('dcOn')) S.bDc = { on:$('dcOn').checked, approver:$('dcAppr').value, who:$('dcWho').value, warn:$('dcWarn').value, max:$('dcMax').value, needPhoto:$('dcPhoto').value }; }
 function bDecl(){
   const c = setGet('decl'), dv = S.bDc || null, val = k => dv ? dv[k] : String(c[k]).replace('.', ','); if (!S.bDcCats) S.bDcCats = [...(c.categories || [])];
   const rows = declRows(), st = declStats(), years = [...new Set(rows.map(d => String(d.spent_on).slice(0, 4)))].sort().reverse(); if (!years.length) years.push(String(new Date().getFullYear()));
   const miss = S.declMissing ? `<div class="note warn" style="margin:0 0 14px">${I('info')}<span>Voer <b>declaraties.sql</b> één keer uit in Supabase (SQL Editor) om declaraties te gebruiken.</span></div>` : '';
   const cnt = k => rows.filter(d => d.status === k).length;
   const byF = {}; st.toPay.forEach(d => (byF[d.family] = byF[d.family] || []).push(d));
-  const settings = bCard('receipt', 'Instellingen declaraties', 'Wie keurt goed, welke categorieën en welke grenzen. Dit geldt direct voor iedereen.',
+  const settings = bCard('receipt', 'Instellingen declaraties', 'Wie de declaraties verwerkt, welke categorieën en welke grenzen. Dit geldt direct voor iedereen.',
     `${miss}${bSwitch('dcOn', 'Declaraties aan', dv ? dv.on : c.on !== false, 'Uit: het tabblad Declaraties verdwijnt voor iedereen.')}
-     <div class="bf"><label class="lbl" for="dcAppr">Wie keurt declaraties goed?</label><select class="inp" id="dcAppr">${FAMS.map(f => `<option value="${f}" ${(dv ? dv.approver : c.approver) === f ? 'selected' : ''}>${esc(famName(f))}</option>`).join('')}</select></div>
+     <div class="bf"><label class="lbl" for="dcAppr">Welk account zet het vlaggetje (verwerkt)?</label><select class="inp" id="dcAppr">${FAMS.map(f => `<option value="${f}" ${(dv ? dv.approver : c.approver) === f ? 'selected' : ''}>${esc(famName(f))}</option>`).join('')}</select></div>
+     ${bFld('dcWho', 'Naam in de teksten (bijv. Toon)', val('who'), 'maxlength="30"')}
      <div class="two">${bFld('dcWarn', 'Waarschuwing vanaf (€)', val('warn'), 'inputmode="decimal"')}${bFld('dcMax', 'Maximum per declaratie (€)', val('max'), 'inputmode="decimal"')}</div>
      ${bFld('dcPhoto', 'Bonnetje verplicht vanaf (€, 0 = nooit verplicht)', val('needPhoto'), 'inputmode="decimal"')}
      <div class="block-h">Categorieën</div><div id="dcList">${S.bDcCats.map((n, i) => `<div class="dcrow"><input class="inp dcn" data-i="${i}" value="${esc(n)}" aria-label="Categorie" maxlength="40"><button type="button" class="iconbtn" data-act="dc-cat-del" data-i="${i}" aria-label="Categorie verwijderen">${I('trash','sm')}</button></div>`).join('')}</div>
@@ -6520,7 +6524,7 @@ function bDecl(){
      ${bSave('dc-save')}
      <p class="small muted" style="margin:12px 0 0">Wie een declaratie indient, kan de bedragen en datums controleren. Een categorie die je verwijdert blijft zichtbaar bij declaraties die hem al hebben.</p>`);
   const over = bCard('chart', 'Overzicht', 'Alle declaraties van alle families.',
-    `<div class="dmets">${[['Concept', cnt('concept')], ['Nog te verwerken', cnt('ingediend')], ['Goedgekeurd', cnt('goedgekeurd')], ['Afgewezen', cnt('afgewezen')], ['Terugbetaald', cnt('terugbetaald')]].map(([l, n]) => `<div class="dmet"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
+    `<div class="dmets">${[['Concept', cnt('concept')], ['Nog te verwerken', cnt('ingediend')], ['Verwerkt', cnt('goedgekeurd')], ['Terugbetaald', cnt('terugbetaald')]].concat(cnt('afgewezen') ? [['Eerder afgewezen', cnt('afgewezen')]] : []).map(([l, n]) => `<div class="dmet"><span>${l}</span><b>${n}</b></div>`).join('')}</div>
      <div class="block-h">Nog terug te betalen</div>
      ${Object.keys(byF).length ? Object.keys(byF).map(f => `<div class="lqacc"><div class="lqav">${avatar(f)}</div><div class="lqw"><b>${esc(famName(f))}</b><span>${byF[f].length} ${byF[f].length === 1 ? 'declaratie' : 'declaraties'}</span></div><b class="dpaytot">${eur2(sumAmt(byF[f]))}</b><button type="button" class="btn tonal sm" data-act="decl-pay-all" data-fam="${f}">${I('check','sm')}Terugbetaald</button></div>`).join('') : '<p class="small muted" style="margin:6px 0 0">Niets terug te betalen.</p>'}
      <button type="button" class="btn ghost block" style="margin-top:14px" data-act="tab" data-tab="declaraties">${I('receipt','sm')}Naar de declaraties</button>`);
@@ -6536,13 +6540,13 @@ function dcSave(){
   if (max < warn) return toast('Het maximum moet hoger zijn dan de waarschuwing', true);
   const seen = new Set(), cats = []; S.bDcCats.forEach(n => { n = n.replace(/\s+/g, ' ').trim(); if (n && !seen.has(n.toLowerCase())){ seen.add(n.toLowerCase()); cats.push(n); } });
   if (!cats.length) return toast('Maak minstens één categorie', true);
-  return setSaveUI('decl', { on:$('dcOn').checked, approver:$('dcAppr').value, warn, max, needPhoto:ph, categories:cats }, 'Opgeslagen').then(ok => { if (ok){ S.bDcCats = null; S.bDc = null; } });
+  return setSaveUI('decl', { on:$('dcOn').checked, approver:$('dcAppr').value, who:(($('dcWho').value || '').trim().slice(0, 30) || 'Toon'), warn, max, needPhoto:ph, categories:cats }, 'Opgeslagen').then(ok => { if (ok){ S.bDcCats = null; S.bDc = null; } });
 }
 function dcExport(){
   const y = $('dcYear').value, q = v => { const t = String(v ?? ''); return /[;"\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
   const rows = declRows().filter(d => String(d.spent_on).startsWith(y)).sort((a, b) => a.spent_on < b.spent_on ? -1 : 1);
   const dt = x => x ? String(x).slice(0, 10) : '', n2 = v => String(Number(v).toFixed(2)).replace('.', ',');
-  const head = ['Nummer', 'Datum aankoop', 'Omschrijving', 'Categorie', 'Bedrag', 'Betaald met', 'Terugbetalen', 'Familie', 'Status', 'Ingediend op', 'Beoordeeld op', 'Beoordeeld door', 'Reden afwijzing', 'Terugbetaald op', 'Opmerking'];
+  const head = ['Nummer', 'Datum aankoop', 'Omschrijving', 'Categorie', 'Bedrag', 'Betaald met', 'Terugbetalen', 'Familie', 'Status', 'Ingediend op', 'Verwerkt op', 'Verwerkt door', 'Reden afwijzing', 'Terugbetaald op', 'Opmerking'];
   const lines = [head.join(';')].concat(rows.map(d => [d.id, d.spent_on, d.description, d.category, n2(d.amount), d.paid_with === 'anders' ? 'Anders: ' + (d.paid_other || '') : (DECL_PAY[d.paid_with] || [d.paid_with])[0], d.payback ? 'Ja' : 'Nee', famName(d.family), (DECL_ST[d.status] || {}).l || d.status, dt(d.submitted_at), dt(d.decided_at), d.decided_by ? logName(d.decided_by) : '', d.reject_reason, dt(d.paid_back_at), d.note].map(q).join(';')));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' }));
   a.download = `declaraties-${y}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -6704,8 +6708,40 @@ async function appRefresh(){
   const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.toString());
 }
 const loadedAt = () => { const d = new Date(performance.timeOrigin || Date.now()); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+/* ---- Database-heartbeat: laatste hartslag in Beheer (groen of rood) ---- */
+const HB_MAX_H = 36;   // er hoort elke dag een hartslag te komen; ouder dan 36 uur telt als gemist
+const hbAgo = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 60000)); return m < 60 ? `${m} min geleden` : m < 2880 ? `${Math.round(m / 60)} uur geleden` : `${Math.round(m / 1440)} dagen geleden`; };
+const HB_SRC = { pg_cron:'Dagelijkse job (pg_cron)', 'edge-function':'Edge Function', installatie:'Installatie' };
+async function hbLoad(){
+  S.hb = { loading:true };
+  try{
+    const r = await sb.from('db_heartbeat').select('id,beat_at,source').order('beat_at', { ascending:false }).limit(7);
+    S.hb = r.error ? { missing:/does not exist|schema cache|could not find|not found/i.test(r.error.message || ''), err:r.error.message || 'Onbekende fout' } : { rows:r.data || [] };
+  }catch(e){ S.hb = { err:String((e && e.message) || e) }; }
+  if (S.tab === 'beheer' && (S.bTab || sessionStorage.getItem('bTab')) === 'overdracht') render();
+}
+function hbCard(){
+  const h = S.hb || { loading:true };
+  const stat = (ok, t, sub) => `<div class="hbstat ${ok ? 'ok' : 'bad'}" role="status"><span class="hbdot ${ok ? '' : 'bad'}"></span><div><b>${t}</b><small>${sub}</small></div></div>`;
+  let inner;
+  if (h.loading) inner = `<div class="sk" style="height:64px"></div>`;
+  else if (h.missing) inner = stat(false, 'Nog niet ingesteld', 'Voer 17-heartbeat.sql eenmalig uit in Supabase (SQL Editor).') + `<button type="button" class="btn tonal block" style="margin-top:12px" data-act="sql-copy" data-k="17-heartbeat.sql">${I('copy','sm')}Kopieer 17-heartbeat.sql</button>`;
+  else if (h.err) inner = stat(false, 'Kan de heartbeat niet lezen', esc(h.err));
+  else if (!h.rows.length) inner = stat(false, 'Nog geen heartbeat ontvangen', 'De tabel is leeg. Controleer of de dagelijkse job is ingepland (zie 17-heartbeat.sql).');
+  else {
+    const last = h.rows[0], hrs = (Date.now() - new Date(last.beat_at).getTime()) / 36e5, ok = hrs <= HB_MAX_H;
+    inner = stat(ok, ok ? 'Groen: de database is wakker' : 'Rood: de laatste heartbeat is te oud',
+        `Laatste heartbeat: ${fTime(last.beat_at)} (${hbAgo(last.beat_at)}) · ${esc(HB_SRC[last.source] || last.source)}`)
+      + (ok ? '' : `<p class="small muted" style="margin:10px 0 0">Er hoort elke dag een heartbeat te komen. Controleer in Supabase of het project niet is gepauzeerd en of de job nog bestaat.</p>`)
+      + (h.rows.length > 1 ? `<div class="dkvs">${h.rows.slice(1).map(x => `<div class="dkv"><span>${fTime(x.beat_at)}</span><b>${esc(HB_SRC[x.source] || x.source)}</b></div>`).join('')}</div>` : '');
+  }
+  return bCard('clock', 'Database-heartbeat', 'Elke dag schrijft de database zelf een regel weg, zodat het Supabase-project niet stilvalt. Regels ouder dan 90 dagen worden opgeruimd.',
+    `${inner}<button type="button" class="btn ghost block" style="margin-top:12px" data-act="hb-check">${I('refresh','sm')}Opnieuw controleren</button>`);
+}
 function bOverdracht(){
+  if (S.hb === undefined) hbLoad();
   return `<div class="layout"><div>
+  ${hbCard()}
   ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
     `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
      <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()} · versie ${APP_BUILD}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
@@ -6727,7 +6763,7 @@ function bOverdracht(){
     `<ol class="ovl">
       <li><b>Namen, teksten, locatie, kleuren, emoji\u2019s, soorten klussen, seizoensfoto\u2019s</b><span>Alles in dit Beheer-scherm.</span></li>
       <li><b>Tarieven, planning en periodes</b><span>Tab Planning.</span></li>
-      <li><b>Declaraties: wie keurt goed, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
+      <li><b>Declaraties: wie verwerkt, categorie\u00ebn, grenzen</b><span>Tab Declaraties.</span></li>
       <li><b>Jaarcijfers en de regels per dag</b><span>Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen (de Exploitatierekening per jaar).</span></li>
       <li><b>Prikbord: onderwerpen en gastenboek</b><span>Onderwerpen maak je op het prikbord zelf aan. Wat families en gasten mogen en of gastenberichten eerst worden goedgekeurd: tab Algemeen.</span></li>
         <li><b>Historie: verblijven, afspraken en gasten van eerdere jaren</b><span>Tab Agenda \u2192 Historie. Beheer kan alles corrigeren en gasten aan een familie koppelen.</span></li>
@@ -9853,6 +9889,138 @@ select proname from pg_proc
 -- Controle 2: de twee nieuwe tabellen
 select table_name from information_schema.tables
  where table_schema = 'public' and table_name in ('bank_alloc', 'bank_rules') order by table_name;
+`,
+  '16-declaraties-verwerkt.sql': `-- =====================================================================
+-- 16-declaraties-verwerkt.sql  -  Declaraties zonder goedkeuring
+-- Eenmalig uitvoeren: Supabase > SQL Editor > New query > Plakken > Run.
+-- Vereist: 6-declaraties.sql is al uitgevoerd. Veilig om meerdere keren uit te voeren.
+--
+-- Wat verandert er?
+--  * Declaraties worden niet meer goedgekeurd of afgewezen. Toon zet alleen een vlaggetje als hij ze heeft verwerkt.
+--  * In de database heet dat vlaggetje nog steeds 'goedgekeurd'. Dat betekent vanaf nu alleen: verwerkt.
+--    Zo blijven alle bestaande declaraties, de boekhouding en de historie gewoon werken.
+--  * Nieuwe afwijzingen worden geblokkeerd, ook als iemand een oude versie van de app open heeft.
+--    Oude afwijzingen blijven als historie bewaard.
+-- =====================================================================
+
+create or replace function public.decl_no_rejection()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if new.status = 'afgewezen' and (tg_op = 'INSERT' or old.status is distinct from new.status) then
+    raise exception 'Declaraties worden niet afgekeurd' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+-- de naam begint met zz_ zodat deze controle na de bestaande bewaker (decl_guard_t) draait
+drop trigger if exists zz_decl_no_rejection on public.declarations;
+create trigger zz_decl_no_rejection
+  before insert or update on public.declarations
+  for each row execute function public.decl_no_rejection();
+
+notify pgrst, 'reload schema';
+
+-- Controle: aantal declaraties per status
+select status, count(*) as aantal from public.declarations group by status order by status;
+`,
+  '17-heartbeat.sql': `-- =====================================================================
+-- 17-heartbeat.sql  -  Dagelijkse heartbeat voor de database
+-- Houdt het Supabase-project wakker en laat in Beheer zien dat het werkt.
+-- Eenmalig uitvoeren: Supabase > SQL Editor > New query > Plakken > Run.
+-- Vereist: 2-instellingen.sql is al uitgevoerd (de functie app_is_admin() moet bestaan).
+-- Veilig om meerdere keren uit te voeren. Er gaat niets verloren.
+-- =====================================================================
+
+-- 1. Eigen tabel voor de hartslagen
+create table if not exists public.db_heartbeat (
+  id      bigint generated always as identity primary key,
+  beat_at timestamptz not null default now(),
+  source  text        not null default 'pg_cron'
+);
+create index if not exists db_heartbeat_beat_at_idx on public.db_heartbeat (beat_at desc);
+
+-- 2. Alleen Beheer mag de hartslagen lezen. Schrijven doet alleen de geplande job (of de Edge Function).
+alter table public.db_heartbeat enable row level security;
+revoke all on public.db_heartbeat from anon, authenticated;
+grant select on public.db_heartbeat to authenticated;
+drop policy if exists "heartbeat_lezen" on public.db_heartbeat;
+create policy "heartbeat_lezen" on public.db_heartbeat for select to authenticated using (public.app_is_admin());
+
+-- 3. Functie: schrijft een regel en ruimt regels ouder dan 90 dagen op.
+--    Maximaal een regel per uur, zodat de tabel nooit kan vollopen.
+create or replace function public.db_heartbeat_beat(p_source text default 'pg_cron')
+returns timestamptz
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare last_beat timestamptz;
+begin
+  select max(beat_at) into last_beat from public.db_heartbeat;
+  if last_beat is null or last_beat < now() - interval '1 hour' then
+    insert into public.db_heartbeat (source)
+      values (left(coalesce(nullif(trim(p_source), ''), 'onbekend'), 40))
+      returning beat_at into last_beat;
+  end if;
+  delete from public.db_heartbeat where beat_at < now() - interval '90 days';
+  return last_beat;
+end;
+$$;
+revoke all on function public.db_heartbeat_beat(text) from public, anon, authenticated;
+grant execute on function public.db_heartbeat_beat(text) to service_role;
+
+-- 4. Dagelijkse job met pg_cron (tijd is UTC: 03:15 UTC = 04:15 of 05:15 Nederlandse tijd)
+do $$
+begin
+  begin
+    create extension if not exists pg_cron with schema pg_catalog;
+  exception when others then
+    raise notice 'pg_cron kon niet worden aangezet (%). Gebruik het alternatief met een Edge Function (zie onderaan dit script).', sqlerrm;
+  end;
+
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    -- een job met dezelfde naam wordt bijgewerkt, dus dit script kan vaker worden uitgevoerd
+    perform cron.schedule('db-heartbeat-dagelijks', '15 3 * * *', 'select public.db_heartbeat_beat(''pg_cron'')');
+    raise notice 'Dagelijkse heartbeat staat ingepland (03:15 UTC).';
+  end if;
+end $$;
+
+-- 5. Meteen een eerste hartslag, zodat Beheer direct groen laat zien
+select public.db_heartbeat_beat('installatie');
+
+notify pgrst, 'reload schema';
+
+-- 6. Controle: staat pg_cron aan, en wat zijn de laatste hartslagen?
+select exists (select 1 from pg_extension where extname = 'pg_cron') as pg_cron_aan;   -- false = gebruik het alternatief hieronder
+select id, beat_at, source from public.db_heartbeat order by beat_at desc limit 5;
+
+-- =====================================================================
+-- ALTERNATIEF ALS PG_CRON NIET BESCHIKBAAR IS: Edge Function + scheduler
+-- =====================================================================
+-- Stap 1. Supabase Dashboard > Edge Functions > Deploy a new function > naam: heartbeat. Plak deze code:
+--
+--   import { createClient } from 'jsr:@supabase/supabase-js@2'
+--   Deno.serve(async () => {
+--     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+--     const { error } = await sb.rpc('db_heartbeat_beat', { p_source: 'edge-function' })
+--     return new Response(JSON.stringify({ ok: !error, error: error?.message ?? null }),
+--       { status: error ? 500 : 200, headers: { 'Content-Type': 'application/json' } })
+--   })
+--
+--   (SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY staan in een Edge Function al klaar. Je hoeft niets in te vullen.)
+--
+-- Stap 2. Plan hem dagelijks in:
+--   a. Dashboard > Integrations > Cron > Create job > Type: Supabase Edge Function > kies "heartbeat" > elke dag.
+--   b. Lukt Cron niet? Gebruik een gratis externe scheduler (bijvoorbeeld GitHub Actions) die elke dag
+--      een POST stuurt naar https://<project-ref>.supabase.co/functions/v1/heartbeat
+--      met de header  Authorization: Bearer <anon-sleutel>.
+--
+-- Stap 3. Controleer in de app: Beheer > Overdracht > Database-heartbeat.
+--         Na de eerste run staat daar de bron "Edge Function".
 `
 };
 
@@ -10895,7 +11063,7 @@ const BK_STATE = {
   bevestigd:    { l:'Bevestigd',            cls:'t-ok',     ic:'check' },
   gepubliceerd: { l:'Gepubliceerd',         cls:'t-mute',   ic:'lock' },
   definitief:   { l:'Definitief',           cls:'t-mute',   ic:'lock' },
-  wacht:        { l:'Ingediend', cls:'t-mute',   ic:'hourglass' }
+  wacht:        { l:'Wacht op goedkeuring', cls:'t-mute',   ic:'hourglass' }
 };
 function bkSrcTxt(it){
   if (it.src === 'declaratie') return it.decl ? `Declaratie \u00b7 ${famName(it.fam)} \u00b7 ${(DECL_PAY[it.decl.paid_with] || [''])[0]}` : 'Declaratie';
@@ -11821,7 +11989,7 @@ const BV_STATE = {
   nader:        { l:'Nader te bepalen', cls:'t-danger', ic:'alert' },
   voorstel:     { l:'Voorstel',         cls:'t-warn',   ic:'sparkle' },
   toegekend:    { l:'Toegekend',        cls:'t-due',    ic:'hourglass' },
-  goedgekeurd:  { l:'Verwerkt',      cls:'t-ok',     ic:'check' },
+  goedgekeurd:  { l:'Goedgekeurd',      cls:'t-ok',     ic:'check' },
   gepubliceerd: { l:'Gepubliceerd',     cls:'t-mute',   ic:'lock' }
 };
 const BV_LVL = { hoog:'zeker', middel:'waarschijnlijk' };
@@ -12111,7 +12279,7 @@ async function bvApprove(){
   let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
   const na = L.filter(r => r.state === 'voorstel').length;
   const txt = `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
-  if (!await ask('Als verwerkt markeren?', txt, 'Markeer verwerkt')) return;
+  if (!await ask('Goedkeuren?', txt, 'Goedkeuren')) return;
   busy(true);
   try{
     const sug = L.filter(r => r.state === 'voorstel'), st = L.filter(r => r.state === 'toegekend');
@@ -13133,6 +13301,7 @@ const INST = [   // [naam, hoe te controleren, scriptsleutel in SQL_PACK of leeg
   ['Prikbord-onderwerpen', ['t', 'board_topics'], '10-prikbord-gastenboek.sql'],
   ['Boekhouding (penningmeesters)', ['t', 'ledger_items'], '11-boekhouding.sql'],
   ['Bankrekeningen (penningmeesters)', ['t', 'bank_lines'], '12-bankrekeningen.sql'],
+  ['Dagelijkse database-heartbeat', ['t', 'db_heartbeat'], '17-heartbeat.sql'],
   ['Boekjaren beheren (penningmeesters)', ['t', 'ledger_years'], '14-boekjaren.sql'],
   ['Bankregels verdelen (penningmeesters)', ['t', 'bank_alloc'], '15-bankverdeling.sql'],
   ['Gastenboek', ['t', 'guestbook'], '10-prikbord-gastenboek.sql'],
@@ -13387,8 +13556,8 @@ document.addEventListener('click', async e => {
     case 'decl-withdraw': declWithdraw(id); break;
     case 'decl-del': declDelete(id); break;
     case 'decl-approve': declApprove(id); break;
-    case 'decl-reject': toast('Declaraties kunnen niet worden afgekeurd.', true); break;
-    case 'decl-reject-go': toast('Declaraties kunnen niet worden afgekeurd.', true); break;
+    case 'decl-reject': toast('Declaraties worden niet afgekeurd.', true); break;
+    case 'decl-reject-go': toast('Declaraties worden niet afgekeurd.', true); break;
     case 'decl-reason': { const ta = $('rjText'); ta.value = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b===el)); break; }
     case 'decl-paid': declPaid(id); break;
     case 'decl-undo': declUndo(id); break;
@@ -13471,7 +13640,7 @@ document.addEventListener('click', async e => {
     case 'cl-del': clDel(id, el.dataset.list); break;
     case 'gen-periods': genPeriods(); break;
     case 'fam-save': famSave(); break;
-    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; S.bDcCats = null; S.bDc = null; if (S.bTab==='log') S.logs = undefined; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
+    case 'b-tab': S.bTab = el.dataset.v; S.bRx = null; S.bCats = null; S.bDcCats = null; S.bDc = null; if (S.bTab==='log') S.logs = undefined; if (S.bTab==='overdracht') S.hb = undefined; sessionStorage.setItem('bTab', S.bTab); render(); pageTop(); break;
     case 'set-app': setApp(); break;
     case 'set-welcome': setWelcome(); break;
     case 'set-guestwelcome': setGuestWelcome(); break;
@@ -13482,6 +13651,7 @@ document.addEventListener('click', async e => {
       case 'set-vergadering': setVergadering(); break;
     case 'set-export': setExport(); break;
     case 'app-refresh': appRefresh(); break;
+    case 'hb-check': hbLoad().then(() => render()); render(); break;
     case 'log-reload': S.logs = undefined; loadLog(); render(); break;
     case 'log-filter': S.logF = el.dataset.v; S.logMore = 60; render(); break;
     case 'log-more': S.logMore = (S.logMore || 60) + 60; render(); break;
@@ -13675,7 +13845,7 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261213-1530';
+const APP_BUILD = '20261214-0700';
 async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
   try{
     if (location.protocol === 'file:') return false;
