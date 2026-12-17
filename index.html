@@ -11717,7 +11717,12 @@ function bkBankParseSheet(rows, acc){
     const label = String(g('label') == null ? '' : g('label')).replace(/\s+/g, ' ').trim(), solde = bkAmt(g('solde'));
     let op = bkDate(g('op')), val = col.val == null ? null : bkDate(g('val')), deb = bkAmt(g('deb')) || 0, cre = bkAmt(g('cre')) || 0;
     if (!deb && !cre && col.amt != null){ const a = bkAmt(g('amt')); if (a) a < 0 ? deb = -a : cre = a; }
-    if (deb < 0){ cre += -deb; deb = 0; } if (cre < 0){ deb += -cre; cre = 0; }
+    // In Credit Agricole CSV files the Debit column contains NEGATIVE amounts.
+    // The column determines the direction; the minus sign is not a credit.
+    // A negative Credit is treated as a reversal (debit).
+    if (col.deb != null && deb < 0) deb = -deb;
+    if (cre < 0){ deb += -cre; cre = 0; }
+    if (deb > 0 && cre > 0){ res.errors.push({ line:r + 1, msg:'Zowel debet als credit ingevuld; controleer deze bankregel', desc:label }); continue; }
     if (!op && !val && !deb && !cre && /^saldo/i.test(label) && solde != null){ if (res.opening == null) res.opening = solde; continue; }
     if (!deb && !cre) continue;                       // lege regel of alleen een saldo
     let a2 = acc; if (col.acct != null){ const n = Math.round(Number(String(g('acct')).replace(/\D/g, ''))); if (n === 1025 || n === 1026) a2 = n; }
