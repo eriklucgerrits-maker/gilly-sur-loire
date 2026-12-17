@@ -2968,6 +2968,53 @@ html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc) 
 .bv-force{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}
 .bv-force>summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:44px;display:flex;align-items:center}
 .bv-undo{min-height:36px}
+/* ---- versie, voettekst en rondleiding ---- */
+#app main{padding-bottom:18px}
+#appFoot{display:flex;justify-content:center;padding:6px 14px calc(106px + env(safe-area-inset-bottom))}
+@media (min-width:1000px){#appFoot{padding:4px 24px 10px;flex:none}}
+.foot-ver{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 10px;min-height:44px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.foot-ver:hover,.foot-ver:focus-visible{background:var(--line2);color:var(--ink2)}
+.foot-ver .fv-l{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.foot-ver .fv-new{background:var(--warn-soft);color:var(--warn-t,var(--warn));border-radius:999px;padding:3px 10px;font-weight:700}
+#verBar{position:fixed;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:42;max-width:620px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:18px;background:var(--surface);color:var(--ink);border:2px solid var(--accent);box-shadow:0 14px 44px rgba(10,20,40,.28)}
+@media (min-width:1000px){#verBar{bottom:24px;left:auto;right:24px;margin:0}}
+#verBar .vb-h{display:flex;gap:10px;align-items:flex-start;flex:1 1 260px;font-size:16px;line-height:1.4}
+#verBar .vb-h small{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
+#verBar .vb-b{display:flex;gap:8px;align-items:center;margin-left:auto}
+.vr-h{margin:18px 0 6px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.vr-v{border-top:1px solid var(--line);padding:12px 0}
+.vr-v h3{margin:0 0 8px;font-size:19px;display:flex;align-items:baseline;gap:10px}
+.vr-v h3 small{font-size:14px;color:var(--muted);font-weight:600}
+.vr-g{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.vr-g .tag{flex:none;margin-top:2px}
+.vr-g ul{margin:0;padding-left:18px;font-size:16px;line-height:1.5}
+.vr-g li{margin:0 0 6px}
+.vr-new{margin-top:14px;border:2px solid var(--accent);border-radius:14px;padding:12px 14px}
+#tour{position:fixed;inset:0;z-index:80;touch-action:none}
+#tour.noel{background:rgba(8,14,26,.82)}
+.tour-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(8,14,26,.82),0 0 0 3px #fff,0 0 26px 6px rgba(255,255,255,.35);transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+#tour.noel .tour-spot{box-shadow:none}
+.tour-card{position:fixed;background:var(--surface);color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 22px 64px rgba(0,0,0,.5);font-size:calc(17px * var(--tsc,1));outline:none}
+.tour-card::before{content:"";position:absolute;left:var(--ax,40px);width:16px;height:16px;background:var(--surface);transform:rotate(45deg);display:none}
+.tour-card[data-arrow=up]::before{display:block;top:-8px}
+.tour-card[data-arrow=down]::before{display:block;bottom:-8px}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:.82em;font-weight:700}
+.tour-dots{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.tour-dots i.dn{background:var(--soft)}
+.tour-dots i.on{background:var(--accent);width:18px;border-radius:5px}
+.tour-card h3{margin:8px 0 6px;font-size:1.3em;line-height:1.25}
+.tour-card p{margin:0 0 14px;line-height:1.5;color:var(--ink2)}
+.tour-btns{display:grid;grid-template-columns:1fr;gap:10px}
+.tour-btns.two{grid-template-columns:1fr 1fr}
+.tour-btns .btn{height:54px;padding:0 14px;font-size:calc(17px * var(--tsc,1));width:100%}
+.tour-skipw{display:flex;justify-content:center;margin-top:4px}
+.tour-skip{border:0;background:none;color:var(--muted);font:inherit;font-weight:650;min-height:48px;padding:0 12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tour-card[data-arrow=left]::before{display:block;left:-8px;top:var(--ay,30px)}
+.tour-card[data-arrow=right]::before{display:block;right:-8px;left:auto;top:var(--ay,30px)}
+html.calm .tour-spot{transition:none}
+@media (prefers-reduced-motion:reduce){.tour-spot{transition:none}}
+
 .bv-all{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:650;position:relative}
 .bv-all input{position:absolute;opacity:0;width:44px;height:44px;left:-8px;top:0;margin:0;cursor:pointer}
 .bv-bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);background:var(--surface);display:grid;place-items:center;transition:background .12s,border-color .12s}
@@ -3156,6 +3203,7 @@ html.dark .bv-lv.hoog{color:rgb(159,228,187)}
       </div>
     </header>
     <main id="main"></main>
+    <footer id="appFoot" class="hidden"></footer>
   </div>
   <nav class="tabbar" id="tabbar"></nav>
 </section>
@@ -3708,7 +3756,8 @@ async function start(){
     showSkeleton();
     await loadAll(); render(); loadWeather(); preloadSeasons();
     logOpen(!!S._viaLogin); S._viaLogin = false;
-    if (!ptrTab) setTimeout(quickMaybe, 450);        // snelle taken: niet na naar-beneden-trekken-verversen
+    verJustUpdated(); verBarRender(); verStart();
+    if (!ptrTab) setTimeout(() => { if (!tourMaybe()) quickMaybe(); }, 450);        // eerste keer: uitleg, anders snelle taken (niet na naar-beneden-trekken-verversen)
     try{ history.replaceState({tab:S.tab}, ''); }catch{}
   }catch(e){ fail(e); }
   busy(false);
@@ -4016,6 +4065,7 @@ function render(){
   if (sc){ if (keep!==null) sc.scrollTop = keep; else scrollToMonth(S.calY, S.calM, false); }
   const ps = $('perScroll');
   if (ps){ if (keepPs!==null) ps.scrollTop = keepPs; else { const cur = ps.querySelector('.cur-p'); if (cur) ps.scrollTop = Math.max(0, cur.offsetTop - 34); } }
+  appFootRender();
 }
 
 /* ============================== AGENDA ============================== */
@@ -5466,7 +5516,7 @@ async function ylCheck(){
   busy(false);
   const miss = rows.filter(r => !r[1]).map(r => r[0]);
   openModal('Regels per dag: controle', `
-    <div class="dkvs"><div class="dkv"><span>Ingelogd als</span><b>${isAdmin() ? 'Beheer' : 'familie-account'}</b></div><div class="dkv"><span>Versie van de app</span><b>${APP_BUILD}</b></div>
+    <div class="dkvs"><div class="dkv"><span>Ingelogd als</span><b>${isAdmin() ? 'Beheer' : 'familie-account'}</b></div><div class="dkv"><span>Versie van de app</span><b>${APP_VERSION} (${APP_BUILD})</b></div>
       ${rows.map(([y, n]) => `<div class="dkv"><span>${y}</span><b style="${n ? '' : 'color:var(--danger)'}">${n ? n + ' regels' : 'geen regels'}</b></div>`).join('')}</div>
     ${err ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span><b>${esc(ylErrTxt(err))}</b><br><small>${esc(err.message || '')}</small></span></div>` : ''}
     ${!err && !yrs.length ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span>Er zijn nog geen jaren ingeladen.</span></div>` : ''}
@@ -6755,7 +6805,7 @@ function bOverdracht(){
   ${hbCard()}
   ${bCard('refresh','App verversen','Gebruik dit nadat je een nieuwe versie van de app hebt gezet, of als de app iets oud laat zien. Je blijft ingelogd.',
     `<button type="button" class="btn block" data-act="app-refresh">${I('refresh','sm')}App verversen</button>
-     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()} · versie ${APP_BUILD}. Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
+     <p class="small muted" style="margin:10px 0 0">Geladen om ${loadedAt()} · versie ${APP_VERSION} (${APP_BUILD}). Alleen Beheer ziet deze knop. Alle gebruikers kunnen ook de pagina naar beneden trekken om de gegevens te verversen.</p>`)}
   ${bCard('checkc','Installatiecontrole','Kijkt of alle onderdelen in Supabase staan, geeft ontbrekende scripts om te kopi\u00ebren en laat zien welke instellingen nog op de standaardwaarde staan.',
       `<button type="button" class="btn block" data-act="inst-check">${I('search','sm')}Controleren</button>`)}
     ${bCard('list','Regels per dag','Controleer of de betalingen per dag uit de Excel-bestanden in de database staan.',
@@ -12033,17 +12083,27 @@ function bvEngine(ctx){
   const put = (l, extra, level, reason, source) => sug.set(Number(l.id), { parts:[Object.assign({ target:'exploitatie', amount:bvAmtOf(l), source }, extra)], level, reason, source });
   const fmtD = iso => iso ? iso.slice(8, 10) + '-' + iso.slice(5, 7) : '';
 
-  /* 1. overboeking tussen de twee bankrekeningen: zelfde bedrag, tegengestelde kant, binnen 5 dagen */
-  const credByCents = new Map(); free.filter(l => bvSideOf(l) === 'credit').forEach(l => { const k = bvCents(l.credit); (credByCents.get(k) || credByCents.set(k, []).get(k)).push(l); });
+  /* 1. overboeking tussen de twee bankrekeningen: dezelfde referentie in beide omschrijvingen, of zelfde bedrag,
+        tegengestelde kant en binnen 5 dagen. Beide rekeningen worden los ingeladen, dus de overboeking staat al aan
+        beide kanten: er hoeft niets toegekend te worden. */
+  const stOther = new Set(alloc.filter(a => a.target !== 'overboeking').map(a => Number(a.line_id)));
+  const pool = bank.filter(l => !stOther.has(Number(l.id)));
+  const refsOf = l => { const o = new Set(); (String(l.label || '').toUpperCase().match(/[A-Z0-9]{10,}/g) || []).forEach(t => { if (/[A-Z]/.test(t) && /\d/.test(t)) o.add(t); }); return o; };
+  const credByCents = new Map(); pool.filter(l => bvSideOf(l) === 'credit').forEach(l => { const k = bvCents(l.credit); (credByCents.get(k) || credByCents.set(k, []).get(k)).push(l); });
   const tp = [];
-  free.filter(l => bvSideOf(l) === 'debit').forEach(a => (credByCents.get(bvCents(a.debit)) || []).forEach(b => {
-    if (a.account === b.account) return; const d = Math.abs(bvDay(a.op_date) - bvDay(b.op_date)); if (d <= 5) tp.push({ a, b, d }); }));
-  tp.sort((x, y) => x.d - y.d || Number(x.a.id) - Number(y.a.id));
+  pool.filter(l => bvSideOf(l) === 'debit').forEach(a => { const ra = refsOf(a); (credByCents.get(bvCents(a.debit)) || []).forEach(b => {
+    if (Number(a.account) === Number(b.account)) return;
+    let same = false; if (ra.size) refsOf(b).forEach(t => { if (ra.has(t)) same = true; });
+    const d = Math.abs(bvDay(a.op_date) - bvDay(b.op_date));
+    if (same) tp.push({ a, b, d, ref:true }); else if (d <= 5) tp.push({ a, b, d, ref:false }); }); });
+  tp.sort((x, y) => (y.ref ? 1 : 0) - (x.ref ? 1 : 0) || x.d - y.d || Number(x.a.id) - Number(y.a.id));
+  const usedT = new Set();
   tp.forEach(p => {
-    if (sug.has(Number(p.a.id)) || sug.has(Number(p.b.id))) return;
-    put(p.a, { target:'overboeking' }, 'hoog', `Tegenboeking op ${p.b.account} (${fmtD(p.b.op_date)}): overboeking tussen de bankrekeningen`, 'overboeking');
-    put(p.b, { target:'overboeking' }, 'hoog', `Tegenboeking op ${p.a.account} (${fmtD(p.a.op_date)}): overboeking tussen de bankrekeningen`, 'overboeking');
+    const ia = Number(p.a.id), ib = Number(p.b.id); if (usedT.has(ia) || usedT.has(ib)) return; usedT.add(ia); usedT.add(ib);
+    const why = o => p.ref ? `Dezelfde referentie op ${o.account} (${fmtD(o.op_date)}): overboeking tussen de bankrekeningen, al verwerkt` : `Tegenboeking op ${o.account} (${fmtD(o.op_date)}): overboeking tussen de bankrekeningen, al verwerkt`;
+    [[p.a, p.b], [p.b, p.a]].forEach(([x, y]) => { if (!stored.has(Number(x.id))){ put(x, { target:'overboeking' }, 'hoog', why(y), 'overboeking'); sug.get(Number(x.id)).pid = Number(y.id); } });
   });
+  const maybeT = new Set(); free.forEach(l => { if (!sug.has(Number(l.id)) && /livret bleu|compte courant/i.test(String(l.label || ''))) maybeT.add(Number(l.id)); });
 
   /* 2. declaraties: de aankoop of terugbetaling is al geboekt via de declaratie */
   const dc = decls.filter(d => ['ingediend', 'goedgekeurd', 'terugbetaald'].includes(d.status) && Number(d.amount) > 0);
@@ -12151,7 +12211,7 @@ function bvEngine(ctx){
     const b = BV_BUILTIN.find(x => x[2] === side && accs.has(x[0]) && x[1].test(t));
     if (b) put(l, { account:b[0] }, 'middel', `Herkend aan de omschrijving (${b[3]})`, 'tekst');
   });
-  return { sug, hist, exist };
+  return { sug, hist, exist, maybeT };
 }
 /* BV-ENGINE-END */
 
@@ -12161,6 +12221,7 @@ const BV_SHORT = { overboeking:'Overboeking', declaratie:'Declaratie', overig:'G
 const BV_STATE = {
   bestaand:      { l:'Al verwerkt (geen nieuwe boeking)', cls:'t-ok', ic:'check' },
   controle:      { l:'Mogelijk al verwerkt - controleer', cls:'t-warn', ic:'alert' },
+  intern:       { l:'Overboeking \u00b7 al verwerkt', cls:'t-mute', ic:'checkc' },
   nader:        { l:'Nader te bepalen', cls:'t-danger', ic:'alert' },
   voorstel:     { l:'Voorstel',         cls:'t-warn',   ic:'sparkle' },
   toegekend:    { l:'Toegekend',        cls:'t-due',    ic:'hourglass' },
@@ -12171,7 +12232,7 @@ const BV_LVL = { hoog:'zeker', middel:'waarschijnlijk' };
 const bvAmtVal = v => (Number(v) || 0).toFixed(2).replace('.', ',');
 const bvBooks = Y => Y > bkFinalThrough() && !bkFinal(Y);            // lopend boekjaar: goedgekeurd = bevestigde post bij Exploitatierekeningen
 const bvScope = () => { const v = S.bvAcct; return v === 1025 || v === 1026 ? v : 0; };
-const bvFilterNow = () => ['todo', 'nader', 'voorstel', 'toegekend', 'goedgekeurd', 'controle', 'bestaand', 'alle'].includes(S.bvFilter) ? S.bvFilter : 'todo';
+const bvFilterNow = () => ['todo', 'nader', 'voorstel', 'toegekend', 'goedgekeurd', 'controle', 'bestaand', 'intern', 'alle'].includes(S.bvFilter) ? S.bvFilter : 'todo';
 const bvPartTxt = p => p.target === 'exploitatie' || (p.account != null && !p.target) ? `${p.account} ${bkAccLabel(Number(p.account))}` : (BV_SHORT[p.target] || '');
 
 /* ---- gegevens: alle jaarregels (voor de voorstellen), indexen en het model per boekjaar ---- */
@@ -12210,10 +12271,12 @@ function bvModel(Y){
     if (row.parts.length){
       const pub = row.parts.some(p => { const it = p.ledger_item_id != null ? led.get(Number(p.ledger_item_id)) : null; return !!(it && it.published_at); });
       row.state = pub ? 'gepubliceerd' : row.parts.every(p => p.status === 'goedgekeurd') ? 'goedgekeurd' : 'toegekend';
+      if (row.state !== 'gepubliceerd' && row.parts.every(p => p.target === 'overboeking')) row.state = 'intern';     // overboeking tussen 1025 en 1026: al verwerkt
     } else {
       row.sug = eng.sug.get(Number(l.id)) || null;
       row.ex = eng.exist.get(Number(l.id)) || null;      // staat al bij Exploitatierekeningen: nooit opnieuw boeken
-      row.state = row.ex ? (row.ex.strong ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
+      row.maybeT = eng.maybeT.has(Number(l.id));
+      row.state = row.sug && row.sug.source === 'overboeking' ? 'intern' : row.ex ? (row.ex.strong ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
     }
     row.shown = row.parts.length ? row.parts : (row.ex ? [{ target:'exploitatie', account:row.ex.best.account, amount, source:'historie' }] : (row.sug ? row.sug.parts : []));
     return row;
@@ -12226,7 +12289,7 @@ function bvVisible(){
   const f = bvFilterNow(), q = bkNorm(S.bvQ || '').replace(',', '.');
   return bvRowsNow().filter(r => bvPass(r, f) && (!q || bkNorm(r.l.label).includes(q) || String(r.amount).includes(q) || bkNL(r.l.op_date).includes(q) || r.shown.some(p => bkNorm(bvPartTxt(p)).includes(q))));
 }
-const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().filter(r => sel.has(r.id)); };
+const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().filter(r => sel.has(r.id) && r.state !== 'intern'); };
 function bvTodo(){
   if (!isTreasurer() || S.ballocMissing) return 0;
   const Y = bkYearNow(); if (!bvBooks(Y)) return 0;
@@ -12294,10 +12357,13 @@ async function bvUndoRow(id){
 
 /* ---- overboekingen tussen 1025 en 1026: altijd aan beide kanten, nooit als kosten ---- */
 function bvPartner(l){
-  const c = bvCents(bvAmtOf(l)), side = bvSideOf(l), o = bvDay(l.op_date); let best = null;
+  const c = bvCents(bvAmtOf(l)), side = bvSideOf(l), o = bvDay(l.op_date), best0 = { x:null, d:99 };
+  const refs = t => { const z = new Set(); (String(t || '').toUpperCase().match(/[A-Z0-9]{10,}/g) || []).forEach(x => { if (/[A-Z]/.test(x) && /\d/.test(x)) z.add(x); }); return z; };
+  const mine = refs(l.label); let best = null;
   (S.bank || []).forEach(x => { if (Number(x.account) === Number(l.account) || bvSideOf(x) === side || bvCents(bvAmtOf(x)) !== c) return;
-    const d = Math.abs(bvDay(x.op_date) - o); if (d <= 5 && (!best || d < best.d)) best = { x, d }; });
-  return best ? best.x : null;
+    let same = false; if (mine.size) refs(x.label).forEach(t => { if (mine.has(t)) same = true; });
+    const d = same ? -1 : Math.abs(bvDay(x.op_date) - o); if ((same || d <= 5) && (!best || d < best.d)) best = { x, d }; });
+  return best ? best.x : best0.x;
 }
 function bvPairAdd(rows, approve){
   const have = new Set(rows.map(x => Number(x.line_id))), idx = bvAllocIdx(), out = rows.slice(), block = [], miss = []; let added = 0;
@@ -12315,10 +12381,15 @@ function bvPairAdd(rows, approve){
 }
 const bvPairMsg = b => `De tegenboeking op ${b.p.account} (${bkNL(b.p.op_date)}) is aan een andere rekening toegekend. Pas die eerst aan, anders klopt de overboeking niet.`;
 function bvTransferNote(){
-  const idx = bvAllocIdx(); let af = 0, bij = 0, n = 0;
-  (S.bank || []).forEach(l => { const p = idx.get(Number(l.id)); if (!p || !p.length || !p.every(x => x.target === 'overboeking')) return; n++; bvSideOf(l) === 'debit' ? af += bvAmtOf(l) : bij += bvAmtOf(l); });
-  if (!n) return ''; af = r2(af); bij = r2(bij); const ok = Math.abs(af - bij) < 0.006;
-  return `<div class="note ${ok ? 'ok' : 'warn'}" style="margin:0 0 12px">${I(ok ? 'checkc' : 'alert')}<span>${ok ? `<b>Overboekingen kloppen:</b> af ${eur2(af)} en bij ${eur2(bij)} zijn gelijk. Ze tellen niet mee bij Exploitatierekeningen.` : `<b>Overboekingen kloppen nog niet:</b> af ${eur2(af)}, bij ${eur2(bij)} (verschil ${eur2(r2(Math.abs(af - bij)))}). Controleer of beide kanten zijn toegekend.`}</span></div>`;
+  const all = bvModel(bkYearNow()), T = all.filter(r => r.state === 'intern');
+  const maybe = all.filter(r => r.maybeT && !r.parts.length && ['nader', 'voorstel', 'controle', 'bestaand'].includes(r.state));
+  let h = '';
+  if (T.length){
+    const af = r2(T.filter(r => r.side === 'debit').reduce((t, r) => t + r.amount, 0)), bij = r2(T.filter(r => r.side === 'credit').reduce((t, r) => t + r.amount, 0)), ok = Math.abs(af - bij) < 0.006;
+    h += `<div class="note ${ok ? 'ok' : 'warn'}" style="margin:0 0 12px">${I(ok ? 'checkc' : 'alert')}<span><b>${Math.ceil(T.length / 2)} ${Math.ceil(T.length / 2) === 1 ? 'overboeking' : 'overboekingen'} tussen 1025 en 1026</b> (${T.length} bankregels: ${eur2(af)} af, ${eur2(bij)} bij) zijn automatisch herkend en al verwerkt, omdat beide rekeningen los zijn ingeladen. Je hoeft ze niet toe te kennen en ze tellen niet mee bij Exploitatierekeningen.${ok ? '' : ' Af en bij zijn niet gelijk. Dat kan kloppen als een overboeking over de jaarwisseling loopt. Anders ontbreekt er een regel.'}</span></div>`;
+  }
+  if (maybe.length) h += `<div class="note warn" style="margin:0 0 12px">${I('alert')}<span><b>${maybe.length} ${maybe.length === 1 ? 'regel lijkt' : 'regels lijken'} een overboeking</b>, maar de tegenboeking is niet gevonden. Laad eerst de CSV van 1025 \u00e9n van 1026 in bij Bankrekeningen. Daarna zie je ze hier automatisch als overboeking.</span></div>`;
+  return h;
 }
 const bvLineOfItem = itemId => { const a = (S.balloc || []).find(x => x.ledger_item_id != null && Number(x.ledger_item_id) === Number(itemId)); return a ? Number(a.line_id) : null; };
 
@@ -12332,14 +12403,16 @@ function bvAssignHtml(r){
 }
 function bvRowHtml(r){
   const st = BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
-  const why = r.ex && !r.parts.length ? `<small class="bv-why">${I('search', 'xs')}${esc(bvExLine(r.ex.best))}</small>`
+  const why = r.state === 'intern' ? `<small class="bv-why">${I('refresh', 'xs')}${esc(r.sug && !r.parts.length ? r.sug.reason : 'Toegekend als overboeking tussen 1025 en 1026')}</small>`
+    : r.maybeT && !r.parts.length && !r.ex ? `<small class="bv-why">${I('alert', 'xs')}Lijkt een overboeking tussen 1025 en 1026, maar de tegenboeking staat niet in het andere bestand. Laad ook die rekening in bij Bankrekeningen.</small>`
+    : r.ex && !r.parts.length ? `<small class="bv-why">${I('search', 'xs')}${esc(bvExLine(r.ex.best))}</small>`
     : r.state === 'voorstel' && r.sug ? `<small class="bv-why">${I('sparkle', 'xs')}${esc(r.sug.reason)}</small>`
     : r.broken ? `<small class="bv-why">${I('alert', 'xs')}De verdeling klopte niet meer met het bedrag. Verdeel opnieuw.</small>`
     : r.parts.length && r.parts[0].note && r.parts.length === 1 ? `<small>${esc(r.parts[0].note)}</small>` : '';
-  const undo = ['toegekend', 'goedgekeurd'].includes(r.state) ? `<button type="button" class="btn ghost sm bv-undo" data-act="bv-row-undo" data-id="${r.id}">${I('refresh', 'xs')}Ongedaan maken</button>` : '';
+  const undo = r.parts.length && r.state !== 'gepubliceerd' ? `<button type="button" class="btn ghost sm bv-undo" data-act="bv-row-undo" data-id="${r.id}">${I('refresh', 'xs')}Ongedaan maken</button>` : '';
   const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>` : '';
   return `<div class="bv-r ${r.side === 'credit' ? 'c' : 'd'} s-${r.state}${sel ? ' sel' : ''}" role="row" data-id="${r.id}">
-    <label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>
+    ${r.state === 'intern' ? '<span class="bv-cb" aria-hidden="true"></span>' : `<label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>`}
     <div class="bv-dt"><span>${bkNL(r.l.op_date)}</span><em>${r.acc}</em></div>
     <div class="bv-ds" data-act="bv-open" data-id="${r.id}"><span class="dsc">${r.l.label ? esc(r.l.label) : '<span class="muted">(geen omschrijving)</span>'}</span>${why}</div>
     <div class="bv-am">${r.side === 'credit' ? '+' : '\u2212'}${bkFmt(r.amount)}</div>
@@ -12371,7 +12444,7 @@ function bvBarHtml(){
 }
 function bvSummaryHtml(rows, Y){
   const sum = {}; const add = (acc, k, v) => { (sum[acc] = sum[acc] || { ok:0, open:0 })[k] += v; };
-  rows.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie' || p.account == null) return;
+  rows.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie' || p.account == null || ['intern', 'bestaand', 'controle'].includes(r.state)) return;
     const a = Number(p.account), sg = (a >= 8000 ? (r.side === 'credit' ? 1 : -1) : (r.side === 'debit' ? 1 : -1)) * Number(p.amount);
     add(a, ['goedgekeurd', 'gepubliceerd'].includes(r.state) ? 'ok' : 'open', sg); }));
   const keys = Object.keys(sum).map(Number).sort((a, b) => a - b); if (!keys.length) return '';
@@ -12388,7 +12461,7 @@ function renderBkVerdeel(){
   if (S.ylAll === undefined && !miss) bvYlLoad();
   const chip = (k, l) => `<button type="button" class="${f === k ? 'on' : ''}" data-act="bv-filter" data-v="${k}">${l}${cnt(k) ? ` <span class="cnt">${cnt(k)}</span>` : ''}</button>`;
   const seg = `<div class="segctl bk-seg bk-seg2" role="group" aria-label="Bankrekening">${[[0, 'Beide'], [1025, '1025 <span class="cm">CM </span>Courant'], [1026, '1026 <span class="cm">CM </span>Livret Bleu']].map(([a, l]) => `<button type="button" class="${a === sc ? 'on' : ''}" data-act="bv-acct" data-acc="${a}">${l}</button>`).join('')}</div>`;
-  const done = cnt('goedgekeurd') + cnt('bestaand'), tot = rows.length, pct = tot ? Math.round(done / tot * 100) : 0;
+  const done = cnt('goedgekeurd') + cnt('bestaand'), tot = rows.filter(r => r.state !== 'intern').length, pct = tot ? Math.round(done / tot * 100) : 0;
   const missNote = miss ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${adm ? 'Het verdelen van bankregels staat nog niet aan. Voer <b>15-bankverdeling.sql</b> \u00e9\u00e9n keer uit in Supabase (SQL Editor, via Beheer \u2192 Overdracht) en ververs de app.' : 'Het verdelen van bankregels staat nog niet aan in de database. Vraag Beheer om <b>15-bankverdeling.sql</b> uit te voeren.'}</span></div>` : '';
   const info = fin ? `<div class="note" style="margin:0 0 12px">${I('info')}<span><b>Boekjaar ${Y} is definitief.</b> Je legt hier vast bij welke rekening een bankregel hoort. De cijfers veranderen niet.</span></div>`
     : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span>Een goedgekeurde regel komt als bevestigde post bij <button type="button" class="tlink" data-act="bk-tab" data-v="expl">Exploitatierekeningen</button>. Daar publiceer je ze.</span></div>`;
@@ -12404,12 +12477,12 @@ function renderBkVerdeel(){
         <div class="stat"><div class="l">Goedgekeurd</div><div class="v">${done}<small>van ${tot}</small></div><div class="s">${pct}% klaar</div></div></div></div>
     ${missNote}${loading}${miss ? '' : info}${miss ? '' : bvTransferNote()}
     ${miss ? '' : bvSummaryHtml(rows, Y)}
-    <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('controle', 'Controleren')}${chip('bestaand', 'Al verwerkt')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
+    <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('controle', 'Controleren')}${chip('bestaand', 'Al verwerkt')}${chip('intern', 'Overboekingen')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
         <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
         <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
       <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
-      <p class="small muted bk-hint">${I('info', 'xs')}Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen.</p></div></div>`;
+      <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen.</p></div></div>`;
 }
 function bvListRefresh(){ const b = $('bvList'); if (b) b.innerHTML = bvListHtml(); bvBarRefresh(); }
 function bvBarRefresh(){
@@ -12465,6 +12538,7 @@ function bvOpen(id){
   const parts = (base.length ? base : [{ target:'exploitatie', account:null }]).map(p => ({ target:p.target || 'exploitatie', account:p.account != null ? Number(p.account) : null, amount:Number(p.amount) || r.amount, note:p.note || '', source:r.parts.length ? (p.source || 'handmatig') : (p.source || 'voorstel'), year_line_id:p.year_line_id != null ? p.year_line_id : null }));
   const tok = bvTokens(r.l.label).slice().sort((a, b) => b.length - a.length)[0] || '';
   S._bvE = { id:r.id, amount:r.amount, side:r.side, parts, lock, tok, state:r.state, books };
+  const intHtml = r.state === 'intern' ? `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span><b>Overboeking tussen 1025 en 1026.</b> ${r.parts.length ? 'Deze regel is toegekend als overboeking.' : 'Deze regel is automatisch herkend en al verwerkt: de andere kant staat in de andere rekening.'} Er komt niets bij Exploitatierekeningen. Is dit toch geen overboeking? Kies dan hieronder een exploitatierekening.</span></div>` : '';
   const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Staat al bij Exploitatierekeningen' : 'Mogelijk al verwerkt'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel is herkend en wordt niet opnieuw geboekt. Leg hem eventueel vast als al verwerkt.' : 'Vergelijk de bankregel met wat al is geboekt. Is het dezelfde post, leg hem dan vast als al verwerkt. Er komt dan geen tweede boeking bij.'}</p>${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
   const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
   const stored = r.parts[0];
@@ -12479,7 +12553,7 @@ function bvOpen(id){
     <div class="dkvs" style="margin:6px 0 10px"><div class="dkv"><span>Datum</span><b>${bkNL(r.l.op_date)}</b></div><div class="dkv"><span>Rekening</span><b>${r.acc} ${esc(info.label)}</b></div>
       <div class="dkv"><span>Omschrijving</span><b>${esc(r.l.label || '(geen)')}</b></div><div class="dkv"><span>${r.side === 'credit' ? 'Bij (crédit)' : 'Af (débit)'}</span><b>${eur2(r.amount)}</b></div></div>
     ${stTxt ? `<p class="small" style="margin:0 0 8px;color:var(--ink2)">${stTxt}</p>` : ''}${hint}
-    ${exHtml}${forceOpen ? '<details class="bv-force"><summary>Het is een nieuwe boeking: toch toekennen</summary>' : ''}
+    ${intHtml}${exHtml}${forceOpen ? '<details class="bv-force"><summary>Het is een nieuwe boeking: toch toekennen</summary>' : ''}
     <div id="bvParts">${bvPartsHtml()}</div><div id="bvRestBox">${bvRestHtml()}</div>
     ${lock ? '' : `<div class="bk-tools" style="margin:2px 0 8px"><button type="button" class="btn ghost sm" data-act="bv-part-add">${I('plus', 'sm')}Verdelen over meer rekeningen</button></div>
     <label class="tgl bf" style="margin:8px 0 0"><input type="checkbox" id="bvRem"><span class="trk"></span><span class="tx">Onthoud voor vergelijkbare regels<small>Volgende keer stelt de app deze rekening voor als de omschrijving dit bevat.</small></span></label>
@@ -13079,6 +13153,114 @@ document.addEventListener('keydown', e => {
   }
 }, true);
 
+
+/* ============================== RONDLEIDING (eerste keer openen, opnieuw te starten onder Instellingen) ============================== */
+const tourKey = () => 'tourDone_' + (S.me ? (S.me.role === 'gast' ? 'GAST' : myCode()) : '');
+function tourSteps(){
+  const mem = isMember(), adm = isAdmin(), trs = isTreasurer(), s = [];
+  s.push({ t:`Welkom bij ${CONFIG.APP_NAME}`, x:'In een paar korte stappen laten we zien hoe de app werkt. Je kunt altijd op <b>Overslaan</b> tikken. Deze uitleg vind je later terug onder het tandwiel (<b>Instellingen</b>).' });
+  s.push({ t:'Het menu', x: mem ? 'Hier kies je waar je naartoe wilt: <b>Agenda</b>, <b>Klussen</b>, <b>Huis</b>, <b>Prikbord</b> en <b>Eigenaren</b>. Op een telefoon staat het menu onderaan, op een iPad of computer links.' : 'Hier kies je waar je naartoe wilt: <b>Huis</b> of <b>Prikbord</b>. Op een telefoon staat het menu onderaan, op een iPad of computer links.', sel:['.side-nav', '.rail-nav', '#tabbar'] });
+  if (mem){
+    s.push({ tab:'agenda', t:'De agenda', x:'Hier zie je per maand wie er in huis is. Scroll omhoog of omlaag om andere maanden te bekijken.', sel:['#calScroll', '.ag-cal'] });
+    s.push({ tab:'agenda', t:'Verblijf boeken', x:'Wil je komen? Tik op <b>Verblijf boeken</b>, of tik in de kalender eerst je aankomstdag en dan je vertrekdag. Een boeking kan eerst een <b>optie</b> zijn die nog op goedkeuring wacht. Met <b>Afspraak</b> zet je iets anders in de agenda.', sel:['#bookBtn'] });
+    s.push({ tab:'klussen', t:'Klussen', x:'Zie je iets dat gedaan moet worden? Tik op <b>Nieuwe klus</b> en schrijf op wat er moet gebeuren. Dringende klussen staan bovenaan. Is een klus klaar, dan vink je hem af.', sel:['[data-act="chore-form"]'] });
+  }
+  s.push({ tab:'huis', t:'Het huis', x:'Hier staat alles over het huis, met de checklists voor <b>aankomst</b> en <b>vertrek</b>.', sel:['main details.acc', 'main .layout', '#main > :first-child'] });
+  s.push({ tab:'prikbord', t:'Het prikbord', x: mem ? 'Berichten voor de hele familie. Je kunt zelf iets plaatsen en reageren op wat anderen schrijven.' : 'Hier staan de berichten. Je kunt ook zelf iets achterlaten als dat is aangezet.', sel:['#main > :first-child'] });
+  if (mem) s.push({ tab:'eigenaren', t:'Eigenaren', x:'Hier regel je de zaken van de eigenaren: vergaderingen en notulen, <b>declaraties</b> indienen en de cijfers' + (trs ? ', en de boekhouding.' : '.'), sel:['#main > :first-child'] });
+  if (adm) s.push({ tab:'beheer', t:'Beheer', x:'Dit onderdeel ziet alleen Beheer. Hier staan de instellingen, het logboek en het onderhoud van de app.', sel:['#main > :first-child'] });
+  if (mem) s.push({ t:'Meldingen', x:'Met het belletje zie je je meldingen.', sel:['#bellBtn', '.rail-foot [data-act="notif-open"]'] });
+  s.push({ t:'Het tandwiel: Instellingen', x:'Hier maak je de app prettiger: <b>tekst groter</b>, <b>nachtmodus</b>, rustige weergave en je eigen foto. Hier start je ook deze uitleg opnieuw.', sel:['#aaBtn', '.me-btn', '.rail-me'] });
+  s.push({ t:'Klaar!', x:'Veel plezier met de app. Op een telefoon of iPad ververs je de pagina door hem omlaag te trekken. Onderaan elke pagina zie je het versienummer en wat er nieuw is.' });
+  return s;
+}
+function tourMaybe(){
+  if (!S.me) return false; const k = tourKey(); if (S._tourAuto === k) return false; S._tourAuto = k;
+  let seen = false; try{ seen = localStorage.getItem(k) === '1'; }catch{}
+  if (seen || !$('modal').classList.contains('hidden') || $('lb')) return false;
+  tourStart(true); return true;
+}
+function tourStart(auto){
+  if (!S.me || S._tour) return;
+  closeQuick(); S._quickDone = true;
+  const steps = tourSteps().filter(st => !st.tab || navTabs().some(t => t[0] === st.tab));
+  S._tour = { i:0, steps, auto:!!auto, startTab:S.tab, prev:document.activeElement };
+  let o = $('tour'); if (!o){ o = document.createElement('div'); o.id = 'tour'; document.body.appendChild(o); }
+  o.className = 'noel'; o.innerHTML = '<div class="tour-spot" id="tourSpot"></div><div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX" tabindex="-1"></div>';
+  tourShow(0);
+}
+function tourGoTab(k){
+  if (S.tab !== k){ leaveTab(S.tab); S.tab = k; try{ sessionStorage.setItem('tab', k); history.replaceState({ tab:k }, ''); }catch{} }
+  render(); pageTop();
+}
+function tourFind(sels){
+  for (const q of sels || []){
+    for (const el of document.querySelectorAll(q)){
+      const r = el.getBoundingClientRect();
+      if (r.width > 6 && r.height > 6 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(el).visibility !== 'hidden') return el;
+    }
+  }
+  return null;
+}
+async function tourShow(i, again){
+  const T = S._tour; if (!T) return; T.i = i; const st = T.steps[i], last = i === T.steps.length - 1;
+  if (!again && st.tab && S.tab !== st.tab){ tourGoTab(st.tab); await new Promise(r => setTimeout(r, 220)); }
+  else if (!again) await new Promise(r => setTimeout(r, 30));
+  if (S._tour !== T) return;
+  const card = $('tourCard'), spot = $('tourSpot'), o = $('tour'); if (!card || !spot) return;
+  card.innerHTML = `<div class="tour-top"><span class="tour-step">Stap ${i + 1} van ${T.steps.length}</span><span class="tour-dots" aria-hidden="true">${T.steps.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'dn' : ''}"></i>`).join('')}</span></div>
+    <h3 id="tourT">${st.t}</h3><p id="tourX">${st.x}</p>
+    <div class="tour-btns${i > 0 ? ' two' : ''}">${i > 0 ? `<button type="button" class="btn ghost" data-act="tour-back">${I('left', 'sm')}Terug</button>` : ''}<button type="button" class="btn" data-act="tour-next">${last ? 'Klaar' : (i === 0 ? 'Start' : 'Volgende')}</button></div>${last ? '' : '<div class="tour-skipw"><button type="button" class="tour-skip" data-act="tour-skip">Overslaan</button></div>'}`;
+  let el = st.sel ? tourFind(st.sel) : null;
+  if (el){ try{ el.scrollIntoView({ block:'nearest', inline:'nearest' }); }catch{} el = tourFind([]) || el; }
+  const vw = innerWidth, vh = innerHeight, cw = Math.min(400, vw - 24);
+  card.style.width = cw + 'px'; card.dataset.arrow = '';
+  let left, top;
+  if (el){
+    const r = el.getBoundingClientRect(), pad = 8;
+    const x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad), w = Math.min(vw - 8, r.width + pad * 2) - Math.max(0, 4 - (r.left - pad)), h = Math.min(vh - 8, r.height + pad * 2) - Math.max(0, 4 - (r.top - pad));
+    Object.assign(spot.style, { left:x + 'px', top:y + 'px', width:Math.max(20, w) + 'px', height:Math.max(20, h) + 'px' }); o.className = '';
+    const ch = card.offsetHeight, big = h > vh * .5, below = vh - (y + h) - 14, above = y - 14;
+    if (!big && below >= ch){ top = y + h + 14; card.dataset.arrow = 'up'; }
+    else if (!big && above >= ch){ top = y - 14 - ch; card.dataset.arrow = 'down'; }
+    else if (vw - (x + w) - 14 >= cw){ left = x + w + 14; top = Math.min(Math.max(12, y), vh - ch - 12); card.dataset.arrow = 'left'; }
+    else if (x - 14 >= cw){ left = x - 14 - cw; top = Math.min(Math.max(12, y), vh - ch - 12); card.dataset.arrow = 'right'; }
+    else top = (y + h / 2 < vh / 2) ? Math.max(12, vh - ch - 12) : 12;
+    if (left === undefined) left = Math.min(Math.max(12, x + w / 2 - cw / 2), vw - cw - 12);
+    card.style.setProperty('--ax', Math.min(Math.max(18, x + w / 2 - left - 8), cw - 34) + 'px');
+    card.style.setProperty('--ay', Math.min(Math.max(18, y + Math.min(h, 120) / 2 - top - 8), ch - 34) + 'px');
+  } else {
+    o.className = 'noel'; Object.assign(spot.style, { left:'50%', top:'50%', width:'0px', height:'0px' });
+    const ch = card.offsetHeight; left = (vw - cw) / 2; top = Math.max(12, (vh - ch) / 2);
+  }
+  card.style.left = left + 'px'; card.style.top = Math.max(12, top) + 'px';
+  if (!again){ try{ card.focus({ preventScroll:true }); }catch{} }
+}
+function tourNext(){ const T = S._tour; if (!T) return; if (T.i >= T.steps.length - 1) tourEnd(false); else tourShow(T.i + 1); }
+function tourBack(){ const T = S._tour; if (T && T.i > 0) tourShow(T.i - 1); }
+function tourEnd(skipped){
+  const T = S._tour; if (!T) return; S._tour = null;
+  try{ localStorage.setItem(tourKey(), '1'); }catch{}
+  const o = $('tour'); if (o) o.remove();
+  if (T.startTab && S.tab !== T.startTab && navTabs().some(t => t[0] === T.startTab)){ tourGoTab(T.startTab); }
+  const p = T.prev; if (p && p.focus && document.contains(p)) try{ p.focus({ preventScroll:true }); }catch{}
+  if (skipped && T.auto) toast('De uitleg staat onder Instellingen');
+}
+document.addEventListener('keydown', e => {
+  const T = S._tour; if (!T) return;
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); tourEnd(true); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); e.stopPropagation(); tourNext(); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); e.stopPropagation(); tourBack(); }
+  else if (e.key === 'Tab'){
+    const f = [...$('tourCard').querySelectorAll('button')]; if (!f.length) return;
+    const a = document.activeElement, first = f[0], lastB = f[f.length - 1];
+    if (e.shiftKey && (a === first || !$('tourCard').contains(a))){ e.preventDefault(); lastB.focus(); }
+    else if (!e.shiftKey && (a === lastB || !$('tourCard').contains(a))){ e.preventDefault(); first.focus(); }
+  }
+}, true);
+let _tourRz = null;
+addEventListener('resize', () => { if (!S._tour) return; clearTimeout(_tourRz); _tourRz = setTimeout(() => { if (S._tour) tourShow(S._tour.i, true); }, 150); });
+
 /* ============================== TEKST EN WEERGAVE ============================== */
 const TS_MAP = { n:1, l:1.15, xl:1.3 };
 function weergaveApply(k){
@@ -13117,6 +13299,10 @@ ${(!out && code !== 'GAST') ? `<div class="card set-sec"><div class="sec-h"><div
       <label class="tgl bf" style="margin-top:20px"><input type="checkbox" id="nightOn" data-change="night-set" ${night ? 'checked' : ''}><span class="trk"></span><span class="tx">Nachtmodus<small>Zwarte achtergrond met lichte tekst. Prettig in het donker.</small></span></label>
       <label class="tgl bf" style="margin-top:16px"><input type="checkbox" id="calmOn" data-change="calm-set" ${calm ? 'checked' : ''}><span class="trk"></span><span class="tx">Rustige weergave<small>Effen vlakken, sterker contrast en niets dat beweegt.</small></span></label>
       <div class="wg-demo"><b>Zo ziet tekst eruit</b>Helen & Toon zijn in huis tot vrijdag 19 juni. Daarna komen Rita & Paul.</div></div>
+    ${out ? '' : `<div class="card set-sec"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('info', 'sm')}</span><h3>Uitleg en versie</h3></div></div>
+      <p class="set-hint" style="margin:0 0 12px">Loop de belangrijkste onderdelen van de app nog een keer door.</p>
+      <button type="button" class="btn tonal block" data-act="tour-start">${I('sparkle', 'sm')}Uitleg van de app bekijken</button>
+      <button type="button" class="btn ghost block" style="margin-top:10px" data-act="ver-open">${I('info', 'sm')}Versie ${esc(APP_VERSION)}: wat is nieuw?</button></div>`}
     <button type="button" class="btn block lg" data-act="close">${I('check', 'sm')}Klaar</button>
     ${out ? '' : `<button type="button" class="btn danger-ghost block set-logout" style="margin-top:12px" data-act="logout">${I('logout', 'sm')}Uitloggen</button>`}`);
   S._pop = 'settings';
@@ -13785,6 +13971,14 @@ document.addEventListener('click', async e => {
       case 'quick-never': quickSet(false); closeQuick(); toast('Snelle taken staan uit. Zet ze weer aan via Instellingen.'); break;
       case 'quick-go': quickGo(el.dataset.go); break;
       case 'quick-open': closeModal(); openQuick(); break;
+      case 'tour-start': closeModal(); setTimeout(() => tourStart(false), 200); break;
+      case 'tour-next': tourNext(); break;
+      case 'tour-back': tourBack(); break;
+      case 'tour-skip': tourEnd(true); break;
+      case 'ver-open': verOpen(); break;
+      case 'ver-check': verManual(); break;
+      case 'ver-update': toast('Nieuwe versie wordt geladen\u2026'); hardReload(); break;
+      case 'ver-later': if (S._newVer) S._verBarHideNew = S._newVer.build; else S._verBarHideJust = true; verBarRender(); break;
     case 'ask': { const r = S._ask; S._ask = null; closeModal(); if (r) r(el.dataset.v==='1'); break; }
     case 'pick-login': pickLogin(el.dataset.key); break;
     case 'do-login': doLogin(); break;
@@ -14126,15 +14320,96 @@ function dfEnhance(root){
 })();
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
-const APP_BUILD = '20261214-0700';
-async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
+/* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
+const APP_VERSION = '1.0';
+const APP_BUILD = '20261217-1400';
+/*CHG-START*/const APP_CHANGES = [
+ {
+  "v": "1.0",
+  "d": "2026-12-17",
+  "nieuw": [
+   "Uitleg bij de eerste keer openen: een korte rondleiding langs de belangrijkste onderdelen. Opnieuw bekijken kan via het tandwiel (Instellingen).",
+   "Onderaan de app staat nu het versienummer. Tik erop om te zien wat er is veranderd. De app meldt het ook als er een nieuwe versie is.",
+   "Bank verdelen: overboekingen tussen 1025 en 1026 worden automatisch herkend en zijn al verwerkt. Je hoeft ze niet toe te kennen.",
+   "Bank verdelen: staat een bankregel mogelijk al bij Exploitatierekeningen, dan zie je die post naast de bankregel. Je kunt hem vastleggen als al verwerkt, zonder dubbele boeking.",
+   "Bank verdelen: een toewijzing kun je per regel ongedaan maken."
+  ],
+  "beter": [],
+  "fix": [
+   "Bankregels inladen (1025 en 1026): negatieve bedragen in de kolom Débit worden nu als af gezien in plaats van als bij.",
+   "Regels die al bij Exploitatierekeningen staan worden na herkenning niet meer opnieuw geboekt."
+  ]
+ }
+];/*CHG-END*/
+async function verRemote(){          // haalt de versie op die nu op de website staat
   try{
-    if (location.protocol === 'file:') return false;
+    if (location.protocol === 'file:') return null;
     const u = new URL(location.href); u.hash = ''; u.searchParams.set('chk', Date.now());
-    const r = await fetch(u.toString(), { cache:'no-store' }); if (!r.ok) return false;
-    const m = (await r.text()).match(new RegExp('const APP_' + 'BUILD = \'([^\']+)\''));
-    return !!(m && m[1] !== APP_BUILD);
-  }catch{ return false; }
+    const r = await fetch(u.toString(), { cache:'no-store' }); if (!r.ok) return null;
+    const t = await r.text(), b = t.match(new RegExp('const APP_' + 'BUILD = \'([^\']+)\'')), v = t.match(new RegExp('const APP_' + 'VERSION = \'([^\']+)\''));
+    if (!b) return null;
+    let ch = null; const c = t.match(new RegExp('/\\*CHG-' + 'START\\*/\\s*const APP_' + 'CHANGES = ([\\s\\S]*?);\\s*/\\*CHG-' + 'END\\*/'));
+    try{ if (c) ch = JSON.parse(c[1]); }catch{}
+    return { build:b[1], version:v ? v[1] : '', changes:ch };
+  }catch{ return null; }
+}
+async function newerVersion(){        // staat er op de website een nieuwere versie van de app?
+  const r = await verRemote(); return !!(r && r.build > APP_BUILD);
+}
+async function verCheck(){
+  const r = await verRemote(); S._verChecked = Date.now(); S._verOk = !!r;
+  S._newVer = r && r.build > APP_BUILD ? r : null;
+  verBarRender(); appFootRender(); return r;
+}
+function verStart(){                   // controleren na het openen, daarna elk kwartier en als je terugkomt in de app
+  if (S._verTimer) return; S._verTimer = true;
+  setTimeout(() => { if (S.me) verCheck(); }, 5000);
+  setInterval(() => { if (S.me && document.visibilityState === 'visible') verCheck(); }, 15 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (S.me && document.visibilityState === 'visible' && Date.now() - (S._verChecked || 0) > 5 * 60 * 1000) verCheck(); });
+}
+function verJustUpdated(){             // na een update: even laten weten dat de app is bijgewerkt
+  try{
+    const seen = localStorage.getItem('appVerSeen');
+    if (seen && seen !== APP_VERSION) S._verJust = { from:seen };
+    localStorage.setItem('appVerSeen', APP_VERSION);
+  }catch{}
+}
+function appFootRender(){
+  const f = $('appFoot'); if (!f) return;
+  if (!S.me){ f.classList.add('hidden'); return; }
+  f.classList.remove('hidden');
+  f.innerHTML = `<button type="button" class="foot-ver" data-act="ver-open" aria-label="Versie ${esc(APP_VERSION)}. Tik om te zien wat er nieuw is">${I('info', 'xs')}<span>${esc(CONFIG.APP_NAME)} \u00b7 versie ${esc(APP_VERSION)}</span><span class="fv-l">Wat is nieuw?</span>${S._newVer ? `<span class="fv-new">Nieuwe versie beschikbaar</span>` : ''}</button>`;
+}
+function verBarRender(){
+  let b = $('verBar'); const nv = S._newVer, jb = S._verJust;
+  if (!S.me || (!nv && !jb) || (nv ? S._verBarHideNew === nv.build : S._verBarHideJust)){ if (b) b.classList.add('hidden'); return; }
+  if (!b){ b = document.createElement('div'); b.id = 'verBar'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+  const top = nv && nv.changes && nv.changes[0] ? [].concat(nv.changes[0].nieuw || [], nv.changes[0].beter || [], nv.changes[0].fix || []).slice(0, 2) : [];
+  b.innerHTML = nv
+    ? `<div class="vb-h">${I('refresh', 'sm')}<span><b>Er is een nieuwe versie van de app${nv.version ? ' (' + esc(nv.version) + ')' : ''}.</b> Werk bij om de nieuwste verbeteringen te krijgen. Maak eerst af waar je mee bezig bent.${top.length ? `<small>${top.map(esc).join(' \u00b7 ')}</small>` : ''}</span></div>
+       <div class="vb-b"><button type="button" class="btn sm" data-act="ver-update">Nu bijwerken</button><button type="button" class="btn ghost sm" data-act="ver-open">Wat is nieuw?</button><button type="button" class="iconbtn" data-act="ver-later" aria-label="Later">${I('x')}</button></div>`
+    : `<div class="vb-h">${I('checkc', 'sm')}<span><b>De app is bijgewerkt naar versie ${esc(APP_VERSION)}.</b></span></div>
+       <div class="vb-b"><button type="button" class="btn ghost sm" data-act="ver-open">Wat is nieuw?</button><button type="button" class="iconbtn" data-act="ver-later" aria-label="Sluiten">${I('x')}</button></div>`;
+  b.classList.remove('hidden');
+}
+function verOpen(){
+  const nv = S._newVer, tg = { nieuw:['Nieuw', 't-ok'], beter:['Verbeterd', 't-due'], fix:['Opgelost', 't-warn'] };
+  const grp = c => ['nieuw', 'beter', 'fix'].filter(k => (c[k] || []).length).map(k => `<div class="vr-g"><span class="tag ${tg[k][1]} nodot">${tg[k][0]}</span><ul>${c[k].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const ver = c => `<div class="vr-v"><h3>Versie ${esc(c.v)}<small>${c.d ? bkNL(c.d) : ''}</small></h3>${grp(c)}</div>`;
+  const file = location.protocol === 'file:';
+  const status = nv
+    ? `<div class="note warn" style="margin:0 0 12px">${I('refresh')}<span><b>Er is een nieuwe versie${nv.version ? ' (' + esc(nv.version) + ')' : ''}.</b> Je gebruikt nu versie ${esc(APP_VERSION)}.</span></div><button type="button" class="btn block lg" data-act="ver-update">${I('refresh', 'sm')}Nu bijwerken</button>
+       ${nv.changes && nv.changes[0] ? `<div class="vr-new"><b>Dit komt erbij in versie ${esc(nv.changes[0].v)}</b>${grp(nv.changes[0])}</div>` : ''}`
+    : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span>Je gebruikt <b>versie ${esc(APP_VERSION)}</b>.${S._verChecked && S._verOk ? ' Dit is de nieuwste versie.' : ''}${file ? ' Controleren op updates kan alleen als de app op internet staat.' : ''}</span></div>
+       ${file ? '' : `<button type="button" class="btn tonal block" data-act="ver-check">${I('refresh', 'sm')}Controleer op updates</button>`}`;
+  openModal('Versie en wat is nieuw', `${status}<div class="vr-list"><h3 class="vr-h">Eerdere wijzigingen</h3>${APP_CHANGES.map(ver).join('')}<p class="small muted" style="margin:10px 2px 0">Voor 17 december 2026 werd er geen versielijst bijgehouden. Technische versie: ${esc(APP_BUILD)}.</p></div><button type="button" class="btn block lg" style="margin-top:16px" data-act="close">${I('checkc', 'sm')}Sluiten</button>`);
+  S._verJust = null; verBarRender();
+}
+async function verManual(){
+  if (location.protocol === 'file:') return toast('Controleren kan alleen als de app op internet staat');
+  busy(true); const r = await verCheck(); busy(false);
+  if (!r) toast('Controleren lukte niet. Probeer het later nog eens', true); else toast(S._newVer ? 'Er is een nieuwe versie beschikbaar' : 'Je hebt de nieuwste versie');
+  if (!$('modal').classList.contains('hidden')) verOpen();
 }
 async function hardReload(){          // zelfde als "App verversen" voor Beheer, maar zonder vraag; je blijft op dezelfde pagina
   try{ sessionStorage.setItem('ptrTab', S.tab || ''); sessionStorage.setItem('justRefreshed', '1'); }catch{}
@@ -14158,7 +14433,7 @@ async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je 
   document.body.appendChild(el);
   const ic = el.querySelector('.ptr-ic'), tx = el.querySelector('.ptr-tx'), TH = 64, MAX = 120, ICON = ic.innerHTML, OK = I('check', 'sm');
   let st = null, working = false;
-  const BLOCK = '#calScroll, .list-scroll, .per-scroll, .pop-per, .ychips, .segctl, .acc-sc, .al-list, [data-noptr], input, textarea, select, #lb, #mm, #pop';
+  const BLOCK = '#tour, #verBar, #calScroll, .list-scroll, .per-scroll, .pop-per, .ychips, .segctl, .acc-sc, .al-list, [data-noptr], input, textarea, select, #lb, #mm, #pop';
   const scrolled = t => {
     if ((document.scrollingElement || document.documentElement).scrollTop > 0) return true;
     for (let n = t; n && n !== document.body && n !== document.documentElement; n = n.parentElement){
