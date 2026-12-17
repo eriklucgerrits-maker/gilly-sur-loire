@@ -11991,6 +11991,8 @@ function bvEngine(ctx){
 const BV_SPECIAL = { overboeking:'Overboeking tussen 1025 en 1026', declaratie:'Declaratie (al geboekt)', overig:'Geen exploitatie (overig)' };
 const BV_SHORT = { overboeking:'Overboeking', declaratie:'Declaratie', overig:'Geen exploitatie' };
 const BV_STATE = {
+  bestaand:      { l:'Al verwerkt (geen nieuwe boeking)', cls:'t-ok', ic:'check' },
+  controle:      { l:'Mogelijk al verwerkt - controleer', cls:'t-warn', ic:'alert' },
   nader:        { l:'Nader te bepalen', cls:'t-danger', ic:'alert' },
   voorstel:     { l:'Voorstel',         cls:'t-warn',   ic:'sparkle' },
   toegekend:    { l:'Toegekend',        cls:'t-due',    ic:'hourglass' },
@@ -12040,14 +12042,19 @@ function bvModel(Y){
     if (row.parts.length){
       const pub = row.parts.some(p => { const it = p.ledger_item_id != null ? led.get(Number(p.ledger_item_id)) : null; return !!(it && it.published_at); });
       row.state = pub ? 'gepubliceerd' : row.parts.every(p => p.status === 'goedgekeurd') ? 'goedgekeurd' : 'toegekend';
-    } else { row.sug = eng.sug.get(Number(l.id)) || null; row.state = row.sug ? 'voorstel' : 'nader'; }
+    } else {
+      row.sug = eng.sug.get(Number(l.id)) || null;
+      const match = eng.hist.get(Number(l.id));
+      // Existing exploitation year lines are not new bookings. Ambiguous matches are held for review.
+      row.state = match ? (match.d <= 3 && !match.alt ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
+    }
     row.shown = row.parts.length ? row.parts : (row.sug ? row.sug.parts : []);
     return row;
   }).sort((a, b) => (a.l.op_date < b.l.op_date ? -1 : a.l.op_date > b.l.op_date ? 1 : 0) || a.acc - b.acc || (a.l.seq - b.l.seq) || a.id - b.id);
   S._bvModK = key; return S._bvMod = rows;
 }
 const bvRowsNow = () => { const Y = bkYearNow(), sc = bvScope(); return bvModel(Y).filter(r => !sc || r.acc === sc); };
-const bvPass = (r, f) => f === 'alle' || (f === 'todo' ? ['nader', 'voorstel', 'toegekend'].includes(r.state) : f === 'goedgekeurd' ? ['goedgekeurd', 'gepubliceerd'].includes(r.state) : r.state === f);
+const bvPass = (r, f) => f === 'alle' || (f === 'todo' ? ['nader', 'voorstel', 'toegekend', 'controle'].includes(r.state) : f === 'goedgekeurd' ? ['goedgekeurd', 'gepubliceerd'].includes(r.state) : r.state === f);
 function bvVisible(){
   const f = bvFilterNow(), q = bkNorm(S.bvQ || '').replace(',', '.');
   return bvRowsNow().filter(r => bvPass(r, f) && (!q || bkNorm(r.l.label).includes(q) || String(r.amount).includes(q) || bkNL(r.l.op_date).includes(q) || r.shown.some(p => bkNorm(bvPartTxt(p)).includes(q))));
@@ -12056,8 +12063,7 @@ const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().f
 function bvTodo(){
   if (!isTreasurer() || S.ballocMissing) return 0;
   const Y = bkYearNow(); if (!bvBooks(Y)) return 0;
-  const idx = bvAllocIdx();      // zonder de voorstellen te berekenen: regels waarvan de verdeling nog niet is goedgekeurd
-  return (S.bank || []).filter(l => { if (l.year !== Y) return false; const p = idx.get(Number(l.id)); return !(p && p.length && p.every(x => x.status === 'goedgekeurd')); }).length;
+  return bvModel(Y).filter(r => ['nader', 'voorstel', 'toegekend', 'controle'].includes(r.state)).length;
 }
 const bvMiniTag = l => { const p = bvAllocIdx().get(Number(l.id)); if (!p || !p.length) return ''; const ok = p.every(x => x.status === 'goedgekeurd');
   return `<small class="bv-mini ${ok ? 'ok' : ''}">${I(ok ? 'check' : 'hourglass', 'xs')}${esc(p.length > 1 ? `Verdeeld over ${p.length} rekeningen` : bvPartTxt(p[0]))} \u00b7 ${ok ? 'goedgekeurd' : 'toegekend'}</small>`; };
@@ -12246,6 +12252,7 @@ function bvRestLive(){ const e = S._bvE; if (!e) return; const cur = bvReadParts
 const bvPayload = p => ({ target:p.target, account:p.target === 'exploitatie' ? p.account : null, amount:p.amount, note:p.note || '', source:p.source || 'handmatig', year_line_id:p.year_line_id != null ? p.year_line_id : null });
 async function bvSave(approve){
   const e = S._bvE; if (!e || !isTreasurer() || e.lock) return;
+  if (['bestaand', 'controle'].includes((bvModel(bkYearNow()).find(r => r.id === e.id) || {}).state)) return toast('Deze bankregel is al gevonden in de exploitatie of moet eerst worden gecontroleerd. Er wordt niets dubbel geboekt.', true);
   const parts = bvReadParts(false); if (!parts) return;
   for (let i = 0; i < parts.length; i++){
     const p = parts[i]; if (p.target === 'exploitatie' && !p.account) return toast(parts.length > 1 ? `Kies een rekening bij deel ${i + 1}` : 'Kies een rekeningnummer', true);
@@ -12279,7 +12286,7 @@ async function bvLineAct(kind){
 const bvRowParts = r => (r.parts.length ? r.parts : (r.sug ? r.sug.parts : [])).map(bvPayload);
 async function bvApprove(){
   if (!isTreasurer()) return;
-  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
+  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state) && !bvEng().hist.has(r.id)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
   const skip = sel.length - L.length, books = L.filter(r => bvBooks(r.l.year));
   let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
   const na = L.filter(r => r.state === 'voorstel').length;
@@ -12294,7 +12301,7 @@ async function bvApprove(){
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvTake(){
-  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel'); if (!L.length) return;
+  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel' && !bvEng().hist.has(r.id)); if (!L.length) return;
   busy(true);
   try{
     const r = await sb.rpc('bank_alloc_save', { p_rows:L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), p_approve:false, p_reason:null }); if (r.error) throw r.error;
@@ -12313,6 +12320,7 @@ function bvAssignOpen(){
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">Annuleren</button></div>`);
 }
 async function bvAssignGo(approve){
+  if (bvSelRows().some(r => bvEng().hist.has(r.id))) return toast('Selectie bevat bankregels die al in de exploitatie voorkomen. Geen dubbele boekingen toegestaan.', true);
   const a = S._bvA; if (!a || !isTreasurer()) return; const v = $('bvAsA').value; if (!v) return toast('Kies een rekening', true);
   const note = $('bvAsN').value.trim(), rows = bvModel(bkYearNow()).filter(r => a.ids.includes(r.id));
   const tg = v.startsWith('t:') ? v.slice(2) : 'exploitatie', ac = v.startsWith('a:') ? Number(v.slice(2)) : null;
@@ -12323,6 +12331,7 @@ async function bvAssignGo(approve){
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvGroupAct(kind){
+  if (bvSelRows().some(r => bvEng().hist.has(r.id))) return toast('Selectie bevat mogelijk al verwerkte bankregels. Eerst controleren; geen dubbele boekingen.', true);
   if (!isTreasurer()) return;
   const sel = bvSelRows(), L = kind === 'clear' ? sel.filter(r => r.parts.length && r.state !== 'gepubliceerd') : sel.filter(r => r.state === 'goedgekeurd');
   if (!L.length) return toast(kind === 'clear' ? 'In je selectie staat niets dat gewist kan worden' : 'In je selectie staat niets goedgekeurds', true);
