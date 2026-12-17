@@ -2957,6 +2957,17 @@ html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc) 
 
 /* ---- bank verdelen ---- */
 .bv-tl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.bv-cmp{border:1.5px solid color-mix(in srgb,var(--warn-t,#8A5A00) 45%,var(--line));border-radius:14px;padding:12px;margin:10px 0;background:color-mix(in srgb,var(--warn-t,#8A5A00) 6%,var(--surface))}
+.bv-cmp h4{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}
+.bv-cmp-t{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+.bv-cmp-t th,.bv-cmp-t td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}
+.bv-cmp-t th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.bv-cmp-t th:first-child,.bv-cmp-t td:first-child{width:84px;color:var(--ink2);font-weight:650}
+.bv-cmp-t td.m{background:color-mix(in srgb,#15803D 12%,transparent)}
+.bv-cmp-t td.x{background:color-mix(in srgb,#C2410C 12%,transparent)}
+.bv-force{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}
+.bv-force>summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:44px;display:flex;align-items:center}
+.bv-undo{min-height:36px}
 .bv-all{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:650;position:relative}
 .bv-all input{position:absolute;opacity:0;width:44px;height:44px;left:-8px;top:0;margin:0;cursor:pointer}
 .bv-bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);background:var(--surface);display:grid;place-items:center;transition:background .12s,border-color .12s}
@@ -9927,6 +9938,136 @@ notify pgrst, 'reload schema';
 -- Controle: aantal declaraties per status
 select status, count(*) as aantal from public.declarations group by status order by status;
 `,
+  '18-bank-al-verwerkt.sql': `-- =====================================================================
+-- 18-bank-al-verwerkt.sql  -  Bankregels die al bij Exploitatierekeningen staan niet dubbel boeken
+--   * een bankregel kan worden vastgelegd als "al verwerkt": hij wordt gekoppeld aan de bestaande
+--     jaarregel (Excel) of post, en er komt GEEN tweede post bij Exploitatierekeningen
+--   * goedkeuren van zo'n regel maakt nooit een nieuwe post aan
+--   * ongedaan maken (Toewijzing wissen) haalt de koppeling weg en raakt de bestaande post niet aan
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Run. Volgorde: na 15-bankverdeling.sql.
+-- Veilig om meerdere keren uit te voeren.
+-- =====================================================================
+
+do $$
+begin
+  if to_regclass('public.bank_alloc') is null then
+    raise exception 'Voer eerst 15-bankverdeling.sql uit.';
+  end if;
+end $$;
+
+-- 1. Extra kolommen: is de regel al verwerkt, en aan welke bestaande post hangt hij?
+alter table public.bank_alloc add column if not exists already_booked boolean not null default false;
+alter table public.bank_alloc add column if not exists link_ledger_id bigint;   -- bestaande post bij Exploitatierekeningen (wordt nooit verwijderd door ongedaan maken)
+
+-- 2. Goedkeuren: een al verwerkte regel maakt nooit een nieuwe post aan
+create or replace function public.bank_alloc_approve_line(p_line bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     text := public.app_my_code();
+  v_line public.bank_lines%rowtype;
+  v_amt  numeric(12,2);
+  v_sum  numeric(12,2);
+  v_books boolean;
+  a      public.bank_alloc%rowtype;
+  v_item bigint;
+  v_desc text;
+begin
+  select * into v_line from public.bank_lines where id = p_line;
+  if not found then raise exception 'Deze bankregel bestaat niet meer'; end if;
+  if not exists (select 1 from public.bank_alloc x where x.line_id = p_line and x.status = 'toegekend') then
+    return false;
+  end if;
+  v_amt := case when v_line.credit > 0 then v_line.credit else v_line.debit end;
+  select coalesce(sum(x.amount), 0) into v_sum from public.bank_alloc x where x.line_id = p_line;
+  if abs(v_sum - v_amt) > 0.005 then
+    raise exception 'De verdeling van "%" is niet compleet (% van %)', left(v_line.label, 40), v_sum, v_amt;
+  end if;
+  v_books := public.bank_alloc_books(v_line.year);
+  v_desc := left(coalesce(nullif(trim(v_line.label), ''), 'Bankregel ' || v_line.account::text), 200);
+  if char_length(trim(v_desc)) < 2 then v_desc := 'Bankregel ' || v_line.account::text; end if;
+  perform set_config('app.ledger_audit_off', '1', true);
+  for a in select * from public.bank_alloc x where x.line_id = p_line order by x.id loop
+    v_item := null;
+    if v_books and a.target = 'exploitatie' and not coalesce(a.already_booked, false) then
+      insert into public.ledger_items
+        (year, item_date, description, side, amount, account, account_label, match_status, source, note, batch)
+      values
+        (v_line.year, public.bank_alloc_date(v_line.op_date, v_line.year), v_desc,
+         case when v_line.credit > 0 then 'credit' else 'debet' end,
+         a.amount, a.account, public.bank_alloc_label(a.account, v_line.year), 'bevestigd', 'bank',
+         left('Bank ' || v_line.account::text || coalesce(' · ' || nullif(trim(a.note), ''), ''), 200),
+         'Bankverdeling ' || v_line.account::text)
+      returning id into v_item;
+    end if;
+    update public.bank_alloc
+       set status = 'goedgekeurd', ledger_item_id = v_item, approved_by = me, approved_at = now(), updated_at = now()
+     where id = a.id;
+  end loop;
+  perform set_config('app.ledger_audit_off', '0', true);
+  perform public.ledger_log(v_line.year, 'bank_alloc', 'approve', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                            jsonb_build_object('status', jsonb_build_array('toegekend', 'goedgekeurd')));
+  return true;
+end;
+$$;
+revoke all on function public.bank_alloc_approve_line(bigint) from public, anon, authenticated;
+
+-- 3. Vastleggen als al verwerkt (geen nieuwe post, wel direct goedgekeurd)
+create or replace function public.bank_alloc_mark_booked(p_rows jsonb, p_reason text default null)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     text := public.app_my_code();
+  r      jsonb;
+  v_line public.bank_lines%rowtype;
+  v_amt  numeric(12,2);
+  v_acc  int;
+  v_old  text;
+  n      int := 0;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  if p_rows is null or jsonb_typeof(p_rows) <> 'array' then raise exception 'Verwacht een lijst met bankregels'; end if;
+  perform set_config('app.ledger_reason', coalesce(nullif(trim(p_reason), ''), ''), true);
+  for r in select * from jsonb_array_elements(p_rows) loop
+    select * into v_line from public.bank_lines where id = (r ->> 'line_id')::bigint;
+    if not found then raise exception 'Een bankregel bestaat niet meer. Ververs de pagina.'; end if;
+    v_acc := nullif(r ->> 'account', '')::int;
+    if v_acc is null or v_acc < 100 or v_acc > 9999 or v_acc in (910, 1025, 1026) then
+      raise exception 'Kies een exploitatierekening voor "%"', left(v_line.label, 40);
+    end if;
+    v_amt := case when v_line.credit > 0 then v_line.credit else v_line.debit end;
+    v_old := public.bank_alloc_text(v_line.id);
+    perform public.bank_alloc_unbook(v_line.id);            -- gepubliceerd: fout, de regel staat vast
+    delete from public.bank_alloc where line_id = v_line.id;
+    insert into public.bank_alloc (line_id, year, target, account, amount, status, source, year_line_id, link_ledger_id,
+                                   already_booked, note, assigned_by, assigned_at, approved_by, approved_at)
+    values (v_line.id, v_line.year, 'exploitatie', v_acc, v_amt, 'goedgekeurd', 'historie',
+            nullif(r ->> 'year_line_id', '')::bigint, nullif(r ->> 'link_ledger_id', '')::bigint,
+            true, left(nullif(trim(coalesce(r ->> 'note', '')), ''), 200), me, now(), me, now());
+    perform public.ledger_log(v_line.year, 'bank_alloc', 'assign', left(v_line.account::text || ' ' || coalesce(v_line.label, ''), 120),
+                              jsonb_build_object('verdeling', jsonb_build_array(v_old, 'al verwerkt in ' || v_acc::text)));
+    n := n + 1;
+  end loop;
+  return n;
+end;
+$$;
+revoke all on function public.bank_alloc_mark_booked(jsonb, text) from public, anon;
+grant execute on function public.bank_alloc_mark_booked(jsonb, text) to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Controle: de functie en de kolommen bestaan
+select proname from pg_proc where proname = 'bank_alloc_mark_booked';
+select column_name from information_schema.columns where table_name = 'bank_alloc' and column_name in ('already_booked', 'link_ledger_id');
+`,
   '17-heartbeat.sql': `-- =====================================================================
 -- 17-heartbeat.sql  -  Dagelijkse heartbeat voor de database
 -- Houdt het Supabase-project wakker en laat in Beheer zien dat het werkt.
@@ -11956,6 +12097,33 @@ function bvEngine(ctx){
       `Zelfde bedrag in ${y.account} ${lbl(Number(y.account))}: \u201c${String(y.description || '').slice(0, 40)}\u201d (${when}${h.alt ? ', ook mogelijk een andere rekening' : ''})`, 'historie');
   });
 
+  /* 3b. al verwerkt: dezelfde post staat al bij Exploitatierekeningen (jaarregel uit het Excel-bestand of een post in het lopende jaar) */
+  const exist = new Map(), ownLed = new Set(alloc.filter(a => a.ledger_item_id != null).map(a => Number(a.ledger_item_id)));
+  const linkLed = new Set(alloc.filter(a => a.link_ledger_id != null).map(a => Number(a.link_ledger_id)));
+  const ledBy = new Map();
+  (ctx.ledger || []).forEach(x => { if (ownLed.has(Number(x.id)) || linkLed.has(Number(x.id)) || x.source === 'declaratie' || x.source === 'bank' || !Number(x.amount)) return;
+    const k = bvCents(x.amount); (ledBy.get(k) || ledBy.set(k, []).get(k)).push(x); });
+  const lcand = [];
+  free.forEach(l => {
+    const sg = sug.get(Number(l.id)); if (sg && (sg.source === 'overboeking' || sg.source === 'declaratie')) return;
+    const o = bvDay(l.op_date), v = bvDay(l.value_date), side = bvSideOf(l) === 'credit' ? 'credit' : 'debet';
+    (ledBy.get(bvCents(bvAmtOf(l))) || []).forEach(x => { if (x.side !== side) return; const sd = bvDay(x.item_date); if (sd == null || o == null) return;
+      const d = Math.min(Math.abs(sd - o), v == null ? 999 : Math.abs(sd - v)); if (d <= 10) lcand.push({ lid:Number(l.id), x, d }); });
+  });
+  lcand.sort((a, b) => a.d - b.d || a.lid - b.lid || Number(a.x.id) - Number(b.x.id));
+  const ledOwner = new Map(), ledAll = new Map();
+  lcand.forEach(c => { if (!ledOwner.has(Number(c.x.id))) ledOwner.set(Number(c.x.id), c.lid); (ledAll.get(c.lid) || ledAll.set(c.lid, []).get(c.lid)).push(c); });
+  new Set([...hist.keys(), ...ledAll.keys()]).forEach(lid => {
+    const cs = [], h = hist.get(lid);
+    if (h) cs.push({ kind:'yl', d:h.d, y:h.y, account:Number(h.y.account), alt:!!h.alt });
+    (ledAll.get(lid) || []).forEach(c => { if (ledOwner.get(Number(c.x.id)) === lid && cs.filter(z => z.kind === 'ledger').length < 3) cs.push({ kind:'ledger', d:c.d, x:c.x, account:Number(c.x.account) }); });
+    (per.get(lid) || []).forEach(c => { if (h && Number(c.y.id) === Number(h.y.id)) return; if (cs.length < 5) cs.push({ kind:'yl', d:c.d, y:c.y, account:Number(c.y.account) }); });
+    if (!cs.length) return;
+    cs.sort((a, b) => a.d - b.d || (a.kind === 'ledger' ? -1 : 1));
+    const best = cs[0], amb = (best.kind === 'yl' && best.alt) || cs.some(c => c !== best && c.kind === best.kind && c.d <= best.d + 3);
+    exist.set(lid, { best, cands:cs.slice(0, 4), strong:best.d <= 3 && !amb });
+  });
+
   /* 4. wat we kunnen leren: bevestigde verdelingen en de jaarregels waar een bankregel aan hangt */
   const N = new Map(), K = new Map(), NC = new Map();      // N: gewicht per woord en rekening, NC: in hoeveel regels het woord voorkwam
   const learn = (label, account, w) => { const t = bvTokens(label); if (!t.length || !accs.has(account)) return; bvInc(K, t.slice().sort().join(' '), account, w); t.forEach(x => { bvInc(N, x, account, w); bvInc(NC, x, account, 1); }); };
@@ -11983,7 +12151,7 @@ function bvEngine(ctx){
     const b = BV_BUILTIN.find(x => x[2] === side && accs.has(x[0]) && x[1].test(t));
     if (b) put(l, { account:b[0] }, 'middel', `Herkend aan de omschrijving (${b[3]})`, 'tekst');
   });
-  return { sug, hist };
+  return { sug, hist, exist };
 }
 /* BV-ENGINE-END */
 
@@ -12003,7 +12171,7 @@ const BV_LVL = { hoog:'zeker', middel:'waarschijnlijk' };
 const bvAmtVal = v => (Number(v) || 0).toFixed(2).replace('.', ',');
 const bvBooks = Y => Y > bkFinalThrough() && !bkFinal(Y);            // lopend boekjaar: goedgekeurd = bevestigde post bij Exploitatierekeningen
 const bvScope = () => { const v = S.bvAcct; return v === 1025 || v === 1026 ? v : 0; };
-const bvFilterNow = () => ['todo', 'nader', 'voorstel', 'toegekend', 'goedgekeurd', 'alle'].includes(S.bvFilter) ? S.bvFilter : 'todo';
+const bvFilterNow = () => ['todo', 'nader', 'voorstel', 'toegekend', 'goedgekeurd', 'controle', 'bestaand', 'alle'].includes(S.bvFilter) ? S.bvFilter : 'todo';
 const bvPartTxt = p => p.target === 'exploitatie' || (p.account != null && !p.target) ? `${p.account} ${bkAccLabel(Number(p.account))}` : (BV_SHORT[p.target] || '');
 
 /* ---- gegevens: alle jaarregels (voor de voorstellen), indexen en het model per boekjaar ---- */
@@ -12026,9 +12194,9 @@ function bvLedMap(){
   const m = new Map(); (S.ledger || []).forEach(x => m.set(Number(x.id), x)); S._bvLMs = S.ledger; return S._bvLM = m;
 }
 function bvEng(){
-  const k = [S.bank, S.balloc, S.ylAll, S.decls, S.brules, S.yearacc];
+  const k = [S.bank, S.balloc, S.ylAll, S.decls, S.brules, S.yearacc, S.ledger];
   if (S._bvEng && S._bvEngK.every((x, i) => x === k[i])) return S._bvEng;
-  const eng = bvEngine({ bank:S.bank || [], alloc:S.balloc || [], yl:S.ylAll || [], decls:declRows(), rules:S.brules || [],
+  const eng = bvEngine({ bank:S.bank || [], alloc:S.balloc || [], yl:S.ylAll || [], ledger:S.ledger || [], decls:declRows(), rules:S.brules || [],
     accounts:new Set(bkAccList().map(a => a.account)), famName, accLabel:bkAccLabel });
   S._bvEngK = k; return S._bvEng = eng;
 }
@@ -12044,11 +12212,10 @@ function bvModel(Y){
       row.state = pub ? 'gepubliceerd' : row.parts.every(p => p.status === 'goedgekeurd') ? 'goedgekeurd' : 'toegekend';
     } else {
       row.sug = eng.sug.get(Number(l.id)) || null;
-      const match = eng.hist.get(Number(l.id));
-      // Existing exploitation year lines are not new bookings. Ambiguous matches are held for review.
-      row.state = match ? (match.d <= 3 && !match.alt ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
+      row.ex = eng.exist.get(Number(l.id)) || null;      // staat al bij Exploitatierekeningen: nooit opnieuw boeken
+      row.state = row.ex ? (row.ex.strong ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
     }
-    row.shown = row.parts.length ? row.parts : (row.sug ? row.sug.parts : []);
+    row.shown = row.parts.length ? row.parts : (row.ex ? [{ target:'exploitatie', account:row.ex.best.account, amount, source:'historie' }] : (row.sug ? row.sug.parts : []));
     return row;
   }).sort((a, b) => (a.l.op_date < b.l.op_date ? -1 : a.l.op_date > b.l.op_date ? 1 : 0) || a.acc - b.acc || (a.l.seq - b.l.seq) || a.id - b.id);
   S._bvModK = key; return S._bvMod = rows;
@@ -12072,6 +12239,87 @@ function bvYlTag(id){
   const a = S._bvYL.get(Number(id)); if (!a) return '';
   const l = (S.bank || []).find(x => Number(x.id) === Number(a.line_id)); return l ? ` \u00b7 bank ${l.account}${a.status === 'goedgekeurd' ? '' : ' (nog niet goedgekeurd)'}` : '';
 }
+
+/* ---- al verwerkt: vergelijken, vastleggen, ongedaan maken ---- */
+const bvCandDate = c => c.kind === 'ledger' ? c.x.item_date : (c.y.spent_on || null);
+const bvCandDesc = c => String((c.kind === 'ledger' ? c.x.description : c.y.description) || '').trim();
+const bvCandAmt = c => Math.abs(Number(c.kind === 'ledger' ? c.x.amount : c.y.amount) || 0);
+const bvCandSrc = c => c.kind === 'ledger'
+  ? `Post ${c.x.year} bij Exploitatierekeningen (${c.x.source === 'import' ? 'ingeladen' : c.x.source === 'handmatig' ? 'handmatig' : c.x.source}, ${c.x.published_at ? 'gepubliceerd' : 'nog niet gepubliceerd'})`
+  : `Jaaroverzicht ${c.y.year}${c.y.col_label ? ' \u00b7 ' + c.y.col_label : ''} (uit het Excel-bestand)`;
+const bvCandWhen = c => c.d >= 60 ? 'datum onbekend' : c.d === 0 ? 'zelfde dag' : c.d + (c.d === 1 ? ' dag' : ' dagen') + ' verschil';
+const bvExLine = c => `Staat mogelijk al in ${c.account} ${bkAccLabel(c.account)}: \u201c${bvCandDesc(c).slice(0, 40)}\u201d (${bvCandWhen(c)})`;
+function bvCmpHtml(r, c, i){
+  const cd = bvCandDate(c), amtOk = bvCents(bvCandAmt(c)) === bvCents(r.amount);
+  return `<div style="margin:8px 0 12px"><table class="bv-cmp-t"><thead><tr><th></th><th>Bankregel</th><th>Al geboekt${r.ex.cands.length > 1 ? ' (' + (i + 1) + ')' : ''}</th></tr></thead><tbody>
+    <tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td class="${c.d <= 3 ? 'm' : 'x'}">${cd ? bkNL(String(cd).slice(0, 10)) : 'onbekend'}<br><small>${esc(bvCandWhen(c))}</small></td></tr>
+    <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="${amtOk ? 'm' : 'x'}">${eur2(bvCandAmt(c))}</td></tr>
+    <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${esc(bvCandDesc(c) || '(geen)')}</td></tr>
+    <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td><b>${c.account}</b> ${esc(bkAccLabel(c.account))}</td></tr>
+    <tr><td>Bron</td><td>Bankbestand</td><td>${esc(bvCandSrc(c))}</td></tr></tbody></table>
+    <button type="button" class="btn block" data-act="bv-link" data-i="${i}" style="margin-top:8px">${I('check', 'sm')}Dit is dezelfde post: vastleggen als al verwerkt</button></div>`;
+}
+const bvLinkPayload = (r, c) => ({ line_id:r.id, account:c.account, year_line_id:c.kind === 'yl' ? c.y.id : null, link_ledger_id:c.kind === 'ledger' ? c.x.id : null, note:('Al verwerkt: ' + bvCandDesc(c)).slice(0, 190) });
+const bvNeedSql18 = x => MISSRE.test((x && x.message) || '') ? new Error('Voer eerst 18-bank-al-verwerkt.sql uit (Beheer, Overdracht) en ververs de app.') : new Error(bkErr(x));
+async function bvLink(i){
+  const e = S._bvE; if (!e || !isTreasurer()) return;
+  const r = bvModel(bkYearNow()).find(x => x.id === e.id), c = r && r.ex && r.ex.cands[i]; if (!c) return;
+  busy(true);
+  try{
+    const { error } = await sb.rpc('bank_alloc_mark_booked', { p_rows:[bvLinkPayload(r, c)], p_reason:null }); if (error) throw error;
+    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast('Vastgelegd als al verwerkt. Er is niets bijgeboekt');
+  }catch(x){ fail(bvNeedSql18(x)); }
+}
+async function bvLinkSel(){
+  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.ex && !r.parts.length); if (!L.length) return;
+  if (!await ask('Als al verwerkt vastleggen?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} gekoppeld aan de post die al bij Exploitatierekeningen staat (de beste overeenkomst per regel). Er komt niets bij, dus er staat niets dubbel. Controleer eerst de twijfelgevallen.`, 'Vastleggen')) return;
+  busy(true);
+  try{
+    const { error } = await sb.rpc('bank_alloc_mark_booked', { p_rows:L.map(r => bvLinkPayload(r, r.ex.best)), p_reason:null }); if (error) throw error;
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} vastgelegd als al verwerkt`);
+  }catch(x){ fail(bvNeedSql18(x)); }
+}
+async function bvUndoRow(id){
+  if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.parts.length || r.state === 'gepubliceerd') return;
+  const book = r.state === 'goedgekeurd' && r.parts.some(p => p.ledger_item_id != null), lnk = r.parts.some(p => p.already_booked);
+  const txt = lnk ? 'De koppeling met de bestaande post wordt verwijderd. De bestaande post zelf blijft staan. De regel staat daarna weer bij \u201cMogelijk al verwerkt\u201d of \u201cNader te bepalen\u201d.'
+    : book ? 'De regel is daarna weer \u201cnader te bepalen\u201d en de bevestigde post bij Exploitatierekeningen verdwijnt weer.' : 'De regel is daarna weer \u201cnader te bepalen\u201d.';
+  if (!await ask('Toewijzing ongedaan maken?', txt, 'Ongedaan maken', true)) return;
+  busy(true);
+  try{
+    const { error } = await sb.rpc('bank_alloc_clear', { p_lines:[r.id], p_reason:null }); if (error) throw error;
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Ongedaan gemaakt');
+  }catch(x){ fail(new Error(bkErr(x))); }
+}
+
+/* ---- overboekingen tussen 1025 en 1026: altijd aan beide kanten, nooit als kosten ---- */
+function bvPartner(l){
+  const c = bvCents(bvAmtOf(l)), side = bvSideOf(l), o = bvDay(l.op_date); let best = null;
+  (S.bank || []).forEach(x => { if (Number(x.account) === Number(l.account) || bvSideOf(x) === side || bvCents(bvAmtOf(x)) !== c) return;
+    const d = Math.abs(bvDay(x.op_date) - o); if (d <= 5 && (!best || d < best.d)) best = { x, d }; });
+  return best ? best.x : null;
+}
+function bvPairAdd(rows, approve){
+  const have = new Set(rows.map(x => Number(x.line_id))), idx = bvAllocIdx(), out = rows.slice(), block = [], miss = []; let added = 0;
+  rows.forEach(x => {
+    if (!(x.parts.length === 1 && x.parts[0].target === 'overboeking')) return;
+    const l = (S.bank || []).find(b => Number(b.id) === Number(x.line_id)); if (!l) return;
+    const p = bvPartner(l); if (!p){ miss.push(Number(x.line_id)); return; }
+    const pid = Number(p.id); if (have.has(pid)) return;
+    const pa = idx.get(pid) || [];
+    if (pa.length && !pa.every(a => a.target === 'overboeking')){ block.push({ l, p }); return; }
+    if (pa.length && (!approve || pa.every(a => a.status === 'goedgekeurd'))){ have.add(pid); return; }
+    have.add(pid); added++; out.push({ line_id:pid, parts:[{ target:'overboeking', account:null, amount:bvAmtOf(p), note:'', source:'overboeking', year_line_id:null }] });
+  });
+  return { rows:out, block, miss, added };
+}
+const bvPairMsg = b => `De tegenboeking op ${b.p.account} (${bkNL(b.p.op_date)}) is aan een andere rekening toegekend. Pas die eerst aan, anders klopt de overboeking niet.`;
+function bvTransferNote(){
+  const idx = bvAllocIdx(); let af = 0, bij = 0, n = 0;
+  (S.bank || []).forEach(l => { const p = idx.get(Number(l.id)); if (!p || !p.length || !p.every(x => x.target === 'overboeking')) return; n++; bvSideOf(l) === 'debit' ? af += bvAmtOf(l) : bij += bvAmtOf(l); });
+  if (!n) return ''; af = r2(af); bij = r2(bij); const ok = Math.abs(af - bij) < 0.006;
+  return `<div class="note ${ok ? 'ok' : 'warn'}" style="margin:0 0 12px">${I(ok ? 'checkc' : 'alert')}<span>${ok ? `<b>Overboekingen kloppen:</b> af ${eur2(af)} en bij ${eur2(bij)} zijn gelijk. Ze tellen niet mee bij Exploitatierekeningen.` : `<b>Overboekingen kloppen nog niet:</b> af ${eur2(af)}, bij ${eur2(bij)} (verschil ${eur2(r2(Math.abs(af - bij)))}). Controleer of beide kanten zijn toegekend.`}</span></div>`;
+}
 const bvLineOfItem = itemId => { const a = (S.balloc || []).find(x => x.ledger_item_id != null && Number(x.ledger_item_id) === Number(itemId)); return a ? Number(a.line_id) : null; };
 
 /* ---- de pagina ---- */
@@ -12084,9 +12332,11 @@ function bvAssignHtml(r){
 }
 function bvRowHtml(r){
   const st = BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
-  const why = r.state === 'voorstel' && r.sug ? `<small class="bv-why">${I('sparkle', 'xs')}${esc(r.sug.reason)}</small>`
+  const why = r.ex && !r.parts.length ? `<small class="bv-why">${I('search', 'xs')}${esc(bvExLine(r.ex.best))}</small>`
+    : r.state === 'voorstel' && r.sug ? `<small class="bv-why">${I('sparkle', 'xs')}${esc(r.sug.reason)}</small>`
     : r.broken ? `<small class="bv-why">${I('alert', 'xs')}De verdeling klopte niet meer met het bedrag. Verdeel opnieuw.</small>`
     : r.parts.length && r.parts[0].note && r.parts.length === 1 ? `<small>${esc(r.parts[0].note)}</small>` : '';
+  const undo = ['toegekend', 'goedgekeurd'].includes(r.state) ? `<button type="button" class="btn ghost sm bv-undo" data-act="bv-row-undo" data-id="${r.id}">${I('refresh', 'xs')}Ongedaan maken</button>` : '';
   const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>` : '';
   return `<div class="bv-r ${r.side === 'credit' ? 'c' : 'd'} s-${r.state}${sel ? ' sel' : ''}" role="row" data-id="${r.id}">
     <label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>
@@ -12094,7 +12344,7 @@ function bvRowHtml(r){
     <div class="bv-ds" data-act="bv-open" data-id="${r.id}"><span class="dsc">${r.l.label ? esc(r.l.label) : '<span class="muted">(geen omschrijving)</span>'}</span>${why}</div>
     <div class="bv-am">${r.side === 'credit' ? '+' : '\u2212'}${bkFmt(r.amount)}</div>
     <button type="button" class="bv-as" data-act="bv-open" data-id="${r.id}" aria-label="Rekening kiezen of wijzigen">${bvAssignHtml(r)}${I('right', 'xs')}</button>
-    <div class="bv-st"><span class="tag ${st.cls}">${I(st.ic, 'xs')}${esc(st.l)}</span>${lvl}</div></div>`;
+    <div class="bv-st"><span class="tag ${st.cls}">${I(st.ic, 'xs')}${esc(st.l)}</span>${lvl}${undo}</div></div>`;
 }
 function bvListHtml(){
   const L = bvVisible(), all = bvRowsNow();
@@ -12115,7 +12365,8 @@ function bvBarHtml(){
     <button type="button" class="btn tonal sm" data-act="bv-assign" ${ed ? '' : 'disabled'}>${I('edit', 'sm')}Toekennen aan\u2026</button>
     ${sug ? `<button type="button" class="btn tonal sm" data-act="bv-take">${I('sparkle', 'sm')}Voorstel overnemen (${sug})</button>` : ''}
     ${ap ? `<button type="button" class="btn ghost sm" data-act="bv-reopen">Goedkeuring intrekken (${ap})</button>` : ''}
-    <button type="button" class="btn ghost sm" data-act="bv-clear">Wissen</button>
+    ${S1.some(r => r.ex && !r.parts.length) ? `<button type="button" class="btn tonal sm" data-act="bv-link-sel">${I('check', 'sm')}Als al verwerkt vastleggen (${S1.filter(r => r.ex && !r.parts.length).length})</button>` : ''}
+    <button type="button" class="btn ghost sm" data-act="bv-clear">Ongedaan maken</button>
     <button type="button" class="iconbtn" data-act="bv-desel" aria-label="Selectie opheffen">${I('x')}</button></div>`;
 }
 function bvSummaryHtml(rows, Y){
@@ -12137,7 +12388,7 @@ function renderBkVerdeel(){
   if (S.ylAll === undefined && !miss) bvYlLoad();
   const chip = (k, l) => `<button type="button" class="${f === k ? 'on' : ''}" data-act="bv-filter" data-v="${k}">${l}${cnt(k) ? ` <span class="cnt">${cnt(k)}</span>` : ''}</button>`;
   const seg = `<div class="segctl bk-seg bk-seg2" role="group" aria-label="Bankrekening">${[[0, 'Beide'], [1025, '1025 <span class="cm">CM </span>Courant'], [1026, '1026 <span class="cm">CM </span>Livret Bleu']].map(([a, l]) => `<button type="button" class="${a === sc ? 'on' : ''}" data-act="bv-acct" data-acc="${a}">${l}</button>`).join('')}</div>`;
-  const done = cnt('goedgekeurd'), tot = rows.length, pct = tot ? Math.round(done / tot * 100) : 0;
+  const done = cnt('goedgekeurd') + cnt('bestaand'), tot = rows.length, pct = tot ? Math.round(done / tot * 100) : 0;
   const missNote = miss ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${adm ? 'Het verdelen van bankregels staat nog niet aan. Voer <b>15-bankverdeling.sql</b> \u00e9\u00e9n keer uit in Supabase (SQL Editor, via Beheer \u2192 Overdracht) en ververs de app.' : 'Het verdelen van bankregels staat nog niet aan in de database. Vraag Beheer om <b>15-bankverdeling.sql</b> uit te voeren.'}</span></div>` : '';
   const info = fin ? `<div class="note" style="margin:0 0 12px">${I('info')}<span><b>Boekjaar ${Y} is definitief.</b> Je legt hier vast bij welke rekening een bankregel hoort. De cijfers veranderen niet.</span></div>`
     : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span>Een goedgekeurde regel komt als bevestigde post bij <button type="button" class="tlink" data-act="bk-tab" data-v="expl">Exploitatierekeningen</button>. Daar publiceer je ze.</span></div>`;
@@ -12151,9 +12402,9 @@ function renderBkVerdeel(){
         <div class="stat"><div class="l">Voorstel</div><div class="v">${cnt('voorstel')}</div><div class="s">${sure ? sure + ' zeker' : 'nog niet toegekend'}</div></div>
         <div class="stat"><div class="l">Toegekend</div><div class="v">${cnt('toegekend')}</div><div class="s">wacht op goedkeuring</div></div>
         <div class="stat"><div class="l">Goedgekeurd</div><div class="v">${done}<small>van ${tot}</small></div><div class="s">${pct}% klaar</div></div></div></div>
-    ${missNote}${loading}${miss ? '' : info}
+    ${missNote}${loading}${miss ? '' : info}${miss ? '' : bvTransferNote()}
     ${miss ? '' : bvSummaryHtml(rows, Y)}
-    <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
+    <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('controle', 'Controleren')}${chip('bestaand', 'Al verwerkt')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
         <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
         <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
@@ -12214,6 +12465,7 @@ function bvOpen(id){
   const parts = (base.length ? base : [{ target:'exploitatie', account:null }]).map(p => ({ target:p.target || 'exploitatie', account:p.account != null ? Number(p.account) : null, amount:Number(p.amount) || r.amount, note:p.note || '', source:r.parts.length ? (p.source || 'handmatig') : (p.source || 'voorstel'), year_line_id:p.year_line_id != null ? p.year_line_id : null }));
   const tok = bvTokens(r.l.label).slice().sort((a, b) => b.length - a.length)[0] || '';
   S._bvE = { id:r.id, amount:r.amount, side:r.side, parts, lock, tok, state:r.state, books };
+  const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Staat al bij Exploitatierekeningen' : 'Mogelijk al verwerkt'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel is herkend en wordt niet opnieuw geboekt. Leg hem eventueel vast als al verwerkt.' : 'Vergelijk de bankregel met wat al is geboekt. Is het dezelfde post, leg hem dan vast als al verwerkt. Er komt dan geen tweede boeking bij.'}</p>${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
   const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
   const stored = r.parts[0];
   const stTxt = r.state === 'goedgekeurd' || r.state === 'gepubliceerd' ? `Goedgekeurd${stored && stored.approved_by ? ' door ' + esc(who(stored.approved_by)) : ''}${stored && stored.approved_at ? ' op ' + bkDT(stored.approved_at) : ''}.`
@@ -12227,6 +12479,7 @@ function bvOpen(id){
     <div class="dkvs" style="margin:6px 0 10px"><div class="dkv"><span>Datum</span><b>${bkNL(r.l.op_date)}</b></div><div class="dkv"><span>Rekening</span><b>${r.acc} ${esc(info.label)}</b></div>
       <div class="dkv"><span>Omschrijving</span><b>${esc(r.l.label || '(geen)')}</b></div><div class="dkv"><span>${r.side === 'credit' ? 'Bij (crédit)' : 'Af (débit)'}</span><b>${eur2(r.amount)}</b></div></div>
     ${stTxt ? `<p class="small" style="margin:0 0 8px;color:var(--ink2)">${stTxt}</p>` : ''}${hint}
+    ${exHtml}${forceOpen ? '<details class="bv-force"><summary>Het is een nieuwe boeking: toch toekennen</summary>' : ''}
     <div id="bvParts">${bvPartsHtml()}</div><div id="bvRestBox">${bvRestHtml()}</div>
     ${lock ? '' : `<div class="bk-tools" style="margin:2px 0 8px"><button type="button" class="btn ghost sm" data-act="bv-part-add">${I('plus', 'sm')}Verdelen over meer rekeningen</button></div>
     <label class="tgl bf" style="margin:8px 0 0"><input type="checkbox" id="bvRem"><span class="trk"></span><span class="tx">Onthoud voor vergelijkbare regels<small>Volgende keer stelt de app deze rekening voor als de omschrijving dit bevat.</small></span></label>
@@ -12235,7 +12488,8 @@ function bvOpen(id){
     <button type="button" class="btn block lg" data-act="bv-save" data-ap="1" style="margin-top:14px">${I('check')}Toekennen en goedkeuren</button>
     <button type="button" class="btn tonal block" data-act="bv-save" data-ap="0" style="margin-top:10px">Toekennen, nog niet goedkeuren</button>
     ${r.state === 'goedgekeurd' ? `<button type="button" class="btn ghost block" data-act="bv-line-reopen" style="margin-top:10px">Goedkeuring intrekken</button>` : ''}
-    ${r.parts.length ? `<button type="button" class="btn danger-ghost block" data-act="bv-line-clear" style="margin-top:10px">${I('trash', 'sm')}Toewijzing wissen</button>` : ''}`}
+    ${r.parts.length ? `<button type="button" class="btn danger-ghost block" data-act="bv-line-clear" style="margin-top:10px">${I('refresh', 'sm')}Toewijzing ongedaan maken</button>` : ''}`}
+    ${forceOpen ? '</details>' : ''}
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">${lock ? 'Sluiten' : 'Annuleren'}</button></div>`, 'wide');
 }
 function bvPartsRefresh(){ const a = $('bvParts'), b = $('bvRestBox'); if (a) a.innerHTML = bvPartsHtml(); if (b) b.innerHTML = bvRestHtml(); }
@@ -12252,18 +12506,24 @@ function bvRestLive(){ const e = S._bvE; if (!e) return; const cur = bvReadParts
 const bvPayload = p => ({ target:p.target, account:p.target === 'exploitatie' ? p.account : null, amount:p.amount, note:p.note || '', source:p.source || 'handmatig', year_line_id:p.year_line_id != null ? p.year_line_id : null });
 async function bvSave(approve){
   const e = S._bvE; if (!e || !isTreasurer() || e.lock) return;
-  if (['bestaand', 'controle'].includes((bvModel(bkYearNow()).find(r => r.id === e.id) || {}).state)) return toast('Deze bankregel is al gevonden in de exploitatie of moet eerst worden gecontroleerd. Er wordt niets dubbel geboekt.', true);
   const parts = bvReadParts(false); if (!parts) return;
   for (let i = 0; i < parts.length; i++){
     const p = parts[i]; if (p.target === 'exploitatie' && !p.account) return toast(parts.length > 1 ? `Kies een rekening bij deel ${i + 1}` : 'Kies een rekeningnummer', true);
     if (!(p.amount > 0)) return toast(`Deel ${i + 1}: vul een bedrag groter dan 0 in`, true);
   }
   const sum = r2(parts.reduce((t, p) => t + p.amount, 0)); if (Math.abs(sum - e.amount) > 0.006) return toast(`De delen tellen op tot ${eur2(sum)}. De bankregel is ${eur2(e.amount)}.`, true);
+  const cur0 = bvModel(bkYearNow()).find(r => r.id === e.id);
+  if (cur0 && cur0.ex && !cur0.parts.length && !await ask('Toch als nieuwe boeking?', `Deze bankregel lijkt al verwerkt in ${cur0.ex.best.account} ${bkAccLabel(cur0.ex.best.account)} (${bvCandWhen(cur0.ex.best)}). Boek je hem nu opnieuw, dan staat hij er dubbel in. Kies liever \u201cDit is dezelfde post\u201d hierboven.`, 'Toch toevoegen', true)) return;
+  const ln = (S.bank || []).find(x => Number(x.id) === e.id), pr0 = ln ? bvPartner(ln) : null;
+  if (parts.length === 1 && parts[0].target === 'overboeking' && !pr0 && !await ask('Geen tegenboeking gevonden', 'Op de andere bankrekening staat geen regel met hetzelfde bedrag in de tegenovergestelde richting binnen 5 dagen. Weet je zeker dat dit een overboeking is?', 'Ja, overboeking')) return;
+  if (pr0 && parts.every(p => p.target === 'exploitatie') && !await ask('Dit lijkt een overboeking', `Op ${pr0.account} staat een regel van ${eur2(bvAmtOf(pr0))} (${bkNL(pr0.op_date)}) in de tegenovergestelde richting. Dat is waarschijnlijk een overboeking tussen de twee rekeningen. Boek je het als kosten of opbrengst, dan telt het mee in de exploitatie.`, 'Toch zo boeken', true)) return;
+  const pair = bvPairAdd([{ line_id:e.id, parts:parts.map(bvPayload) }], !!approve);
+  if (pair.block.length) return toast(bvPairMsg(pair.block[0]), true);
   const rem = $('bvRem') && $('bvRem').checked && parts.length === 1 ? ($('bvRemT').value || '').trim() : '';
   if ($('bvRem') && $('bvRem').checked && rem.length < 2) return toast('Vul bij \u201cOnthoud\u201d minstens 2 tekens in', true);
   busy(true);
   try{
-    const { error } = await sb.rpc('bank_alloc_save', { p_rows:[{ line_id:e.id, parts:parts.map(bvPayload) }], p_approve:!!approve, p_reason:null });
+    const { error } = await sb.rpc('bank_alloc_save', { p_rows:pair.rows, p_approve:!!approve, p_reason:null });
     if (error) throw error;
     if (rem && !(S.brules || []).some(x => bkNorm(x.pattern) === bkNorm(rem) && x.target === parts[0].target && Number(x.account || 0) === Number(parts[0].account || 0))){
       const r = await sb.from('bank_rules').insert({ pattern:rem, target:parts[0].target, account:parts[0].target === 'exploitatie' ? parts[0].account : null, side:e.side });
@@ -12286,25 +12546,28 @@ async function bvLineAct(kind){
 const bvRowParts = r => (r.parts.length ? r.parts : (r.sug ? r.sug.parts : [])).map(bvPayload);
 async function bvApprove(){
   if (!isTreasurer()) return;
-  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state) && !bvEng().hist.has(r.id)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
+  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
+  const pair = bvPairAdd(L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), true); if (pair.block.length) return toast(bvPairMsg(pair.block[0]), true);
   const skip = sel.length - L.length, books = L.filter(r => bvBooks(r.l.year));
   let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
   const na = L.filter(r => r.state === 'voorstel').length;
-  const txt = `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
+  const txt = `${pair.added ? `Overboekingen gaan aan beide kanten mee (${pair.added} tegenboeking${pair.added === 1 ? '' : 'en'} extra). ` : ''}${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
   if (!await ask('Goedkeuren?', txt, 'Goedkeuren')) return;
   busy(true);
   try{
     const sug = L.filter(r => r.state === 'voorstel'), st = L.filter(r => r.state === 'toegekend');
-    if (sug.length){ const r = await sb.rpc('bank_alloc_save', { p_rows:sug.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), p_approve:true, p_reason:null }); if (r.error) throw r.error; }
+    const stIds = new Set(st.map(x => x.id)), saveRows = pair.rows.filter(x => !stIds.has(Number(x.line_id)));
+    if (saveRows.length){ const r = await sb.rpc('bank_alloc_save', { p_rows:saveRows, p_approve:true, p_reason:null }); if (r.error) throw r.error; }
     if (st.length){ const r = await sb.rpc('bank_alloc_approve', { p_lines:st.map(x => x.id), p_reason:null }); if (r.error) throw r.error; }
     S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} goedgekeurd`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvTake(){
-  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel' && !bvEng().hist.has(r.id)); if (!L.length) return;
+  if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel'); if (!L.length) return;
+  const pair = bvPairAdd(L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), false); if (pair.block.length) return toast(bvPairMsg(pair.block[0]), true);
   busy(true);
   try{
-    const r = await sb.rpc('bank_alloc_save', { p_rows:L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), p_approve:false, p_reason:null }); if (r.error) throw r.error;
+    const r = await sb.rpc('bank_alloc_save', { p_rows:pair.rows, p_approve:false, p_reason:null }); if (r.error) throw r.error;
     S.bvSel = new Set(); S.changes = undefined; await reload(['balloc']); toast(`${L.length} ${L.length === 1 ? 'voorstel overgenomen' : 'voorstellen overgenomen'}`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
@@ -12320,28 +12583,28 @@ function bvAssignOpen(){
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">Annuleren</button></div>`);
 }
 async function bvAssignGo(approve){
-  if (bvSelRows().some(r => bvEng().hist.has(r.id))) return toast('Selectie bevat bankregels die al in de exploitatie voorkomen. Geen dubbele boekingen toegestaan.', true);
+  if (bvSelRows().some(r => r.ex && !r.parts.length)) return toast('De selectie bevat regels die mogelijk al verwerkt zijn. Leg die eerst vast als al verwerkt, of haal ze uit de selectie.', true);
   const a = S._bvA; if (!a || !isTreasurer()) return; const v = $('bvAsA').value; if (!v) return toast('Kies een rekening', true);
   const note = $('bvAsN').value.trim(), rows = bvModel(bkYearNow()).filter(r => a.ids.includes(r.id));
   const tg = v.startsWith('t:') ? v.slice(2) : 'exploitatie', ac = v.startsWith('a:') ? Number(v.slice(2)) : null;
   busy(true);
   try{
-    const r = await sb.rpc('bank_alloc_save', { p_rows:rows.map(x => ({ line_id:x.id, parts:[{ target:tg, account:ac, amount:x.amount, note, source:'handmatig' }] })), p_approve:!!approve, p_reason:null }); if (r.error) throw r.error;
+    const pr = bvPairAdd(rows.map(x => ({ line_id:x.id, parts:[{ target:tg, account:ac, amount:x.amount, note, source:'handmatig' }] })), !!approve); if (pr.block.length) throw new Error(bvPairMsg(pr.block[0]));
+    const r = await sb.rpc('bank_alloc_save', { p_rows:pr.rows, p_approve:!!approve, p_reason:null }); if (r.error) throw r.error;
     S.bvSel = new Set(); S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast(`${rows.length} ${rows.length === 1 ? 'regel' : 'regels'} ${approve ? 'toegekend en goedgekeurd' : 'toegekend'}`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvGroupAct(kind){
-  if (bvSelRows().some(r => bvEng().hist.has(r.id))) return toast('Selectie bevat mogelijk al verwerkte bankregels. Eerst controleren; geen dubbele boekingen.', true);
   if (!isTreasurer()) return;
   const sel = bvSelRows(), L = kind === 'clear' ? sel.filter(r => r.parts.length && r.state !== 'gepubliceerd') : sel.filter(r => r.state === 'goedgekeurd');
   if (!L.length) return toast(kind === 'clear' ? 'In je selectie staat niets dat gewist kan worden' : 'In je selectie staat niets goedgekeurds', true);
-  const ok = kind === 'clear' ? await ask('Toewijzing wissen?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} weer \u201cnader te bepalen\u201d. Bijbehorende bevestigde posten bij Exploitatierekeningen verdwijnen ook (gepubliceerde regels blijven staan).`, 'Wissen', true)
+  const ok = kind === 'clear' ? await ask('Toewijzing ongedaan maken?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} weer \u201cnader te bepalen\u201d. Bijbehorende bevestigde posten bij Exploitatierekeningen verdwijnen ook (gepubliceerde regels blijven staan).`, 'Wissen', true)
     : await ask('Goedkeuring intrekken?', `${L.length} ${L.length === 1 ? 'regel blijft' : 'regels blijven'} toegekend, maar ${L.length === 1 ? 'is' : 'zijn'} niet meer goedgekeurd.`, 'Intrekken');
   if (!ok) return;
   busy(true);
   try{
     const r = await sb.rpc(kind === 'clear' ? 'bank_alloc_clear' : 'bank_alloc_reopen', { p_lines:L.map(x => x.id), p_reason:null }); if (r.error) throw r.error;
-    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(kind === 'clear' ? 'Toewijzing gewist' : 'Goedkeuring ingetrokken');
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(kind === 'clear' ? 'Ongedaan gemaakt' : 'Goedkeuring ingetrokken');
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 
@@ -13318,6 +13581,7 @@ const INST = [   // [naam, hoe te controleren, scriptsleutel in SQL_PACK of leeg
   ['Dagelijkse database-heartbeat', ['t', 'db_heartbeat'], '17-heartbeat.sql'],
   ['Boekjaren beheren (penningmeesters)', ['t', 'ledger_years'], '14-boekjaren.sql'],
   ['Bankregels verdelen (penningmeesters)', ['t', 'bank_alloc'], '15-bankverdeling.sql'],
+  ['Bankregels al verwerkt koppelen (geen dubbele boeking)', ['r', 'bank_alloc_mark_booked', { p_rows:[], p_reason:'' }], '18-bank-al-verwerkt.sql'],
   ['Gastenboek', ['t', 'guestbook'], '10-prikbord-gastenboek.sql'],
   ['Tarieven en jaarcijfers', ['t', 'rates'], ''],
   ['Afspraken in de agenda', ['t', 'events'], ''],
@@ -13485,6 +13749,9 @@ document.addEventListener('click', async e => {
       case 'bv-save': bvSave(el.dataset.ap === '1'); break;
       case 'bv-line-reopen': bvLineAct('reopen'); break;
       case 'bv-line-clear': bvLineAct('clear'); break;
+      case 'bv-row-undo': bvUndoRow(el.dataset.id); break;
+      case 'bv-link': bvLink(Number(el.dataset.i)); break;
+      case 'bv-link-sel': bvLinkSel(); break;
       case 'bv-rules': bvRulesOpen(); break;
       case 'bv-rule-add': bvRuleAdd(); break;
       case 'bv-rule-tgl': bvRuleTgl(id); break;
