@@ -3001,6 +3001,25 @@ html .brand .logo svg,html .login-card .logo svg{width:100%;height:100%;display:
 .bkx-parts{list-style:none;margin:0;padding:0;font-size:15px}
 .bkx-parts li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line2)}
 .bkx-go{align-self:flex-start;margin-top:4px;min-height:48px;height:auto;padding:8px 16px;font-size:15.5px}
+/* ---- v1.2: leesbaarheid, smalle schermen, vergrendeling en verbindingsbalk ---- */
+#busy.quiet{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#busy.quiet .spin{visibility:hidden}
+#sheet:focus{outline:none}
+.side-ver{min-height:44px;color:var(--ink2)}
+.side-ver em{color:color-mix(in srgb,var(--accent) 72%,#000)}
+.side-ver.nw em{color:var(--warn-t,#7A4B00)}
+.rail-ver{color:var(--ink2)}
+#appFoot .foot-ver{color:var(--ink2)}
+#appFoot .foot-ver .fv-l{color:color-mix(in srgb,var(--accent) 72%,#000)}
+html.dark .side-ver em,html.dark #appFoot .foot-ver .fv-l{color:color-mix(in srgb,var(--accent) 45%,#fff)}
+html.dark .bk{color:color-mix(in srgb,var(--fc,#9CC3EA) 85%,#fff)!important}
+@media (max-width:359px){.sec-h{flex-wrap:wrap}.hd-r{flex-wrap:wrap;justify-content:flex-end}}
+#netBar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;z-index:65;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;font-size:16px;line-height:1.35;pointer-events:none;box-shadow:0 10px 30px rgba(10,20,40,.25)}
+#netBar.off{background:#7A2E00;color:#fff}
+#netBar.on{background:#1E6B34;color:#fff}
+#netBar.hidden{display:none}
+#netBar .i{flex:none}
+
 
 /* ---- versie, voettekst en rondleiding ---- */
 #app main{padding-bottom:18px}
@@ -3410,6 +3429,8 @@ const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y
 const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
 const today = () => iso(new Date());
 const nights = (a,b) => Math.round((parse(b)-parse(a))/864e5);
+const pl = (n, one, many) => `${n} ${Number(n) === 1 ? one : many}`;
+const persTxt = n => n ? pl(n, 'persoon', 'personen') : 'aantal personen onbekend';
 const MK = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 const fShort = s => { const d=parse(s); return `${DAG[d.getDay()].slice(0,2)} ${d.getDate()} ${MK[d.getMonth()]}`; };
 const fLong  = s => { const d=parse(s); return `${DAG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
@@ -3504,7 +3525,11 @@ function confirmPop(title, sub){
   setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 260); }, 2600);
 }
 function toast(msg, err=false){ const t=$('toast'); t.innerHTML = I(err?'alert':'checkc','sm') + `<span>${esc(msg)}</span>`; t.className = err?'err':''; clearTimeout(t._h); t._h = setTimeout(()=>t.className='hidden', err?9000:2600); }
-function busy(on){ clearTimeout(busy._t); if (on) busy._t = setTimeout(() => $('busy').classList.remove('hidden'), 350); else $('busy').classList.add('hidden'); }   // korte acties tonen geen spinner
+function busy(on){   // de pagina is meteen vergrendeld (tweede tik doet niets); de draaiende cirkel verschijnt pas na 350 ms
+  clearTimeout(busy._t); const b = $('busy');
+  if (on){ b.classList.remove('hidden'); b.classList.add('quiet'); busy._t = setTimeout(() => b.classList.remove('quiet'), 350); }
+  else { b.classList.add('hidden'); b.classList.remove('quiet'); }
+}
 function fail(e){ busy(false); console.error(e); showError(errInfo(e)); }
 /* ---------- terugknop / veegbeweging sluit eerst het open scherm, en wisselt anders van tab ---------- */
 const NAV = { stack:[], ignore:0, pb:0 };
@@ -3523,14 +3548,18 @@ window.addEventListener('popstate', e => {
   if (st.tab !== S.tab && navTabs().some(t => t[0]===st.tab)){ leaveTab(S.tab); S.tab = st.tab; sessionStorage.setItem('tab', S.tab); render(); pageTop(); }
 });
 function openModal(title, html, cls){
-  if ($('modal').classList.contains('hidden')) navPush('modal');
-  $('sheet').className = 'sheet' + (cls ? ' ' + cls : '');
-  $('sheet').innerHTML = `<div class="grab"></div><div class="sheet-h"><h2>${title}</h2><button class="iconbtn" data-act="close" aria-label="Sluiten">${I('x')}</button></div>${html}`;
-  $('modal').classList.remove('hidden'); $('sheet').scrollTop = 0;
+  const first = $('modal').classList.contains('hidden');
+  if (first){ navPush('modal'); S._mFocus = document.activeElement; }
+  const sh = $('sheet'); sh.className = 'sheet' + (cls ? ' ' + cls : '');
+  sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'sheetT'); sh.tabIndex = -1;
+  sh.innerHTML = `<div class="grab"></div><div class="sheet-h"><h2 id="sheetT">${title}</h2><button class="iconbtn" data-act="close" aria-label="Sluiten">${I('x')}</button></div>${html}`;
+  $('modal').classList.remove('hidden'); sh.scrollTop = 0;
+  if (first) setTimeout(() => { const m = $('sheet'); if (!$('modal').classList.contains('hidden') && !m.contains(document.activeElement)) try{ m.focus({ preventScroll:true }); }catch{} }, 30);
 }
 function closeModal(fromPop){
   const was = !$('modal').classList.contains('hidden');
   $('modal').classList.add('hidden'); $('sheet').innerHTML=''; S._pop = null;
+  if (was){ const f = S._mFocus; S._mFocus = null; if (f && f !== document.body && document.contains(f) && f.focus) try{ f.focus({ preventScroll:true }); }catch{} }
   if (S._ask){ const r=S._ask; S._ask=null; r(false); }
   if (was && !fromPop) navRelease('modal');
 }
@@ -4112,7 +4141,7 @@ function renderAgenda(){
     ${pend.map(({a,b}) => `<div class="req">
       <div class="who">${avatar(b.family)}<div><b>${esc(famName(b.family))}</b>${isAdmin()?`<div class="small muted">beslissing voor ${esc(famName(a.family))}</div>`:''}</div></div>
       <div class="dates">${fShort(b.start_date)} – ${fShort(b.end_date)}</div>
-      <div class="meta" style="margin:6px 0 14px"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
+      <div class="meta" style="margin:6px 0 14px"><span>${I('moon','sm')}${pl(nights(b.start_date,b.end_date),'nacht','nachten')}</span><span>${I('users','sm')}${persTxt(b.persons)}</span>
         <span>${b.for_guests?I('luggage','sm')+'Gasten: '+esc(b.guest_name||'?'):I('home','sm')+'Zelf'}</span></div>
       ${b.note?`<p class="small" style="margin:-4px 0 14px;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       <div class="btn-row"><button class="btn ok" data-act="decide" data-id="${b.id}" data-fam="${a.family}" data-v="1">${I('check')}Goedkeuren</button>
@@ -4497,7 +4526,7 @@ async function saveBooking(){
   const b = S.bookings.find(x => x.id===id);
   if (b && b.status==='optie'){
     const who = S.approvals.filter(a=>a.booking_id===id).map(a=>famName(a.family)).join(' en ');
-    const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een aanvraag gedaan: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
+    const txt = `Hoi ${who}! ${famName(b.family)} heeft in de huis-app een aanvraag gedaan: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${persTxt(b.persons)}${b.for_guests?` (gasten: ${b.guest_name})`:''}. Willen jullie in de app even goedkeuren? 🙏 ${appUrl()}`;
     openModal('Aanvraag verstuurd', `<div class="note ok" style="margin-top:6px">${I('checkc')}<span>${esc(who)} krijgt een melding in de app.</span></div>
       <p class="muted">Wil je ze ook even een berichtje sturen?</p>
       <a class="btn wa block lg" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${I('wa')}Stuur WhatsApp</a>
@@ -4512,13 +4541,13 @@ function bookingDetail(id){
   const b = S.bookings.find(x=>x.id===id); if (!b) return;
   const aps = S.approvals.filter(a=>a.booking_id===id);
   const canCancel = (isAdmin() || b.family===S.me.family) && (b.status==='optie'||b.status==='bevestigd');
-  const txt = `🏡 ${famName(b.family)}${b.for_guests?` (gasten: ${b.guest_name})`:''}: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${b.persons} personen – ${STATUS[b.status][0]}`;
+  const txt = `🏡 ${famName(b.family)}${b.for_guests?` (gasten: ${b.guest_name})`:''}: ${fShort(b.start_date)} t/m ${fShort(b.end_date)}, ${persTxt(b.persons)} – ${STATUS[b.status][0]}`;
   openModal(esc(famName(b.family)), `
     <div style="margin:4px 0 16px">${tag(STATUS[b.status])}</div>
     <div class="card" style="margin-bottom:12px">
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('login','sm')}</span><span class="body"><span class="sub">Aankomst</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.start_date)}</span></span></div>
       <div class="li" style="border:0;padding:0;margin:0 0 14px"><span class="ic-tile">${I('logout','sm')}</span><span class="body"><span class="sub">Vertrek</span><span class="ttl" style="display:block;text-transform:capitalize">${fLong(b.end_date)}</span></span></div>
-      <div class="meta"><span>${I('moon','sm')}${nights(b.start_date,b.end_date)} nachten</span><span>${I('users','sm')}${b.persons} personen</span>
+      <div class="meta"><span>${I('moon','sm')}${pl(nights(b.start_date,b.end_date),'nacht','nachten')}</span><span>${I('users','sm')}${persTxt(b.persons)}</span>
         <span>${kindOf(b)==='derden'?I('key','sm')+'Huurders: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':b.for_guests?I('luggage','sm')+'Gasten: <b style="color:var(--ink)">'+esc(b.guest_name||'')+'</b>':I('home','sm')+'Zelf'}</span></div>
       ${b.note?`<p style="margin:14px 0 0;color:var(--ink2)">“${esc(b.note)}”</p>`:''}
       ${costLine(b)}</div>
@@ -5152,8 +5181,8 @@ function updateHint(){
     ? `Verhuur aan huurders: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} · ${eur(c.rate)} per week)` : '(tarief verschilt per periode)'}. Het tarief geldt tot ${def.max} personen${S.form.persons > def.max ? `; <b>voor ${S.form.persons} personen graag overleggen met Beheer</b>` : ''}. De kosten zijn voor ${fam}; regel met de huurders dat jullie het geld krijgen.`
     : `Kosten: <b>${eur(c.total)}</b> ${c.rate!=null ? `(${nn} × ${S.form.persons} pers. × ${eur(c.rate)})` : '(tarief verschilt per periode)'}. De kosten zijn voor ${fam}${S.form.for_guests ? '; gasten die jullie uitnodigen betalen hetzelfde tarief. Regel met hen dat jullie het geld krijgen.' : '.'}`;
   el.innerHTML = (!o.length
-    ? `<div class="note ok">${I('checkc')}<span>${nights(s,e)} nachten in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
-    : `<div class="note warn">${I('hourglass')}<span>${nights(s,e)} nachten. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>aanvraag</b> die zij eerst goedkeuren.</span></div>`)
+    ? `<div class="note ok">${I('checkc')}<span>${pl(nights(s,e),'nacht','nachten')} in jullie eigen periode. Dit wordt meteen <b>bevestigd</b>.</span></div>`
+    : `<div class="note warn">${I('hourglass')}<span>${pl(nights(s,e),'nacht','nachten')}. Een deel valt in de periode van <b>${o.map(c=>esc(famName(c))).join(' en ')}</b>. Dit wordt een <b>aanvraag</b> die zij eerst goedkeuren.</span></div>`)
     + `<div class="note cost">${I('receipt')}<span>${txt}</span></div>`;
 }
 
@@ -5394,7 +5423,8 @@ function accShowTot(kind, year){
 async function ylLoad(account){
   const k = String(account); if (S.ylc[k]) return S.ylc[k];
   try{
-    const { data, error } = await sb.from('year_lines').select('id,year,line_no,spent_on,date_note,description,amount,col_label').eq('account', Number(account)).order('year').order('line_no').limit(5000);
+    const r0 = await bkPaged(() => sb.from('year_lines').select('id,year,line_no,spent_on,date_note,description,amount,col_label').eq('account', Number(account)).order('id'));   // Supabase geeft maximaal 1000 regels per keer
+    const error = r0.error, data = (r0.data || []).slice().sort((a, b) => (a.year - b.year) || (a.line_no - b.line_no) || (a.id - b.id));
     if (error) throw error;
     S.ylErr = null; return S.ylc[k] = data || [];
   }catch(e){ S.ylErr = (e && e.message) || String(e); return null; }
@@ -6015,7 +6045,7 @@ function guestWelcome(){      // de eerstvolgende gast, zichtbaar vanaf X dagen 
   const t = today(); if (t > n.end_date) return null;
   if (nights(t, n.start_date) > (Number(g.days) >= 0 ? Number(g.days) : 14)) return null;
   const nn = nights(n.start_date, n.end_date), vars = { naam:n.guest_name, van:fShort(n.start_date), tot:fShort(n.end_date), nachten:nn, personen:n.persons, familie:famName(n.family), huis:CONFIG.APP_PLACE };
-  const fill = x => String(x || '').replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined && vars[k] !== null ? vars[k] : m);
+  const fill = x => String(x || '').replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined && vars[k] !== null ? vars[k] : m).replace(/\b1 nachten\b/g, '1 nacht').replace(/\b1 personen\b/g, '1 persoon');
   return { title:fill(g.title), text:fill(g.text), sign:fill(g.sign), n, nn };
 }
 const welcomeCard = () => {
@@ -6888,7 +6918,7 @@ function pwOpen(k, reqId){
 }
 async function pwSave(k){
   const p1 = $('pw1').value, p2 = $('pw2').value, a = (setGet('login').accounts || {})[k] || {};
-  if (p1.length < 8) return toast('Gebruik minimaal 8 tekens', true);
+  if (p1.length < 10) return toast('Gebruik minimaal 10 tekens. Een zin van een paar woorden werkt prima.', true);
   if (p1 !== p2) return toast('De twee wachtwoorden zijn niet gelijk', true);
   busy(true);
   const { error } = await sb.rpc('admin_set_password', { p_email:a.email, p_password:p1 });
@@ -10153,6 +10183,90 @@ notify pgrst, 'reload schema';
 select proname from pg_proc where proname = 'bank_alloc_mark_booked';
 select column_name from information_schema.columns where table_name = 'bank_alloc' and column_name in ('already_booked', 'link_ledger_id');
 `,
+  '19-beveiliging.sql': `-- =====================================================================
+-- 19-beveiliging.sql  -  Instellingen afschermen en sessies intrekken
+--   1. Bezoekers en gasten zien alleen de instellingen die ze nodig hebben. Niet meer: namen van de
+--      kinderen en de declaratie-, boekhoud- en vergaderinstellingen. Alleen familie en Beheer zien alles.
+--   2. Een nieuw wachtwoord (Beheer) logt die account meteen uit op alle andere apparaten.
+--      Minimaal 10 tekens. Je eigen huidige sessie blijft bestaan.
+--   3. Controle (alleen lezen): tabellen zonder RLS, beleid voor anon en openbare opslagmappen.
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Plakken > Run.
+-- Veilig om meerdere keren uit te voeren. Vereist: 2-instellingen.sql en 3-wachtwoorden.sql.
+-- Na het uitvoeren: open de app in een privevenster. Het inlogscherm moet er nog hetzelfde uitzien.
+-- =====================================================================
+
+-- 1. Wie mag welke instellingen lezen?
+--    niet ingelogd : alleen wat het inlogscherm en "wachtwoord vergeten" nodig hebben
+--    gast          : dat plus de instellingen van prikbord en gastenboek
+--    familie/beheer: alles
+drop policy if exists "app_settings_lezen" on public.app_settings;
+drop policy if exists "app_settings_lezen_publiek" on public.app_settings;
+drop policy if exists "app_settings_lezen_ingelogd" on public.app_settings;
+create policy "app_settings_lezen_publiek" on public.app_settings
+  for select to anon
+  using (key in ('app', 'login', 'families', 'location', 'seasons', 'welcome', 'notify'));
+create policy "app_settings_lezen_ingelogd" on public.app_settings
+  for select to authenticated
+  using (key in ('app', 'login', 'families', 'location', 'seasons', 'welcome', 'notify', 'guestbook', 'prikbord', 'reactions')
+         or public.app_is_member());
+
+-- 2. Wachtwoord zetten en oude sessies intrekken
+create or replace function public.admin_set_password(p_email text, p_password text)
+returns void
+language plpgsql
+security definer
+set search_path = public, extensions, auth
+as $$
+declare
+  v_uid uuid;
+  v_me  text := coalesce(auth.jwt() ->> 'session_id', '');
+begin
+  if not public.app_is_admin() then
+    raise exception 'Alleen beheer mag wachtwoorden wijzigen' using errcode = '42501';
+  end if;
+  if p_password is null or length(p_password) < 10 then
+    raise exception 'Het wachtwoord moet minimaal 10 tekens hebben';
+  end if;
+
+  update auth.users
+     set encrypted_password = crypt(p_password, gen_salt('bf')),
+         updated_at = now()
+   where lower(email) = lower(trim(p_email))
+  returning id into v_uid;
+
+  if v_uid is null then
+    raise exception 'Account % bestaat niet in Supabase Authentication', p_email;
+  end if;
+
+  -- alle andere sessies van dit account beeindigen (de sessie van wie dit doet blijft staan)
+  delete from auth.sessions where user_id = v_uid and id::text <> v_me;
+  begin
+    delete from auth.refresh_tokens where user_id = v_uid::text and coalesce(session_id::text, '') <> v_me;
+  exception when others then
+    null;   -- oudere Supabase-versies: de tokens verdwijnen dan met de sessie
+  end;
+end;
+$$;
+revoke all on function public.admin_set_password(text, text) from public, anon;
+grant execute on function public.admin_set_password(text, text) to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- 3. Controle (alleen lezen). Tabellen met rls_aan = false zijn voor iedereen met de sleutel leesbaar.
+select c.relname as tabel, c.relrowsecurity as rls_aan
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+ where n.nspname = 'public' and c.relkind = 'r'
+ order by c.relrowsecurity, c.relname;
+
+-- Beleid dat ook voor niet-ingelogde bezoekers (anon) geldt. Verwacht: alleen app_settings, en niets anders.
+select tablename, policyname, cmd, roles
+  from pg_policies
+ where schemaname = 'public' and ('anon' = any(roles) or 'public' = any(roles))
+ order by tablename, policyname;
+
+-- Openbare opslagmappen (buckets). public = true betekent dat iedereen met de link de bestanden kan zien.
+select id, public from storage.buckets order by id;
+`,
   '17-heartbeat.sql': `-- =====================================================================
 -- 17-heartbeat.sql  -  Dagelijkse heartbeat voor de database
 -- Houdt het Supabase-project wakker en laat in Beheer zien dat het werkt.
@@ -10890,7 +11004,7 @@ function hGuestsHtml(){
     const chips = admin ? `<div class="hgc" role="group" aria-label="Familie van ${esc(g.label)}">${FAMS.map(c => `<button type="button" class="${g.fam === c ? 'on' : ''} ${g.guess === c && g.fam !== c ? 'sug' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i><span class="fl">${esc(famName(c))}</span><span class="fa">${esc(famAbbr(c))}</span>${g.guess === c && g.fam !== c ? '<em>voorstel</em>' : ''}</button>`).join('')}<button type="button" class="${g.derden ? 'on' : ''}" data-act="h-guest" data-g="${esc(g.label)}" data-v="derden">${I('key', 'xs')}Huurders</button>${g.state === 'check' && (g.fam || g.derden) ? `<button type="button" class="ok" data-act="h-guest" data-g="${esc(g.label)}" data-v="${g.derden ? 'derden' : g.fam}">${I('check', 'xs')}Klopt</button>` : ''}</div>`
       : `<div class="small muted" style="margin-top:6px">${g.derden ? 'Huurders' : g.fam ? 'Gasten van ' + esc(famName(g.fam)) : 'Familie nog niet bekend'}</div>`;
     const when = g.rows.slice().sort((a, b) => a.start_date < b.start_date ? -1 : 1).map(b => `${fD(b.start_date)} ${hYearOf(b.start_date)}`).join(' · ');
-    return `<div class="hg ${g.state}"><div class="hg-h"><div style="min-width:0"><b>${esc(g.label)}</b><small>${g.rows.length} ${g.rows.length === 1 ? 'verblijf' : 'verblijven'} · ${g.nights} nachten</small><small>${esc(when)}</small>${kidLine}</div>${stat}</div>${g.mixed ? `<div class="small" style="color:#8A5A00;margin-top:6px">Verschillende families bij verschillende verblijven. Kies er één om gelijk te trekken.</div>` : ''}${chips}</div>`;
+    return `<div class="hg ${g.state}"><div class="hg-h"><div style="min-width:0"><b>${esc(g.label)}</b><small>${g.rows.length} ${g.rows.length === 1 ? 'verblijf' : 'verblijven'} · ${pl(g.nights,'nacht','nachten')}</small><small>${esc(when)}</small>${kidLine}</div>${stat}</div>${g.mixed ? `<div class="small" style="color:#8A5A00;margin-top:6px">Verschillende families bij verschillende verblijven. Kies er één om gelijk te trekken.</div>` : ''}${chips}</div>`;
   }).join('');
   return intro + `<div class="hlist">${rows}</div>`;
 }
@@ -14390,9 +14504,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.1';
-const APP_BUILD = '20261217-1500';
-/*CHG-START*/const APP_CHANGES = [{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
+const APP_VERSION = '1.2';
+const APP_BUILD = '20261217-1700';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
@@ -14555,6 +14669,32 @@ async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je 
   const end = () => { if (st && st.on){ if (st.d >= TH) run(); else hide(); } st = null; };
   addEventListener('touchend', end); addEventListener('touchcancel', () => { if (st && st.on) hide(); st = null; });
 })();
+
+/* ---------- geen verbinding: laat het zien en ververs zodra het weer kan ---------- */
+(function(){
+  function bar(off){
+    let b = $('netBar'); if (!b){ b = document.createElement('div'); b.id = 'netBar'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+    clearTimeout(bar._t);
+    if (off){ b.className = 'off'; b.innerHTML = `${I('alert', 'sm')}<span><b>Geen verbinding.</b> Je ziet de laatst geladen gegevens. Opslaan lukt pas als je weer online bent.</span>`; }
+    else {
+      b.className = 'on'; b.innerHTML = `${I('checkc', 'sm')}<span>Je bent weer online.</span>`;
+      bar._t = setTimeout(() => { b.className = 'hidden'; }, 2600);
+      if (S.me && $('modal').classList.contains('hidden')){ try{ refresh(); }catch{} }
+    }
+  }
+  addEventListener('offline', () => bar(true)); addEventListener('online', () => bar(false));
+  if (navigator.onLine === false) setTimeout(() => bar(true), 800);
+})();
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || $('modal').classList.contains('hidden') || S._tour || $('lb')) return;
+  const eb = $('errbox'); if (eb && !eb.classList.contains('hidden')) return;
+  const sh = $('sheet'), f = [...sh.querySelectorAll('button,[href],input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+  if (!f.length){ e.preventDefault(); sh.focus(); return; }
+  const a = document.activeElement, first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (a === first || a === sh || !sh.contains(a))){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (a === last || !sh.contains(a))){ e.preventDefault(); first.focus(); }
+});
 (async function init(){
   try{ const u = new URL(location.href); if (u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash); } }catch{}
   try{ if (sessionStorage.getItem('justRefreshed')){ sessionStorage.removeItem('justRefreshed'); setTimeout(() => toast('App is ververst'), 1400); } }catch{}
