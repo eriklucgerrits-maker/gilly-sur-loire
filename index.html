@@ -2,7 +2,7 @@
 <html lang="nl">
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gilly-sur-Loire</title>
 <script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("standalone")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
@@ -19,7 +19,7 @@
 <style>
 /* ============================== DESIGN TOKENS ============================== */
 :root{
-  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#E5E8EC; --line2:#EEF0F3;
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#0F172A; --ink2:#334155; --muted:#566579; --line:#E5E8EC; --line2:#EEF0F3;
   --accent:#3B5B7A; --soft:#E7EEF5; --on-accent:#fff;
   --ok:#2F7A4B; --ok-soft:#E5F3EA; --warn:#A16207; --warn-soft:#FEF6E0; --danger:#C0352B; --danger-soft:#FDECEA;
   --r:13px; --r-md:10px; --r-sm:7px;
@@ -3000,6 +3000,28 @@ html .brand .logo svg,html .login-card .logo svg{width:100%;height:100%;display:
 .bkx-box small{color:var(--ink2);font-size:13.5px;line-height:1.45}
 .bkx-parts{list-style:none;margin:0;padding:0;font-size:15px}
 .bkx-parts li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line2)}
+
+/* ---- v1.3: smalle telefoons, ingezoomd werken, grafieken ---- */
+@media (max-width:339px){
+  .tabbar{left:4px;right:4px;padding:4px;gap:2px}
+  .tabbar.many7 button:not(.on){flex:0 0 44px;min-width:44px}
+  .tabbar.many7 button.on{flex:1 1 0;min-width:0}
+  .tabbar.many7 button.on .tl{font-size:12px}
+  .tabbar .badge{left:calc(50% + 6px)}
+}
+.tabbar.many7 button:not(.on){min-width:44px}
+svg.chart text{font-family:inherit}
+/* kleine tekst en kleine tikvlakken */
+.bk{font-size:12px;height:16px}
+.bk.dep{background:rgba(255,255,255,.82)}
+@media(min-width:1000px){.bk{font-size:12px}.day .ev-t{font-size:12px}}
+.fold-bar.f4 .ftab .cnt,.fold .cnt{font-size:12px}
+.bk-acc{min-height:44px;height:auto;padding-top:6px;padding-bottom:6px}
+.bk.optie,.bk.optie .code{color:color-mix(in srgb,var(--fd,#333) 78%,#000)!important}
+html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc,#9CC3EA) 85%,#fff)!important}
+.yacc.clk,.cmp2 .cr.clk{min-height:44px;box-sizing:border-box}
+body .jar-tools .jar-del{width:44px;height:44px}
+@media(pointer:coarse){tr.clk td,tr.bal.clk td{padding-top:12px;padding-bottom:12px}}
 .bkx-go{align-self:flex-start;margin-top:4px;min-height:48px;height:auto;padding:8px 16px;font-size:15.5px}
 /* ---- v1.2: leesbaarheid, smalle schermen, vergrendeling en verbindingsbalk ---- */
 #busy.quiet{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -3798,7 +3820,7 @@ async function doLogin(pw){
 }
 async function logout(){
   if (!await ask('Uitloggen?', 'Je moet daarna opnieuw kiezen wie je bent.', 'Uitloggen')) return;
-  closeModal(); closeQuick(); lbClose(); await sb.auth.signOut(); S.me = null; S._quickDone = false;
+  closeModal(); closeQuick(); lbClose(); await sb.auth.signOut(); S.me = null; S._quickDone = false; S._finOk = false; S._finStale = false; S._finErr = null;
   $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('pwBox').classList.add('hidden'); renderLogin(); loginInfoStart();
 }
 
@@ -3874,10 +3896,15 @@ const TBL = {
   balloc:    () => isTreasurer() ? bkPaged(() => sb.from('bank_alloc').select('*').order('id', { ascending:true })) : Promise.resolve({ data:[] }),
   brules:    () => isTreasurer() ? sb.from('bank_rules').select('*').order('id') : Promise.resolve({ data:[] })
 };
+const FIN_KEYS = ['ledger','ledpubs','bank','balloc','brules'];   // zware gegevens: alleen voor de penningmeesters en pas geladen als Boekhouding opengaat
 const OPTIONAL = new Set(['profiles','events','reactions','rates','yearacc','kinds','logreq','decls','meetings','mitems','mactions','mfiles','hstays','hevents','topics','gbook','ledger','ledpubs','bank','ledyears','balloc','brules']);   // werken pas na de bijbehorende SQL
 async function loadAll(only){
   const want = only ? [].concat(only) : null, has = k => !want || want.includes(k);
-  const keys = (isMember() ? Object.keys(TBL) : ['messages','reactions','topics','gbook']).filter(has), jobs = [];
+  let keys = (isMember() ? Object.keys(TBL) : ['messages','reactions','topics','gbook']).filter(has); const jobs = [];
+  if (!want && isTreasurer()){        // volledige verversing: het financiele deel alleen mee als je Boekhouding open hebt
+    const onBk = S.tab === 'eigenaren' && eigTab() === 'boekhouding';
+    if (!(S._finOk && onBk)){ if (S._finOk) S._finStale = true; keys = keys.filter(k => !FIN_KEYS.includes(k)); }
+  }
   if (has('base')) jobs.push(loadSettings());
   if (has('base') && !isMember()) jobs.push(loadGuestNext());
   if (has('base')) jobs.push((async () => {
@@ -3897,11 +3924,12 @@ async function loadAll(only){
       if (k==='bank') S.bankMissing = !!r.error;
       if (k==='ledyears') S.ledYearsMissing = !!r.error;
       if (k==='balloc') S.ballocMissing = !!r.error;
-    if (r.error){ if (OPTIONAL.has(k)){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
+    if (r.error){ const netErr = /Failed to fetch|NetworkError|Load failed|network request failed|ERR_INTERNET|ERR_NETWORK/i.test(String(r.error.message || r.error)); if (OPTIONAL.has(k) && !netErr){ console.warn('optioneel:', k, r.error.message); r.data = []; } else throw r.error; }
     const d = r.data || [];
     if (k==='profiles'){ S.profiles = {}; d.forEach(p => S.profiles[p.family] = p); } else { S[k] = d; if (k==='kinds') S._km = null; }
   })()));
   await Promise.all(jobs);
+  if (isTreasurer() && FIN_KEYS.every(k => keys.includes(k))){ S._finOk = true; S._finStale = false; }
   if (keys.includes('yearacc') || keys.includes('ledyears')){ if (keys.includes('yearacc')) S.yearaccAll = S.yearacc; bkApplyArchive(); }
   if (keys.includes('profiles')) await loadPhotos();
   if (keys.includes('messages')) await loadMsgPhotos();
@@ -4038,7 +4066,7 @@ function sideMeasure(){
   side.style.setProperty('--nav-h', (Math.round(ir.height * 100) / 100) + 'px');
   side.style.setProperty('--rail-sep', Math.max(70, top - 18) + 'px');
 }
-window.addEventListener('resize', () => { if (S.me) sideMeasure(); });
+window.addEventListener('resize', () => { if (S.me){ sideMeasure(); const tb = $('tabbar'); if (tb && !tb.classList.contains('hidden')){ const n = tb.children.length; tb.classList.toggle('many7', n > 6 || (n > 5 && innerWidth < 340)); } } });
 try{ document.fonts && document.fonts.ready.then(() => { if (S.me) sideMeasure(); }); }catch{}
 function sideApply(){
   const app = $('app'), side = $('side'); if (!app || !side) return;
@@ -4115,7 +4143,7 @@ function render(){
   heroPlace(); sideApply(); requestAnimationFrame(sideMeasure);
   $('tabbar').classList.toggle('hidden', !tabs.length);
   $('tabbar').classList.toggle('many', tabs.length > 5);
-  $('tabbar').classList.toggle('many7', tabs.length > 6);
+  $('tabbar').classList.toggle('many7', tabs.length > 6 || (tabs.length > 5 && innerWidth < 340));
   $('tabbar').innerHTML = tabs.map(([k,ic,l,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}">
      <span class="pillic">${I(ic)}</span><span class="tl">${l}</span>${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
 
@@ -4129,7 +4157,7 @@ function render(){
   if (sc){ if (keep!==null) sc.scrollTop = keep; else scrollToMonth(S.calY, S.calM, false); }
   const ps = $('perScroll');
   if (ps){ if (keepPs!==null) ps.scrollTop = keepPs; else { const cur = ps.querySelector('.cur-p'); if (cur) ps.scrollTop = Math.max(0, cur.offsetTop - 34); } }
-  appFootRender();
+  appFootRender(); requestAnimationFrame(chartFit);
 }
 
 /* ============================== AGENDA ============================== */
@@ -5124,6 +5152,7 @@ const nv  = (v, d) => (v === null || v === undefined || v === '') ? d : Number(v
 const num = v => { const n = parseFloat(String(v ?? '').trim().replace(',', '.')); return isFinite(n) ? n : NaN; };
 const eur  = v => { v = Math.round((Number(v)||0)*100)/100; return '€' + v.toLocaleString('nl-NL', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); };
 const eur0 = v => '€' + Math.round(Number(v)||0).toLocaleString('nl-NL');
+const eurK = v => { v = Number(v) || 0; const a = Math.abs(v), sg = v < 0 ? '\u2212' : ''; return a >= 10000 ? `${sg}\u20ac${Math.round(a/1000)}k` : a >= 1000 ? `${sg}\u20ac${(a/1000).toFixed(1).replace('.', ',')}k` : `${sg}\u20ac${Math.round(a)}`; };   // korte vorm voor grafieklabels
 function rateDefault(){
   const r = (S.rates||[]).find(x => !x.start_date && !x.year);
   return { fee:nv(r?.owner_fee, RATE_DEF.fee), person:nv(r?.rate_person, RATE_DEF.person), week:nv(r?.rate_week, RATE_DEF.week), max:nv(r?.third_max, RATE_DEF.max) };
@@ -5236,8 +5265,8 @@ function renderKosten(){
   c.months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2, hc = m.conf/mx*ch, ho = m.opt/mx*ch; let y = top + ch;
     if (hc > 0){ y -= hc; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${hc}" rx="3" fill="${dark}"><title>${MK[i]}: ${eur(m.conf)} bevestigd</title></rect>`; }
     if (ho > 0){ y -= ho; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${ho}" rx="3" fill="${soft}" stroke="${dark}" stroke-width="1" stroke-dasharray="3 2"><title>${MK[i]}: ${eur(m.opt)} aanvraag</title></rect>`; }
-    if (m.conf + m.opt > 0) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink2)">${Math.round(m.conf + m.opt)}</text>`;
-    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
+    if (m.conf + m.opt > 0) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)">${Math.round(m.conf + m.opt)}</text>`;
+    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${MK[i]}</text>`; });
   svg += `</svg>`;
   const fb = F.map(k => { const x = costYear(k, Y), m2 = Math.max(1, ...F.map(z => costYear(z, Y).total));
     return `<div class="hb"><div class="top"><b>${esc(famName(k))}</b>${k===fam?'<span class="me-t">jullie</span>':''}<span class="num">${eur0(x.total)}</span></div>
@@ -5314,7 +5343,7 @@ function renderJaren(){
   [0, .5, 1].forEach(f => { const y = top + chh - f*chh; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
   all.forEach((a, i) => { const bw = Math.min(14, step/2 - 3), x = 10 + i*step + step/2, hk = a.k/cmx*chh, ho = a.o/cmx*chh;
     svg += `<rect x="${x-bw-1}" y="${top+chh-hk}" width="${bw}" height="${hk}" rx="3" fill="#64748B"><title>${a.y} kosten ${eur0(a.k)}</title></rect><rect x="${x+1}" y="${top+chh-ho}" width="${bw}" height="${ho}" rx="3" fill="var(--accent)"><title>${a.y} opbrengsten ${eur0(a.o)}</title></rect>
-      <text x="${x}" y="${H-8}" text-anchor="middle" font-size="10" fill="${a.y===Yj ? 'var(--ink)' : 'var(--muted)'}" font-weight="${a.y===Yj ? 800 : 500}">'${String(a.y).slice(2)}</text>`; });
+      <text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="${a.y===Yj ? 'var(--ink)' : 'var(--muted)'}" font-weight="${a.y===Yj ? 800 : 500}">'${String(a.y).slice(2)}</text>`; });
   svg += `</svg>`;
   const yearTable = all.slice().reverse().map(a => `<button type="button" class="krow kbtn ${a.y===Yj?'cur':''}" data-act="jar-year" data-v="${a.y}"><b style="min-width:48px;font-size:16px">${a.y}</b>
       <div class="kl"><small style="margin:0">Kosten ${eur0(a.k)} · Opbrengsten ${eur0(a.o)}</small></div><b class="amt ${a.o - a.k < -0.5 ? 'negc' : 'posc'}">${a.o - a.k < -0.5 ? '−' : '+'}${eur0(Math.abs(a.o - a.k))}</b></button>`).join('');
@@ -5387,8 +5416,8 @@ function accShowHist(account, kind){
     if (p.exp != null && he > ha + .5) g += `<rect x="${x-bw/2}" y="${base-he}" width="${bw}" height="${he}" rx="3" fill="${cost ? '#CBD5E1' : 'var(--soft)'}" stroke="${col}" stroke-width="1" stroke-dasharray="3 2"/>`;
     if (ha > 0) g += `<rect x="${x-bw/2}" y="${base-ha}" width="${bw}" height="${ha}" rx="3" fill="${col}"/>`;
     if (hb != null && p.bud > 0) g += `<line x1="${x-bw/2-3}" x2="${x+bw/2+3}" y1="${base-hb}" y2="${base-hb}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`;
-    g += `<text x="${x}" y="${base-topH-6}" text-anchor="middle" font-size="11" font-weight="750" fill="var(--ink2)">${eur0(val)}</text>`;
-    g += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${p.y === y0 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${p.y === y0 ? 800 : 500}">${p.y}</text>`;
+    g += `<text x="${x}" y="${base-topH-6}" text-anchor="middle" font-size="12" font-weight="750" fill="var(--ink2)">${eurK(val)}</text>`;
+    g += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="${p.y === y0 ? 'var(--ink)' : 'var(--muted)'}" font-weight="${p.y === y0 ? 800 : 500}">${p.y}</text>`;
     svg += p.has ? `<g class="abar" data-act="acc-year" data-acc="${esc(account)}" data-kind="${kind}" data-y="${p.y}" role="button" tabindex="0" aria-label="Betalingen ${p.y} bekijken"><title>${p.y}: ${eur0(p.act)}${p.bud != null ? ' · begroting ' + eur0(p.bud) : ''}. Tik voor de betalingen.</title>${g}<rect x="${x-step/2}" y="0" width="${step}" height="${H}" fill="transparent"/></g>` : g;
   });
   svg += `</svg>`;
@@ -5913,15 +5942,15 @@ function renderInzichtOverzicht(){
   [0, .5, 1].forEach(f => { const y = top + ch - f*ch; svg += `<line x1="10" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`; });
   months.forEach((m, i) => { const x = 10 + i*step + (step-bw)/2; let y = top + ch;
     F.forEach(c => { const h = m[c]/mMax*ch; if (h > 0){ y -= h; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${famDark(c)}"${c===fam?'':' opacity=".55"'}><title>${famName(c)}: ${m[c]} dagen</title></rect>`; } });
-    const tot = FAMS.reduce((t2, c2) => t2 + (m[c2] || 0), 0); if (tot) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink2)">${tot}</text>`;
-    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${MK[i]}</text>`; });
+    const tot = FAMS.reduce((t2, c2) => t2 + (m[c2] || 0), 0); if (tot) svg += `<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)">${tot}</text>`;
+    svg += `<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${MK[i]}</text>`; });
   svg += `</svg>`;
   // donut eigen periodes
   const pEmpty = Math.max(0, pDays - pUs - pOth), R = 42, C = 2*Math.PI*R;
   const segs = [[pUs, famDark(fam), 'Zelf gebruikt'], [pOth, '#94A3B8', 'Door anderen gebruikt'], [pEmpty, 'var(--line2)', 'Leeg']];
   let off = 0, donut = `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Gebruik eigen periodes"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line2)" stroke-width="16"/>`;
   if (pDays) segs.forEach(([v,col]) => { if (!v) return; const len = v/pDays*C; donut += `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off += len; });
-  donut += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pDays?Math.round(pUs/pDays*100):0}%</text><text x="60" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">zelf benut</text></svg>`;
+  donut += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pDays?Math.round(pUs/pDays*100):0}%</text><text x="60" y="76" text-anchor="middle" font-size="12" fill="var(--muted)">zelf benut</text></svg>`;
 
   return `${renderProfile(fam)}<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('chart','sm')}</span><div><h2>Inzicht ${esc(famName(fam))}</h2><div class="small muted">Jullie verblijven, de verdeling en klussen in ${Y}</div></div></div></div>
       ${isAdmin()?`<div class="fchips" style="margin:0 0 8px">${F.map(c=>`<button class="${c===fam?'on':''}" data-act="ins-fam" data-v="${c}"><i class="dot" style="background:${famDark(c)}"></i>${esc(famName(c))}</button>`).join('')}</div>`:''}
@@ -10862,7 +10891,7 @@ async function vFileDel(id){
 /* ---------- Beheer: standaardagenda ---------- */
 function vTemplateCard(){
   return bCard('file', 'Standaardagenda vergadering', 'Deze punten komen automatisch op een nieuwe agenda. Een regel met # ervoor is een onderdeel; de regels eronder zijn de punten.',
-    `<div class="bf"><label class="lbl" for="vTpl">Standaardpunten</label><textarea class="inp" id="vTpl" style="min-height:240px;font-size:15px" spellcheck="false">${esc(setGet('vergadering').template)}</textarea></div>${bSave('set-vergadering')}`);
+    `<div class="bf"><label class="lbl" for="vTpl">Standaardpunten</label><textarea class="inp" id="vTpl" style="min-height:240px;font-size:16px" spellcheck="false">${esc(setGet('vergadering').template)}</textarea></div>${bSave('set-vergadering')}`);
 }
 function setVergadering(){
   const t = ($('vTpl').value || '').replace(/\r/g, '').trim();
@@ -11287,7 +11316,7 @@ function bkPending(Y){      // bevestigd, nog niet gepubliceerd: wat er bij het 
   return m;
 }
 const bkCounts = Y => { const c = { alle:0, nader:0, voorstel:0, bevestigd:0, gepubliceerd:0, definitief:0, wacht:0 }; bkYearItems(Y).forEach(x => { c.alle++; c[x.state]++; }); return c; };
-const bkTodo = () => { if (!isTreasurer()) return 0; const c = bkCounts(bkYearNow()); return c.nader + c.voorstel + bvTodo(); };
+const bkTodo = () => { if (!isTreasurer() || !S._finOk) return 0; const c = bkCounts(bkYearNow()); return c.nader + c.voorstel + bvTodo(); };
 function bkYears(){
   const set = new Set([new Date().getFullYear()]);
   (S.yearacc || []).forEach(r => set.add(r.year)); bkAllItems().forEach(x => set.add(x.year)); (S.bank || []).forEach(l => set.add(l.year));
@@ -11463,7 +11492,7 @@ function renderBkExpl(){
     ${missNote}${finNote}
     <div class="bk-grid"><div class="bk-main">
       <div class="card bk-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chips}</div>
-        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkQ" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of rekening" value="${esc(S.bkQ || '')}" autocomplete="off" enterkeyhint="search"></div></div>
+        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkQ" aria-label="Zoek op omschrijving, bedrag of rekening" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of rekening" value="${esc(S.bkQ || '')}" autocomplete="off" enterkeyhint="search"></div></div>
         <div id="bkList">${bkListHtml(Y)}</div></div></div>
       <div class="bk-side">${bkAcctSummary(Y)}</div></div></div>`;
 }
@@ -11507,14 +11536,28 @@ function renderBkDetail(){
 }
 function renderBoekhouding(){
   if (!isTreasurer()) return `<div class="card">${empty('lock', 'Deze pagina is alleen voor de penningmeesters en Beheer.')}</div>`;
+  if (!S._finOk){ finKick(); return finLoadingHtml(); }
+  if (S._finStale) finKick();
   if (S.bkAcct != null) return renderBkDetail();
   const t = bkTabNow();
   setTimeout(() => { const a = document.querySelector('.fold-panel .fsub.on'); if (a && a.scrollIntoView) try{ a.scrollIntoView({ inline:'center', block:'nearest' }); }catch{} }, 60);
   return t === 'expl' ? renderBkExpl() : t === 'bank' ? renderBkBank() : t === 'verdeel' ? renderBkVerdeel() : t === 'jaren' ? renderBkYears() : renderBkJaar();
 }
-async function bkRefresh(){
-  if (!isTreasurer()) return;
-  try{ await loadAll(['ledger', 'ledpubs', 'decls', 'yearacc', 'bank', 'ledyears', 'balloc', 'brules']); if (S.tab === 'eigenaren' && eigTab() === 'boekhouding' && $('modal').classList.contains('hidden')) render(); }catch{}
+/* ---- financiele gegevens: laden bij het openen van Boekhouding (niet bij het starten van de app) ---- */
+async function finEnsure(){
+  if (!isTreasurer() || S._finBusy) return;
+  if (S._finOk && !S._finStale) return;
+  S._finBusy = true; S._finErr = null;
+  try{ await loadAll(['ledger', 'ledpubs', 'decls', 'yearacc', 'bank', 'ledyears', 'balloc', 'brules']); }
+  catch(e){ S._finErr = e; console.warn('boekhouding laden mislukt', e); }
+  S._finBusy = false;
+  if (S.me && S.tab === 'eigenaren' && eigTab() === 'boekhouding' && $('modal').classList.contains('hidden')) render();
+}
+const finKick = () => { if (!S._finBusy && !S._finErr) setTimeout(finEnsure, 0); };
+async function bkRefresh(){ if (!isTreasurer()) return; S._finStale = true; S._finErr = null; await finEnsure(); }
+function finLoadingHtml(){
+  if (S._finErr) return `<div class="card"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('alert', 'sm')}</span><div><h2>De boekhouding laden lukte niet</h2><div class="small muted">Controleer je internetverbinding en probeer het nog eens.</div></div></div></div><button type="button" class="btn block" data-act="fin-retry">${I('refresh', 'sm')}Opnieuw proberen</button></div>`;
+  return `<div class="card" role="status" aria-busy="true"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('cash', 'sm')}</span><div><h2>Boekhouding laden\u2026</h2><div class="small muted">De bankregels en posten worden opgehaald. Dat gebeurt maar \u00e9\u00e9n keer per bezoek.</div></div></div></div><div class="sk" style="height:58px;margin:10px 0"></div><div class="sk" style="height:58px;margin:10px 0"></div><div class="sk" style="height:58px;margin:10px 0"></div></div>`;
 }
 function bkListRefresh(){ const b = $('bkList'); if (b) b.innerHTML = bkListHtml(bkYearNow()); }
 
@@ -11981,7 +12024,7 @@ function renderBkBank(){
   return `<div class="bkx"><div class="card bk-head"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('cash', 'sm')}</span><div><h2>Bankrekening ${acc} ${esc(info.label)} ${Y}</h2><div class="small muted">${esc(info.name)} \u00b7 het jaar volgt de Date de valeur</div></div></div>${bkPubPill(Y)}</div>
       ${ychips(ys, 'bk-year', Y)}<div class="bk-bar">${seg}</div>${tools}${stats}</div>
     ${missNote}${finNote}
-    <div class="card bk-list"><div class="bk-filters"><div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkBq" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of datum" value="${esc(S.bkBq || '')}" autocomplete="off" enterkeyhint="search"></div></div>
+    <div class="card bk-list"><div class="bk-filters"><div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkBq" aria-label="Zoek op omschrijving, bedrag of datum" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of datum" value="${esc(S.bkBq || '')}" autocomplete="off" enterkeyhint="search"></div></div>
       <div id="bkBList">${bkBankListHtml(acc, Y)}</div>
       <p class="small muted bk-hint">${I('info', 'xs')}Rente van 31 december telt mee in dat jaar, ook als de Date de valeur op 1 januari valt.</p></div></div>`;
 }
@@ -12440,7 +12483,7 @@ function bvVisible(){
 }
 const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().filter(r => sel.has(r.id) && r.state !== 'intern'); };
 function bvTodo(){
-  if (!isTreasurer() || S.ballocMissing) return 0;
+  if (!isTreasurer() || !S._finOk || S.ballocMissing) return 0;
   const Y = bkYearNow(); if (!bvBooks(Y)) return 0;
   return bvModel(Y).filter(r => ['nader', 'voorstel', 'toegekend', 'controle'].includes(r.state)).length;
 }
@@ -12659,7 +12702,7 @@ function renderBkVerdeel(){
     ${missNote}${loading}${miss ? '' : info}${miss ? '' : bvTransferNote()}
     ${miss ? '' : bvSummaryHtml(rows, Y)}
     <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('controle', 'Controleren')}${chip('bestaand', 'Al verwerkt')}${chip('intern', 'Overboekingen')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
-        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
+        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" aria-label="Zoek op omschrijving, bedrag, datum of rekening" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
         <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
       <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
@@ -13146,7 +13189,7 @@ function bkChangesHtml(){
   const f = S.bkChY || 'alle', q = bkNorm(S.bkChQ || ''), years = [...new Set(S.changes.map(c => c.year).filter(Boolean))].sort((a, b) => b - a);
   const L = S.changes.filter(c => (f === 'alle' || c.year === Number(f)) && (!q || bkNorm(bkChangeRow(c).replace(/<[^>]+>/g, ' ')).includes(q)));
   return `<div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Jaar"><button type="button" class="${f === 'alle' ? 'on' : ''}" data-act="bk-ch-year" data-v="alle">Alle jaren</button>${years.map(y => `<button type="button" class="${String(f) === String(y) ? 'on' : ''}" data-act="bk-ch-year" data-v="${y}">${y}</button>`).join('')}</div>
-      <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkChQ" type="search" inputmode="search" placeholder="Zoek in het logboek" value="${esc(S.bkChQ || '')}" autocomplete="off" enterkeyhint="search"></div></div>
+      <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkChQ" aria-label="Zoek in het logboek" type="search" inputmode="search" placeholder="Zoek in het logboek" value="${esc(S.bkChQ || '')}" autocomplete="off" enterkeyhint="search"></div></div>
     <div id="bkChList">${L.length ? L.slice(0, 200).map(bkChangeRow).join('') + (L.length > 200 ? `<p class="small muted" style="margin:8px 2px">De eerste 200 van ${L.length} wijzigingen.</p>` : '') : empty('list', S.changes.length ? 'Niets gevonden' : 'Er zijn nog geen wijzigingen vastgelegd.')}</div>`;
 }
 function bkChListRefresh(){ const b = $('bkChList'); if (b){ const h = bkChangesHtml(); const tmp = document.createElement('div'); tmp.innerHTML = h; const nl = tmp.querySelector('#bkChList'); if (nl) b.innerHTML = nl.innerHTML; } }
@@ -13442,6 +13485,21 @@ document.addEventListener('keydown', e => {
 }, true);
 let _tourRz = null;
 addEventListener('resize', () => { if (!S._tour) return; clearTimeout(_tourRz); _tourRz = setTimeout(() => { if (S._tour) tourShow(S._tour.i, true); }, 150); });
+
+
+/* ---- grafieken: een SVG krimpt mee met het scherm, en de tekst erin dus ook. Zet de tekst terug op minimaal 12 px zoals je hem ziet. ---- */
+function chartFit(){
+  document.querySelectorAll('svg.chart').forEach(svg => {
+    const vb = svg.viewBox && svg.viewBox.baseVal, w = svg.getBoundingClientRect().width; if (!vb || !vb.width || !w) return;
+    const k = w / vb.width;
+    svg.querySelectorAll('text').forEach(t => {
+      let f = Number(t.dataset.fs); if (!f){ f = parseFloat(t.getAttribute('font-size')) || 12; t.dataset.fs = f; }
+      t.setAttribute('font-size', String(+Math.max(f, 12 / k).toFixed(2)));
+    });
+  });
+}
+let _cfT = null; addEventListener('resize', () => { clearTimeout(_cfT); _cfT = setTimeout(chartFit, 150); });
+try{ new MutationObserver(() => requestAnimationFrame(chartFit)).observe($('sheet'), { childList:true, subtree:true }); }catch{}      // ook grafieken in pop-ups (alleen kinderen, geen attributen: dus geen lus)
 
 /* ============================== TEKST EN WEERGAVE ============================== */
 const TS_MAP = { n:1, l:1.15, xl:1.3 };
@@ -14079,6 +14137,7 @@ document.addEventListener('click', async e => {
       case 'bk-le-del': bkLineDelete(); break;
       case 'bk-bank-edit': bkBankEditOpen(el.dataset.id); break;
       case 'bk-be-verdeel': bvFromBank(el.dataset.id); break;
+      case 'fin-retry': S._finErr = null; render(); break;
       case 'bk-bank-new': bkBankEditOpen(null); break;
       case 'bk-be-side': bkBeSide(el.dataset.v); break;
       case 'bk-be-save': bkBankEditSave(); break;
@@ -14504,9 +14563,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.2';
-const APP_BUILD = '20261217-1700';
-/*CHG-START*/const APP_CHANGES = [{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
+const APP_VERSION = '1.3';
+const APP_BUILD = '20261217-1900';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
@@ -14648,6 +14707,7 @@ async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je 
   }
   addEventListener('touchstart', e => {
     st = null; if (working || e.touches.length !== 1) return;
+    if (window.visualViewport && visualViewport.scale > 1.02) return;                      // ingezoomd: gewoon schuiven
     const login = !$('login').classList.contains('hidden');
     if (!login && (!S.me || !$('modal').classList.contains('hidden'))) return;           // niet in een venster
     if (document.body.style.overflow === 'hidden') return;                                // niet in de fotoviewer
@@ -14657,6 +14717,7 @@ async function pullRefresh(){          // alle gegevens opnieuw ophalen; wat je 
   }, { passive:true });
   addEventListener('touchmove', e => {
     if (!st) return;
+    if (e.touches.length > 1 || (window.visualViewport && visualViewport.scale > 1.02)){ st = null; return; }   // knijpen of ingezoomd
     const t = e.touches[0], dy = t.clientY - st.y, dx = t.clientX - st.x;
     if (!st.on){
       if (dy < -6 || (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy))){ st = null; return; }   // omhoog of opzij: gewoon scrollen
