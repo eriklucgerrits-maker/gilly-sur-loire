@@ -2968,6 +2968,40 @@ html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc) 
 .bv-force{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}
 .bv-force>summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:44px;display:flex;align-items:center}
 .bv-undo{min-height:36px}
+/* ---- logo, versie in het menu en exploitatielabel bij bankregels ---- */
+html .brand .logo,html.dark .brand .logo,html .login-card .logo,html.dark .login-card .logo{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0;overflow:visible;color:inherit}
+html .brand .logo svg,html .login-card .logo svg{width:100%;height:100%;display:block;stroke:none;fill:none}
+.brand .logo{width:46px;height:46px}
+.login-card .logo{width:76px;height:76px}
+.side-ver{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:650;padding:6px 12px;min-height:40px;border-radius:12px;text-align:left;position:relative;cursor:pointer}
+.side-ver:hover,.side-ver:focus-visible{background:var(--line2);color:var(--ink2)}
+.side-ver span,.side-ver em{white-space:nowrap}
+.side-ver em{margin-left:auto;font-style:normal;color:var(--accent);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+.side-ver.nw em{background:var(--warn-soft);color:var(--warn-t,var(--warn));border-radius:999px;padding:2px 9px;text-decoration:none}
+.vdot{width:9px;height:9px;border-radius:50%;background:#E5484D;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,#E5484D 25%,transparent)}
+.rail-ver{height:36px!important;position:relative;color:var(--muted)}
+.rail-ver .rv{font-size:11.5px;font-weight:750;letter-spacing:.01em}
+.rail-ver .vdot{position:absolute;top:2px;right:4px;width:8px;height:8px}
+@media (min-width:1000px){#appFoot{display:none!important}}
+.bkx-tag{display:flex!important;gap:5px;align-items:center;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--muted)!important}
+.bkx-tag .i{flex:none;opacity:.9}
+.bkx-tag span{overflow-wrap:anywhere}
+.bkx-tag.ok{color:var(--ok-t,#1E6B34)!important}
+.bkx-tag.wait,.bkx-tag.chk{color:var(--warn-t,#8A5A00)!important}
+.bkx-tag.sug{font-style:italic}
+.bkx-tag.none{opacity:.7;font-weight:500}
+.bkx-tag.ex,.bkx-tag.int{color:var(--ink2)!important}
+.bkx-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;flex:none;margin:0 3px}
+.bkx-box{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.bkx-box.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.bkx-box.wait,.bkx-box.chk{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.bkx-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.bkx-v{display:flex;align-items:flex-start;gap:8px;font-size:17px;font-weight:700;line-height:1.35}
+.bkx-box small{color:var(--ink2);font-size:13.5px;line-height:1.45}
+.bkx-parts{list-style:none;margin:0;padding:0;font-size:15px}
+.bkx-parts li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line2)}
+.bkx-go{align-self:flex-start;margin-top:4px;min-height:48px;height:auto;padding:8px 16px;font-size:15.5px}
+
 /* ---- versie, voettekst en rondleiding ---- */
 #app main{padding-bottom:18px}
 #appFoot{display:flex;justify-content:center;padding:6px 14px calc(106px + env(safe-area-inset-bottom))}
@@ -3453,6 +3487,7 @@ function avatar(code, cls=''){
   if (S.photos?.[code]) return `<span class="av ${cls}" style="background:${famCol(code)}"><img src="${S.photos[code]}" alt="${esc(famName(code))}"></span>`;
   return `<span class="av ${cls}" style="background:${famCol(code)};color:${famDark(code)}">${esc(famInit(code)||'?')}</span>`;
 }
+const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"#5F86A8\"/><g >\n  <circle cx=\"352\" cy=\"100\" r=\"15\" fill=\"#F6F3EC\" opacity=\".92\"/><circle cx=\"376\" cy=\"74\" r=\"10\" fill=\"#F6F3EC\" opacity=\".85\"/>\n  <rect x=\"322\" y=\"128\" width=\"42\" height=\"84\" rx=\"9\" fill=\"#C4704F\"/>\n  <rect x=\"146\" y=\"258\" width=\"220\" height=\"178\" rx=\"18\" fill=\"#F6F3EC\"/>\n  <path d=\"M112 262 L256 124 L400 262 Z\" fill=\"#D68460\" stroke=\"#D68460\" stroke-width=\"30\" stroke-linejoin=\"round\"/>\n  <circle cx=\"216\" cy=\"338\" r=\"15\" fill=\"#2B332D\"/><circle cx=\"296\" cy=\"338\" r=\"15\" fill=\"#2B332D\"/>\n  <path d=\"M222 380 Q256 410 290 380\" fill=\"none\" stroke=\"#2B332D\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n</g></svg>";
 const isMember = () => S.me && (S.me.role==='familie' || S.me.role==='admin');
 const isAdmin  = () => S.me && S.me.role==='admin';
 const myCode   = () => S.me?.role==='admin' ? 'ADMIN' : S.me?.family;
@@ -3611,7 +3646,7 @@ function loginAv(k){
 function renderLogin(){
   $('loginTitle').textContent = CONFIG.APP_PLACE;
   $('loginEyebrow').textContent = CONFIG.APP_PRE; $('loginEyebrow').classList.toggle('hidden', !CONFIG.APP_PRE);
-  $('loginLogo').innerHTML = I('houseLogo','lg');
+  $('loginLogo').innerHTML = LOGO_SVG;
   $('tilesFam').innerHTML = FAMS.map(k => `<button type="button" class="ftile" data-act="pick-login" data-key="${k}" style="--ring:${CONFIG.COLORS[k][0]}">
      ${loginAv(k)}<span>${esc(CONFIG.ACCOUNTS[k].label)}</span></button>`).join('');
   $('tilesOther').innerHTML = `<button type="button" class="otile" data-act="pick-login" data-key="GAST">${loginAv('GAST')}<span>${esc(CONFIG.ACCOUNTS.GAST?.label || 'Gast')}</span></button>
@@ -4038,15 +4073,15 @@ function render(){
   heroHome();
   $('side').classList.toggle('hidden', !tabs.length);
   const pinned = SIDE.pinned, un2 = isMember() ? unreadNotifs().length : 0;
-  $('side').innerHTML = `<div class="side-full"><div id="sideHero"><button type="button" class="glass side-collapse" data-act="side-collapse" aria-label="Menu inklappen" title="Menu inklappen">${I('sidebar')}</button></div><div class="brand"><span class="logo">${I('houseLogo')}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
+  $('side').innerHTML = `<div class="side-full"><div id="sideHero"><button type="button" class="glass side-collapse" data-act="side-collapse" aria-label="Menu inklappen" title="Menu inklappen">${I('sidebar')}</button></div><div class="brand"><span class="logo">${LOGO_SVG}</span><div><b>${esc(CONFIG.APP_NAME)}</b><span>${sl}</span></div></div>
     <nav class="side-nav">${tabs.map(([k,ic,l,b]) => `<button class="nav-it ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${I(ic)}<span>${l}</span>${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
     <div class="side-foot"><button type="button" class="me-btn" data-act="settings-open" aria-label="Instellingen openen: weergave, nachtmodus, mijn foto en uitloggen">${avatar(code)}<span class="mt"><b>${esc(wie)}</b><small>${I('gear','xs')}Instellingen</small></span><span class="mg">${I('right','sm')}</span></button>
-    <button type="button" class="pinrow ${pinned?'on':''}" data-act="side-pin" role="switch" aria-checked="${pinned}" title="${pinned?'Het menu blijft altijd open':'Het menu klapt in nadat je iets kiest'}"><span class="pi">${I('pin','sm')}</span><span class="pt"><b>Menu vastzetten</b></span><i class="swt" aria-hidden="true"></i></button></div></div>
+    <button type="button" class="pinrow ${pinned?'on':''}" data-act="side-pin" role="switch" aria-checked="${pinned}" title="${pinned?'Het menu blijft altijd open':'Het menu klapt in nadat je iets kiest'}"><span class="pi">${I('pin','sm')}</span><span class="pt"><b>Menu vastzetten</b></span><i class="swt" aria-hidden="true"></i></button>${verMenuHtml('side')}</div></div>
     <div class="side-rail"><button type="button" class="rail-btn rail-top" data-act="side-toggle" aria-label="Menu openen" aria-expanded="false" title="Menu openen">${I('sidebar')}</button><span class="rail-sep" aria-hidden="true"></span>
     <nav class="rail-nav">${tabs.map(([k,ic,l,b]) => `<button type="button" class="rail-btn ${S.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${l}" title="${l}">${I(ic)}${b?`<em class="badge">${b}</em>`:''}</button>`).join('')}</nav>
     <div class="rail-foot">${isMember() ? `<button type="button" class="rail-btn" data-act="notif-open" aria-label="Meldingen" title="Meldingen">${I('bell')}${un2?`<em class="badge">${un2}</em>`:''}</button>` : ''}<div class="rail-btn rail-wx hidden" id="railWx" role="img" aria-label="Weer bij het huis"></div>
       <button type="button" class="rail-btn rail-me" data-act="settings-open" aria-label="Instellingen" title="Instellingen">${avatar(code)}<span class="gbadge">${I('gear','xs')}</span></button>
-        <button type="button" class="rail-btn" data-act="side-pin" aria-label="Menu vastzetten" title="Menu vastzetten">${I('pin')}</button></div></div>`;
+        <button type="button" class="rail-btn" data-act="side-pin" aria-label="Menu vastzetten" title="Menu vastzetten">${I('pin')}</button>${verMenuHtml('rail')}</div></div>`;
   railWeather();
   heroPlace(); sideApply(); requestAnimationFrame(sideMeasure);
   $('tabbar').classList.toggle('hidden', !tabs.length);
@@ -12295,8 +12330,40 @@ function bvTodo(){
   const Y = bkYearNow(); if (!bvBooks(Y)) return 0;
   return bvModel(Y).filter(r => ['nader', 'voorstel', 'toegekend', 'controle'].includes(r.state)).length;
 }
-const bvMiniTag = l => { const p = bvAllocIdx().get(Number(l.id)); if (!p || !p.length) return ''; const ok = p.every(x => x.status === 'goedgekeurd');
-  return `<small class="bv-mini ${ok ? 'ok' : ''}">${I(ok ? 'check' : 'hourglass', 'xs')}${esc(p.length > 1 ? `Verdeeld over ${p.length} rekeningen` : bvPartTxt(p[0]))} \u00b7 ${ok ? 'goedgekeurd' : 'toegekend'}</small>`; };
+function bvBankMap(Y){ const m = bvModel(Y); if (S._bvBM && S._bvBMsrc === m) return S._bvBM; const mp = new Map(); m.forEach(r => mp.set(r.id, r)); S._bvBMsrc = m; return S._bvBM = mp; }
+function bvRowOf(l){ if (!isTreasurer() || S.ballocMissing || !l) return null; try{ return bvBankMap(Number(l.year)).get(Number(l.id)) || null; }catch{ return null; } }
+function bvTagInfo(r, long){       // { k: soort, ic: icoon, t: tekst, sub: uitleg }
+  const accT = p => p.target === 'exploitatie' ? `${p.account} ${bkAccLabel(Number(p.account))}` : (BV_SHORT[p.target] || '');
+  const parts = r.parts.length ? r.parts : [];
+  const txt = ps => ps.length > 1 ? `Gesplitst: ${ps.map(p => p.target === 'exploitatie' ? p.account : BV_SHORT[p.target]).join(' \u00b7 ')}` : accT(ps[0]);
+  const other = r.acc === 1025 ? 1026 : 1025;
+  if (r.state === 'intern') return { k:'int', ic:'refresh', t:`Overboeking ${r.acc} \u2194 ${other}`, sub: r.parts.length ? 'Toegekend als overboeking. Er komt niets bij Exploitatierekeningen.' : (r.sug ? r.sug.reason : '') };
+  if (r.state === 'gepubliceerd') return { k:'ok', ic:'lock', t:txt(parts), sub:'Gepubliceerd bij Exploitatierekeningen. De post staat vast.' };
+  if (r.state === 'goedgekeurd') return { k:'ok', ic:'check', t:txt(parts), sub: parts.some(p => p.already_booked) ? 'Al verwerkt: gekoppeld aan een bestaande post. Er is niets bijgeboekt.' : parts.every(p => p.target !== 'exploitatie') ? 'Er komt niets bij Exploitatierekeningen.' : 'De post staat bevestigd bij Exploitatierekeningen.' };
+  if (r.state === 'toegekend') return { k:'wait', ic:'hourglass', t:txt(parts) + (long ? '' : ' \u00b7 wacht op goedkeuring'), sub:'Wacht nog op goedkeuring door de penningmeester.' };
+  if (r.state === 'bestaand' && r.ex) return { k:'ex', ic:'check', t:`Al verwerkt in ${r.ex.best.account} ${bkAccLabel(r.ex.best.account)}`, sub:bvExLine(r.ex.best).replace('Staat mogelijk al in', 'Gevonden in') };
+  if (r.state === 'controle' && r.ex) return { k:'chk', ic:'alert', t:`Mogelijk al in ${r.ex.best.account} ${bkAccLabel(r.ex.best.account)}`, sub:bvExLine(r.ex.best) + '. Controleer of dit dezelfde post is.' };
+  if (r.state === 'voorstel' && r.sug) return { k:'sug', ic:'sparkle', t:`Voorstel: ${txt(r.sug.parts)}`, sub:r.sug.reason };
+  return { k:'none', ic:'', t:'Nog niet verdeeld', sub:'Nog niet toegekend aan een exploitatierekening.' };
+}
+const bvMiniTag = l => { const r = bvRowOf(l); if (!r) return ''; const x = bvTagInfo(r, false);
+  return `<small class="bkx-tag ${x.k}" title="${esc(x.sub || '')}">${x.ic ? I(x.ic, 'xs') : '<i class="bkx-dot" aria-hidden="true"></i>'}<span>${esc(x.t)}</span></small>`; };
+function bvBankInfoHtml(l){     // blok in 'Bankregel wijzigen'
+  const r = bvRowOf(l); if (!r) return '';
+  const x = bvTagInfo(r, true), st = BV_STATE[r.state] || { l:'' }, who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '', p0 = r.parts[0];
+  const rows = r.parts.length > 1 ? `<ul class="bkx-parts">${r.parts.map(p => `<li><span>${esc(p.target === 'exploitatie' ? p.account + ' ' + bkAccLabel(Number(p.account)) : BV_SHORT[p.target])}</span><b>${eur2(Number(p.amount))}</b></li>`).join('')}</ul>` : '';
+  const by = p0 && p0.status === 'goedgekeurd' && p0.approved_at ? `<small>Goedgekeurd${p0.approved_by ? ' door ' + esc(who(p0.approved_by)) : ''} op ${bkDT(p0.approved_at)}.</small>` : '';
+  const cand = r.ex && !r.parts.length && r.ex.cands.length > 1 ? `<small>Andere mogelijke overeenkomsten: ${r.ex.cands.slice(1, 3).map(c => esc(c.account + ' ' + bkAccLabel(c.account))).join(', ')}.</small>` : '';
+  return `<div class="bkx-box ${x.k}"><div class="bkx-h">${I('tag', 'xs')}Exploitatierekening</div>
+    <div class="bkx-v">${x.ic ? I(x.ic, 'sm') : ''}<span>${x.k === 'none' ? 'Nog niet verdeeld' : esc(r.parts.length > 1 ? 'Gesplitst over ' + r.parts.length + ' delen' : x.t.replace(/^Voorstel: /, ''))}</span></div>${rows}
+    <small>Status: <b>${esc(st.l)}</b>${x.sub ? '. ' + esc(x.sub) : ''}</small>${by}${cand}
+    <button type="button" class="btn tonal sm bkx-go" data-act="bk-be-verdeel" data-id="${l.id}">${I('sliders', 'sm')}Bekijken bij Bank verdelen</button></div>`;
+}
+function bvFromBank(id){
+  const l = (S.bank || []).find(x => String(x.id) === String(id)); if (!l) return;
+  closeModal(); S.bkTab = 'verdeel'; S.bkYear = l.year; S.bkAcct = null; S.bvAcct = 0; S.bvFilter = 'alle'; S.bvQ = ''; try{ sessionStorage.setItem('bkTab', 'verdeel'); }catch{}
+  render(); pageTop(); setTimeout(() => bvOpen(Number(l.id)), 120);
+}
 function bvYlTag(id){
   if (!S._bvYL || S._bvYLs !== S.balloc){ const m = new Map(); (S.balloc || []).forEach(a => { if (a.year_line_id != null) m.set(Number(a.year_line_id), a); }); S._bvYL = m; S._bvYLs = S.balloc; }
   const a = S._bvYL.get(Number(id)); if (!a) return '';
@@ -12855,6 +12922,7 @@ function bkBankEditOpen(id){
   S._bkBE = { id:l ? l.id : null, acc, side };
   openModal(l ? 'Bankregel wijzigen' : 'Bankregel toevoegen', `<div class="bk-es">
     <p class="small" style="margin:0 0 12px;color:var(--ink2)">Rekening ${acc} ${esc(bkBankAccInfo(acc).label)}. Het boekjaar volgt de Date de valeur. De saldi worden opnieuw uitgerekend.</p>
+    ${l ? bvBankInfoHtml(l) : ''}
     <div class="bk-f"><label class="lbl" for="beOp">Date</label><input class="inp" id="beOp" type="date" value="${esc(l ? l.op_date : def)}"></div>
     <div class="bk-f"><label class="lbl" for="beVal">Date de valeur</label><input class="inp" id="beVal" type="date" value="${esc(l ? l.value_date : def)}"></div>
     <div class="bk-f"><span class="lbl">Af of bij</span><div class="segctl" role="group" aria-label="Af of bij"><button type="button" class="${side === 'debit' ? 'on' : ''}" data-act="bk-be-side" data-v="debit">Af (d\u00e9bit)</button><button type="button" class="${side === 'credit' ? 'on' : ''}" data-act="bk-be-side" data-v="credit">Bij (cr\u00e9dit)</button></div></div>
@@ -13896,6 +13964,7 @@ document.addEventListener('click', async e => {
       case 'bk-le-save': bkLineSave(); break;
       case 'bk-le-del': bkLineDelete(); break;
       case 'bk-bank-edit': bkBankEditOpen(el.dataset.id); break;
+      case 'bk-be-verdeel': bvFromBank(el.dataset.id); break;
       case 'bk-bank-new': bkBankEditOpen(null); break;
       case 'bk-be-side': bkBeSide(el.dataset.v); break;
       case 'bk-be-save': bkBankEditSave(); break;
@@ -14321,9 +14390,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.0';
-const APP_BUILD = '20261217-1400';
-/*CHG-START*/const APP_CHANGES = [
+const APP_VERSION = '1.1';
+const APP_BUILD = '20261217-1500';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
@@ -14374,7 +14443,15 @@ function verJustUpdated(){             // na een update: even laten weten dat de
     localStorage.setItem('appVerSeen', APP_VERSION);
   }catch{}
 }
+function verMenuHtml(kind){
+  const nw = !!S._newVer, tip = nw ? `Nieuwe versie beschikbaar. Je gebruikt versie ${APP_VERSION}` : `Versie ${APP_VERSION}. Tik om te zien wat er nieuw is`;
+  return kind === 'rail'
+    ? `<button type="button" class="rail-btn rail-ver${nw ? ' nw' : ''}" data-act="ver-open" aria-label="${esc(tip)}" title="${esc(tip)}"><span class="rv">v${esc(APP_VERSION)}</span>${nw ? '<i class="vdot" aria-hidden="true"></i>' : ''}</button>`
+    : `<button type="button" class="side-ver${nw ? ' nw' : ''}" data-act="ver-open" aria-label="${esc(tip)}">${I('info', 'xs')}<span>Versie ${esc(APP_VERSION)}</span><em>${nw ? 'Update' : 'Wat is nieuw?'}</em>${nw ? '<i class="vdot" aria-hidden="true"></i>' : ''}</button>`;
+}
 function appFootRender(){
+  document.querySelectorAll('.side-ver').forEach(b => b.outerHTML = verMenuHtml('side'));
+  document.querySelectorAll('.rail-ver').forEach(b => b.outerHTML = verMenuHtml('rail'));
   const f = $('appFoot'); if (!f) return;
   if (!S.me){ f.classList.add('hidden'); return; }
   f.classList.remove('hidden');
