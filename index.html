@@ -12872,7 +12872,8 @@ function dpMatchExpl(rows, items){
       let sc = 40 + dpDateScore(dd == null ? null : Math.min(dd, 45)) + sim * 25 + (share ? 30 : 0);
       if (dd != null && dd > 21 && sim < 0.3 && !share) return;
       const why = ['zelfde bedrag'];
-      if (dd == null) why.push('datum onbekend, wel hetzelfde jaar'); else why.push(dd === 0 ? 'zelfde dag' : dd + (dd === 1 ? ' dag' : ' dagen') + ' verschil');
+      const viaVal = dd != null && r.op != null && r.val != null && it.date != null && Math.abs(r.val - it.date) < Math.abs(r.op - it.date);
+      if (dd == null) why.push('datum onbekend, wel hetzelfde jaar'); else why.push((dd === 0 ? 'zelfde dag' : dd + (dd === 1 ? ' dag' : ' dagen') + ' verschil') + (viaVal ? ' (Date de valeur)' : ''));
       if (share) why.push('zelfde referentienummer'); else if (sim >= 0.34) why.push('omschrijving lijkt erop');
       list.push({ r, it, dd, sim, share:!!share, sc, why });
     });
@@ -13052,7 +13053,7 @@ function bvTagInfo(r, long){       // { k: soort, ic: icoon, t: tekst, sub: uitl
   const other = r.acc === 1025 ? 1026 : 1025;
   if (r.state === 'intern') return { k:'int', ic:'refresh', t:`Overboeking ${r.acc} \u2194 ${other}`, sub: r.parts.length ? 'Toegekend als overboeking. Er komt niets bij Exploitatierekeningen.' : (r.sug ? r.sug.reason : '') };
   if (r.state === 'gepubliceerd') return { k:'ok', ic:'lock', t:txt(parts), sub:'Gepubliceerd bij Exploitatierekeningen. De post staat vast.' };
-  if (r.dup) return { k:'ok', ic:'check', t:parts[0].target === 'exploitatie' ? txt(parts) + ' \u00b7 dubbel' : 'Afgekeurd als dubbel', sub:'Dubbel: er is niets bijgeboekt. ' + String(parts[0].note || '').replace(/\[[LY]\d+\]/g, '').trim() };
+  if (r.dup) return { k:'ok', ic:'check', t:parts[0].target === 'exploitatie' ? txt(parts) + ' \u00b7 al verwerkt' : 'Al verwerkt (geen koppeling)', sub:'Goedgekeurd als al verwerkt: er is niets bijgeboekt. ' + String(parts[0].note || '').replace(/\[[LY]\d+\]/g, '').replace(/^Dubbel:\s*/i, '').trim() };
   if (r.state === 'goedgekeurd') return { k:'ok', ic:'check', t:txt(parts), sub: parts.every(p => p.target !== 'exploitatie') ? 'Er komt niets bij Exploitatierekeningen.' : 'De post staat bevestigd bij Exploitatierekeningen.' };
   if (r.state === 'toegekend') return { k:'wait', ic:'hourglass', t:txt(parts) + (long ? '' : ' \u00b7 wacht op goedkeuring'), sub:'Wacht nog op goedkeuring door de penningmeester.' };
   if (r.state === 'bestaand' && r.ex) return { k:'ex', ic:'check', t:r.ex.best.kind === 'sum' ? 'Staat al als som van posten' : `Staat al in ${bvAccTxt(r.ex.best.account)}`, sub:bvExLine(r.ex.best).replace('Staat mogelijk al', 'Gevonden') + ' (' + (r.ex.best.why || []).join(', ') + ')' };
@@ -13064,7 +13065,7 @@ const bvMiniTag = l => { const r = bvRowOf(l); if (!r) return ''; const x = bvTa
   return `<small class="bkx-tag ${x.k}" title="${esc(x.sub || '')}">${x.ic ? I(x.ic, 'xs') : '<i class="bkx-dot" aria-hidden="true"></i>'}<span>${esc(x.t)}</span></small>`; };
 function bvBankInfoHtml(l){     // blok in 'Bankregel wijzigen'
   const r = bvRowOf(l); if (!r) return '';
-  const x = bvTagInfo(r, true), st = r.dup ? { l:'Dubbel \u00b7 niet bijgeboekt' } : (BV_STATE[r.state] || { l:'' }), who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '', p0 = r.parts[0];
+  const x = bvTagInfo(r, true), st = r.dup ? { l:'Al verwerkt \u00b7 goedgekeurd' } : (BV_STATE[r.state] || { l:'' }), who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '', p0 = r.parts[0];
   const rows = r.parts.length > 1 ? `<ul class="bkx-parts">${r.parts.map(p => `<li><span>${esc(p.target === 'exploitatie' ? p.account + ' ' + bkAccLabel(Number(p.account)) : BV_SHORT[p.target])}</span><b>${eur2(Number(p.amount))}</b></li>`).join('')}</ul>` : '';
   const by = p0 && p0.status === 'goedgekeurd' && p0.approved_at ? `<small>Goedgekeurd${p0.approved_by ? ' door ' + esc(who(p0.approved_by)) : ''} op ${bkDT(p0.approved_at)}.</small>` : '';
   const cand = r.ex && !r.parts.length && r.ex.cands.length > 1 ? `<small>Andere mogelijke overeenkomsten: ${r.ex.cands.slice(1, 3).map(c => esc(c.kind === 'sum' ? 'som van posten' : bvAccTxt(c.account))).join(', ')}.</small>` : '';
@@ -13106,18 +13107,18 @@ function bvCmpHtml(r, c, i){
   const lv = bvCandLevel(c, r.ex), why = (c.why || []).join(', ');
   const sum = c.kind === 'sum';
   const body = sum
-    ? `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td>${c.items.map(it => { const d = bvItemDate(it); return d ? bkNL(String(d).slice(0, 10)) : 'onbekend'; }).join('<br>')}</td></tr>
+    ? `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}${r.l.value_date && r.l.value_date !== r.l.op_date ? `<br><small>Date de valeur ${bkNL(r.l.value_date)}</small>` : ''}</td><td>${c.items.map(it => { const d = bvItemDate(it); return d ? bkNL(String(d).slice(0, 10)) : 'onbekend'; }).join('<br>')}</td></tr>
        <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="m">${c.items.map(it => eur2(bvItemAmt(it))).join(' + ')}<br><b>= ${eur2(bvCandAmt(c))}</b></td></tr>
        <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${c.items.map(it => esc(bvItemDesc(it) || '(geen)')).join('<br>')}</td></tr>
        <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td>${c.items.map(it => `<b>${it.account || '?'}</b> ${esc(bkAccLabel(it.account))}`).join('<br>')}</td></tr>`
-    : `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td class="${c.d <= 3 ? 'm' : 'x'}">${bvCandDate(c) ? bkNL(String(bvCandDate(c)).slice(0, 10)) : 'onbekend'}<br><small>${esc(bvCandWhen(c))}</small></td></tr>
+    : `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}${r.l.value_date && r.l.value_date !== r.l.op_date ? `<br><small>Date de valeur ${bkNL(r.l.value_date)}</small>` : ''}</td><td class="${c.d <= 3 ? 'm' : 'x'}">${bvCandDate(c) ? bkNL(String(bvCandDate(c)).slice(0, 10)) : 'onbekend'}<br><small>${esc(bvCandWhen(c))}</small></td></tr>
        <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="${bvCents(bvCandAmt(c)) === bvCents(r.amount) ? 'm' : 'x'}">${eur2(bvCandAmt(c))}</td></tr>
        <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${esc(bvCandDesc(c) || '(geen)')}</td></tr>
        <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td>${c.account ? `<b>${c.account}</b> ${esc(bkAccLabel(c.account))}` : '<span class="muted">nog geen rekening</span>'}</td></tr>`;
   return `<div class="bv-cand"><div class="bv-cand-h"><span class="bv-lv ${lv === 'zeker' ? 'hoog' : 'middel'}">${esc(lv)}</span><span class="small">${esc(why)}</span></div>
     <table class="bv-cmp-t"><thead><tr><th></th><th>Bankregel</th><th>Al geboekt${r.ex.cands.length > 1 ? ' (' + (i + 1) + ')' : ''}</th></tr></thead><tbody>${body}
     <tr><td>Bron</td><td>Bankbestand</td><td>${esc(bvCandSrc(c))}</td></tr></tbody></table>
-    <button type="button" class="btn block" data-act="bv-link" data-i="${i}" style="margin-top:8px">${I('check', 'sm')}Dubbel: afkeuren, niets bijboeken</button></div>`;
+    <button type="button" class="btn block" data-act="bv-link" data-i="${i}" style="margin-top:8px">${I('check', 'sm')}Ja, al verwerkt: goedkeuren</button><p class="small muted" style="margin:6px 2px 0">De bankregel wordt gekoppeld aan deze post. Er wordt niets bijgeboekt.</p></div>`;
 }
 function bvLinkPayload(r, c){
   const items = c.kind === 'sum' ? c.items : [c];
@@ -13140,31 +13141,31 @@ async function bvLink(i){
   busy(true);
   try{
     await bvDupApply([{ r, c }]);
-    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel. Er is niets bijgeboekt');
+    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast('Goedgekeurd als al verwerkt. Er is niets bijgeboekt');
   }catch(x){ fail(bvNeedSql18(x)); }
 }
 async function bvDupRow(id){
   if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.ex || r.parts.length) return;
-  if (!await ask('Afkeuren als dubbel?', `${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)} \u201c${String(r.l.label || '').slice(0, 40)}\u201d staat al in ${r.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(r.ex.best.account)} (${(r.ex.best.why || []).join(', ')}). Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Afkeuren als dubbel')) return;
+  if (!await ask('Goedkeuren als al verwerkt?', `${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)} \u201c${String(r.l.label || '').slice(0, 40)}\u201d is al geboekt in ${r.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(r.ex.best.account)} (${(r.ex.best.why || []).join(', ')}). Je keurt dit goed als al verwerkt. Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Goedkeuren')) return;
   busy(true);
-  try{ await bvDupApply([{ r, c:r.ex.best }]); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel'); }
+  try{ await bvDupApply([{ r, c:r.ex.best }]); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Goedgekeurd als al verwerkt'); }
   catch(x){ fail(bvNeedSql18(x)); }
 }
 async function bvLinkSel(){
   if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.ex && !r.parts.length); if (!L.length) return;
   const weak = L.filter(r => r.ex.level !== 'zeker').length;
-  if (!await ask('Afkeuren als dubbel?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} afgekeurd als dubbel: de beste overeenkomst per regel staat al bij Exploitatierekeningen. Er wordt niets bijgeboekt.${weak ? ` ${weak} ${weak === 1 ? 'is' : 'zijn'} niet \u201czeker\u201d. Controleer die eerst als je twijfelt.` : ''}`, 'Afkeuren als dubbel')) return;
+  if (!await ask('Goedkeuren als al verwerkt?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd als al verwerkt: de beste overeenkomst per regel staat al bij Exploitatierekeningen. Er wordt niets bijgeboekt.${weak ? ` ${weak} ${weak === 1 ? 'is' : 'zijn'} niet \u201czeker\u201d. Controleer die eerst als je twijfelt.` : ''}`, 'Goedkeuren')) return;
   busy(true);
-  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} afgekeurd als dubbel`); }
+  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} goedgekeurd als al verwerkt`); }
   catch(x){ fail(bvNeedSql18(x)); }
 }
 async function bvDupFree(id){           // dubbel van iets wat de app niet vond: geen koppeling, wel vastgelegd
   if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || r.parts.length) return;
-  if (!await ask('Afkeuren als dubbel?', `Deze bankregel wordt vastgelegd als dubbel zonder koppeling aan een post: ${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}. Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Afkeuren als dubbel')) return;
+  if (!await ask('Al verwerkt, zonder koppeling?', `Deze bankregel wordt goedgekeurd als al verwerkt, zonder koppeling aan een post: ${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}. Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Goedkeuren')) return;
   busy(true);
   try{
-    const { error } = await sb.rpc('bank_alloc_save', { p_rows:[{ line_id:r.id, parts:[{ target:'overig', account:null, amount:r.amount, note:'Dubbel: handmatig afgekeurd', source:'handmatig', year_line_id:null }] }], p_approve:true, p_reason:null }); if (error) throw error;
-    closeModal(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel');
+    const { error } = await sb.rpc('bank_alloc_save', { p_rows:[{ line_id:r.id, parts:[{ target:'overig', account:null, amount:r.amount, note:'Dubbel: handmatig als al verwerkt goedgekeurd', source:'handmatig', year_line_id:null }] }], p_approve:true, p_reason:null }); if (error) throw error;
+    closeModal(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Goedgekeurd als al verwerkt');
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvUndoRow(id){
@@ -13212,9 +13213,9 @@ function bvDupHtml(sc){
   const more = (arr, k) => arr.length > k ? `<p class="small muted" style="margin:6px 2px">en nog ${arr.length - k} meer. Los eerst deze op.</p>` : '';
   const A = sc.A.slice(0, 40).map(r => `<div class="dp-card"><div class="dp-h">${dpLv(r.ex.level)}<span class="small">${esc((r.ex.best.why || []).join(', '))}</span></div>
       <div class="dp-l">${dpLine(r.l)}</div><div class="dp-m">\u2194 ${r.ex.best.kind === 'sum' ? esc(bvCandDesc(r.ex.best)) : `${esc(bvAccTxt(r.ex.best.account))} \u00b7 \u201c${esc(bvCandDesc(r.ex.best).slice(0, 60))}\u201d${bvCandDate(r.ex.best) ? ' \u00b7 ' + bkNL(String(bvCandDate(r.ex.best)).slice(0, 10)) : ''}`}</div>
-      <div class="dp-b"><button type="button" class="btn sm" data-act="dp-a-dup" data-id="${r.id}">${I('check', 'sm')}Dubbel: afkeuren</button><button type="button" class="btn ghost sm" data-act="bv-open" data-id="${r.id}">Vergelijken en kiezen</button></div></div>`).join('');
+      <div class="dp-b"><button type="button" class="btn sm" data-act="dp-a-dup" data-id="${r.id}">${I('check', 'sm')}Al verwerkt: goedkeuren</button><button type="button" class="btn ghost sm" data-act="bv-open" data-id="${r.id}">Vergelijken en kiezen</button></div></div>`).join('');
   const zeker = sc.A.filter(r => r.ex.level === 'zeker').length;
-  const Abulk = zeker ? `<button type="button" class="btn tonal sm" data-act="dp-a-all" style="margin:0 0 10px">${I('check', 'sm')}Alle zekere afkeuren als dubbel (${zeker})</button>` : '';
+  const Abulk = zeker ? `<button type="button" class="btn tonal sm" data-act="dp-a-all" style="margin:0 0 10px">${I('check', 'sm')}Alle zekere goedkeuren als al verwerkt (${zeker})</button>` : '';
   const B = sc.B.slice(0, 40).map(({ r, ex }) => `<div class="dp-card"><div class="dp-h">${dpLv(ex.level)}<span class="small">${esc((ex.best.why || []).join(', '))}</span></div>
       <div class="dp-l">${dpLine(r.l)}</div><div class="dp-m">Toegekend aan ${esc(r.parts.map(p => p.target === 'exploitatie' ? bvAccTxt(p.account) : BV_SHORT[p.target]).join(', '))} \u00b7 ${r.state === 'goedgekeurd' ? '<b>staat al als bevestigde post</b>' : 'nog niet goedgekeurd'}</div>
       <div class="dp-m">Maar dit staat er al: ${ex.best.kind === 'sum' ? esc(bvCandDesc(ex.best)) : `${esc(bvAccTxt(ex.best.account))} \u00b7 \u201c${esc(bvCandDesc(ex.best).slice(0, 60))}\u201d${bvCandDate(ex.best) ? ' \u00b7 ' + bkNL(String(bvCandDate(ex.best)).slice(0, 10)) : ''}`}</div>
@@ -13228,7 +13229,7 @@ function bvDupHtml(sc){
   const total = sc.A.length + sc.B.length + sc.C.length + sc.D.length;
   return `<div class="bk-es">${total ? `<div class="note warn" style="margin:0 0 12px">${I('alert')}<span><b>${total} ${total === 1 ? 'mogelijk dubbele' : 'mogelijk dubbele'} ${total === 1 ? 'regel' : 'regels'} in ${sc.Y}.</b> Je beslist zelf: er wordt niets automatisch aangepast. Zelfde bedrag en zelfde dag geldt al als mogelijke match.</span></div>`
       : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span><b>Geen dubbelen gevonden in ${sc.Y}.</b> De bankregels, de posten bij Exploitatierekeningen en de verdeling zijn met elkaar vergeleken.</span></div>`}
-    ${sec('a', 'cash', 'Staat al bij Exploitatierekeningen', sc.A.length, 'Deze bankregels zijn nog niet verdeeld, maar er staat al een post met hetzelfde bedrag en bijna dezelfde datum. Keur ze af als dubbel, dan komen ze er niet nog een keer bij.', Abulk + A + more(sc.A, 40))}
+    ${sec('a', 'cash', 'Staat al bij Exploitatierekeningen', sc.A.length, 'Deze bankregels zijn nog niet verdeeld, maar er staat al een post met hetzelfde bedrag en bijna dezelfde datum. Keur ze goed als al verwerkt, dan komen ze er niet nog een keer bij.', Abulk + A + more(sc.A, 40))}
     ${sec('b', 'alert', 'Toegekend, maar de post stond er al', sc.B.length, 'Deze bankregels zijn al toegekend of goedgekeurd, terwijl dezelfde post er ook al stond. Dan telt hetzelfde bedrag dubbel mee. Terugdraaien haalt de bevestigde post van de bankregel weg en koppelt de regel aan de bestaande post.', B + more(sc.B, 40))}
     ${sec('c', 'list', 'Dezelfde bankregel twee keer', sc.C.length, 'Zelfde rekening, bedrag en saldo na de regel: dit is dezelfde regel die twee keer is ingeladen. Twee gelijke betalingen op \u00e9\u00e9n dag hebben een verschillend saldo en komen hier niet in.', C + more(sc.C, 40))}
     ${sec('d', 'receipt', 'Dezelfde post twee keer', sc.D.length, 'Twee posten bij Exploitatierekeningen met dezelfde rekening, hetzelfde bedrag, bijna dezelfde datum en bijna dezelfde omschrijving. Posten die uit een bankregel komen zijn hier niet bij betrokken.', D + more(sc.D, 40))}
@@ -13244,15 +13245,15 @@ function bvDupOpen(keepScroll){
 async function dpAfter(msg){ S.changes = undefined; S._dpS = null; await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(msg); bvDupOpen(true); }
 async function dpAllSure(){
   const sc = bvDupScan(bkYearNow()), L = sc.A.filter(r => r.ex.level === 'zeker'); if (!L.length) return;
-  if (!await ask('Alle zekere afkeuren als dubbel?', `${L.length} ${L.length === 1 ? 'bankregel' : 'bankregels'} met een zekere overeenkomst worden afgekeurd als dubbel. Er wordt niets bijgeboekt. Dat kun je per regel ongedaan maken.`, 'Afkeuren als dubbel')) return;
+  if (!await ask('Alle zekere goedkeuren als al verwerkt?', `${L.length} ${L.length === 1 ? 'bankregel' : 'bankregels'} met een zekere overeenkomst worden goedgekeurd als al verwerkt. Er wordt niets bijgeboekt. Dat kun je per regel ongedaan maken.`, 'Goedkeuren')) return;
   busy(true);
-  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); await dpAfter(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} afgekeurd als dubbel`); }
+  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); await dpAfter(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} goedgekeurd als al verwerkt`); }
   catch(x){ fail(bvNeedSql18(x)); }
 }
 async function dpDupOne(id){
   const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.ex || r.parts.length) return;
   busy(true);
-  try{ await bvDupApply([{ r, c:r.ex.best }]); await dpAfter('Afgekeurd als dubbel'); } catch(x){ fail(bvNeedSql18(x)); }
+  try{ await bvDupApply([{ r, c:r.ex.best }]); await dpAfter('Goedgekeurd als al verwerkt'); } catch(x){ fail(bvNeedSql18(x)); }
 }
 async function dpFixB(id){
   const sc = bvDupScan(bkYearNow()), b = sc.B.find(x => x.r.id === Number(id)); if (!b) return;
@@ -13316,7 +13317,7 @@ function bvAssignHtml(r){
   return p.target === 'exploitatie' ? `<span class="bv-pick${ds}"><b>${p.account}</b><span>${bkWrap(bkAccLabel(Number(p.account)))}</span></span>` : `<span class="bv-pick sp${ds}"><b>${esc(BV_SHORT[p.target])}</b></span>`;
 }
 function bvRowHtml(r){
-  const st = r.dup ? { l:'Dubbel \u00b7 niet bijgeboekt', cls:'t-mute', ic:'check' } : BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
+  const st = r.dup ? { l:'Al verwerkt \u00b7 goedgekeurd', cls:'t-ok', ic:'check' } : BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
   const why = r.state === 'intern' ? `<small class="bv-why">${I('refresh', 'xs')}${esc(r.sug && !r.parts.length ? r.sug.reason : 'Toegekend als overboeking tussen 1025 en 1026')}</small>`
     : r.maybeT && !r.parts.length && !r.ex ? `<small class="bv-why">${I('alert', 'xs')}Lijkt een overboeking tussen 1025 en 1026, maar de tegenboeking staat niet in het andere bestand. Laad ook die rekening in bij Bankrekeningen.</small>`
     : r.ex && !r.parts.length ? `<small class="bv-why">${I('search', 'xs')}${esc(bvExLine(r.ex.best))}</small>`
@@ -13325,7 +13326,7 @@ function bvRowHtml(r){
     : r.parts.length && r.parts[0].note && r.parts.length === 1 ? `<small>${esc(r.parts[0].note)}</small>` : '';
   const undo = r.parts.length && r.state !== 'gepubliceerd' ? `<button type="button" class="btn ghost sm bv-undo" data-act="bv-row-undo" data-id="${r.id}">${I('refresh', 'xs')}Ongedaan maken</button>` : '';
   const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>`
-    : r.ex && !r.parts.length ? `<span class="bv-lv ${r.ex.level === 'zeker' ? 'hoog' : 'middel'}">${esc(r.ex.level)}</span><button type="button" class="btn tonal sm bv-dupb" data-act="bv-dup" data-id="${r.id}" title="Afkeuren als dubbel: er wordt niets bijgeboekt">${I('check', 'xs')}Dubbel</button>` : '';
+    : r.ex && !r.parts.length ? `<span class="bv-lv ${r.ex.level === 'zeker' ? 'hoog' : 'middel'}">${esc(r.ex.level)}</span><button type="button" class="btn tonal sm bv-dupb" data-act="bv-dup" data-id="${r.id}" title="Al verwerkt in de exploitatierekening: goedkeuren. Er wordt niets bijgeboekt." aria-label="Al verwerkt: goedkeuren">${I('check', 'xs')}Al verwerkt</button>` : '';
   return `<div class="bv-r ${r.side === 'credit' ? 'c' : 'd'} s-${r.state}${sel ? ' sel' : ''}" role="row" data-id="${r.id}">
     ${r.state === 'intern' ? '<span class="bv-cb" aria-hidden="true"></span>' : `<label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>`}
     <div class="bv-dt"><span>${bkNL(r.l.op_date)}</span><em>${r.acc}</em></div>
@@ -13346,14 +13347,14 @@ function bvListHtml(){
 function bvBarHtml(){
   const S1 = bvSelRows(); if (!S1.length) return '';
   const tot = r2(S1.reduce((t, r) => t + (r.side === 'credit' ? r.amount : -r.amount), 0));
-  const can = S1.filter(r => ['voorstel', 'toegekend'].includes(r.state)).length, sug = S1.filter(r => r.state === 'voorstel').length;
+  const can = S1.filter(r => ['voorstel', 'toegekend'].includes(r.state) || (r.ex && !r.parts.length)).length, sug = S1.filter(r => r.state === 'voorstel').length;
   const ap = S1.filter(r => r.state === 'goedgekeurd').length, ed = S1.filter(r => r.state !== 'gepubliceerd').length;
   return `<div class="bv-act" role="region" aria-label="Acties voor de geselecteerde regels"><span class="n">${S1.length} ${S1.length === 1 ? 'regel' : 'regels'} geselecteerd<small>${bkSigned(tot)} netto</small></span>
     <button type="button" class="btn sm" data-act="bv-approve" ${can ? '' : 'disabled'}>${I('check', 'sm')}Goedkeuren${can ? ` (${can})` : ''}</button>
     <button type="button" class="btn tonal sm" data-act="bv-assign" ${ed ? '' : 'disabled'}>${I('edit', 'sm')}Toekennen aan\u2026</button>
     ${sug ? `<button type="button" class="btn tonal sm" data-act="bv-take">${I('sparkle', 'sm')}Voorstel overnemen (${sug})</button>` : ''}
     ${ap ? `<button type="button" class="btn ghost sm" data-act="bv-reopen">Goedkeuring intrekken (${ap})</button>` : ''}
-    ${S1.some(r => r.ex && !r.parts.length) ? `<button type="button" class="btn tonal sm" data-act="bv-link-sel">${I('check', 'sm')}Afkeuren als dubbel (${S1.filter(r => r.ex && !r.parts.length).length})</button>` : ''}
+    ${S1.some(r => r.ex && !r.parts.length) ? `<button type="button" class="btn tonal sm" data-act="bv-link-sel">${I('check', 'sm')}Al verwerkt: goedkeuren (${S1.filter(r => r.ex && !r.parts.length).length})</button>` : ''}
     <button type="button" class="btn ghost sm" data-act="bv-clear">Ongedaan maken</button>
     <button type="button" class="iconbtn" data-act="bv-desel" aria-label="Selectie opheffen">${I('x')}</button></div>`;
 }
@@ -13397,7 +13398,7 @@ function renderBkVerdeel(){
         <div class="bv-tl">${bkSortCtl('verdeel')}<label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
       <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
-      <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen. Staat een regel al bij Exploitatierekeningen, keur hem dan af met <b>Dubbel</b>. Onder <b>Dubbelen controleren</b> zie je alles in \u00e9\u00e9n overzicht.</p></div></div>`;
+      <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen. Staat een regel al bij Exploitatierekeningen, keur hem dan goed met <b>Al verwerkt</b>. Onder <b>Dubbelen controleren</b> zie je alles in \u00e9\u00e9n overzicht.</p></div></div>`;
 }
 function bvListRefresh(){ const b = $('bvList'); if (b) b.innerHTML = bvListHtml(); bvBarRefresh(); }
 function bvBarRefresh(){
@@ -13454,7 +13455,7 @@ function bvOpen(id){
   const tok = bvTokens(r.l.label).slice().sort((a, b) => b.length - a.length)[0] || '';
   S._bvE = { id:r.id, amount:r.amount, side:r.side, parts, lock, tok, state:r.state, books };
   const intHtml = r.state === 'intern' ? `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span><b>Overboeking tussen 1025 en 1026.</b> ${r.parts.length ? 'Deze regel is toegekend als overboeking.' : 'Deze regel is automatisch herkend en al verwerkt: de andere kant staat in de andere rekening.'} Er komt niets bij Exploitatierekeningen. Is dit toch geen overboeking? Kies dan hieronder een exploitatierekening.</span></div>` : '';
-  const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Dit staat al bij Exploitatierekeningen' : 'Staat dit al bij Exploitatierekeningen?'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel komt zeker overeen met een post die er al staat. Keur hem af als dubbel, dan komt hij er niet nog een keer bij.' : 'Vergelijk de bankregel met wat er al staat. Is het dezelfde betaling, keur hem dan af als dubbel. Is het een andere betaling, open dan hieronder \u201cHet is een nieuwe boeking\u201d.'}</p>${r.ex.sum ? `<p class="small" style="margin:0 0 4px">Het bedrag is de som van meerdere posten.</p>` : ''}${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
+  const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Dit staat al bij Exploitatierekeningen' : 'Staat dit al bij Exploitatierekeningen?'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel komt zeker overeen met een post die er al staat. Keur hem goed als al verwerkt, dan komt hij er niet nog een keer bij.' : 'Vergelijk de bankregel met wat er al staat. Is het dezelfde betaling, keur hem dan goed als al verwerkt. Is het een andere betaling, kies dan hieronder een rekening bij \u201cHet is een andere betaling\u201d.'}</p>${r.ex.sum ? `<p class="small" style="margin:0 0 4px">Het bedrag is de som van meerdere posten.</p>` : ''}${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
   const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
   const stored = r.parts[0];
   const stTxt = r.state === 'goedgekeurd' || r.state === 'gepubliceerd' ? `Goedgekeurd${stored && stored.approved_by ? ' door ' + esc(who(stored.approved_by)) : ''}${stored && stored.approved_at ? ' op ' + bkDT(stored.approved_at) : ''}.`
@@ -13468,7 +13469,7 @@ function bvOpen(id){
     <div class="dkvs" style="margin:6px 0 10px"><div class="dkv"><span>Datum</span><b>${bkNL(r.l.op_date)}</b></div><div class="dkv"><span>Rekening</span><b>${r.acc} ${esc(info.label)}</b></div>
       <div class="dkv"><span>Omschrijving</span><b>${esc(r.l.label || '(geen)')}</b></div><div class="dkv"><span>${r.side === 'credit' ? 'Bij (crédit)' : 'Af (débit)'}</span><b>${eur2(r.amount)}</b></div></div>
     ${stTxt ? `<p class="small" style="margin:0 0 8px;color:var(--ink2)">${stTxt}</p>` : ''}${hint}
-    ${intHtml}${exHtml}${forceOpen ? '<details class="bv-force"><summary>Het is een nieuwe boeking: toch toekennen</summary>' : ''}
+    ${intHtml}${exHtml}${forceOpen ? '<details class="bv-force"><summary>Het is een andere betaling: zelf een rekening kiezen</summary>' : ''}
     <div id="bvParts">${bvPartsHtml()}</div><div id="bvRestBox">${bvRestHtml()}</div>
     ${lock ? '' : `<div class="bk-tools" style="margin:2px 0 8px"><button type="button" class="btn ghost sm" data-act="bv-part-add">${I('plus', 'sm')}Verdelen over meer rekeningen</button></div>
     <label class="tgl bf" style="margin:8px 0 0"><input type="checkbox" id="bvRem"><span class="trk"></span><span class="tx">Onthoud voor vergelijkbare regels<small>Volgende keer stelt de app deze rekening voor als de omschrijving dit bevat.</small></span></label>
@@ -13479,7 +13480,7 @@ function bvOpen(id){
     ${r.state === 'goedgekeurd' ? `<button type="button" class="btn ghost block" data-act="bv-line-reopen" style="margin-top:10px">Goedkeuring intrekken</button>` : ''}
     ${r.parts.length ? `<button type="button" class="btn danger-ghost block" data-act="bv-line-clear" style="margin-top:10px">${I('refresh', 'sm')}Toewijzing ongedaan maken</button>` : ''}`}
     ${forceOpen ? '</details>' : ''}
-    ${!lock && !r.parts.length ? `<button type="button" class="btn ghost block" data-act="bv-dup-free" data-id="${r.id}" style="margin-top:10px">${I('check', 'sm')}Afkeuren als dubbel (geen boeking)</button>` : ''}
+    ${!lock && !r.parts.length && !r.ex ? `<button type="button" class="btn ghost block" data-act="bv-dup-free" data-id="${r.id}" style="margin-top:10px">${I('check', 'sm')}Al verwerkt, zonder koppeling (niets bijboeken)</button>` : ''}
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">${lock ? 'Sluiten' : 'Annuleren'}</button></div>`, 'wide');
 }
 function bvPartsRefresh(){ const a = $('bvParts'), b = $('bvRestBox'); if (a) a.innerHTML = bvPartsHtml(); if (b) b.innerHTML = bvRestHtml(); }
@@ -13503,7 +13504,7 @@ async function bvSave(approve){
   }
   const sum = r2(parts.reduce((t, p) => t + p.amount, 0)); if (Math.abs(sum - e.amount) > 0.006) return toast(`De delen tellen op tot ${eur2(sum)}. De bankregel is ${eur2(e.amount)}.`, true);
   const cur0 = bvModel(bkYearNow()).find(r => r.id === e.id);
-  if (cur0 && cur0.ex && !cur0.parts.length && !await ask('Toch als nieuwe boeking?', `Deze bankregel lijkt al verwerkt in ${cur0.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(cur0.ex.best.account)} (${bvCandWhen(cur0.ex.best)}). Boek je hem nu opnieuw, dan staat hij er dubbel in. Kies liever \u201cDubbel: afkeuren\u201d hierboven.`, 'Toch toevoegen', true)) return;
+  if (cur0 && cur0.ex && !cur0.parts.length && !await ask('Toch als nieuwe boeking?', `Deze bankregel lijkt al verwerkt in ${cur0.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(cur0.ex.best.account)} (${bvCandWhen(cur0.ex.best)}). Boek je hem nu opnieuw, dan staat hij er dubbel in. Kies liever \u201cJa, al verwerkt: goedkeuren\u201d hierboven.`, 'Toch toevoegen', true)) return;
   const ln = (S.bank || []).find(x => Number(x.id) === e.id), pr0 = ln ? bvPartner(ln) : null;
   if (parts.length === 1 && parts[0].target === 'overboeking' && !pr0 && !await ask('Geen tegenboeking gevonden', 'Op de andere bankrekening staat geen regel met hetzelfde bedrag in de tegenovergestelde richting binnen 5 dagen. Weet je zeker dat dit een overboeking is?', 'Ja, overboeking')) return;
   if (pr0 && parts.every(p => p.target === 'exploitatie') && !await ask('Dit lijkt een overboeking', `Op ${pr0.account} staat een regel van ${eur2(bvAmtOf(pr0))} (${bkNL(pr0.op_date)}) in de tegenovergestelde richting. Dat is waarschijnlijk een overboeking tussen de twee rekeningen. Boek je het als kosten of opbrengst, dan telt het mee in de exploitatie.`, 'Toch zo boeken', true)) return;
@@ -13536,21 +13537,25 @@ async function bvLineAct(kind){
 const bvRowParts = r => (r.parts.length ? r.parts : (r.sug ? r.sug.parts : [])).map(bvPayload);
 async function bvApprove(){
   if (!isTreasurer()) return;
-  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state)); if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
+  const sel = bvSelRows(), L = sel.filter(r => ['voorstel', 'toegekend'].includes(r.state)), X = sel.filter(r => r.ex && !r.parts.length);
+  if (!L.length && X.length) return bvLinkSel();        // alleen regels die al zijn verwerkt: goedkeuren als al verwerkt
+  if (!L.length) return toast('Er is niets goed te keuren in je selectie', true);
   const pair = bvPairAdd(L.map(x => ({ line_id:x.id, parts:bvRowParts(x) })), true); if (pair.block.length) return toast(bvPairMsg(pair.block[0]), true);
-  const skip = sel.length - L.length, books = L.filter(r => bvBooks(r.l.year));
+  const skip = sel.length - L.length - X.length, books = L.filter(r => bvBooks(r.l.year));
   let d = 0, c = 0; books.forEach(r => r.shown.forEach(p => { if (p.target !== 'exploitatie') return; r.side === 'credit' ? c += Number(p.amount) : d += Number(p.amount); }));
   const na = L.filter(r => r.state === 'voorstel').length;
+  const xTxt = X.length ? ` Daarnaast ${X.length === 1 ? 'wordt 1 regel' : 'worden ' + X.length + ' regels'} goedgekeurd als al verwerkt: die staan al bij Exploitatierekeningen en er wordt niets bijgeboekt.` : '';
   const txt = `${pair.added ? `Overboekingen gaan aan beide kanten mee (${pair.added} tegenboeking${pair.added === 1 ? '' : 'en'} extra). ` : ''}${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} goedgekeurd${na ? ` (${na} met het voorstel van de app)` : ''}.${books.length ? (() => { const np = books.reduce((t, r) => t + r.shown.filter(p => p.target === 'exploitatie').length, 0); return np ? ` Er ${np === 1 ? 'komt 1 bevestigde post' : 'komen ' + np + ' bevestigde posten'} bij Exploitatierekeningen (debet ${eur2(r2(d))}, credit ${eur2(r2(c))}).` : ' Er komen geen posten bij Exploitatierekeningen (overboekingen en declaraties zijn al geboekt).'; })() : ' De cijfers van het jaaroverzicht veranderen niet.'}${skip ? ` ${skip} ${skip === 1 ? 'regel doet' : 'regels doen'} niet mee (nog geen rekening of al goedgekeurd).` : ''}`;
-  if (!await ask('Goedkeuren?', txt, 'Goedkeuren')) return;
+  if (!await ask('Goedkeuren?', txt + xTxt, 'Goedkeuren')) return;
   busy(true);
   try{
     const sug = L.filter(r => r.state === 'voorstel'), st = L.filter(r => r.state === 'toegekend');
     const stIds = new Set(st.map(x => x.id)), saveRows = pair.rows.filter(x => !stIds.has(Number(x.line_id)));
     if (saveRows.length){ const r = await sb.rpc('bank_alloc_save', { p_rows:saveRows, p_approve:true, p_reason:null }); if (r.error) throw r.error; }
     if (st.length){ const r = await sb.rpc('bank_alloc_approve', { p_lines:st.map(x => x.id), p_reason:null }); if (r.error) throw r.error; }
-    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} goedgekeurd`);
-  }catch(x){ fail(new Error(bkErr(x))); }
+    if (X.length) await bvDupApply(X.map(r => ({ r, c:r.ex.best })));
+    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length + X.length} ${L.length + X.length === 1 ? 'regel' : 'regels'} goedgekeurd${X.length ? ` (${X.length} als al verwerkt)` : ''}`);
+  }catch(x){ fail(bvNeedSql18(x)); }
 }
 async function bvTake(){
   if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.state === 'voorstel'); if (!L.length) return;
@@ -15469,9 +15474,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.5';
-const APP_BUILD = '20261218-1700';
-/*CHG-START*/const APP_CHANGES = [{"v":"1.5","d":"2026-12-18","nieuw":["Ingeladen bestanden: een overzicht van alles wat is ingeladen (bankregels en posten), de nieuwste bovenaan. Je ziet per bestand de periode, het aantal regels en wat al is verdeeld of goedgekeurd.","Verwijderen en herstellen: een ingeladen bestand verwijder je in \u00e9\u00e9n keer, of per boekjaar. Het gaat eerst naar Verwijderd en kan daar worden teruggezet, met dezelfde nummers en dezelfde verdeling.","Ook de eerdere dumps (zoals 1025 import en 1026 import) staan in de lijst. Voor een definitief boekjaar kan alleen Beheer dat verwijderen, met een reden.","Sorteren op datum: nieuwste of oudste eerst bij de bankregels, de exploitatieposten, elke rekening, Bank verdelen en de regels per rekening bij Cijfers. Je keuze wordt onthouden."],"beter":[],"fix":[]},{"v":"1.4","d":"2026-12-18","nieuw":["Dubbelen controleren (bij Bank verdelen): de app zoekt bankregels die al bij Exploitatierekeningen staan, regels die dubbel meetellen, dezelfde bankregel twee keer en dubbele posten.","Dubbel afkeuren: een bankregel die al in de Exploitatierekeningen staat keur je af, dan komt hij er niet nog een keer bij. Per regel, per selectie of alle zekere in \u00e9\u00e9n keer.","Een bankbestand of Excel opnieuw inladen? Alleen wat er nog niet staat komt erbij. Twijfelgevallen kies je zelf."],"beter":["Slimmer vergelijken van een bankregel met de posten bij Exploitatierekeningen: bedrag, datum (Date en Date de valeur), referentienummer, woorden in de omschrijving en de som van meerdere posten. Je ziet waarom de app denkt dat het dezelfde betaling is.","Twee gelijke betalingen op \u00e9\u00e9n dag worden niet voor dubbel aangezien: referentienummer en saldo na de regel beslissen."],"fix":["Een bankbestand dat opnieuw werd ingeladen met net andere tekst in de omschrijving, of een aangepaste omschrijving, kon dubbele regels geven."]},{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
+const APP_VERSION = '1.6';
+const APP_BUILD = '20261218-1800';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.6","d":"2026-12-18","nieuw":["Bij Bank verdelen kun je een regel die al in een exploitatierekening staat goedkeuren als al verwerkt. Er staat nu overal \u201cAl verwerkt: goedkeuren\u201d in plaats van \u201cDubbel: afkeuren\u201d.","De knop Goedkeuren onderaan werkt nu ook voor regels die al verwerkt zijn, ook in een gemengde selectie."],"beter":["In de vergelijking zie je ook de Date de valeur van de bankregel, en bij de reden staat of de datum daarop is gebaseerd.","Een regel die als al verwerkt is goedgekeurd heeft de status \u201cAl verwerkt \u00b7 goedgekeurd\u201d."],"fix":["Het verwarrende tweede knopje in de pop-up (\u201cAfkeuren als dubbel, geen boeking\u201d) staat er niet meer bij een regel waarvan de app de bestaande post al heeft gevonden."]},{"v":"1.5","d":"2026-12-18","nieuw":["Ingeladen bestanden: een overzicht van alles wat is ingeladen (bankregels en posten), de nieuwste bovenaan. Je ziet per bestand de periode, het aantal regels en wat al is verdeeld of goedgekeurd.","Verwijderen en herstellen: een ingeladen bestand verwijder je in \u00e9\u00e9n keer, of per boekjaar. Het gaat eerst naar Verwijderd en kan daar worden teruggezet, met dezelfde nummers en dezelfde verdeling.","Ook de eerdere dumps (zoals 1025 import en 1026 import) staan in de lijst. Voor een definitief boekjaar kan alleen Beheer dat verwijderen, met een reden.","Sorteren op datum: nieuwste of oudste eerst bij de bankregels, de exploitatieposten, elke rekening, Bank verdelen en de regels per rekening bij Cijfers. Je keuze wordt onthouden."],"beter":[],"fix":[]},{"v":"1.4","d":"2026-12-18","nieuw":["Dubbelen controleren (bij Bank verdelen): de app zoekt bankregels die al bij Exploitatierekeningen staan, regels die dubbel meetellen, dezelfde bankregel twee keer en dubbele posten.","Dubbel afkeuren: een bankregel die al in de Exploitatierekeningen staat keur je af, dan komt hij er niet nog een keer bij. Per regel, per selectie of alle zekere in \u00e9\u00e9n keer.","Een bankbestand of Excel opnieuw inladen? Alleen wat er nog niet staat komt erbij. Twijfelgevallen kies je zelf."],"beter":["Slimmer vergelijken van een bankregel met de posten bij Exploitatierekeningen: bedrag, datum (Date en Date de valeur), referentienummer, woorden in de omschrijving en de som van meerdere posten. Je ziet waarom de app denkt dat het dezelfde betaling is.","Twee gelijke betalingen op \u00e9\u00e9n dag worden niet voor dubbel aangezien: referentienummer en saldo na de regel beslissen."],"fix":["Een bankbestand dat opnieuw werd ingeladen met net andere tekst in de omschrijving, of een aangepaste omschrijving, kon dubbele regels geven."]},{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
