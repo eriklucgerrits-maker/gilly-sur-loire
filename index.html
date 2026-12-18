@@ -3022,6 +3022,35 @@ html.dark .bk.optie,html.dark .bk.optie .code{color:color-mix(in srgb,var(--fc,#
 .yacc.clk,.cmp2 .cr.clk{min-height:44px;box-sizing:border-box}
 body .jar-tools .jar-del{width:44px;height:44px}
 @media(pointer:coarse){tr.clk td,tr.bal.clk td{padding-top:12px;padding-bottom:12px}}
+
+/* ---- v1.4: dubbelen ---- */
+.bv-dupb{min-height:44px;margin-left:6px}
+.bv-cand{border-top:1px solid var(--line2);padding:10px 0 4px}
+.bv-cand:first-of-type{border-top:0}
+.bv-cand-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.dp-sec{border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;margin:0 0 12px;background:var(--surface)}
+.dp-sec>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none}
+.dp-sec>summary::-webkit-details-marker{display:none}
+.dp-sec>summary b{flex:1;font-size:16.5px}
+.dp-card{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:5px;background:color-mix(in srgb,var(--warn-soft) 40%,var(--surface))}
+.dp-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dp-l{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.dp-m{font-size:14.5px;color:var(--ink2);line-height:1.35;overflow-wrap:anywhere}
+.dp-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dp-b .btn{min-height:48px;height:auto;padding:8px 14px}
+.bk-maybe{margin:8px 0 4px;border:1px solid var(--line2);border-radius:12px;padding:8px 10px}
+.bk-mb-ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.bk-mb{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line2);cursor:pointer;min-height:48px}
+.bk-mb input{position:absolute;opacity:0;width:1px;height:1px}
+.bk-mb .bv-bx{flex:none;margin-top:2px}
+.bk-mb input:checked+.bv-bx{background:var(--accent);border-color:var(--accent)}
+.bk-mb input:focus-visible+.bv-bx{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.mb-t{display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.mb-o{color:var(--ink2)}
+.mb-w{font-size:13.5px;color:var(--ink2)}
+.bv-cmp-t th:first-child,.bv-cmp-t td:first-child{width:104px;overflow-wrap:normal;hyphens:none}
+.dp-sec .cnt{min-width:26px;text-align:center;border-radius:8px;padding:1px 8px;background:var(--line2);font-weight:750}
+.dp-sec .cnt.new{background:#E5484D;color:#fff}
 .bkx-go{align-self:flex-start;margin-top:4px;min-height:48px;height:auto;padding:8px 16px;font-size:15.5px}
 /* ---- v1.2: leesbaarheid, smalle schermen, vergrendeling en verbindingsbalk ---- */
 #busy.quiet{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -11877,9 +11906,34 @@ function bkParseRows(rows){
   return res;
 }
 const bkDupKey = x => [x.date || x.item_date, Number(x.amount).toFixed(2), x.side, bkNorm(x.desc || x.description)].join('|');
+function bkImpRecalc(){
+  const ov = S.bkImpOv || {};
+  (S.bkImp || []).forEach(x => { if (x.err) return; x.p.items.forEach(i => { i.inc = i.sterk ? false : (i.key in ov ? !!ov[i.key] : !(i.m && i.m.level !== 'mogelijk')); }); });
+}
+function bkImpMatch(p, xi, earlier){
+  const pool = (S.ledger || []).map(it => ({ id:'l' + it.id, group:dpGroup(0, it.side === 'credit' ? 0 : it.amount, it.side === 'credit' ? it.amount : 0), op:bvDay(it.item_date), val:bvDay(it.item_date), label:it.description, balance:null,
+    row:{ date:it.item_date, side:it.side, amount:Number(it.amount), desc:it.description, account:it.account, src:it.source === 'bank' ? 'uit een bankregel' : it.source === 'import' ? 'ingeladen' : it.source } }));
+  (earlier || []).forEach(x => { if (x.err) return; x.p.items.forEach(i => { if (i.final) return; pool.push({ id:'e' + x.name + i.line, group:dpGroup(0, i.side === 'credit' ? 0 : i.amount, i.side === 'credit' ? i.amount : 0), op:bvDay(i.date), val:bvDay(i.date), label:i.desc, balance:null, row:{ date:i.date, side:i.side, amount:i.amount, desc:i.desc, account:i.account, src:'uit een eerder bestand' } }); }); });
+  const mt = dpImportMatch(p.items.map((i, k) => ({ idx:k, group:dpGroup(0, i.side === 'credit' ? 0 : i.amount, i.side === 'credit' ? i.amount : 0), op:bvDay(i.date), val:bvDay(i.date), label:i.desc, solde:null })), pool);
+  p.dups = 0;
+  p.items.forEach((i, k) => { const m = mt.get(k) || null; i.m = m; i.sterk = !!(m && m.level === 'sterk'); i.key = xi + '|' + k; if (i.sterk) p.dups++; });
+}
+const bkImpLine = o => `<b>${bkNL(o.date)}</b> \u00b7 ${o.side === 'credit' ? '+' : '\u2212'}${bkFmt(o.amount)} \u00b7 ${esc(String(o.desc || '(geen omschrijving)').slice(0, 60))}${o.account ? ` \u00b7 ${o.account}` : ''}`;
+function bkImpMaybeHtml(x){
+  const L = x.p.items.filter(i => i.m && !i.sterk && !i.final); if (!L.length) return '';
+  return `<details open class="bk-maybe"><summary class="small" style="cursor:pointer"><b>${L.length} ${L.length === 1 ? 'post lijkt' : 'posten lijken'} op een post die er al staat</b> \u00b7 ${L.filter(i => i.inc).length} worden toch ingeladen</summary>
+    <div class="bk-mb-ctl"><button type="button" class="btn ghost sm" data-act="bk-imp-mb-all" data-v="0">Alles overslaan</button><button type="button" class="btn ghost sm" data-act="bk-imp-mb-all" data-v="1">Alles toch inladen</button></div>
+    ${L.slice(0, 80).map(i => `<label class="bk-mb"><input type="checkbox" class="bkMb" data-change="bk-imp-mb" data-k="${i.key}" aria-label="Toch inladen" ${i.inc ? 'checked' : ''}><span class="bv-bx"></span>
+      <span class="mb-t"><span class="mb-n">Nieuw in het bestand: ${bkImpLine(i)}</span><span class="mb-o">Lijkt op: ${bkImpLine(i.m.other.row)} <small>(${esc(i.m.other.row.src || '')})</small></span>
+      <span class="mb-w">${dpLv(i.m.level)} ${esc(i.m.why.join(', '))} \u00b7 ${i.inc ? 'wordt ingeladen' : 'wordt overgeslagen. Vink aan om toch in te laden'}</span></span></label>`).join('')}
+    ${L.length > 80 ? `<p class="small muted" style="margin:6px 2px">en nog ${L.length - 80} meer. Gebruik de knoppen hierboven voor alle posten.</p>` : ''}</details>`;
+}
+function bkImpMbSet(k, on){ S.bkImpOv = S.bkImpOv || {}; S.bkImpOv[k] = !!on; bkImpRecalc(); const y = $('sheet').scrollTop; bkImpPreview(); $('sheet').scrollTop = y; }
+function bkImpMbAll(on){ S.bkImpOv = S.bkImpOv || {}; (S.bkImp || []).forEach(x => { if (!x.err) x.p.items.forEach(i => { if (i.m && !i.sterk) S.bkImpOv[i.key] = !!on; }); }); bkImpRecalc(); const y = $('sheet').scrollTop; bkImpPreview(); $('sheet').scrollTop = y; }
+
 async function bkImpPick(files){
   if (!isTreasurer()) return; files = [...files]; if (!files.length) return;
-  busy(true); S.bkImp = [];
+  busy(true); S.bkImp = []; S.bkImpOv = {};
   try{
     for (const f of files){
       try{
@@ -11888,26 +11942,25 @@ async function bkImpPick(files){
         else { await loadSheetJS(); const wb = XLSX.read(await f.arrayBuffer(), { type:'array' });
           const pick = wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header:1, defval:null, raw:true })).map(r => ({ r, p:bkParseRows(r) })).find(x => x.p.items.length || x.p.errors.some(e => e.line > 0)) || null;
           rows = pick ? pick.r : XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header:1, defval:null, raw:true }); }
-        const p = bkParseRows(rows), have = new Set((S.ledger || []).map(bkDupKey)); p.dups = 0;
-        p.items.forEach(x => { x.dup = have.has(bkDupKey(x)); if (x.dup) p.dups++; x.final = bkFinal(Number(String(x.date).slice(0, 4))); });
-        S.bkImp.push({ name:f.name, p });
+        const p = bkParseRows(rows); p.items.forEach(x => { x.final = bkFinal(Number(String(x.date).slice(0, 4))); });
+        bkImpMatch(p, S.bkImp.length, S.bkImp); S.bkImp.push({ name:f.name, p }); bkImpRecalc();
       }catch(e){ console.warn(e); S.bkImp.push({ name:f.name, err:'Dit bestand kon niet worden gelezen.' }); }
     }
     busy(false); bkImpPreview();
   }catch(e){ fail(e); }
 }
 function bkImpPreview(){
-  const L = S.bkImp || [], ok = L.filter(x => !x.err && x.p.items.length), inc = x => x.p.items.filter(i => !i.final && (!i.dup || S.bkImpDup));
-  const all = ok.flatMap(inc), t = bkTotals(all.map(i => ({ amount:i.amount, side:i.side, state:i.state }))), dups = ok.reduce((n, x) => n + x.p.dups, 0);
+  const L = S.bkImp || [], ok = L.filter(x => !x.err && x.p.items.length), inc = x => x.p.items.filter(i => !i.final && i.inc);
+  const all = ok.flatMap(inc), t = bkTotals(all.map(i => ({ amount:i.amount, side:i.side, state:i.state }))), dups = 0;
   const st = k => all.filter(i => i.state === k).length;
   openModal('Controleer de posten', `<div class="bk-es"><p class="small muted" style="margin:0 0 12px">Dit is wat uit je bestand is gelezen. Er is nog niets opgeslagen.</p>
     ${L.map(x => x.err ? `<div class="note warn" style="margin:0 0 10px">${I('alert')}<span><b>${esc(x.name)}</b>: ${esc(x.err)}</span></div>` : `<div class="card" style="margin:0 0 10px;padding:12px 14px"><b>${esc(x.name)}</b>
-        <div class="small muted" style="margin-top:4px">${x.p.items.length} ${x.p.items.length === 1 ? 'regel' : 'regels'} gelezen${x.p.errors.length ? `, <b style="color:var(--danger)">${x.p.errors.length} met een fout (worden overgeslagen)</b>` : ''}${x.p.dups ? `, ${x.p.dups} mogelijk dubbel` : ''}${x.p.items.some(i => i.final) ? `, ${x.p.items.filter(i => i.final).length} in een definitief jaar (overgeslagen)` : ''}</div>
+        <div class="small muted" style="margin-top:4px">${x.p.items.length} ${x.p.items.length === 1 ? 'regel' : 'regels'} gelezen${x.p.errors.length ? `, <b style="color:var(--danger)">${x.p.errors.length} met een fout (worden overgeslagen)</b>` : ''}${x.p.dups ? `, ${x.p.dups} staan er al (worden niet nog een keer ingeladen)` : ''}${x.p.items.some(i => i.m && !i.sterk) ? `, ${x.p.items.filter(i => i.m && !i.sterk).length} om te controleren` : ''}${x.p.items.some(i => i.final) ? `, ${x.p.items.filter(i => i.final).length} in een definitief jaar (overgeslagen)` : ''}</div>
         ${x.p.errors.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Fouten bekijken</summary>${x.p.errors.slice(0, 40).map(e => `<div class="small" style="padding:3px 0">Regel ${e.line}: ${esc(e.msg)}${e.desc ? ' \u00b7 ' + esc(e.desc) : ''}</div>`).join('')}</details>` : ''}
         ${x.p.warns.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">${x.p.warns.length} ${x.p.warns.length === 1 ? 'opmerking' : 'opmerkingen'}</summary>${x.p.warns.slice(0, 40).map(e => `<div class="small" style="padding:3px 0">Regel ${e.line}: ${esc(e.msg)}</div>`).join('')}</details>` : ''}</div>`).join('')}
     ${ok.length ? `<div class="mini3 cost" style="margin:6px 0 10px"><div><b>${all.length}</b><span>posten</span></div><div><b>${eur0(t.debet)}</b><span>debet</span></div><div><b>${eur0(t.credit)}</b><span>credit</span></div></div>
       <div class="small muted" style="margin:0 0 8px">${st('bevestigd')} met rekening \u00b7 ${st('voorstel')} met voorstel \u00b7 ${st('nader')} nader te bepalen</div>
-      ${dups ? `<label class="tgl bf" style="margin:0 0 10px"><input type="checkbox" id="bkImpDup" data-change="bk-imp-dup" ${S.bkImpDup ? 'checked' : ''}><span class="trk"></span><span class="tx">Ook mogelijke dubbelen inladen<small>${dups} ${dups === 1 ? 'regel staat' : 'regels staan'} al in de boekhouding (zelfde datum, bedrag en omschrijving).</small></span></label>` : ''}
+      ${ok.map(bkImpMaybeHtml).join('')}
       <details open><summary class="small" style="cursor:pointer;margin-bottom:6px">Voorbeeld van de eerste regels</summary><div class="bk-prev">${all.slice(0, 30).map(i => `<div class="bkp ${i.side === 'credit' ? 'c' : 'd'}"><span class="dt">${bkNL(i.date)}</span><span class="ds">${esc(i.desc)}</span><span class="ac">${i.account || '\u2013'}</span><span class="am">${bkFmt(i.amount)}</span></div>`).join('')}${all.length > 30 ? `<div class="small muted" style="padding:6px 0">en nog ${all.length - 30} regels\u2026</div>` : ''}</div></details>
       <button type="button" class="btn block lg" data-act="bk-imp-save" style="margin-top:12px" ${all.length ? '' : 'disabled'}>${I('check')}Opslaan in de database</button>` : ''}
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">Annuleren</button></div>`, 'wide');
@@ -11915,14 +11968,14 @@ function bkImpPreview(){
 async function bkImpSave(){
   if (!isTreasurer()) return;
   const batchDate = today(), pl = [];
-  (S.bkImp || []).forEach(x => { if (x.err) return; x.p.items.forEach(i => { if (i.final || (i.dup && !S.bkImpDup)) return;
+  (S.bkImp || []).forEach(x => { if (x.err) return; x.p.items.forEach(i => { if (i.final || !i.inc) return;
     pl.push({ year:Number(i.date.slice(0, 4)), item_date:i.date, description:i.desc, side:i.side, amount:i.amount, account:i.account, account_label:i.account ? bkAccLabel(i.account) : null,
       match_status:i.account ? i.state : 'nader', source:'import', category:i.category || null, note:i.note || null, batch:`${x.name} \u00b7 ${batchDate}` }); }); });
   if (!pl.length) return toast('Er zijn geen nieuwe posten om op te slaan', true);
   busy(true);
   try{
     for (let i = 0; i < pl.length; i += 200){ const r = await sb.from('ledger_items').insert(pl.slice(i, i + 200)); if (r.error) throw r.error; }
-    S.bkImp = []; S.bkImpDup = false; const yrs = pl.map(p => p.year); S.bkYear = Math.max(...yrs); S.bkTab = 'expl'; try{ sessionStorage.setItem('bkTab', 'expl'); }catch{}
+    S.bkImp = []; S.bkImpOv = {}; S.bkImpDup = false; const yrs = pl.map(p => p.year); S.bkYear = Math.max(...yrs); S.bkTab = 'expl'; try{ sessionStorage.setItem('bkTab', 'expl'); }catch{}
     closeModal(); await reload('ledger'); toast(`${pl.length} ${pl.length === 1 ? 'post' : 'posten'} opgeslagen`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
@@ -12138,37 +12191,65 @@ function bkBankParseSheet(rows, acc){
   return res;
 }
 const bkBankKey = (acc, op, val, deb, cre, label) => [acc, op, val, Number(deb).toFixed(2), Number(cre).toFixed(2), bkNorm(label)].join('|');
-function bkBankBuild(){          // wat er opgeslagen zou worden: nieuwe regels, dubbelen en regels in definitieve jaren
-  const imp = S.bkBankImp || [], have = new Map(), nextSeq = {}, lastBal = {};
-  (S.bank || []).forEach(l => { const k = bkBankKey(l.account, l.op_date, l.value_date, l.debit, l.credit, l.label); have.set(k, (have.get(k) || 0) + 1);
+function bkBankBuild(){          // wat er opgeslagen zou worden: alleen regels die er nog niet staan
+  const imp = S.bkBankImp || [], nextSeq = {}, lastBal = {}, ov = S.bkBankOv || {}, pool = [];
+  (S.bank || []).forEach(l => {
+    pool.push({ id:'s' + l.id, group:dpGroup(l.account, l.debit, l.credit), op:bvDay(l.op_date), val:bvDay(l.value_date), label:l.label, balance:l.balance, row:l });
     const sk = l.account + '|' + l.year; nextSeq[sk] = Math.max(nextSeq[sk] || 0, Number(l.seq) || 0);
     const cur = lastBal[l.account]; if (!cur || l.year > cur.year || (l.year === cur.year && bkBankSort(cur.l, l) < 0)) lastBal[l.account] = { year:l.year, l };
   });
-  const out = [];
-  imp.forEach(x => {
+  const out = []; let np = 0;
+  imp.forEach((x, xi) => {
     if (x.err) return;
-    const p = x.p, run0 = {}; x.new = []; x.dup = 0; x.fin = 0; x.mis = 0; x.years = {};
-    p.lines.forEach(l => {
+    const p = x.p, run0 = {}; x.new = []; x.dup = 0; x.maybe = []; x.fin = 0; x.mis = 0; x.years = {};
+    const mt = dpImportMatch(p.lines.map((l, i) => ({ idx:i, group:dpGroup(l.account, l.deb, l.cre), op:bvDay(l.op), val:bvDay(l.val), label:l.label, solde:l.solde })), pool), added = [];
+    p.lines.forEach((l, i) => {
       const a = l.account; let run = run0[a];
       if (run === undefined){ run = p.opening != null ? p.opening : (lastBal[a] && lastBal[a].l.balance != null ? Number(lastBal[a].l.balance) : (l.solde != null ? r2(l.solde + l.deb - l.cre) : null)); }
       let bal = run == null ? null : r2(run - l.deb + l.cre);
       if (l.solde != null){ if (bal != null && Math.abs(bal - l.solde) > 0.011) x.mis++; bal = l.solde; }
       run0[a] = bal;
-      const key = bkBankKey(a, l.op, l.val, l.deb, l.cre, l.label), n = have.get(key) || 0;
-      if (n > 0){ have.set(key, n - 1); x.dup++; return; }
+      const m = mt.get(i);
+      if (m && m.level === 'sterk'){ x.dup++; return; }                              // staat er al: niet nog een keer inladen
+      if (m){                                                                         // twijfel: de penningmeester kiest
+        const key = xi + '|' + i, inc = key in ov ? !!ov[key] : m.level === 'mogelijk';
+        x.maybe.push({ key, l, m, inc }); if (!inc) return;
+      }
       if (bkFinal(l.year)){ x.fin++; return; }
       const sk = a + '|' + l.year; nextSeq[sk] = (nextSeq[sk] || 0) + 1;
       const it = { account:a, year:l.year, op_date:l.op, value_date:l.val, debit:l.deb, credit:l.cre, label:l.label.slice(0, 200), balance:bal, seq:nextSeq[sk], note:l.note, batch:`${x.file}${x.name ? ' (' + x.name + ')' : ''} \u00b7 ${today()}` };
       x.new.push(it); out.push(it); x.years[l.year] = (x.years[l.year] || 0) + 1;
+      added.push({ id:'n' + (np++), group:dpGroup(a, l.deb, l.cre), op:bvDay(l.op), val:bvDay(l.val), label:l.label, balance:bal, row:{ op_date:l.op, value_date:l.val, debit:l.deb, credit:l.cre, label:l.label, balance:bal } });
     });
+    added.forEach(e => pool.push(e));                                                 // een tweede bestand in dezelfde keer ziet de regels van het eerste al
     x.endBal = run0[p.acc] != null ? run0[p.acc] : null;
+    x.from = p.lines.reduce((m, l) => l.op && (!m || l.op < m) ? l.op : m, ''); x.to = p.lines.reduce((m, l) => l.op && l.op > m ? l.op : m, '');
   });
   return out;
 }
+const bkMbLine = (l, bal) => `<b>${bkNL(l.op_date || l.op)}</b> \u00b7 ${Number(l.credit != null ? l.credit : l.cre) > 0 ? '+' : '\u2212'}${bkFmt(Number(l.credit != null ? l.credit : l.cre) > 0 ? Number(l.credit != null ? l.credit : l.cre) : Number(l.debit != null ? l.debit : l.deb))} \u00b7 ${esc(String(l.label || '(geen omschrijving)').slice(0, 64))}${bal != null ? ` <small>(saldo ${bkFmt(Number(bal))})</small>` : ''}`;
+function bkMaybeHtml(x){          // twijfelgevallen van een bankbestand: lijkt op een regel die er al staat
+  if (!x.maybe || !x.maybe.length) return '';
+  const nIn = x.maybe.filter(m => m.inc).length;
+  return `<details open class="bk-maybe"><summary class="small" style="cursor:pointer"><b>${x.maybe.length} ${x.maybe.length === 1 ? 'regel lijkt' : 'regels lijken'} op een regel die er al staat</b> \u00b7 ${nIn} worden toch ingeladen</summary>
+    <div class="bk-mb-ctl"><button type="button" class="btn ghost sm" data-act="bk-mb-all" data-v="0" data-f="${esc(x.file)}">Alles overslaan</button><button type="button" class="btn ghost sm" data-act="bk-mb-all" data-v="1" data-f="${esc(x.file)}">Alles toch inladen</button></div>
+    ${x.maybe.slice(0, 80).map(m => `<label class="bk-mb"><input type="checkbox" class="bkMb" data-change="bk-mb" data-k="${m.key}" aria-label="Toch inladen" ${m.inc ? 'checked' : ''}><span class="bv-bx"></span>
+      <span class="mb-t"><span class="mb-n">Nieuw in het bestand: ${bkMbLine({ op:m.l.op, cre:m.l.cre, deb:m.l.deb, label:m.l.label }, m.l.solde)}</span>
+      <span class="mb-o">Lijkt op: ${bkMbLine(m.m.other.row)}</span>
+      <span class="mb-w">${dpLv(m.m.level)} ${esc(m.m.why.join(', '))} \u00b7 ${m.inc ? 'wordt ingeladen' : 'wordt overgeslagen. Vink aan om toch in te laden'}</span></span></label>`).join('')}
+    ${x.maybe.length > 80 ? `<p class="small muted" style="margin:6px 2px">en nog ${x.maybe.length - 80} meer. Gebruik de knoppen hierboven voor alle regels.</p>` : ''}</details>`;
+}
+function bkMbSet(k, on){ S.bkBankOv = S.bkBankOv || {}; S.bkBankOv[k] = !!on; const y = $('sheet').scrollTop; bkBankPreview(); $('sheet').scrollTop = y; }
+function bkMbAll(file, on){
+  S.bkBankOv = S.bkBankOv || {}; bkBankBuild();
+  (S.bkBankImp || []).forEach(x => { if (x.file === file) (x.maybe || []).forEach(m => { S.bkBankOv[m.key] = !!on; }); });
+  const y = $('sheet').scrollTop; bkBankPreview(); $('sheet').scrollTop = y;
+}
+
 async function bkBankPick(files){
   if (!isTreasurer()) return; files = [...files]; if (!files.length) return;
   if (S.bankMissing) return toast('Voer eerst 12-bankrekeningen.sql uit', true);
-  busy(true); S.bkBankImp = [];
+  busy(true); S.bkBankImp = []; S.bkBankOv = {};
   try{
     for (const f of files){
       try{
@@ -12188,7 +12269,9 @@ function bkBankPreview(){
   const yrs = {}; all.forEach(i => { yrs[i.year] = (yrs[i.year] || 0) + 1; });
   const dsum = r2(all.reduce((t, i) => t + i.debit, 0)), csum = r2(all.reduce((t, i) => t + i.credit, 0));
   const card = x => x.err ? `<div class="note warn" style="margin:0 0 10px">${I('alert')}<span><b>${esc(x.file)}</b>: ${esc(x.err)}</span></div>` : `<div class="card" style="margin:0 0 10px;padding:12px 14px"><b>${esc(x.file)}</b>${x.name ? ` \u00b7 tabblad ${esc(x.name)}` : ''} \u00b7 rekening ${x.acc} ${esc(bkBankAccInfo(x.acc).label)}
-      <div class="small" style="margin-top:4px;color:var(--ink2)">${x.p.lines.length} ${x.p.lines.length === 1 ? 'regel' : 'regels'} gelezen: <b>${x.new.length} nieuw</b>${x.dup ? `, ${x.dup} staan er al` : ''}${x.fin ? `, ${x.fin} in een definitief jaar (overgeslagen)` : ''}${x.p.errors.length ? `, <b style="color:var(--danger-t,var(--danger))">${x.p.errors.length} met een fout (overgeslagen)</b>` : ''}</div>
+      <div class="small" style="margin-top:4px;color:var(--ink2)">${x.p.lines.length} ${x.p.lines.length === 1 ? 'regel' : 'regels'} gelezen: <b>${x.new.length} nieuw</b>${x.dup ? `, ${x.dup} staan er al (worden niet nog een keer ingeladen)` : ''}${x.maybe && x.maybe.length ? `, ${x.maybe.length} om te controleren` : ''}${x.fin ? `, ${x.fin} in een definitief jaar (overgeslagen)` : ''}${x.p.errors.length ? `, <b style="color:var(--danger-t,var(--danger))">${x.p.errors.length} met een fout (overgeslagen)</b>` : ''}</div>
+      ${x.from ? `<div class="small" style="margin-top:4px;color:var(--ink2)">Het bestand loopt van ${bkNL(x.from)} t/m ${bkNL(x.to)}. Alleen regels die er nog niet staan worden ingeladen.</div>` : ''}
+      ${bkMaybeHtml(x)}
       ${x.mis ? `<div class="small" style="margin-top:4px;color:var(--warn-t,#8A5A00)">${x.mis} ${x.mis === 1 ? 'saldo uit het bestand wijkt' : 'saldi uit het bestand wijken'} af van de berekening. Het saldo uit het bestand wordt gebruikt.</div>` : ''}
       ${x.p.errors.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Fouten bekijken</summary>${x.p.errors.slice(0, 40).map(e => `<div class="small" style="padding:3px 0">Regel ${e.line}: ${esc(e.msg)}${e.desc ? ' \u00b7 ' + esc(e.desc) : ''}</div>`).join('')}</details>` : ''}
       ${x.p.warns.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">${x.p.warns.length} ${x.p.warns.length === 1 ? 'opmerking' : 'opmerkingen'}</summary>${x.p.warns.slice(0, 60).map(e => `<div class="small" style="padding:3px 0">Regel ${e.line}: ${esc(e.msg)}</div>`).join('')}</details>` : ''}
@@ -12349,32 +12432,8 @@ function bvEngine(ctx){
       `Zelfde bedrag in ${y.account} ${lbl(Number(y.account))}: \u201c${String(y.description || '').slice(0, 40)}\u201d (${when}${h.alt ? ', ook mogelijk een andere rekening' : ''})`, 'historie');
   });
 
-  /* 3b. al verwerkt: dezelfde post staat al bij Exploitatierekeningen (jaarregel uit het Excel-bestand of een post in het lopende jaar) */
-  const exist = new Map(), ownLed = new Set(alloc.filter(a => a.ledger_item_id != null).map(a => Number(a.ledger_item_id)));
-  const linkLed = new Set(alloc.filter(a => a.link_ledger_id != null).map(a => Number(a.link_ledger_id)));
-  const ledBy = new Map();
-  (ctx.ledger || []).forEach(x => { if (ownLed.has(Number(x.id)) || linkLed.has(Number(x.id)) || x.source === 'declaratie' || x.source === 'bank' || !Number(x.amount)) return;
-    const k = bvCents(x.amount); (ledBy.get(k) || ledBy.set(k, []).get(k)).push(x); });
-  const lcand = [];
-  free.forEach(l => {
-    const sg = sug.get(Number(l.id)); if (sg && (sg.source === 'overboeking' || sg.source === 'declaratie')) return;
-    const o = bvDay(l.op_date), v = bvDay(l.value_date), side = bvSideOf(l) === 'credit' ? 'credit' : 'debet';
-    (ledBy.get(bvCents(bvAmtOf(l))) || []).forEach(x => { if (x.side !== side) return; const sd = bvDay(x.item_date); if (sd == null || o == null) return;
-      const d = Math.min(Math.abs(sd - o), v == null ? 999 : Math.abs(sd - v)); if (d <= 10) lcand.push({ lid:Number(l.id), x, d }); });
-  });
-  lcand.sort((a, b) => a.d - b.d || a.lid - b.lid || Number(a.x.id) - Number(b.x.id));
-  const ledOwner = new Map(), ledAll = new Map();
-  lcand.forEach(c => { if (!ledOwner.has(Number(c.x.id))) ledOwner.set(Number(c.x.id), c.lid); (ledAll.get(c.lid) || ledAll.set(c.lid, []).get(c.lid)).push(c); });
-  new Set([...hist.keys(), ...ledAll.keys()]).forEach(lid => {
-    const cs = [], h = hist.get(lid);
-    if (h) cs.push({ kind:'yl', d:h.d, y:h.y, account:Number(h.y.account), alt:!!h.alt });
-    (ledAll.get(lid) || []).forEach(c => { if (ledOwner.get(Number(c.x.id)) === lid && cs.filter(z => z.kind === 'ledger').length < 3) cs.push({ kind:'ledger', d:c.d, x:c.x, account:Number(c.x.account) }); });
-    (per.get(lid) || []).forEach(c => { if (h && Number(c.y.id) === Number(h.y.id)) return; if (cs.length < 5) cs.push({ kind:'yl', d:c.d, y:c.y, account:Number(c.y.account) }); });
-    if (!cs.length) return;
-    cs.sort((a, b) => a.d - b.d || (a.kind === 'ledger' ? -1 : 1));
-    const best = cs[0], amb = (best.kind === 'yl' && best.alt) || cs.some(c => c !== best && c.kind === best.kind && c.d <= best.d + 3);
-    exist.set(lid, { best, cands:cs.slice(0, 4), strong:best.d <= 3 && !amb });
-  });
+  /* 3b. staat de bankregel al bij Exploitatierekeningen? Slim vergelijken op bedrag, datum, referentie, woorden en som van posten (zie DUP-ENGINE) */
+  const exist = dpMatchExpl(free.filter(l => { const sg = sug.get(Number(l.id)); return !(sg && (sg.source === 'overboeking' || sg.source === 'declaratie')); }).map(dpRowOf), dpExplItems(yl, ctx.ledger || [], alloc));
 
   /* 4. wat we kunnen leren: bevestigde verdelingen en de jaarregels waar een bankregel aan hangt */
   const N = new Map(), K = new Map(), NC = new Map();      // N: gewicht per woord en rekening, NC: in hoeveel regels het woord voorkwam
@@ -12406,6 +12465,168 @@ function bvEngine(ctx){
   return { sug, hist, exist, maybeT };
 }
 /* BV-ENGINE-END */
+/* DUP-ENGINE-START */
+/* ============================== DUBBELEN HERKENNEN ==============================
+   Eén slimme vergelijking voor drie situaties:
+   1. een nieuw bankbestand tegen de bankregels die er al staan (niet nog een keer inladen)
+   2. een bankregel tegen de posten bij Exploitatierekeningen (staat hij daar al? dan niet bijboeken)
+   3. een nieuw Excel-bestand met posten tegen de posten die er al staan
+   Een match is altijd een voorstel: de penningmeester beslist. Zelfde bedrag en zelfde datum is al een mogelijke match.
+   Wat telt mee: bedrag (verplicht), datum (de dichtstbijzijnde van Date en Date de valeur), een referentienummer in beide
+   omschrijvingen, woorden die lijken op elkaar, en het saldo na de regel (zelfde saldo = dezelfde regel). Hebben beide
+   omschrijvingen een eigen referentie en komen die niet overeen, dan zijn het twee verschillende betalingen. */
+const DP_LEVEL_TXT = { sterk:'zeker', waarschijnlijk:'waarschijnlijk', mogelijk:'mogelijk' };
+function dpRefs(s){ const o = []; String(s == null ? '' : s).toUpperCase().split(/[^A-Z0-9]+/).forEach(t => { if (t.length >= 9 && (t.match(/\d/g) || []).length >= 5) o.push(t); }); return o; }
+const dpRefEq = (a, b) => a === b || (Math.min(a.length, b.length) >= 9 && (a.startsWith(b) || b.startsWith(a)));
+const dpRefShare = (A, B) => A.some(x => B.some(y => dpRefEq(x, y)));
+function dpSim(a, b){            // 0 tot 1: hoeveel woorden komen in beide omschrijvingen voor
+  const A = [...new Set(bvTokens(a))], B = [...new Set(bvTokens(b))]; if (!A.length || !B.length) return 0;
+  const near = (x, y) => x === y || (Math.min(x.length, y.length) >= 5 && (x.startsWith(y) || y.startsWith(x)));
+  let i = 0; A.forEach(t => { if (B.some(u => near(t, u))) i++; });
+  const u = A.length + B.length - i; return Math.max(i / u, 0.85 * i / Math.min(A.length, B.length));
+}
+const dpDateScore = d => d == null ? 5 : d === 0 ? 35 : d === 1 ? 31 : d === 2 ? 27 : d === 3 ? 22 : d === 4 ? 18 : d === 5 ? 15 : d <= 7 ? 11 : d <= 10 ? 8 : d <= 21 ? 4 : d <= 45 ? 1 : 0;
+function dpDist(op, val, d){     // aantal dagen tussen een post en een bankregel (Date en Date de valeur)
+  if (d == null) return null; let m = 999;
+  [op, val].forEach(x => { if (x != null) m = Math.min(m, Math.abs(x - d)); });
+  return m === 999 ? null : m;
+}
+/* bankregel tegen bankregel (of post tegen post): n en e hebben hetzelfde bedrag en dezelfde kant */
+function dpCmp(n, e){
+  const dd = Math.min(...[[n.op, e.op], [n.val, e.val], [n.op, e.val], [n.val, e.op]].filter(p => p[0] != null && p[1] != null).map(p => Math.abs(p[0] - p[1])).concat([999]));
+  const rn = dpRefs(n.label), re = dpRefs(e.label), share = rn.length && re.length && dpRefShare(rn, re), conflict = rn.length && re.length && !share;
+  const bal = n.solde != null && e.balance != null && Math.abs(Number(n.solde) - Number(e.balance)) < 0.005;
+  const sim = dpSim(n.label, e.label), same = bkNorm(n.label) === bkNorm(e.label) && String(n.label || '').trim() !== '';
+  if (dd > 5 && !share && !bal) return null;
+  if (dd > 60) return null;
+  let score = 40 + dpDateScore(dd > 45 ? 45 : dd) + sim * 25 + (share ? 35 : 0) + (bal ? 40 : 0) + (same ? 10 : 0) - (conflict && !bal ? 70 : 0);
+  if (dd === 4 && !share && !bal && sim < 0.15) score -= 6;
+  const why = ['zelfde bedrag']; why.push(dd === 0 ? 'zelfde dag' : dd + (dd === 1 ? ' dag' : ' dagen') + ' verschil');
+  if (bal) why.push('zelfde saldo na de regel'); if (share) why.push('zelfde referentienummer'); else if (same) why.push('zelfde omschrijving'); else if (sim >= 0.34) why.push('omschrijving lijkt erop');
+  if (conflict && !bal) why.push('verschillend referentienummer');
+  const level = score >= 100 ? 'sterk' : score >= 70 ? 'waarschijnlijk' : score >= 58 ? 'mogelijk' : null;
+  return level ? { score:Math.round(score), level, why, dd, sim, share:!!share, bal } : null;
+}
+/* nieuwe regels tegen wat er al staat. lines: [{ idx, group, op, val, label, solde }]  pool: [{ id, group, op, val, label, balance }]
+   Een bestaande regel hoort bij hooguit één nieuwe regel (twee gelijke betalingen op één dag blijven dus allebei staan). */
+function dpImportMatch(lines, pool){
+  const byG = new Map(); pool.forEach(e => { (byG.get(e.group) || byG.set(e.group, []).get(e.group)).push(e); });
+  const pairs = [];
+  lines.forEach(n => { (byG.get(n.group) || []).forEach(e => { const m = dpCmp(n, e); if (m) pairs.push({ n, e, m }); }); });
+  pairs.sort((a, b) => b.m.score - a.m.score || a.n.idx - b.n.idx || Number(a.e.id) - Number(b.e.id));
+  const out = new Map(), used = new Set();
+  pairs.forEach(p => { if (out.has(p.n.idx) || used.has(p.e.id)) return; used.add(p.e.id); out.set(p.n.idx, { level:p.m.level, score:p.m.score, why:p.m.why, other:p.e }); });
+  return out;
+}
+/* bankregels tegen de posten bij Exploitatierekeningen.
+   rows : [{ id, op, val, cents, side ('debit'|'credit'), label }]
+   items: [{ kind ('yl'|'ledger'), id, account, cents, side, date (dagnummer of null), desc, year, raw }] (alleen posten die nog niet aan een bankregel hangen)  */
+function dpMatchExpl(rows, items){
+  const byC = new Map(), byDay = new Map();
+  items.forEach(it => { (byC.get(it.cents) || byC.set(it.cents, []).get(it.cents)).push(it); if (it.date != null) (byDay.get(it.date) || byDay.set(it.date, []).get(it.date)).push(it); });
+  const lvl = (sc, dd, sim, share, amb) => (sc >= 83 && (dd == null ? false : dd <= 1) && (share || sim >= 0.34) && !amb) ? 'zeker' : sc >= 62 ? 'waarschijnlijk' : sc >= 48 ? 'mogelijk' : null;
+  const pairs = [];
+  rows.forEach(r => {
+    const rr = dpRefs(r.label), list = [];
+    (byC.get(r.cents) || []).forEach(it => {
+      if (it.side !== r.side) return;
+      const dd = dpDist(r.op, r.val, it.date), ri = dpRefs(it.desc), share = rr.length && ri.length && dpRefShare(rr, ri);
+      const sim = dpSim(r.label, it.desc);
+      let ok = false;
+      if (dd != null){ ok = dd <= 21 || (dd <= 45 && sim >= 0.3) || (share && dd <= 200); } else ok = Number(it.year) === Number(r.year);
+      if (!ok) return;
+      let sc = 40 + dpDateScore(dd == null ? null : Math.min(dd, 45)) + sim * 25 + (share ? 30 : 0);
+      if (dd != null && dd > 21 && sim < 0.3 && !share) return;
+      const why = ['zelfde bedrag'];
+      if (dd == null) why.push('datum onbekend, wel hetzelfde jaar'); else why.push(dd === 0 ? 'zelfde dag' : dd + (dd === 1 ? ' dag' : ' dagen') + ' verschil');
+      if (share) why.push('zelfde referentienummer'); else if (sim >= 0.34) why.push('omschrijving lijkt erop');
+      list.push({ r, it, dd, sim, share:!!share, sc, why });
+    });
+    list.forEach(p => pairs.push(p));
+  });
+  pairs.sort((a, b) => b.sc - a.sc || a.r.id - b.r.id || Number(a.it.id) - Number(b.it.id));
+  const taken = new Set(), best = new Map(), per = new Map(), owner = new Map();
+  pairs.forEach(p => { (per.get(p.r.id) || per.set(p.r.id, []).get(p.r.id)).push(p); });
+  pairs.forEach(p => { const k = p.it.kind + p.it.id; if (best.has(p.r.id) || taken.has(k)) return; taken.add(k); owner.set(k, p.r.id); best.set(p.r.id, p); });
+  const out = new Map();
+  rows.forEach(r => {
+    const all = per.get(r.id) || [], b = best.get(r.id); if (!b) return;
+    const same = all.filter(p => p !== b && p.sc >= b.sc - 10 && Number(p.it.account) !== Number(b.it.account));
+    const amb = same.length > 0, lv = lvl(b.sc, b.dd, b.sim, b.share, amb); if (!lv) return;
+    const cands = [b].concat(all.filter(p => p !== b && (owner.get(p.it.kind + p.it.id) == null || owner.get(p.it.kind + p.it.id) === r.id))).slice(0, 4).map(p => ({ kind:p.it.kind, d:p.dd == null ? 60 : p.dd, account:Number(p.it.account), score:Math.round(p.sc), why:p.why, sim:p.sim, [p.it.kind === 'ledger' ? 'x' : 'y']:p.it.raw, alt:amb && p === b }));
+    out.set(r.id, { best:cands[0], cands, strong:lv === 'zeker', level:lv, score:Math.round(b.sc), amb });
+  });
+  /* som van twee of drie posten: een bankbetaling die in het jaaroverzicht in stukken staat */
+  rows.forEach(r => {
+    if (out.has(r.id)) return;
+    const pool = []; if (r.op == null) return;
+    for (let d = r.op - 5; d <= r.op + 5; d++) (byDay.get(d) || []).forEach(it => { if (it.side === r.side && it.cents < r.cents && !taken.has(it.kind + it.id)) pool.push(it); });
+    if (r.val != null && r.val !== r.op) for (let d = r.val - 5; d <= r.val + 5; d++) if (Math.abs(d - r.op) > 5) (byDay.get(d) || []).forEach(it => { if (it.side === r.side && it.cents < r.cents && !taken.has(it.kind + it.id)) pool.push(it); });
+    if (pool.length < 2) return;
+    pool.sort((a, b) => dpDist(r.op, r.val, a.date) - dpDist(r.op, r.val, b.date) || b.cents - a.cents); const P = pool.slice(0, 14); let found = null;
+    const go = (start, left, chosen) => { if (found) return; if (left === 0 && chosen.length >= 2){ found = chosen.slice(); return; } if (chosen.length >= 3) return;
+      for (let i = start; i < P.length && !found; i++){ if (P[i].cents <= left){ chosen.push(P[i]); go(i + 1, left - P[i].cents, chosen); chosen.pop(); } } };
+    go(0, r.cents, []); if (!found) return;
+    const dmin = Math.max(...found.map(it => dpDist(r.op, r.val, it.date))), sim = found.reduce((t, it) => t + dpSim(r.label, it.desc), 0) / found.length;
+    const sc = 30 + dpDateScore(dmin) + sim * 20; if (sc < 48) return;
+    found.forEach(it => taken.add(it.kind + it.id));
+    const accs = found.map(it => Number(it.account)), top = found.slice().sort((a, b) => b.cents - a.cents)[0];
+    const c = { kind:'sum', d:dmin, account:Number(top.account), score:Math.round(sc), sim, items:found.map(it => ({ kind:it.kind, account:Number(it.account), [it.kind === 'ledger' ? 'x' : 'y']:it.raw })),
+      why:['de som van ' + found.length + ' posten is gelijk aan het bedrag', dmin === 0 ? 'zelfde dag' : dmin + (dmin === 1 ? ' dag' : ' dagen') + ' verschil'], alt:new Set(accs).size > 1 };
+    out.set(r.id, { best:c, cands:[c], strong:false, level:sc >= 62 ? 'waarschijnlijk' : 'mogelijk', score:Math.round(sc), amb:false, sum:true });
+  });
+  return out;
+}
+/* dubbelen binnen wat er al staat: dezelfde bankregel twee keer, of dezelfde post twee keer.
+   Twee gelijke betalingen op één dag hebben een verschillend saldo na de regel: dat is dus geen dubbel. */
+function dpScanBank(bank){
+  const g = new Map(), out = [];
+  bank.forEach(l => { const k = l.account + '|' + (Number(l.credit) > 0 ? 'c' : 'd') + '|' + bvCents(bvAmtOf(l)); (g.get(k) || g.set(k, []).get(k)).push(l); });
+  g.forEach(L => { if (L.length < 2) return;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){
+      const a = L[i], b = L[j], oa = bvDay(a.op_date), ob = bvDay(b.op_date), va = bvDay(a.value_date), vb = bvDay(b.value_date);
+      const dd = Math.min(Math.abs(oa - ob), Math.abs(va - vb)); if (!(dd <= 5)) continue;
+      const hasBal = a.balance != null && b.balance != null, balEq = hasBal && Math.abs(Number(a.balance) - Number(b.balance)) < 0.005;
+      const same = bkNorm(a.label) === bkNorm(b.label) && oa === ob && va === vb && a.batch !== b.batch;
+      if (balEq) out.push({ a, b, level:'sterk', why:['zelfde bedrag', dd === 0 ? 'zelfde dag' : dd + ' dagen verschil', 'zelfde saldo na de regel'] });
+      else if (!hasBal && same) out.push({ a, b, level:'waarschijnlijk', why:['zelfde bedrag', 'zelfde dag', 'zelfde omschrijving', 'uit een ander bestand'] });
+    } });
+  return out;
+}
+function dpScanItems(items){          // items: [{ id, key, account, cents, side, date, desc, source, published }]
+  const g = new Map(), out = [];
+  items.forEach(x => { const k = x.account + '|' + x.side + '|' + x.cents; (g.get(k) || g.set(k, []).get(k)).push(x); });
+  g.forEach(L => { if (L.length < 2) return;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){
+      const a = L[i], b = L[j]; if (a.date == null || b.date == null) continue; const dd = Math.abs(a.date - b.date); if (dd > 3) continue;
+      const sim = dpSim(a.desc, b.desc), same = bkNorm(a.desc) === bkNorm(b.desc);
+      if (same || sim >= 0.6) out.push({ a, b, level:same && dd === 0 ? 'sterk' : 'waarschijnlijk', why:['zelfde rekening en bedrag', dd === 0 ? 'zelfde dag' : dd + ' dagen verschil', same ? 'zelfde omschrijving' : 'omschrijving lijkt erop'] });
+    } });
+  return out;
+}
+
+/* ---- hulpjes: gegevens uit de database omzetten naar wat de vergelijking nodig heeft ---- */
+const dpRowOf = l => ({ id:Number(l.id), op:bvDay(l.op_date), val:bvDay(l.value_date), cents:bvCents(bvAmtOf(l)), side:bvSideOf(l), label:l.label || '', year:l.year });
+function dpNoteLinks(alloc){      // een afgekeurde som van posten onthoudt de posten in de opmerking als [L12][Y7]
+  const L = new Set(), Y = new Set();
+  alloc.forEach(a => { String(a.note || '').replace(/\[([LY])(\d+)\]/g, (m, k, n) => { (k === 'L' ? L : Y).add(Number(n)); return m; }); });
+  return { L, Y };
+}
+function dpExplItems(yl, ledger, alloc){      // alle posten bij Exploitatierekeningen die nog niet aan een bankregel hangen
+  const own = new Set(alloc.filter(a => a.ledger_item_id != null).map(a => Number(a.ledger_item_id)));
+  const link = new Set(alloc.filter(a => a.link_ledger_id != null).map(a => Number(a.link_ledger_id)));
+  const takenY = new Set(alloc.filter(a => a.year_line_id != null).map(a => Number(a.year_line_id)));
+  const nl = dpNoteLinks(alloc); nl.L.forEach(x => link.add(x)); nl.Y.forEach(x => takenY.add(x));
+  const items = [];
+  (ledger || []).forEach(x => { if (own.has(Number(x.id)) || link.has(Number(x.id)) || x.source === 'declaratie' || x.source === 'bank' || !Number(x.amount)) return;
+    items.push({ kind:'ledger', id:Number(x.id), account:Number(x.account) || 0, cents:bvCents(x.amount), side:x.side === 'credit' ? 'credit' : 'debit', date:bvDay(x.item_date), desc:x.description || '', year:x.year, raw:x }); });
+  (yl || []).forEach(y => { const amt = Number(y.amount); if (!amt || takenY.has(Number(y.id))) return; const acc = Number(y.account), cost = acc < 8000;
+    items.push({ kind:'yl', id:Number(y.id), account:acc, cents:bvCents(amt), side:cost ? (amt > 0 ? 'debit' : 'credit') : (amt > 0 ? 'credit' : 'debit'), date:bvDay(y.spent_on), desc:y.description || '', year:y.year, raw:y }); });
+  return items;
+}
+const dpGroup = (acc, deb, cre) => `${acc}|${Number(cre) > 0 ? 'c' : 'd'}|${bvCents(Number(cre) > 0 ? cre : deb)}`;
+/* DUP-ENGINE-END */
+
 
 /* ============================== BANK VERDELEN: bankregels van 1025 en 1026 toekennen aan de exploitatierekeningen ============================== */
 const BV_SPECIAL = { overboeking:'Overboeking tussen 1025 en 1026', declaratie:'Declaratie (al geboekt)', overig:'Geen exploitatie (overig)' };
@@ -12470,6 +12691,7 @@ function bvModel(Y){
       row.maybeT = eng.maybeT.has(Number(l.id));
       row.state = row.sug && row.sug.source === 'overboeking' ? 'intern' : row.ex ? (row.ex.strong ? 'bestaand' : 'controle') : row.sug ? 'voorstel' : 'nader';
     }
+    row.dup = row.parts.length > 0 && row.parts.every(p => p.already_booked || (p.target === 'overig' && /^Dubbel/i.test(p.note || '')));
     row.shown = row.parts.length ? row.parts : (row.ex ? [{ target:'exploitatie', account:row.ex.best.account, amount, source:'historie' }] : (row.sug ? row.sug.parts : []));
     return row;
   }).sort((a, b) => (a.l.op_date < b.l.op_date ? -1 : a.l.op_date > b.l.op_date ? 1 : 0) || a.acc - b.acc || (a.l.seq - b.l.seq) || a.id - b.id);
@@ -12496,10 +12718,11 @@ function bvTagInfo(r, long){       // { k: soort, ic: icoon, t: tekst, sub: uitl
   const other = r.acc === 1025 ? 1026 : 1025;
   if (r.state === 'intern') return { k:'int', ic:'refresh', t:`Overboeking ${r.acc} \u2194 ${other}`, sub: r.parts.length ? 'Toegekend als overboeking. Er komt niets bij Exploitatierekeningen.' : (r.sug ? r.sug.reason : '') };
   if (r.state === 'gepubliceerd') return { k:'ok', ic:'lock', t:txt(parts), sub:'Gepubliceerd bij Exploitatierekeningen. De post staat vast.' };
-  if (r.state === 'goedgekeurd') return { k:'ok', ic:'check', t:txt(parts), sub: parts.some(p => p.already_booked) ? 'Al verwerkt: gekoppeld aan een bestaande post. Er is niets bijgeboekt.' : parts.every(p => p.target !== 'exploitatie') ? 'Er komt niets bij Exploitatierekeningen.' : 'De post staat bevestigd bij Exploitatierekeningen.' };
+  if (r.dup) return { k:'ok', ic:'check', t:parts[0].target === 'exploitatie' ? txt(parts) + ' \u00b7 dubbel' : 'Afgekeurd als dubbel', sub:'Dubbel: er is niets bijgeboekt. ' + String(parts[0].note || '').replace(/\[[LY]\d+\]/g, '').trim() };
+  if (r.state === 'goedgekeurd') return { k:'ok', ic:'check', t:txt(parts), sub: parts.every(p => p.target !== 'exploitatie') ? 'Er komt niets bij Exploitatierekeningen.' : 'De post staat bevestigd bij Exploitatierekeningen.' };
   if (r.state === 'toegekend') return { k:'wait', ic:'hourglass', t:txt(parts) + (long ? '' : ' \u00b7 wacht op goedkeuring'), sub:'Wacht nog op goedkeuring door de penningmeester.' };
-  if (r.state === 'bestaand' && r.ex) return { k:'ex', ic:'check', t:`Al verwerkt in ${r.ex.best.account} ${bkAccLabel(r.ex.best.account)}`, sub:bvExLine(r.ex.best).replace('Staat mogelijk al in', 'Gevonden in') };
-  if (r.state === 'controle' && r.ex) return { k:'chk', ic:'alert', t:`Mogelijk al in ${r.ex.best.account} ${bkAccLabel(r.ex.best.account)}`, sub:bvExLine(r.ex.best) + '. Controleer of dit dezelfde post is.' };
+  if (r.state === 'bestaand' && r.ex) return { k:'ex', ic:'check', t:r.ex.best.kind === 'sum' ? 'Staat al als som van posten' : `Staat al in ${bvAccTxt(r.ex.best.account)}`, sub:bvExLine(r.ex.best).replace('Staat mogelijk al', 'Gevonden') + ' (' + (r.ex.best.why || []).join(', ') + ')' };
+  if (r.state === 'controle' && r.ex) return { k:'chk', ic:'alert', t:r.ex.best.kind === 'sum' ? 'Mogelijk al als som van posten' : `Mogelijk al in ${bvAccTxt(r.ex.best.account)}`, sub:bvExLine(r.ex.best) + ' (' + (r.ex.best.why || []).join(', ') + '). Controleer of dit dezelfde post is.' };
   if (r.state === 'voorstel' && r.sug) return { k:'sug', ic:'sparkle', t:`Voorstel: ${txt(r.sug.parts)}`, sub:r.sug.reason };
   return { k:'none', ic:'', t:'Nog niet verdeeld', sub:'Nog niet toegekend aan een exploitatierekening.' };
 }
@@ -12507,10 +12730,10 @@ const bvMiniTag = l => { const r = bvRowOf(l); if (!r) return ''; const x = bvTa
   return `<small class="bkx-tag ${x.k}" title="${esc(x.sub || '')}">${x.ic ? I(x.ic, 'xs') : '<i class="bkx-dot" aria-hidden="true"></i>'}<span>${esc(x.t)}</span></small>`; };
 function bvBankInfoHtml(l){     // blok in 'Bankregel wijzigen'
   const r = bvRowOf(l); if (!r) return '';
-  const x = bvTagInfo(r, true), st = BV_STATE[r.state] || { l:'' }, who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '', p0 = r.parts[0];
+  const x = bvTagInfo(r, true), st = r.dup ? { l:'Dubbel \u00b7 niet bijgeboekt' } : (BV_STATE[r.state] || { l:'' }), who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '', p0 = r.parts[0];
   const rows = r.parts.length > 1 ? `<ul class="bkx-parts">${r.parts.map(p => `<li><span>${esc(p.target === 'exploitatie' ? p.account + ' ' + bkAccLabel(Number(p.account)) : BV_SHORT[p.target])}</span><b>${eur2(Number(p.amount))}</b></li>`).join('')}</ul>` : '';
   const by = p0 && p0.status === 'goedgekeurd' && p0.approved_at ? `<small>Goedgekeurd${p0.approved_by ? ' door ' + esc(who(p0.approved_by)) : ''} op ${bkDT(p0.approved_at)}.</small>` : '';
-  const cand = r.ex && !r.parts.length && r.ex.cands.length > 1 ? `<small>Andere mogelijke overeenkomsten: ${r.ex.cands.slice(1, 3).map(c => esc(c.account + ' ' + bkAccLabel(c.account))).join(', ')}.</small>` : '';
+  const cand = r.ex && !r.parts.length && r.ex.cands.length > 1 ? `<small>Andere mogelijke overeenkomsten: ${r.ex.cands.slice(1, 3).map(c => esc(c.kind === 'sum' ? 'som van posten' : bvAccTxt(c.account))).join(', ')}.</small>` : '';
   return `<div class="bkx-box ${x.k}"><div class="bkx-h">${I('tag', 'xs')}Exploitatierekening</div>
     <div class="bkx-v">${x.ic ? I(x.ic, 'sm') : ''}<span>${x.k === 'none' ? 'Nog niet verdeeld' : esc(r.parts.length > 1 ? 'Gesplitst over ' + r.parts.length + ' delen' : x.t.replace(/^Voorstel: /, ''))}</span></div>${rows}
     <small>Status: <b>${esc(st.l)}</b>${x.sub ? '. ' + esc(x.sub) : ''}</small>${by}${cand}
@@ -12527,44 +12750,88 @@ function bvYlTag(id){
   const l = (S.bank || []).find(x => Number(x.id) === Number(a.line_id)); return l ? ` \u00b7 bank ${l.account}${a.status === 'goedgekeurd' ? '' : ' (nog niet goedgekeurd)'}` : '';
 }
 
-/* ---- al verwerkt: vergelijken, vastleggen, ongedaan maken ---- */
-const bvCandDate = c => c.kind === 'ledger' ? c.x.item_date : (c.y.spent_on || null);
-const bvCandDesc = c => String((c.kind === 'ledger' ? c.x.description : c.y.description) || '').trim();
-const bvCandAmt = c => Math.abs(Number(c.kind === 'ledger' ? c.x.amount : c.y.amount) || 0);
-const bvCandSrc = c => c.kind === 'ledger'
+/* ---- dubbel afkeuren: vergelijken, vastleggen, ongedaan maken ---- */
+const bvAccOk = a => Number(a) >= 100 && Number(a) <= 9999 && ![910, 1025, 1026].includes(Number(a));
+const bvAccTxt = a => bvAccOk(a) ? `${a} ${bkAccLabel(Number(a))}` : 'een post zonder rekening';
+const bvItemDate = c => c.kind === 'ledger' ? (c.x ? c.x.item_date : null) : (c.y ? c.y.spent_on : null);
+const bvItemDesc = c => String((c.kind === 'ledger' ? (c.x || {}).description : (c.y || {}).description) || '').trim();
+const bvItemAmt = c => Math.abs(Number(c.kind === 'ledger' ? (c.x || {}).amount : (c.y || {}).amount) || 0);
+const bvCandDate = c => c.kind === 'sum' ? null : bvItemDate(c);
+const bvCandDesc = c => c.kind === 'sum' ? c.items.map(bvItemDesc).join(' + ') : bvItemDesc(c);
+const bvCandAmt = c => c.kind === 'sum' ? r2(c.items.reduce((t, i) => t + bvItemAmt(i), 0)) : bvItemAmt(c);
+const bvItemSrc = c => c.kind === 'ledger'
   ? `Post ${c.x.year} bij Exploitatierekeningen (${c.x.source === 'import' ? 'ingeladen' : c.x.source === 'handmatig' ? 'handmatig' : c.x.source}, ${c.x.published_at ? 'gepubliceerd' : 'nog niet gepubliceerd'})`
   : `Jaaroverzicht ${c.y.year}${c.y.col_label ? ' \u00b7 ' + c.y.col_label : ''} (uit het Excel-bestand)`;
+const bvCandSrc = c => c.kind === 'sum' ? `Som van ${c.items.length} posten bij Exploitatierekeningen` : bvItemSrc(c);
 const bvCandWhen = c => c.d >= 60 ? 'datum onbekend' : c.d === 0 ? 'zelfde dag' : c.d + (c.d === 1 ? ' dag' : ' dagen') + ' verschil';
-const bvExLine = c => `Staat mogelijk al in ${c.account} ${bkAccLabel(c.account)}: \u201c${bvCandDesc(c).slice(0, 40)}\u201d (${bvCandWhen(c)})`;
+const bvCandLevel = (c, ex) => c === ex.best ? ex.level : (c.score >= 62 ? 'waarschijnlijk' : 'mogelijk');
+const bvExLine = c => c.kind === 'sum'
+  ? `Staat mogelijk al als som van ${c.items.length} posten (${[...new Set(c.items.map(i => i.account))].join(', ')}): ${bvCandDesc(c).slice(0, 50)}`
+  : `Staat mogelijk al in ${bvAccTxt(c.account)}: \u201c${bvCandDesc(c).slice(0, 40)}\u201d (${bvCandWhen(c)})`;
 function bvCmpHtml(r, c, i){
-  const cd = bvCandDate(c), amtOk = bvCents(bvCandAmt(c)) === bvCents(r.amount);
-  return `<div style="margin:8px 0 12px"><table class="bv-cmp-t"><thead><tr><th></th><th>Bankregel</th><th>Al geboekt${r.ex.cands.length > 1 ? ' (' + (i + 1) + ')' : ''}</th></tr></thead><tbody>
-    <tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td class="${c.d <= 3 ? 'm' : 'x'}">${cd ? bkNL(String(cd).slice(0, 10)) : 'onbekend'}<br><small>${esc(bvCandWhen(c))}</small></td></tr>
-    <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="${amtOk ? 'm' : 'x'}">${eur2(bvCandAmt(c))}</td></tr>
-    <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${esc(bvCandDesc(c) || '(geen)')}</td></tr>
-    <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td><b>${c.account}</b> ${esc(bkAccLabel(c.account))}</td></tr>
+  const lv = bvCandLevel(c, r.ex), why = (c.why || []).join(', ');
+  const sum = c.kind === 'sum';
+  const body = sum
+    ? `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td>${c.items.map(it => { const d = bvItemDate(it); return d ? bkNL(String(d).slice(0, 10)) : 'onbekend'; }).join('<br>')}</td></tr>
+       <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="m">${c.items.map(it => eur2(bvItemAmt(it))).join(' + ')}<br><b>= ${eur2(bvCandAmt(c))}</b></td></tr>
+       <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${c.items.map(it => esc(bvItemDesc(it) || '(geen)')).join('<br>')}</td></tr>
+       <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td>${c.items.map(it => `<b>${it.account || '?'}</b> ${esc(bkAccLabel(it.account))}`).join('<br>')}</td></tr>`
+    : `<tr><td>Datum</td><td>${bkNL(r.l.op_date)}</td><td class="${c.d <= 3 ? 'm' : 'x'}">${bvCandDate(c) ? bkNL(String(bvCandDate(c)).slice(0, 10)) : 'onbekend'}<br><small>${esc(bvCandWhen(c))}</small></td></tr>
+       <tr><td>Bedrag</td><td>${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}</td><td class="${bvCents(bvCandAmt(c)) === bvCents(r.amount) ? 'm' : 'x'}">${eur2(bvCandAmt(c))}</td></tr>
+       <tr><td>Omschrijving</td><td>${esc(r.l.label || '(geen)')}</td><td>${esc(bvCandDesc(c) || '(geen)')}</td></tr>
+       <tr><td>Rekening</td><td>Bank ${r.acc} ${esc(bkBankAccInfo(r.acc).label)}</td><td>${c.account ? `<b>${c.account}</b> ${esc(bkAccLabel(c.account))}` : '<span class="muted">nog geen rekening</span>'}</td></tr>`;
+  return `<div class="bv-cand"><div class="bv-cand-h"><span class="bv-lv ${lv === 'zeker' ? 'hoog' : 'middel'}">${esc(lv)}</span><span class="small">${esc(why)}</span></div>
+    <table class="bv-cmp-t"><thead><tr><th></th><th>Bankregel</th><th>Al geboekt${r.ex.cands.length > 1 ? ' (' + (i + 1) + ')' : ''}</th></tr></thead><tbody>${body}
     <tr><td>Bron</td><td>Bankbestand</td><td>${esc(bvCandSrc(c))}</td></tr></tbody></table>
-    <button type="button" class="btn block" data-act="bv-link" data-i="${i}" style="margin-top:8px">${I('check', 'sm')}Dit is dezelfde post: vastleggen als al verwerkt</button></div>`;
+    <button type="button" class="btn block" data-act="bv-link" data-i="${i}" style="margin-top:8px">${I('check', 'sm')}Dubbel: afkeuren, niets bijboeken</button></div>`;
 }
-const bvLinkPayload = (r, c) => ({ line_id:r.id, account:c.account, year_line_id:c.kind === 'yl' ? c.y.id : null, link_ledger_id:c.kind === 'ledger' ? c.x.id : null, note:('Al verwerkt: ' + bvCandDesc(c)).slice(0, 190) });
+function bvLinkPayload(r, c){
+  const items = c.kind === 'sum' ? c.items : [c];
+  const tok = c.kind === 'sum' ? items.map(it => it.kind === 'ledger' ? `[L${it.x.id}]` : `[Y${it.y.id}]`).join('') : '';
+  const top = items.find(it => Number(it.account) === Number(c.account)) || items[0];
+  const one = it => it.kind === 'ledger' ? { link_ledger_id:it.x.id, year_line_id:null } : { link_ledger_id:null, year_line_id:it.y.id };
+  const base = ('Dubbel: ' + (c.kind === 'sum' ? `som van ${items.length} posten, ` : '') + bvCandDesc(c)).slice(0, 190 - tok.length - 1);
+  return Object.assign({ line_id:r.id, account:c.account, note:base + (tok ? ' ' + tok : '') }, one(top));
+}
 const bvNeedSql18 = x => MISSRE.test((x && x.message) || '') ? new Error('Voer eerst 18-bank-al-verwerkt.sql uit (Beheer, Overdracht) en ververs de app.') : new Error(bkErr(x));
+/* legt vast dat een bankregel dubbel is: met een rekening via mark_booked, zonder rekening als "geen exploitatie" met een opmerking */
+async function bvDupApply(list){
+  const good = list.filter(x => bvAccOk(x.c.account)), rest = list.filter(x => !bvAccOk(x.c.account));
+  if (good.length){ const { error } = await sb.rpc('bank_alloc_mark_booked', { p_rows:good.map(x => bvLinkPayload(x.r, x.c)), p_reason:null }); if (error) throw error; }
+  if (rest.length){ const { error } = await sb.rpc('bank_alloc_save', { p_rows:rest.map(x => ({ line_id:x.r.id, parts:[{ target:'overig', account:null, amount:x.r.amount, note:bvLinkPayload(x.r, x.c).note, source:'historie', year_line_id:null }] })), p_approve:true, p_reason:null }); if (error) throw error; }
+}
 async function bvLink(i){
   const e = S._bvE; if (!e || !isTreasurer()) return;
   const r = bvModel(bkYearNow()).find(x => x.id === e.id), c = r && r.ex && r.ex.cands[i]; if (!c) return;
   busy(true);
   try{
-    const { error } = await sb.rpc('bank_alloc_mark_booked', { p_rows:[bvLinkPayload(r, c)], p_reason:null }); if (error) throw error;
-    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast('Vastgelegd als al verwerkt. Er is niets bijgeboekt');
+    await bvDupApply([{ r, c }]);
+    S.changes = undefined; closeModal(); await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel. Er is niets bijgeboekt');
   }catch(x){ fail(bvNeedSql18(x)); }
+}
+async function bvDupRow(id){
+  if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.ex || r.parts.length) return;
+  if (!await ask('Afkeuren als dubbel?', `${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)} \u201c${String(r.l.label || '').slice(0, 40)}\u201d staat al in ${r.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(r.ex.best.account)} (${(r.ex.best.why || []).join(', ')}). Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Afkeuren als dubbel')) return;
+  busy(true);
+  try{ await bvDupApply([{ r, c:r.ex.best }]); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel'); }
+  catch(x){ fail(bvNeedSql18(x)); }
 }
 async function bvLinkSel(){
   if (!isTreasurer()) return; const L = bvSelRows().filter(r => r.ex && !r.parts.length); if (!L.length) return;
-  if (!await ask('Als al verwerkt vastleggen?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} gekoppeld aan de post die al bij Exploitatierekeningen staat (de beste overeenkomst per regel). Er komt niets bij, dus er staat niets dubbel. Controleer eerst de twijfelgevallen.`, 'Vastleggen')) return;
+  const weak = L.filter(r => r.ex.level !== 'zeker').length;
+  if (!await ask('Afkeuren als dubbel?', `${L.length} ${L.length === 1 ? 'regel wordt' : 'regels worden'} afgekeurd als dubbel: de beste overeenkomst per regel staat al bij Exploitatierekeningen. Er wordt niets bijgeboekt.${weak ? ` ${weak} ${weak === 1 ? 'is' : 'zijn'} niet \u201czeker\u201d. Controleer die eerst als je twijfelt.` : ''}`, 'Afkeuren als dubbel')) return;
+  busy(true);
+  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} afgekeurd als dubbel`); }
+  catch(x){ fail(bvNeedSql18(x)); }
+}
+async function bvDupFree(id){           // dubbel van iets wat de app niet vond: geen koppeling, wel vastgelegd
+  if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || r.parts.length) return;
+  if (!await ask('Afkeuren als dubbel?', `Deze bankregel wordt vastgelegd als dubbel zonder koppeling aan een post: ${bkNL(r.l.op_date)} ${r.side === 'credit' ? '+' : '\u2212'}${eur2(r.amount)}. Er wordt niets bijgeboekt. Dat kun je later ongedaan maken.`, 'Afkeuren als dubbel')) return;
   busy(true);
   try{
-    const { error } = await sb.rpc('bank_alloc_mark_booked', { p_rows:L.map(r => bvLinkPayload(r, r.ex.best)), p_reason:null }); if (error) throw error;
-    S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} vastgelegd als al verwerkt`);
-  }catch(x){ fail(bvNeedSql18(x)); }
+    const { error } = await sb.rpc('bank_alloc_save', { p_rows:[{ line_id:r.id, parts:[{ target:'overig', account:null, amount:r.amount, note:'Dubbel: handmatig afgekeurd', source:'handmatig', year_line_id:null }] }], p_approve:true, p_reason:null }); if (error) throw error;
+    closeModal(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Afgekeurd als dubbel');
+  }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bvUndoRow(id){
   if (!isTreasurer()) return; const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.parts.length || r.state === 'gepubliceerd') return;
@@ -12577,6 +12844,95 @@ async function bvUndoRow(id){
     const { error } = await sb.rpc('bank_alloc_clear', { p_lines:[r.id], p_reason:null }); if (error) throw error;
     S.bvSel = new Set(); S.changes = undefined; await reload(['balloc', 'ledger', 'ledpubs']); toast('Ongedaan gemaakt');
   }catch(x){ fail(new Error(bkErr(x))); }
+}
+
+
+/* ============================== DUBBELEN CONTROLEREN ==============================
+   A. bankregels die al bij Exploitatierekeningen staan maar nog niet zijn afgekeurd of verdeeld
+   B. regels die al zijn toegekend of goedgekeurd, terwijl dezelfde post er ook al stond (zou dubbel meetellen)
+   C. dezelfde bankregel twee keer
+   D. dezelfde post twee keer bij Exploitatierekeningen
+   "Geen dubbel" wordt op dit apparaat onthouden. */
+const dpOk = () => { try{ return new Set(JSON.parse(localStorage.getItem('dupOk') || '[]')); }catch{ return new Set(); } };
+function dpOkAdd(k){ const s = dpOk(); s.add(k); try{ localStorage.setItem('dupOk', JSON.stringify([...s].slice(-800))); }catch{} S._dpS = null; }
+function bvDupScan(Y){
+  const key = [S.bank, S.balloc, S.ylAll, S.ledger, Y, S.brules];
+  const okS = dpOk(); key.push(okS.size);
+  if (S._dpS && S._dpSK && S._dpSK.every((x, i) => x === key[i])) return S._dpS;
+  const alloc = S.balloc || [], model = bvModel(Y), byId = bvBankMap(Y);
+  const A = model.filter(r => r.ex && !r.parts.length && r.state !== 'intern');
+  const items = dpExplItems(S.ylAll || [], S.ledger || [], alloc);
+  const cand = model.filter(r => r.parts.length && r.state !== 'gepubliceerd' && !r.dup && r.parts.some(p => p.target === 'exploitatie') && !okS.has('B:' + r.id));
+  const mB = dpMatchExpl(cand.map(r => dpRowOf(r.l)), items);
+  const B = cand.filter(r => mB.has(r.id) && mB.get(r.id).level !== 'mogelijk').map(r => ({ r, ex:mB.get(r.id) }));
+  const C = dpScanBank((S.bank || []).filter(l => l.year === Y)).filter(p => !okS.has(`C:${p.a.id}-${p.b.id}`));
+  const led = (S.ledger || []).filter(x => Number(x.year) === Y && x.source !== 'declaratie' && x.source !== 'bank' && Number(x.amount)).map(x => ({ id:Number(x.id), key:'l' + x.id, account:Number(x.account) || 0, cents:bvCents(x.amount), side:x.side === 'credit' ? 'credit' : 'debit', date:bvDay(x.item_date), desc:x.description || '', source:x.source, published:!!x.published_at }));
+  const D = dpScanItems(led).filter(p => !okS.has(`D:${p.a.id}-${p.b.id}`));
+  S._dpSK = key; return S._dpS = { A, B, C, D, Y };
+}
+const bvDupCount = () => { try{ const Y = bkYearNow(); return bvModel(Y).filter(r => r.ex && !r.parts.length && r.state !== 'intern').length; }catch{ return 0; } };
+const dpLv = (lv, extra) => `<span class="bv-lv ${lv === 'zeker' || lv === 'sterk' ? 'hoog' : 'middel'}">${esc(DP_LEVEL_TXT[lv] || lv)}</span>`;
+const dpLine = (l, bal) => `<b>${bkNL(l.op_date)}</b> \u00b7 ${Number(l.credit) > 0 ? '+' : '\u2212'}${eur2(bvAmtOf(l))} \u00b7 ${esc(String(l.label || '(geen omschrijving)').slice(0, 70))}${bal && l.balance != null ? ` <small>(saldo ${eur2(Number(l.balance))})</small>` : ''}`;
+function bvDupHtml(sc){
+  const sec = (id, ic, title, n, hint, body) => `<details class="dp-sec" ${n ? 'open' : ''}><summary><span class="ic-tile">${I(ic, 'sm')}</span><b>${title}</b><span class="cnt ${n ? 'new' : ''}">${n}</span></summary><p class="small muted" style="margin:6px 2px 10px">${hint}</p>${n ? body : `<div class="note ok" style="margin:0">${I('checkc')}<span>Niets gevonden.</span></div>`}</details>`;
+  const more = (arr, k) => arr.length > k ? `<p class="small muted" style="margin:6px 2px">en nog ${arr.length - k} meer. Los eerst deze op.</p>` : '';
+  const A = sc.A.slice(0, 40).map(r => `<div class="dp-card"><div class="dp-h">${dpLv(r.ex.level)}<span class="small">${esc((r.ex.best.why || []).join(', '))}</span></div>
+      <div class="dp-l">${dpLine(r.l)}</div><div class="dp-m">\u2194 ${r.ex.best.kind === 'sum' ? esc(bvCandDesc(r.ex.best)) : `${esc(bvAccTxt(r.ex.best.account))} \u00b7 \u201c${esc(bvCandDesc(r.ex.best).slice(0, 60))}\u201d${bvCandDate(r.ex.best) ? ' \u00b7 ' + bkNL(String(bvCandDate(r.ex.best)).slice(0, 10)) : ''}`}</div>
+      <div class="dp-b"><button type="button" class="btn sm" data-act="dp-a-dup" data-id="${r.id}">${I('check', 'sm')}Dubbel: afkeuren</button><button type="button" class="btn ghost sm" data-act="bv-open" data-id="${r.id}">Vergelijken en kiezen</button></div></div>`).join('');
+  const zeker = sc.A.filter(r => r.ex.level === 'zeker').length;
+  const Abulk = zeker ? `<button type="button" class="btn tonal sm" data-act="dp-a-all" style="margin:0 0 10px">${I('check', 'sm')}Alle zekere afkeuren als dubbel (${zeker})</button>` : '';
+  const B = sc.B.slice(0, 40).map(({ r, ex }) => `<div class="dp-card"><div class="dp-h">${dpLv(ex.level)}<span class="small">${esc((ex.best.why || []).join(', '))}</span></div>
+      <div class="dp-l">${dpLine(r.l)}</div><div class="dp-m">Toegekend aan ${esc(r.parts.map(p => p.target === 'exploitatie' ? bvAccTxt(p.account) : BV_SHORT[p.target]).join(', '))} \u00b7 ${r.state === 'goedgekeurd' ? '<b>staat al als bevestigde post</b>' : 'nog niet goedgekeurd'}</div>
+      <div class="dp-m">Maar dit staat er al: ${ex.best.kind === 'sum' ? esc(bvCandDesc(ex.best)) : `${esc(bvAccTxt(ex.best.account))} \u00b7 \u201c${esc(bvCandDesc(ex.best).slice(0, 60))}\u201d${bvCandDate(ex.best) ? ' \u00b7 ' + bkNL(String(bvCandDate(ex.best)).slice(0, 10)) : ''}`}</div>
+      <div class="dp-b"><button type="button" class="btn sm" data-act="dp-b-fix" data-id="${r.id}">${I('check', 'sm')}Dubbel: boeking terugdraaien</button><button type="button" class="btn ghost sm" data-act="dp-ok" data-k="B:${r.id}">Geen dubbel</button></div></div>`).join('');
+  const C = sc.C.slice(0, 40).map(p => `<div class="dp-card"><div class="dp-h">${dpLv(p.level)}<span class="small">${esc(p.why.join(', '))}</span></div>
+      <div class="dp-l">${dpLine(p.a, true)}</div><div class="dp-l">${dpLine(p.b, true)}</div>
+      <div class="dp-b"><button type="button" class="btn danger-ghost sm" data-act="dp-c-del" data-a="${p.a.id}" data-b="${p.b.id}">${I('trash', 'sm')}Tweede regel verwijderen</button><button type="button" class="btn ghost sm" data-act="dp-ok" data-k="C:${p.a.id}-${p.b.id}">Geen dubbel</button></div></div>`).join('');
+  const D = sc.D.slice(0, 40).map(p => `<div class="dp-card"><div class="dp-h">${dpLv(p.level)}<span class="small">${esc(p.why.join(', '))}</span></div>
+      ${[p.a, p.b].map(x => `<div class="dp-l"><b>${x.date != null ? bkNL(new Date(x.date * 864e5).toISOString().slice(0, 10)) : '?'}</b> \u00b7 ${x.side === 'credit' ? '+' : '\u2212'}${eur2(x.cents / 100)} \u00b7 ${esc(bvAccTxt(x.account))} \u00b7 ${esc(String(x.desc).slice(0, 60))} <small>(${esc(x.source === 'import' ? 'ingeladen' : x.source)}${x.published ? ', gepubliceerd' : ''})</small></div>`).join('')}
+      <div class="dp-b"><button type="button" class="btn sm" data-act="dp-d-open" data-k="${p.b.key}">Tweede post bekijken</button><button type="button" class="btn ghost sm" data-act="dp-ok" data-k="D:${p.a.id}-${p.b.id}">Geen dubbel</button></div></div>`).join('');
+  const total = sc.A.length + sc.B.length + sc.C.length + sc.D.length;
+  return `<div class="bk-es">${total ? `<div class="note warn" style="margin:0 0 12px">${I('alert')}<span><b>${total} ${total === 1 ? 'mogelijk dubbele' : 'mogelijk dubbele'} ${total === 1 ? 'regel' : 'regels'} in ${sc.Y}.</b> Je beslist zelf: er wordt niets automatisch aangepast. Zelfde bedrag en zelfde dag geldt al als mogelijke match.</span></div>`
+      : `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span><b>Geen dubbelen gevonden in ${sc.Y}.</b> De bankregels, de posten bij Exploitatierekeningen en de verdeling zijn met elkaar vergeleken.</span></div>`}
+    ${sec('a', 'cash', 'Staat al bij Exploitatierekeningen', sc.A.length, 'Deze bankregels zijn nog niet verdeeld, maar er staat al een post met hetzelfde bedrag en bijna dezelfde datum. Keur ze af als dubbel, dan komen ze er niet nog een keer bij.', Abulk + A + more(sc.A, 40))}
+    ${sec('b', 'alert', 'Toegekend, maar de post stond er al', sc.B.length, 'Deze bankregels zijn al toegekend of goedgekeurd, terwijl dezelfde post er ook al stond. Dan telt hetzelfde bedrag dubbel mee. Terugdraaien haalt de bevestigde post van de bankregel weg en koppelt de regel aan de bestaande post.', B + more(sc.B, 40))}
+    ${sec('c', 'list', 'Dezelfde bankregel twee keer', sc.C.length, 'Zelfde rekening, bedrag en saldo na de regel: dit is dezelfde regel die twee keer is ingeladen. Twee gelijke betalingen op \u00e9\u00e9n dag hebben een verschillend saldo en komen hier niet in.', C + more(sc.C, 40))}
+    ${sec('d', 'receipt', 'Dezelfde post twee keer', sc.D.length, 'Twee posten bij Exploitatierekeningen met dezelfde rekening, hetzelfde bedrag, bijna dezelfde datum en bijna dezelfde omschrijving. Posten die uit een bankregel komen zijn hier niet bij betrokken.', D + more(sc.D, 40))}
+    <button type="button" class="btn ghost block" data-act="close" style="margin-top:12px">Sluiten</button></div>`;
+}
+function bvDupOpen(keepScroll){
+  if (!isTreasurer()) return; if (S.ballocMissing) return toast('Voer eerst 15-bankverdeling.sql uit', true);
+  const y = keepScroll && $('sheet') ? $('sheet').scrollTop : 0;
+  if (S.ylAll === undefined) bvYlLoad();
+  openModal(`Dubbelen controleren ${bkYearNow()}`, bvDupHtml(bvDupScan(bkYearNow())), 'wide');
+  if (y) $('sheet').scrollTop = y;
+}
+async function dpAfter(msg){ S.changes = undefined; S._dpS = null; await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(msg); bvDupOpen(true); }
+async function dpAllSure(){
+  const sc = bvDupScan(bkYearNow()), L = sc.A.filter(r => r.ex.level === 'zeker'); if (!L.length) return;
+  if (!await ask('Alle zekere afkeuren als dubbel?', `${L.length} ${L.length === 1 ? 'bankregel' : 'bankregels'} met een zekere overeenkomst worden afgekeurd als dubbel. Er wordt niets bijgeboekt. Dat kun je per regel ongedaan maken.`, 'Afkeuren als dubbel')) return;
+  busy(true);
+  try{ await bvDupApply(L.map(r => ({ r, c:r.ex.best }))); await dpAfter(`${L.length} ${L.length === 1 ? 'regel' : 'regels'} afgekeurd als dubbel`); }
+  catch(x){ fail(bvNeedSql18(x)); }
+}
+async function dpDupOne(id){
+  const r = bvModel(bkYearNow()).find(x => x.id === Number(id)); if (!r || !r.ex || r.parts.length) return;
+  busy(true);
+  try{ await bvDupApply([{ r, c:r.ex.best }]); await dpAfter('Afgekeurd als dubbel'); } catch(x){ fail(bvNeedSql18(x)); }
+}
+async function dpFixB(id){
+  const sc = bvDupScan(bkYearNow()), b = sc.B.find(x => x.r.id === Number(id)); if (!b) return;
+  if (!await ask('Boeking terugdraaien?', `${bkNL(b.r.l.op_date)} ${b.r.side === 'credit' ? '+' : '\u2212'}${eur2(b.r.amount)} staat al bij Exploitatierekeningen. ${b.r.state === 'goedgekeurd' ? 'De bevestigde post die van deze bankregel is gemaakt wordt verwijderd en de bankregel wordt gekoppeld aan de bestaande post.' : 'De toewijzing wordt vervangen door een koppeling met de bestaande post.'} Het bedrag telt daarna \u00e9\u00e9n keer mee.`, 'Terugdraaien', true)) return;
+  busy(true);
+  try{ await bvDupApply([{ r:b.r, c:b.ex.best }]); await dpAfter('Teruggedraaid. Het bedrag telt nu \u00e9\u00e9n keer mee'); } catch(x){ fail(bvNeedSql18(x)); }
+}
+async function dpDelC(a, b){
+  const sc = bvDupScan(bkYearNow()), p = sc.C.find(x => String(x.a.id) === String(a) && String(x.b.id) === String(b)); if (!p) return;
+  const del = Number(p.b.id) > Number(p.a.id) ? p.b : p.a;
+  if (!await ask('Dubbele bankregel verwijderen?', `${bkNL(del.op_date)} ${Number(del.credit) > 0 ? '+' : '\u2212'}${eur2(bvAmtOf(del))} \u201c${String(del.label || '').slice(0, 50)}\u201d wordt verwijderd, inclusief een eventuele verdeling. De saldi worden opnieuw uitgerekend.`, 'Verwijderen', true)) return;
+  busy(true);
+  try{ const { error } = await sb.rpc('bank_line_delete', { p_id:del.id, p_reason:'Dubbele bankregel' }); if (error) throw error; await dpAfter('Dubbele regel verwijderd'); }
+  catch(x){ fail(new Error(bkErr(x))); }
 }
 
 /* ---- overboekingen tussen 1025 en 1026: altijd aan beide kanten, nooit als kosten ---- */
@@ -12626,7 +12982,7 @@ function bvAssignHtml(r){
   return p.target === 'exploitatie' ? `<span class="bv-pick${ds}"><b>${p.account}</b><span>${bkWrap(bkAccLabel(Number(p.account)))}</span></span>` : `<span class="bv-pick sp${ds}"><b>${esc(BV_SHORT[p.target])}</b></span>`;
 }
 function bvRowHtml(r){
-  const st = BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
+  const st = r.dup ? { l:'Dubbel \u00b7 niet bijgeboekt', cls:'t-mute', ic:'check' } : BV_STATE[r.state], sel = (S.bvSel || new Set()).has(r.id), lock = r.state === 'gepubliceerd';
   const why = r.state === 'intern' ? `<small class="bv-why">${I('refresh', 'xs')}${esc(r.sug && !r.parts.length ? r.sug.reason : 'Toegekend als overboeking tussen 1025 en 1026')}</small>`
     : r.maybeT && !r.parts.length && !r.ex ? `<small class="bv-why">${I('alert', 'xs')}Lijkt een overboeking tussen 1025 en 1026, maar de tegenboeking staat niet in het andere bestand. Laad ook die rekening in bij Bankrekeningen.</small>`
     : r.ex && !r.parts.length ? `<small class="bv-why">${I('search', 'xs')}${esc(bvExLine(r.ex.best))}</small>`
@@ -12634,7 +12990,8 @@ function bvRowHtml(r){
     : r.broken ? `<small class="bv-why">${I('alert', 'xs')}De verdeling klopte niet meer met het bedrag. Verdeel opnieuw.</small>`
     : r.parts.length && r.parts[0].note && r.parts.length === 1 ? `<small>${esc(r.parts[0].note)}</small>` : '';
   const undo = r.parts.length && r.state !== 'gepubliceerd' ? `<button type="button" class="btn ghost sm bv-undo" data-act="bv-row-undo" data-id="${r.id}">${I('refresh', 'xs')}Ongedaan maken</button>` : '';
-  const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>` : '';
+  const lvl = r.state === 'voorstel' && r.sug ? `<span class="bv-lv ${r.sug.level}">${BV_LVL[r.sug.level]}</span>`
+    : r.ex && !r.parts.length ? `<span class="bv-lv ${r.ex.level === 'zeker' ? 'hoog' : 'middel'}">${esc(r.ex.level)}</span><button type="button" class="btn tonal sm bv-dupb" data-act="bv-dup" data-id="${r.id}" title="Afkeuren als dubbel: er wordt niets bijgeboekt">${I('check', 'xs')}Dubbel</button>` : '';
   return `<div class="bv-r ${r.side === 'credit' ? 'c' : 'd'} s-${r.state}${sel ? ' sel' : ''}" role="row" data-id="${r.id}">
     ${r.state === 'intern' ? '<span class="bv-cb" aria-hidden="true"></span>' : `<label class="bv-cb"><input type="checkbox" class="bvCb" data-id="${r.id}" ${sel ? 'checked' : ''} aria-label="Regel selecteren"><span class="bv-bx"></span></label>`}
     <div class="bv-dt"><span>${bkNL(r.l.op_date)}</span><em>${r.acc}</em></div>
@@ -12662,7 +13019,7 @@ function bvBarHtml(){
     <button type="button" class="btn tonal sm" data-act="bv-assign" ${ed ? '' : 'disabled'}>${I('edit', 'sm')}Toekennen aan\u2026</button>
     ${sug ? `<button type="button" class="btn tonal sm" data-act="bv-take">${I('sparkle', 'sm')}Voorstel overnemen (${sug})</button>` : ''}
     ${ap ? `<button type="button" class="btn ghost sm" data-act="bv-reopen">Goedkeuring intrekken (${ap})</button>` : ''}
-    ${S1.some(r => r.ex && !r.parts.length) ? `<button type="button" class="btn tonal sm" data-act="bv-link-sel">${I('check', 'sm')}Als al verwerkt vastleggen (${S1.filter(r => r.ex && !r.parts.length).length})</button>` : ''}
+    ${S1.some(r => r.ex && !r.parts.length) ? `<button type="button" class="btn tonal sm" data-act="bv-link-sel">${I('check', 'sm')}Afkeuren als dubbel (${S1.filter(r => r.ex && !r.parts.length).length})</button>` : ''}
     <button type="button" class="btn ghost sm" data-act="bv-clear">Ongedaan maken</button>
     <button type="button" class="iconbtn" data-act="bv-desel" aria-label="Selectie opheffen">${I('x')}</button></div>`;
 }
@@ -12694,7 +13051,7 @@ function renderBkVerdeel(){
   setTimeout(() => { if ($('bvAll')) bvBarRefresh(); }, 30);
   return `<div class="bkx"><div class="card bk-head"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('cash', 'sm')}</span><div><h2>Bank verdelen ${Y}</h2><div class="small muted">Elke bankregel toekennen aan een exploitatierekening</div></div></div>${bkPubPill(Y)}</div>
       ${ychips(ys, 'bk-year', Y)}<div class="bk-bar">${seg}</div>
-      <div class="bk-tools" role="group" aria-label="Verdelen beheren"><button type="button" class="btn tonal sm" data-act="bv-rules">${I('sliders', 'sm')}Verdeelregels</button><button type="button" class="btn tonal sm" data-act="bv-xlsx">${I('download', 'sm')}Excel</button></div>
+      <div class="bk-tools" role="group" aria-label="Verdelen beheren"><button type="button" class="btn tonal sm" data-act="dp-open">${I('search', 'sm')}Dubbelen controleren${bvDupCount() ? ` <span class="cnt new">${bvDupCount()}</span>` : ''}</button><button type="button" class="btn tonal sm" data-act="bv-rules">${I('sliders', 'sm')}Verdeelregels</button><button type="button" class="btn tonal sm" data-act="bv-xlsx">${I('download', 'sm')}Excel</button></div>
       <div class="bk-stats"><div class="stat"><div class="l">Nader te bepalen</div><div class="v">${cnt('nader')}</div><div class="s">${eur0(amt('nader'))}</div></div>
         <div class="stat"><div class="l">Voorstel</div><div class="v">${cnt('voorstel')}</div><div class="s">${sure ? sure + ' zeker' : 'nog niet toegekend'}</div></div>
         <div class="stat"><div class="l">Toegekend</div><div class="v">${cnt('toegekend')}</div><div class="s">wacht op goedkeuring</div></div>
@@ -12706,7 +13063,7 @@ function renderBkVerdeel(){
         <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
       <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
-      <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen.</p></div></div>`;
+      <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen. Staat een regel al bij Exploitatierekeningen, keur hem dan af met <b>Dubbel</b>. Onder <b>Dubbelen controleren</b> zie je alles in \u00e9\u00e9n overzicht.</p></div></div>`;
 }
 function bvListRefresh(){ const b = $('bvList'); if (b) b.innerHTML = bvListHtml(); bvBarRefresh(); }
 function bvBarRefresh(){
@@ -12763,7 +13120,7 @@ function bvOpen(id){
   const tok = bvTokens(r.l.label).slice().sort((a, b) => b.length - a.length)[0] || '';
   S._bvE = { id:r.id, amount:r.amount, side:r.side, parts, lock, tok, state:r.state, books };
   const intHtml = r.state === 'intern' ? `<div class="note ok" style="margin:0 0 12px">${I('checkc')}<span><b>Overboeking tussen 1025 en 1026.</b> ${r.parts.length ? 'Deze regel is toegekend als overboeking.' : 'Deze regel is automatisch herkend en al verwerkt: de andere kant staat in de andere rekening.'} Er komt niets bij Exploitatierekeningen. Is dit toch geen overboeking? Kies dan hieronder een exploitatierekening.</span></div>` : '';
-  const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Staat al bij Exploitatierekeningen' : 'Mogelijk al verwerkt'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel is herkend en wordt niet opnieuw geboekt. Leg hem eventueel vast als al verwerkt.' : 'Vergelijk de bankregel met wat al is geboekt. Is het dezelfde post, leg hem dan vast als al verwerkt. Er komt dan geen tweede boeking bij.'}</p>${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
+  const exHtml = !r.ex || r.parts.length ? '' : `<div class="bv-cmp"><h4>${I('alert', 'sm')}${r.state === 'bestaand' ? 'Dit staat al bij Exploitatierekeningen' : 'Staat dit al bij Exploitatierekeningen?'}</h4><p class="small" style="margin:0 0 4px;color:var(--ink2)">${r.state === 'bestaand' ? 'Deze bankregel komt zeker overeen met een post die er al staat. Keur hem af als dubbel, dan komt hij er niet nog een keer bij.' : 'Vergelijk de bankregel met wat er al staat. Is het dezelfde betaling, keur hem dan af als dubbel. Is het een andere betaling, open dan hieronder \u201cHet is een nieuwe boeking\u201d.'}</p>${r.ex.sum ? `<p class="small" style="margin:0 0 4px">Het bedrag is de som van meerdere posten.</p>` : ''}${r.ex.cands.map((c, i) => bvCmpHtml(r, c, i)).join('')}</div>`, forceOpen = !!exHtml;
   const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
   const stored = r.parts[0];
   const stTxt = r.state === 'goedgekeurd' || r.state === 'gepubliceerd' ? `Goedgekeurd${stored && stored.approved_by ? ' door ' + esc(who(stored.approved_by)) : ''}${stored && stored.approved_at ? ' op ' + bkDT(stored.approved_at) : ''}.`
@@ -12788,6 +13145,7 @@ function bvOpen(id){
     ${r.state === 'goedgekeurd' ? `<button type="button" class="btn ghost block" data-act="bv-line-reopen" style="margin-top:10px">Goedkeuring intrekken</button>` : ''}
     ${r.parts.length ? `<button type="button" class="btn danger-ghost block" data-act="bv-line-clear" style="margin-top:10px">${I('refresh', 'sm')}Toewijzing ongedaan maken</button>` : ''}`}
     ${forceOpen ? '</details>' : ''}
+    ${!lock && !r.parts.length ? `<button type="button" class="btn ghost block" data-act="bv-dup-free" data-id="${r.id}" style="margin-top:10px">${I('check', 'sm')}Afkeuren als dubbel (geen boeking)</button>` : ''}
     <button type="button" class="btn ghost block" data-act="close" style="margin-top:10px">${lock ? 'Sluiten' : 'Annuleren'}</button></div>`, 'wide');
 }
 function bvPartsRefresh(){ const a = $('bvParts'), b = $('bvRestBox'); if (a) a.innerHTML = bvPartsHtml(); if (b) b.innerHTML = bvRestHtml(); }
@@ -12811,7 +13169,7 @@ async function bvSave(approve){
   }
   const sum = r2(parts.reduce((t, p) => t + p.amount, 0)); if (Math.abs(sum - e.amount) > 0.006) return toast(`De delen tellen op tot ${eur2(sum)}. De bankregel is ${eur2(e.amount)}.`, true);
   const cur0 = bvModel(bkYearNow()).find(r => r.id === e.id);
-  if (cur0 && cur0.ex && !cur0.parts.length && !await ask('Toch als nieuwe boeking?', `Deze bankregel lijkt al verwerkt in ${cur0.ex.best.account} ${bkAccLabel(cur0.ex.best.account)} (${bvCandWhen(cur0.ex.best)}). Boek je hem nu opnieuw, dan staat hij er dubbel in. Kies liever \u201cDit is dezelfde post\u201d hierboven.`, 'Toch toevoegen', true)) return;
+  if (cur0 && cur0.ex && !cur0.parts.length && !await ask('Toch als nieuwe boeking?', `Deze bankregel lijkt al verwerkt in ${cur0.ex.best.kind === 'sum' ? 'meerdere posten' : bvAccTxt(cur0.ex.best.account)} (${bvCandWhen(cur0.ex.best)}). Boek je hem nu opnieuw, dan staat hij er dubbel in. Kies liever \u201cDubbel: afkeuren\u201d hierboven.`, 'Toch toevoegen', true)) return;
   const ln = (S.bank || []).find(x => Number(x.id) === e.id), pr0 = ln ? bvPartner(ln) : null;
   if (parts.length === 1 && parts[0].target === 'overboeking' && !pr0 && !await ask('Geen tegenboeking gevonden', 'Op de andere bankrekening staat geen regel met hetzelfde bedrag in de tegenovergestelde richting binnen 5 dagen. Weet je zeker dat dit een overboeking is?', 'Ja, overboeking')) return;
   if (pr0 && parts.every(p => p.target === 'exploitatie') && !await ask('Dit lijkt een overboeking', `Op ${pr0.account} staat een regel van ${eur2(bvAmtOf(pr0))} (${bkNL(pr0.op_date)}) in de tegenovergestelde richting. Dat is waarschijnlijk een overboeking tussen de twee rekeningen. Boek je het als kosten of opbrengst, dan telt het mee in de exploitatie.`, 'Toch zo boeken', true)) return;
@@ -14180,6 +14538,17 @@ document.addEventListener('click', async e => {
       case 'bv-row-undo': bvUndoRow(el.dataset.id); break;
       case 'bv-link': bvLink(Number(el.dataset.i)); break;
       case 'bv-link-sel': bvLinkSel(); break;
+      case 'bv-dup': bvDupRow(id); break;
+      case 'bv-dup-free': bvDupFree(id); break;
+      case 'dp-open': bvDupOpen(); break;
+      case 'dp-a-dup': dpDupOne(id); break;
+      case 'dp-a-all': dpAllSure(); break;
+      case 'dp-b-fix': dpFixB(id); break;
+      case 'dp-c-del': dpDelC(el.dataset.a, el.dataset.b); break;
+      case 'dp-d-open': closeModal(); setTimeout(() => bkEdit(el.dataset.k), 120); break;
+      case 'dp-ok': dpOkAdd(el.dataset.k); bvDupOpen(true); break;
+      case 'bk-mb-all': bkMbAll(el.dataset.f, el.dataset.v === '1'); break;
+      case 'bk-imp-mb-all': bkImpMbAll(el.dataset.v === '1'); break;
       case 'bv-rules': bvRulesOpen(); break;
       case 'bv-rule-add': bvRuleAdd(); break;
       case 'bv-rule-tgl': bvRuleTgl(id); break;
@@ -14430,6 +14799,8 @@ document.addEventListener('change', async e => {
     case 'quick-set': quickSet(t.checked); toast(t.checked ? 'Snelle taken staan aan' : 'Snelle taken staan uit'); break;
     case 'bk-sure': bkPubGate(); break;
     case 'bk-imp-dup': S.bkImpDup = t.checked; bkImpPreview(); break;
+    case 'bk-mb': bkMbSet(t.dataset.k, t.checked); break;
+    case 'bk-imp-mb': bkImpMbSet(t.dataset.k, t.checked); break;
     case 'night-set': nightSet(t.checked); break;
     case 'rate-period': { const p = S.periods.find(x => x.id == t.value); if (!p) break; $('rStart').value = p.start_date; $('rEnd').value = p.end_date; if (!$('rNote').value.trim()) $('rNote').value = `Periode ${famName(p.family)}`; break; }
     case 'beheer-year': sessionStorage.setItem('beheerJaar', t.value); render(); break;
@@ -14563,9 +14934,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.3';
-const APP_BUILD = '20261217-1900';
-/*CHG-START*/const APP_CHANGES = [{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
+const APP_VERSION = '1.4';
+const APP_BUILD = '20261218-1500';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.4","d":"2026-12-18","nieuw":["Dubbelen controleren (bij Bank verdelen): de app zoekt bankregels die al bij Exploitatierekeningen staan, regels die dubbel meetellen, dezelfde bankregel twee keer en dubbele posten.","Dubbel afkeuren: een bankregel die al in de Exploitatierekeningen staat keur je af, dan komt hij er niet nog een keer bij. Per regel, per selectie of alle zekere in \u00e9\u00e9n keer.","Een bankbestand of Excel opnieuw inladen? Alleen wat er nog niet staat komt erbij. Twijfelgevallen kies je zelf."],"beter":["Slimmer vergelijken van een bankregel met de posten bij Exploitatierekeningen: bedrag, datum (Date en Date de valeur), referentienummer, woorden in de omschrijving en de som van meerdere posten. Je ziet waarom de app denkt dat het dezelfde betaling is.","Twee gelijke betalingen op \u00e9\u00e9n dag worden niet voor dubbel aangezien: referentienummer en saldo na de regel beslissen."],"fix":["Een bankbestand dat opnieuw werd ingeladen met net andere tekst in de omschrijving, of een aangepaste omschrijving, kon dubbele regels geven."]},{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
