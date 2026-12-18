@@ -3051,6 +3051,29 @@ body .jar-tools .jar-del{width:44px;height:44px}
 .bv-cmp-t th:first-child,.bv-cmp-t td:first-child{width:104px;overflow-wrap:normal;hyphens:none}
 .dp-sec .cnt{min-width:26px;text-align:center;border-radius:8px;padding:1px 8px;background:var(--line2);font-weight:750}
 .dp-sec .cnt.new{background:#E5484D;color:#fff}
+
+/* ---- v1.5: sorteren en ingeladen bestanden ---- */
+.i.rot{transform:rotate(180deg)}
+.bk-sortbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:6px 0 8px}
+.bk-sortbar .bk-sl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650;color:var(--ink2)}
+.bk-sortctl{display:inline-flex}
+.bk-sortctl button{min-height:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.imp-tabs{margin:0 0 12px}
+.imp-tabs button{min-height:44px}
+.imp-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.imp-card.done{opacity:.8}
+.imp-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.imp-h b{font-size:16.5px;overflow-wrap:anywhere}
+.imp-m{color:var(--ink2)}
+.imp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.imp-b{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:4px}
+.imp-b small{flex:1 1 220px;line-height:1.35}
+.imp-b .btn{min-height:48px;height:auto;padding:8px 14px}
+.imp-yr{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.imp-yr>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--ink2)}
+.imp-y{border-top:1px solid var(--line2);padding:8px 0;display:flex;flex-direction:column;gap:5px}
+.imp-yt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.imp-undo{margin-left:8px;min-height:44px;height:auto}
 .bkx-go{align-self:flex-start;margin-top:4px;min-height:48px;height:auto;padding:8px 16px;font-size:15.5px}
 /* ---- v1.2: leesbaarheid, smalle schermen, vergrendeling en verbindingsbalk ---- */
 #busy.quiet{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -5409,10 +5432,10 @@ function renderJaren(){
 /* ---------- popup: verloop van een categorie over de jaren ---------- */
 /* ---------- popup: verloop over de jaren, daarna per jaar de betalingen per dag ---------- */
 const ACC = { stack:[], cur:null };
-S.ylc = S.ylc || {}; S._al = { q:'', sort:'datum', type:'alle' };
+S.ylc = S.ylc || {}; S._al = { q:'', sort:'datum', dir:'asc', type:'alle' };
 const accLabelOf = (account, kind) => { if (account === 'tot') return kind === 'kosten' ? 'Totale kosten' : 'Totale opbrengsten';
   const r = (S.yearacc || []).filter(x => x.kind === kind && String(x.account) === String(account)).sort((a, b) => a.year - b.year).pop(); return r ? r.account + ' ' + r.label : String(account); };
-function accHistory(account, kind){ ACC.stack = []; S._al = { q:'', sort:'datum', type:'alle' }; accShowHist(account, kind); }
+function accHistory(account, kind){ ACC.stack = []; S._al = { q:'', sort:'datum', dir:'asc', type:'alle' }; accShowHist(account, kind); }
 function accRender(v){ if (v.v === 'hist') accShowHist(v.account, v.kind); else if (v.v === 'tot') accShowTot(v.kind, v.year); else accShowLines(v.account, v.kind, v.year); }
 function accGo(next){ if (ACC.cur) ACC.stack.push(ACC.cur); accRender(next); }
 function accBack(){ const p = ACC.stack.pop(); if (p) accRender(p); else closeModal(); }
@@ -5503,11 +5526,12 @@ function alListHtml(L, cost){
   if (st.sort === 'bedrag'){ l.sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount)); return `<div class="al-m"><b>Op bedrag, hoogste eerst</b><span>${sub(l)}</span></div>${l.map(x => alRowHtml(x, cost)).join('')}`; }
   const by = {}, none = [];
   l.forEach(x => { if (x.spent_on) (by[x.spent_on.slice(0, 7)] = by[x.spent_on.slice(0, 7)] || []).push(x); else none.push(x); });
-  const keys = Object.keys(by).sort();
-  return keys.map(k => { const arr = by[k].sort((a, b) => a.spent_on < b.spent_on ? -1 : a.spent_on > b.spent_on ? 1 : a.line_no - b.line_no);
+  const desc = st.dir === 'desc', keys = Object.keys(by).sort(); if (desc) keys.reverse();
+  return keys.map(k => { const arr = by[k].sort((a, b) => (a.spent_on < b.spent_on ? -1 : a.spent_on > b.spent_on ? 1 : a.line_no - b.line_no) * (desc ? -1 : 1));
       return `<div class="al-m"><b>${MND[Number(k.slice(5)) - 1]}</b><span>${sub(arr)}</span></div>${arr.map(x => alRowHtml(x, cost)).join('')}`; }).join('')
     + (none.length ? `<div class="al-m"><b>Datum onbekend of buiten dit jaar</b><span>${sub(none)}</span></div>${none.map(x => alRowHtml(x, cost)).join('')}` : '');
 }
+const alSortInner = () => { const d = S._al.dir === 'desc'; return `<button type="button" class="${S._al.sort === 'datum' ? 'on' : ''}" aria-pressed="${S._al.sort === 'datum'}" data-act="al-sort" data-v="datum" aria-label="Sorteren op datum, ${d ? 'nieuwste eerst' : 'oudste eerst'}. Tik nogmaals om om te draaien">${I('calendar', 'xs')}Datum ${d ? 'nieuwste eerst' : 'oudste eerst'}</button><button type="button" class="${S._al.sort === 'bedrag' ? 'on' : ''}" aria-pressed="${S._al.sort === 'bedrag'}" data-act="al-sort" data-v="bedrag">${I('chart', 'xs')}Bedrag</button>`; };
 function alRefresh(){ const box = $('alList'); if (box && S._alL) box.innerHTML = alListHtml(S._alL.L, S._alL.cost); }
 async function accShowLines(account, kind, year){
   ACC.cur = { v:'lines', account, kind, year };
@@ -5530,7 +5554,7 @@ async function accShowLines(account, kind, year){
   const body = !L.length
     ? `<div class="note warn" style="margin:12px 0 0">${I('info')}<span>${year > new Date().getFullYear() ? 'Dit jaar is nog niet geweest, dus er zijn nog geen betalingen.' : `Voor ${year} zijn nog geen regels ingeladen.${admin ? ' Laad het Excel-bestand van dit jaar in via Inzicht \u2192 Jaaroverzicht \u2192 Excel inladen.' : ' Beheer kan ze inladen.'}`}</span></div>`
     : `<div class="al-tools">${L.length > 8 ? `<div class="al-q"><span>${I('search','sm')}</span><input class="inp" id="alQ" type="search" inputmode="search" placeholder="Zoek op omschrijving of bedrag" value="${esc(S._al.q)}" autocomplete="off" enterkeyhint="search"></div>` : ''}
-        <div class="segctl al-sort" role="group" aria-label="Sorteren"><button type="button" class="${S._al.sort === 'datum' ? 'on' : ''}" data-act="al-sort" data-v="datum">${I('calendar','xs')}Datum</button><button type="button" class="${S._al.sort === 'bedrag' ? 'on' : ''}" data-act="al-sort" data-v="bedrag">${I('chart','xs')}Bedrag</button></div></div>
+        <div class="segctl al-sort" role="group" aria-label="Sorteren">${alSortInner()}</div></div>
       ${types.length > 1 ? `<div class="ychips al-types"><button type="button" class="${S._al.type === 'alle' ? 'on' : ''}" data-act="al-type" data-v="alle">Alles</button>${XL_TYPES.map(t => types.find(x => x.toLowerCase() === t)).filter(Boolean).map(t => `<button type="button" class="${S._al.type === t ? 'on' : ''}" data-act="al-type" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
       <div class="al-list" id="alList">${alListHtml(L, cost)}</div>`;
   openModal(ttl, `${back ? `<button type="button" class="al-back" data-act="acc-back">${I('left','sm')}Verloop per jaar</button>` : ''}
@@ -10325,6 +10349,315 @@ select tablename, policyname, cmd, roles
 -- Openbare opslagmappen (buckets). public = true betekent dat iedereen met de link de bestanden kan zien.
 select id, public from storage.buckets order by id;
 `,
+  '20-import-beheer.sql': `-- =====================================================================
+-- 20-import-beheer.sql  -  Ingeladen bestanden verwijderen en weer herstellen
+--   * een ingeladen bankbestand of een ingeladen Excel met posten in een keer verwijderen
+--     (per bestand, of per boekjaar van dat bestand)
+--   * alles wat je verwijdert gaat eerst naar de prullenbak (tabel import_trash):
+--     de bankregels, hun verdeling en de bevestigde posten. Herstellen zet alles terug
+--     met dezelfde nummers, dus ook de koppelingen "dubbel" blijven kloppen.
+--   * gepubliceerde posten kunnen niet worden verwijderd
+--   * een definitief boekjaar: alleen Beheer, met een reden (en ook alleen Beheer kan dat herstellen)
+--   * elke verwijdering en elk herstel komt in het wijzigingslogboek (Boekjaren)
+-- Eenmalig uitvoeren in Supabase > SQL Editor > New query > Plakken > Run.
+-- Volgorde: na 11, 12, 14, 15 en 18. Veilig om meerdere keren uit te voeren.
+-- =====================================================================
+
+do $$
+begin
+  if to_regclass('public.bank_alloc') is null then
+    raise exception 'Voer eerst 15-bankverdeling.sql uit.';
+  end if;
+  if to_regprocedure('public.bank_alloc_approve_line(bigint)') is null then
+    raise exception 'Voer eerst 15-bankverdeling.sql uit (bank_alloc_approve_line ontbreekt).';
+  end if;
+end $$;
+
+-- 1. De prullenbak
+create table if not exists public.import_trash (
+  id          bigint generated always as identity primary key,
+  deleted_at  timestamptz not null default now(),
+  deleted_by  text,
+  kind        text not null check (kind in ('bank', 'posten')),
+  account     int,                          -- bij bankregels: 1025 of 1026
+  batch       text,                         -- naam van het bestand (leeg = zonder bestandsnaam)
+  years       int[] not null default '{}',
+  n           int not null default 0,
+  reason      text,
+  payload     jsonb not null,               -- de verwijderde regels, verdelingen en posten
+  restored_at timestamptz,
+  restored_by text
+);
+alter table public.import_trash enable row level security;
+revoke all on public.import_trash from public, anon, authenticated;
+grant select (id, deleted_at, deleted_by, kind, account, batch, years, n, reason, restored_at, restored_by)
+  on public.import_trash to authenticated;
+drop policy if exists "import_trash_lezen" on public.import_trash;
+create policy "import_trash_lezen" on public.import_trash for select to authenticated using (public.app_is_treasurer());
+
+-- 2. De bewaker van de bankregels: alleen deze functies mogen een definitief boekjaar aanraken (met app.import_admin)
+create or replace function public.bank_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  chk boolean := auth.uid() is not null and coalesce(current_setting('app.import_admin', true), '') <> '1';
+begin
+  if chk then
+    if tg_op in ('UPDATE', 'DELETE') then
+      if public.ledger_year_final(old.year) then
+        raise exception 'Dit boekjaar is definitief en kan niet meer worden gewijzigd' using errcode = '42501';
+      end if;
+    end if;
+    if tg_op in ('INSERT', 'UPDATE') then
+      if public.ledger_year_final(coalesce(new.year, extract(year from new.value_date)::int)) then
+        raise exception 'Dit boekjaar is definitief en kan niet meer worden gewijzigd' using errcode = '42501';
+      end if;
+    end if;
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+
+  new.year := coalesce(new.year, extract(year from new.value_date)::int);
+  if tg_op = 'INSERT' and auth.uid() is not null then
+    new.created_by := public.app_my_code();
+  end if;
+  return new;
+end;
+$$;
+
+-- 3. Verwijderen (naar de prullenbak)
+create or replace function public.import_batch_delete(
+  p_kind text, p_account int, p_batch text, p_year int default null, p_reason text default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me        text := public.app_my_code();
+  v_reason  text := nullif(trim(coalesce(p_reason, '')), '');
+  v_ids     bigint[];
+  v_years   int[];
+  v_final   int[];
+  v_n       int;
+  v_payload jsonb;
+  v_trash   bigint;
+  v_name    text;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  if p_kind is null or p_kind not in ('bank', 'posten') then
+    raise exception 'Onbekende soort';
+  end if;
+  v_name := coalesce(nullif(trim(coalesce(p_batch, '')), ''), 'zonder bestandsnaam');
+
+  -- 1. welke regels?
+  if p_kind = 'bank' then
+    if p_account is null or p_account not in (1025, 1026) then
+      raise exception 'Kies rekening 1025 of 1026';
+    end if;
+    select array_agg(l.id order by l.id), array_agg(distinct l.year order by l.year), count(*)::int
+      into v_ids, v_years, v_n
+      from public.bank_lines l
+     where l.account = p_account
+       and (p_year is null or l.year = p_year)
+       and coalesce(l.batch, '') = coalesce(p_batch, '');
+  else
+    select array_agg(x.id order by x.id), array_agg(distinct x.year order by x.year), count(*)::int
+      into v_ids, v_years, v_n
+      from public.ledger_items x
+     where x.source = 'import'
+       and (p_year is null or x.year = p_year)
+       and coalesce(x.batch, '') = coalesce(p_batch, '');
+  end if;
+  if v_n is null or v_n = 0 then
+    raise exception 'Er zijn geen regels gevonden om te verwijderen';
+  end if;
+
+  -- 2. definitieve boekjaren: alleen Beheer, met een reden
+  select array_agg(u.y order by u.y) into v_final
+    from unnest(v_years) as u(y)
+   where public.ledger_year_final(u.y);
+  if v_final is not null then
+    if not public.app_is_admin() then
+      raise exception 'Boekjaar % is definitief. Alleen Beheer kan hier iets uit verwijderen, met een reden.',
+        array_to_string(v_final, ', ') using errcode = '42501';
+    end if;
+    if v_reason is null or char_length(v_reason) < 3 then
+      raise exception 'Geef een reden op (minimaal 3 tekens) voor een definitief boekjaar';
+    end if;
+  end if;
+
+  -- 3. gepubliceerde posten blijven staan
+  if p_kind = 'bank' then
+    if exists (select 1 from public.bank_alloc a join public.ledger_items li on li.id = a.ledger_item_id
+                where a.line_id = any(v_ids) and li.published_at is not null) then
+      raise exception 'Een deel van deze regels is al gepubliceerd naar het jaaroverzicht en kan niet worden verwijderd' using errcode = '42501';
+    end if;
+  else
+    if exists (select 1 from public.ledger_items x where x.id = any(v_ids) and x.published_at is not null) then
+      raise exception 'Een deel van deze posten is al gepubliceerd naar het jaaroverzicht en kan niet worden verwijderd' using errcode = '42501';
+    end if;
+  end if;
+
+  -- 4. eerst naar de prullenbak
+  if p_kind = 'bank' then
+    v_payload := jsonb_build_object(
+      'lines',  coalesce((select jsonb_agg(to_jsonb(l) order by l.id) from public.bank_lines l where l.id = any(v_ids)), '[]'::jsonb),
+      'allocs', coalesce((select jsonb_agg(to_jsonb(a) order by a.id) from public.bank_alloc a where a.line_id = any(v_ids)), '[]'::jsonb));
+  else
+    v_payload := jsonb_build_object(
+      'items', coalesce((select jsonb_agg(to_jsonb(x) order by x.id) from public.ledger_items x where x.id = any(v_ids)), '[]'::jsonb));
+  end if;
+  insert into public.import_trash (deleted_by, kind, account, batch, years, n, reason, payload)
+  values (me, p_kind, case when p_kind = 'bank' then p_account else null end, nullif(trim(coalesce(p_batch, '')), ''), v_years, v_n, v_reason, v_payload)
+  returning id into v_trash;
+
+  -- 5. dan verwijderen (een bankregel neemt zijn verdeling en bevestigde post mee)
+  perform set_config('app.ledger_audit_off', '1', true);
+  if v_final is not null then
+    perform set_config('app.import_admin', '1', true);
+    perform set_config('app.ledger_admin', '1', true);
+  end if;
+  if p_kind = 'bank' then
+    delete from public.bank_lines where id = any(v_ids);
+  else
+    delete from public.ledger_items where id = any(v_ids);
+  end if;
+  perform set_config('app.import_admin', '0', true);
+  perform set_config('app.ledger_admin', '0', true);
+  perform set_config('app.ledger_audit_off', '0', true);
+
+  perform public.ledger_log(v_years[1], case when p_kind = 'bank' then 'bank_lines' else 'ledger_items' end, 'delete',
+    left(case when p_kind = 'bank' then p_account::text || ' ' else '' end || v_name, 120),
+    jsonb_build_object(case when p_kind = 'bank' then 'label' else 'description' end,
+      jsonb_build_array(left(v_name, 80) || ' (' || v_n::text || case when p_kind = 'bank' then ' bankregels' else ' posten' end || ')', null)),
+    v_reason);
+  return v_trash;
+end;
+$$;
+revoke all on function public.import_batch_delete(text, int, text, int, text) from public, anon;
+grant execute on function public.import_batch_delete(text, int, text, int, text) to authenticated;
+
+-- 4. Herstellen (uit de prullenbak, met dezelfde nummers)
+create or replace function public.import_batch_restore(p_trash bigint)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me      text := public.app_my_code();
+  t       public.import_trash%rowtype;
+  v_final int[];
+  v_n     int := 0;
+  v_line  bigint;
+  v_allocs jsonb;
+begin
+  if not public.app_is_treasurer() then
+    raise exception 'Alleen de penningmeesters en Beheer mogen dit' using errcode = '42501';
+  end if;
+  select * into t from public.import_trash where id = p_trash for update;
+  if not found then
+    raise exception 'Deze verwijderde invoer bestaat niet meer';
+  end if;
+  if t.restored_at is not null then
+    raise exception 'Dit is al hersteld';
+  end if;
+  select array_agg(u.y order by u.y) into v_final
+    from unnest(t.years) as u(y)
+   where public.ledger_year_final(u.y);
+  if v_final is not null and not public.app_is_admin() then
+    raise exception 'Boekjaar % is definitief. Alleen Beheer kan dit herstellen.', array_to_string(v_final, ', ') using errcode = '42501';
+  end if;
+
+  perform set_config('app.ledger_audit_off', '1', true);
+  if v_final is not null then
+    perform set_config('app.import_admin', '1', true);
+    perform set_config('app.ledger_admin', '1', true);
+  end if;
+
+  if t.kind = 'bank' then
+    if exists (select 1 from public.bank_lines b
+                where b.id in (select (e ->> 'id')::bigint from jsonb_array_elements(t.payload -> 'lines') as e)) then
+      raise exception 'Een of meer van deze bankregels bestaan al. Herstellen kan niet.';
+    end if;
+    insert into public.bank_lines overriding system value
+      select * from jsonb_populate_recordset(null::public.bank_lines, t.payload -> 'lines');
+    get diagnostics v_n = row_count;
+
+    v_allocs := coalesce(t.payload -> 'allocs', '[]'::jsonb);
+    -- de verdeling komt terug als "toegekend"; goedgekeurde regels worden hieronder opnieuw goedgekeurd
+    insert into public.bank_alloc overriding system value
+      select * from jsonb_populate_recordset(null::public.bank_alloc,
+        (select coalesce(jsonb_agg((e - 'ledger_item_id' - 'approved_by' - 'approved_at') || jsonb_build_object('status', 'toegekend')), '[]'::jsonb)
+           from jsonb_array_elements(v_allocs) as e));
+    for v_line in
+      select distinct (e ->> 'line_id')::bigint
+        from jsonb_array_elements(v_allocs) as e
+       where e ->> 'status' = 'goedgekeurd'
+    loop
+      begin
+        perform public.bank_alloc_approve_line(v_line);
+      exception when others then
+        null;        -- blijft dan "toegekend"; goedkeuren kan daarna in Bank verdelen
+      end;
+    end loop;
+  else
+    if exists (select 1 from public.ledger_items x
+                where x.id in (select (e ->> 'id')::bigint from jsonb_array_elements(t.payload -> 'items') as e)) then
+      raise exception 'Een of meer van deze posten bestaan al. Herstellen kan niet.';
+    end if;
+    insert into public.ledger_items overriding system value
+      select * from jsonb_populate_recordset(null::public.ledger_items, t.payload -> 'items');
+    get diagnostics v_n = row_count;
+  end if;
+
+  perform set_config('app.import_admin', '0', true);
+  perform set_config('app.ledger_admin', '0', true);
+  perform set_config('app.ledger_audit_off', '0', true);
+
+  update public.import_trash set restored_at = now(), restored_by = me where id = t.id;
+  perform public.ledger_log(t.years[1], case when t.kind = 'bank' then 'bank_lines' else 'ledger_items' end, 'restore',
+    left(case when t.kind = 'bank' then t.account::text || ' ' else '' end || coalesce(t.batch, 'zonder bestandsnaam'), 120),
+    jsonb_build_object(case when t.kind = 'bank' then 'label' else 'description' end,
+      jsonb_build_array(null, left(coalesce(t.batch, 'zonder bestandsnaam'), 80) || ' (' || v_n::text || case when t.kind = 'bank' then ' bankregels' else ' posten' end || ')')),
+    null);
+  return v_n;
+end;
+$$;
+revoke all on function public.import_batch_restore(bigint) from public, anon;
+grant execute on function public.import_batch_restore(bigint) to authenticated;
+
+-- 5. Definitief wissen uit de prullenbak (alleen Beheer)
+create or replace function public.import_trash_purge(p_id bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.app_is_admin() then
+    raise exception 'Alleen Beheer mag de prullenbak leegmaken' using errcode = '42501';
+  end if;
+  delete from public.import_trash where id = p_id;
+end;
+$$;
+revoke all on function public.import_trash_purge(bigint) from public, anon;
+grant execute on function public.import_trash_purge(bigint) to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Controle: moet 3 functies tonen, en de prullenbak is leeg
+select proname from pg_proc where proname in ('import_batch_delete', 'import_batch_restore', 'import_trash_purge') order by proname;
+select count(*) as in_prullenbak from public.import_trash;
+`,
   '17-heartbeat.sql': `-- =====================================================================
 -- 17-heartbeat.sql  -  Dagelijkse heartbeat voor de database
 -- Houdt het Supabase-project wakker en laat in Beheer zien dat het werkt.
@@ -11489,7 +11822,7 @@ function bkFiltered(Y){
   return bkYearItems(Y).filter(x => (f === 'alle' || x.state === f) && (!q || bkNorm(x.desc).includes(q) || String(x.amount).includes(q) || String(x.account || '').includes(q) || bkNorm(x.accLabel).includes(q) || bkNorm(x.note).includes(q)));
 }
 function bkListHtml(Y){
-  const L = bkFiltered(Y), t = bkTotals(L), wacht = L.filter(x => x.state === 'wacht').length;
+  const L0 = bkFiltered(Y), L = bkSortGet('expl') === 'old' ? L0.slice().reverse() : L0, t = bkTotals(L), wacht = L.filter(x => x.state === 'wacht').length;
   if (!L.length) return empty('receipt', (S.bkQ || bkFilterNow(Y) !== 'alle') ? 'Niets gevonden voor dit filter' : `Nog geen posten in ${Y}. Posten uit goedgekeurde declaraties komen hier vanzelf binnen, en je kunt een Excel inladen.`);
   return `<div class="bkt" role="table" aria-label="Posten ${Y}"><div class="bkh" role="row"><div role="columnheader">Rek.Nr</div><div role="columnheader">Exploitatie</div><div role="columnheader">Datum</div><div role="columnheader">Omschrijving</div><div role="columnheader">Debet / Credit</div><div role="columnheader" class="r">Bedrag</div><div role="columnheader">Status</div></div>
     ${L.map(bkRowHtml).join('')}
@@ -11508,7 +11841,8 @@ function renderBkExpl(){
   const chip = (k, l, n) => `<button type="button" class="${f === k ? 'on' : ''}" data-act="bk-filter" data-v="${k}">${l}${n ? ` <span class="cnt">${n}</span>` : ''}</button>`;
   const missNote = miss ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${adm ? 'De boekhouding staat nog niet aan. Voer <b>11-boekhouding.sql</b> één keer uit in Supabase (SQL Editor, via Beheer \u2192 Overdracht) en ververs de app. Tot die tijd zie je alleen de voorstellen.' : 'De boekhouding staat nog niet aan in de database. Vraag Beheer om <b>11-boekhouding.sql</b> uit te voeren.'}</span></div>` : '';
   const finNote = fin ? `<div class="note" style="margin:0 0 12px">${I('lock')}<span>Boekjaar ${Y} is definitief. De posten zijn alleen te bekijken.</span></div>` : '';
-  const tools = fin ? '' : `<div class="bk-tools" role="group" aria-label="Posten beheren">
+  const impBtn = `<button type="button" class="btn tonal sm" data-act="imp-open" data-t="posten">${I('file', 'sm')}Ingeladen bestanden</button>`;
+  const tools = fin ? `<div class="bk-tools" role="group" aria-label="Posten beheren">${impBtn}</div>` : `<div class="bk-tools" role="group" aria-label="Posten beheren">${impBtn}
         <label class="btn tonal sm" style="cursor:pointer">${I('upload', 'sm')}Excel inladen<input class="bkFile" type="file" accept=".xlsx,.xls,.csv" multiple style="display:none"></label>
         <button type="button" class="btn ghost sm" data-act="bk-template">${I('download', 'sm')}Sjabloon</button>
         <button type="button" class="btn ghost sm" data-act="bk-add">${I('plus', 'sm')}Post toevoegen</button>
@@ -11521,7 +11855,7 @@ function renderBkExpl(){
     ${missNote}${finNote}
     <div class="bk-grid"><div class="bk-main">
       <div class="card bk-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chips}</div>
-        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkQ" aria-label="Zoek op omschrijving, bedrag of rekening" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of rekening" value="${esc(S.bkQ || '')}" autocomplete="off" enterkeyhint="search"></div></div>
+        <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkQ" aria-label="Zoek op omschrijving, bedrag of rekening" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of rekening" value="${esc(S.bkQ || '')}" autocomplete="off" enterkeyhint="search"></div>${bkSortCtl('expl')}</div>
         <div id="bkList">${bkListHtml(Y)}</div></div></div>
       <div class="bk-side">${bkAcctSummary(Y)}</div></div></div>`;
 }
@@ -11541,7 +11875,8 @@ function renderBkDetail(){
   if (lines === undefined){ ylLoad(acc).then(() => { if (S.bkAcct === acc && S.tab === 'eigenaren' && eigTab() === 'boekhouding') render(); }); }
   const xl = (lines || []).filter(l => l.year === Y).map(l => { const neg = l.amount < 0; return { date:l.spent_on, desc:l.description || (l.date_note ? '(datum: ' + l.date_note + ')' : ''), src:'Jaaroverzicht' + bvYlTag(l.id), side:(cost ? !neg : neg) ? 'debet' : 'credit', amount:Math.abs(l.amount), state:'xl', lbl:l.col_label || '', lid:l.id }; });
   const it = items.map(x => ({ date:x.date, desc:x.desc, src:bkSrcTxt(x), side:x.side, amount:x.amount, state:x.state, key:x.key }));
-  const rows = [...xl, ...it].sort((a, b) => (a.date || '') < (b.date || '') ? 1 : (a.date || '') > (b.date || '') ? -1 : 0);
+  const sg = bkSortGet('detail') === 'old' ? -1 : 1;
+  const rows = [...xl, ...it].sort((a, b) => ((a.date || '') < (b.date || '') ? 1 : (a.date || '') > (b.date || '') ? -1 : 0) * sg);
   const counted = rows.filter(r => r.state === 'xl' || r.state === 'gepubliceerd' || r.state === 'definitief' || r.state === 'bevestigd');
   let d = 0, c = 0; counted.forEach(r => { if (r.side === 'credit') c += r.amount; else d += r.amount; });
   const net = r2(cost ? d - c : c - d), xlPub = r2(rows.filter(r => r.state === 'xl' || r.state === 'gepubliceerd' || r.state === 'definitief').reduce((t, r) => t + ((cost ? r.side === 'debet' : r.side === 'credit') ? r.amount : -r.amount), 0));
@@ -11561,7 +11896,7 @@ function renderBkDetail(){
         ${fin ? '' : `<div class="stat"><div class="l">Bevestigd, nog te publiceren</div><div class="v">${pend ? bkSigned(pend) : eur2(0)}</div></div>`}<div class="stat ${bad ? 'bad' : ''}"><div class="l">Verschil met begroting</div><div class="v">${diffBud == null ? '\u2013' : bkSigned(diffBud)}</div><div class="s">${diffBud == null ? 'geen begroting' : (cost ? 'plus is duurder dan begroot' : 'min is minder dan begroot')}</div></div></div>
       ${fin ? '' : `<div class="bk-tools" style="margin-top:12px"><button type="button" class="btn tonal sm" data-act="bk-acct-edit" data-acc="${acc}">${I('edit', 'sm')}Rekening bewerken</button></div>`}
       ${ya && ya.note ? `<p class="small muted" style="margin:8px 2px 0">${esc(ya.note)}</p>` : ''}</div>
-    <div class="card bk-list">${fin ? '' : `<div class="bk-tools" style="margin:0 0 10px"><button type="button" class="btn tonal sm" data-act="bk-line-new">${I('plus', 'sm')}Regel toevoegen</button></div>`}${body}${rec}</div></div>`;
+    <div class="card bk-list">${fin ? '' : `<div class="bk-tools" style="margin:0 0 10px"><button type="button" class="btn tonal sm" data-act="bk-line-new">${I('plus', 'sm')}Regel toevoegen</button></div>`}${rows.length > 1 ? bkSortCtl('detail') : ''}${body}${rec}</div></div>`;
 }
 function renderBoekhouding(){
   if (!isTreasurer()) return `<div class="card">${empty('lock', 'Deze pagina is alleen voor de penningmeesters en Beheer.')}</div>`;
@@ -11976,7 +12311,7 @@ async function bkImpSave(){
   try{
     for (let i = 0; i < pl.length; i += 200){ const r = await sb.from('ledger_items').insert(pl.slice(i, i + 200)); if (r.error) throw r.error; }
     S.bkImp = []; S.bkImpOv = {}; S.bkImpDup = false; const yrs = pl.map(p => p.year); S.bkYear = Math.max(...yrs); S.bkTab = 'expl'; try{ sessionStorage.setItem('bkTab', 'expl'); }catch{}
-    closeModal(); await reload('ledger'); toast(`${pl.length} ${pl.length === 1 ? 'post' : 'posten'} opgeslagen`);
+    closeModal(); await reload('ledger'); toast(`${pl.length} ${pl.length === 1 ? 'post' : 'posten'} opgeslagen. Verkeerd? Verwijder ze onder Ingeladen bestanden.`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 async function bkTemplate(){
@@ -12040,7 +12375,7 @@ const bkBankRow = (l, ed) => {
     <div class="c-db" data-l="Débit">${d ? bkFmt(d) : ''}</div><div class="c-cr" data-l="Crédit">${c ? bkFmt(c) : ''}</div><div class="c-sl" data-l="Solde">${l.balance != null ? bkFmt(Number(l.balance)) : ''}</div></div>`;
 };
 function bkBankListHtml(acc, Y){
-  const all = bkBankLines(acc, Y), q = bkNorm(S.bkBq || '').replace(',', '.');
+  const all = bkBankOrder(bkBankLines(acc, Y)), q = bkNorm(S.bkBq || '').replace(',', '.');
   const L = q ? all.filter(l => bkNorm(l.label).includes(q) || String(l.debit).includes(q) || String(l.credit).includes(q) || bkNL(l.op_date).includes(q) || bkNL(l.value_date).includes(q)) : all;
   if (!all.length) return empty('receipt', bkFinal(Y) ? `Voor ${Y} zijn geen bankregels in de database.` : `Nog geen bankregels voor ${Y}. Laad een Excel- of CSV-bestand van de bank in.`);
   if (!L.length) return empty('search', 'Niets gevonden');
@@ -12064,8 +12399,7 @@ function renderBkBank(){
       <button type="button" class="btn tonal sm" data-act="bk-bank-xlsx">${I('download', 'sm')}Excel</button>
       ${fin ? '' : `<button type="button" class="btn tonal sm" data-act="bk-bank-new">${I('plus', 'sm')}Regel toevoegen</button>
       <label class="btn tonal sm" style="cursor:pointer">${I('upload', 'sm')}Excel of CSV inladen<input class="bkBankFile" type="file" accept=".xlsx,.xls,.csv" multiple style="display:none"></label>
-      <button type="button" class="btn ghost sm" data-act="bk-bank-template">${I('download', 'sm')}Sjabloon</button>
-      ${bkBankBatches(acc, Y).length ? `<button type="button" class="btn ghost sm" data-act="bk-bank-undo">${I('refresh', 'sm')}Inladen ongedaan maken</button>` : ''}`}</div>`;
+      <button type="button" class="btn ghost sm" data-act="bk-bank-template">${I('download', 'sm')}Sjabloon</button>`}<button type="button" class="btn tonal sm" data-act="imp-open" data-t="bank">${I('file', 'sm')}Ingeladen bestanden</button></div>`;
   const missNote = miss ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${adm ? 'De bankrekeningen staan nog niet aan. Voer <b>12-bankrekeningen.sql</b> en daarna <b>13-bankdata.sql</b> één keer uit in Supabase en ververs de app.' : 'De bankrekeningen staan nog niet aan in de database. Vraag Beheer om <b>12-bankrekeningen.sql</b> en <b>13-bankdata.sql</b> uit te voeren.'}</span></div>` : '';
   const finNote = fin ? `<div class="note" style="margin:0 0 12px">${I('lock')}<span>Boekjaar ${Y} is definitief. De bankregels zijn alleen te bekijken en te downloaden.</span></div>` : '';
   const stats = st ? `<div class="bk-stats">
@@ -12077,7 +12411,7 @@ function renderBkBank(){
   return `<div class="bkx"><div class="card bk-head"><div class="sec-h"><div class="lead"><span class="ic-tile">${I('cash', 'sm')}</span><div><h2>Bankrekening ${acc} ${esc(info.label)} ${Y}</h2><div class="small muted">${esc(info.name)} \u00b7 het jaar volgt de Date de valeur</div></div></div>${bkPubPill(Y)}</div>
       ${ychips(ys, 'bk-year', Y)}<div class="bk-bar">${seg}</div>${tools}${stats}</div>
     ${missNote}${finNote}
-    <div class="card bk-list"><div class="bk-filters"><div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkBq" aria-label="Zoek op omschrijving, bedrag of datum" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of datum" value="${esc(S.bkBq || '')}" autocomplete="off" enterkeyhint="search"></div></div>
+    <div class="card bk-list"><div class="bk-filters"><div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bkBq" aria-label="Zoek op omschrijving, bedrag of datum" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag of datum" value="${esc(S.bkBq || '')}" autocomplete="off" enterkeyhint="search"></div>${bkSortCtl('bank')}</div>
       <div id="bkBList">${bkBankListHtml(acc, Y)}</div>
       <p class="small muted bk-hint">${I('info', 'xs')}Rente van 31 december telt mee in dat jaar, ook als de Date de valeur op 1 januari valt.</p></div></div>`;
 }
@@ -12293,7 +12627,7 @@ async function bkBankSave(){
     for (let i = 0; i < pl.length; i += 200){ const r = await sb.from('bank_lines').insert(pl.slice(i, i + 200)); if (r.error) throw r.error; }
     const yrs = pl.map(p => p.year), accs = [...new Set(pl.map(p => p.account))];
     S.bkBankImp = []; S.bkYear = Math.max(...yrs); S.bkBankAcct = accs[0]; S.bkTab = 'bank'; try{ sessionStorage.setItem('bkTab', 'bank'); }catch{}
-    closeModal(); await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(`${pl.length} ${pl.length === 1 ? 'regel' : 'regels'} opgeslagen`);
+    closeModal(); await reload(['bank', 'balloc', 'ledger', 'ledpubs']); toast(`${pl.length} ${pl.length === 1 ? 'regel' : 'regels'} opgeslagen. Verkeerd? Verwijder ze onder Ingeladen bestanden.`);
   }catch(x){ fail(new Error(bkErr(x))); }
 }
 function bkBankUndoOpen(){
@@ -12700,8 +13034,8 @@ function bvModel(Y){
 const bvRowsNow = () => { const Y = bkYearNow(), sc = bvScope(); return bvModel(Y).filter(r => !sc || r.acc === sc); };
 const bvPass = (r, f) => f === 'alle' || (f === 'todo' ? ['nader', 'voorstel', 'toegekend', 'controle'].includes(r.state) : f === 'goedgekeurd' ? ['goedgekeurd', 'gepubliceerd'].includes(r.state) : r.state === f);
 function bvVisible(){
-  const f = bvFilterNow(), q = bkNorm(S.bvQ || '').replace(',', '.');
-  return bvRowsNow().filter(r => bvPass(r, f) && (!q || bkNorm(r.l.label).includes(q) || String(r.amount).includes(q) || bkNL(r.l.op_date).includes(q) || r.shown.some(p => bkNorm(bvPartTxt(p)).includes(q))));
+  const f = bvFilterNow(), q = bkNorm(S.bvQ || '').replace(',', '.'), rows0 = bvRowsNow(), rows = bkSortGet('verdeel') === 'new' ? rows0.slice().reverse() : rows0;
+  return rows.filter(r => bvPass(r, f) && (!q || bkNorm(r.l.label).includes(q) || String(r.amount).includes(q) || bkNL(r.l.op_date).includes(q) || r.shown.some(p => bkNorm(bvPartTxt(p)).includes(q))));
 }
 const bvSelRows = () => { const sel = S.bvSel || new Set(); return bvVisible().filter(r => sel.has(r.id) && r.state !== 'intern'); };
 function bvTodo(){
@@ -13060,7 +13394,7 @@ function renderBkVerdeel(){
     ${miss ? '' : bvSummaryHtml(rows, Y)}
     <div class="card bk-list bv-list"><div class="bk-filters"><div class="ychips bk-chips" role="group" aria-label="Filter">${chip('todo', 'Te doen')}${chip('nader', 'Nader te bepalen')}${chip('voorstel', 'Voorstel')}${chip('controle', 'Controleren')}${chip('bestaand', 'Al verwerkt')}${chip('intern', 'Overboekingen')}${chip('toegekend', 'Toegekend')}${chip('goedgekeurd', 'Goedgekeurd')}${chip('alle', 'Alles')}</div>
         <div class="bk-q"><span>${I('search', 'sm')}</span><input class="inp" id="bvQ" aria-label="Zoek op omschrijving, bedrag, datum of rekening" type="search" inputmode="search" placeholder="Zoek op omschrijving, bedrag, datum of rekening" value="${esc(S.bvQ || '')}" autocomplete="off" enterkeyhint="search"></div>
-        <div class="bv-tl"><label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
+        <div class="bv-tl">${bkSortCtl('verdeel')}<label class="bv-all"><input type="checkbox" id="bvAll" aria-label="Alle zichtbare regels selecteren"><span class="bv-bx"></span><span>Alles selecteren</span></label>
           ${sure ? `<button type="button" class="btn ghost sm" data-act="bv-pick-sure">${I('sparkle', 'sm')}Zekere voorstellen selecteren (${sure})</button>` : ''}</div></div>
       <div id="bvList" class="bvl">${bvListHtml()}</div><div id="bvBar">${bvBarHtml()}</div>
       <p class="small muted bk-hint">${I('info', 'xs')}Werkwijze: laad eerst de CSV van 1025 en van 1026 in bij Bankrekeningen en kom daarna hier. Overboekingen tussen die twee zijn dan al verwerkt. Tik op een regel om de rekening te kiezen, een bedrag te splitsen of een opmerking te maken. Vink regels aan om ze in \u00e9\u00e9n keer goed te keuren of toe te kennen. Staat een regel al bij Exploitatierekeningen, keur hem dan af met <b>Dubbel</b>. Onder <b>Dubbelen controleren</b> zie je alles in \u00e9\u00e9n overzicht.</p></div></div>`;
@@ -13313,6 +13647,198 @@ function bvFromItem(key){
   const it = bkAllItems().find(x => x.key === key); if (!it || !it.id) return; const lid = bvLineOfItem(it.id); if (!lid){ toast('De bankregel van deze post is niet gevonden', true); return; }
   const l = (S.bank || []).find(x => Number(x.id) === lid); if (!l) return;
   closeModal(); S.bkTab = 'verdeel'; S.bkYear = l.year; S.bkAcct = null; S.bvAcct = 0; S.bvFilter = 'alle'; S.bvQ = ''; try{ sessionStorage.setItem('bkTab', 'verdeel'); }catch{} render(); pageTop(); setTimeout(() => bvOpen(lid), 120);
+}
+
+/* ============================== SORTEREN OP DATUM ============================== */
+const BK_SORT_DEF = { bank:'old', expl:'new', detail:'new', verdeel:'old' };      // standaard: bank en verdelen oudste eerst, de rest nieuwste eerst
+function bkSortGet(l){ try{ const v = (JSON.parse(localStorage.getItem('bkSort') || '{}') || {})[l]; if (v === 'new' || v === 'old') return v; }catch{} return BK_SORT_DEF[l] || 'new'; }
+function bkSortSet(l, v){ try{ const o = JSON.parse(localStorage.getItem('bkSort') || '{}') || {}; o[l] = v === 'old' ? 'old' : 'new'; localStorage.setItem('bkSort', JSON.stringify(o)); }catch{} }
+const bkSortCtl = l => { const v = bkSortGet(l);
+  return `<div class="bk-sortbar" role="group" aria-label="Sorteren op datum"><span class="bk-sl">${I('calendar', 'xs')}Sorteren op datum</span>
+    <div class="segctl bk-sortctl"><button type="button" class="${v === 'new' ? 'on' : ''}" aria-pressed="${v === 'new'}" data-act="bk-sort" data-l="${l}" data-v="new">${I('down', 'xs')}Nieuwste eerst</button><button type="button" class="${v === 'old' ? 'on' : ''}" aria-pressed="${v === 'old'}" data-act="bk-sort" data-l="${l}" data-v="old">${I('down', 'xs rot')}Oudste eerst</button></div></div>`; };
+function bkBankOrder(L){        // op Date, bij gelijke datum in de volgorde van het bestand
+  const d = bkSortGet('bank') === 'new' ? -1 : 1;
+  return L.slice().sort((a, b) => d * ((a.op_date < b.op_date ? -1 : a.op_date > b.op_date ? 1 : 0) || ((Number(a.seq) || 0) - (Number(b.seq) || 0)) || (Number(a.id) - Number(b.id))));
+}
+
+/* ============================== INGELADEN BESTANDEN: bekijken, verwijderen en herstellen ==============================
+   Alles wat je verwijdert gaat eerst naar de prullenbak (Verwijderd) en kan daar worden hersteld, met dezelfde nummers.
+   Gepubliceerde posten blijven staan. Een definitief boekjaar kan alleen Beheer, met een reden. */
+const IMP_COLS = 'id,deleted_at,deleted_by,kind,account,batch,years,n,reason,restored_at,restored_by';
+const impLabel = b => b ? String(b) : 'Zonder bestandsnaam (eerder ingeladen)';
+const impNoun = (kind, n) => kind === 'bank' ? (n === 1 ? 'bankregel' : 'bankregels') : (n === 1 ? 'post' : 'posten');
+function impGroups(kind){
+  const map = new Map(), P = (a, n) => a.has(n) ? a.get(n) : a.set(n, []).get(n);
+  if (kind === 'bank'){
+    const al = new Map(); (S.balloc || []).forEach(a => P(al, Number(a.line_id)).push(a));
+    const pubIt = new Set((S.ledger || []).filter(x => x.published_at).map(x => Number(x.id)));
+    (S.bank || []).forEach(l => {
+      const b = l.batch ? String(l.batch) : '', key = l.account + '|' + b;
+      const g = map.get(key) || map.set(key, { kind, key, account:Number(l.account), batch:b, n:0, first:'', last:'', created:'', years:{} }).get(key);
+      const y = g.years[l.year] || (g.years[l.year] = { year:Number(l.year), n:0, first:'', last:'', alloc:0, appr:0, booked:0, pub:0, link:0 });
+      const A = al.get(Number(l.id)) || [];
+      g.n++; y.n++;
+      if (!g.first || l.op_date < g.first) g.first = l.op_date; if (l.op_date > g.last) g.last = l.op_date;
+      if (!y.first || l.op_date < y.first) y.first = l.op_date; if (l.op_date > y.last) y.last = l.op_date;
+      if (l.created_at && l.created_at > g.created) g.created = l.created_at;
+      if (A.length){ y.alloc++; if (A.every(a => a.status === 'goedgekeurd')) y.appr++; y.booked += A.filter(a => a.ledger_item_id != null).length; y.pub += A.filter(a => a.ledger_item_id != null && pubIt.has(Number(a.ledger_item_id))).length; }
+    });
+  } else {
+    const lk = new Map(); (S.balloc || []).forEach(a => { if (a.link_ledger_id != null) lk.set(Number(a.link_ledger_id), (lk.get(Number(a.link_ledger_id)) || 0) + 1); });
+    (S.ledger || []).forEach(x => {
+      if (x.source !== 'import') return;
+      const b = x.batch ? String(x.batch) : '', key = 'p|' + b;
+      const g = map.get(key) || map.set(key, { kind, key, account:0, batch:b, n:0, first:'', last:'', created:'', years:{} }).get(key);
+      const y = g.years[x.year] || (g.years[x.year] = { year:Number(x.year), n:0, first:'', last:'', alloc:0, appr:0, booked:0, pub:0, link:0 });
+      g.n++; y.n++;
+      if (!g.first || x.item_date < g.first) g.first = x.item_date; if (x.item_date > g.last) g.last = x.item_date;
+      if (!y.first || x.item_date < y.first) y.first = x.item_date; if (x.item_date > y.last) y.last = x.item_date;
+      if (x.created_at && x.created_at > g.created) g.created = x.created_at;
+      if (x.published_at) y.pub++; y.link += lk.get(Number(x.id)) || 0;
+    });
+  }
+  const out = [...map.values()];
+  out.forEach(g => { g.yl = Object.values(g.years).sort((a, b) => a.year - b.year); const sum = k => g.yl.reduce((t, y) => t + y[k], 0);
+    g.alloc = sum('alloc'); g.appr = sum('appr'); g.booked = sum('booked'); g.pub = sum('pub'); g.link = sum('link'); g.finals = g.yl.filter(y => bkFinal(y.year)).map(y => y.year); });
+  return out.sort((a, b) => (b.created || '').localeCompare(a.created || '') || b.n - a.n);
+}
+const impYears = g => g.yl.length === 1 ? String(g.yl[0].year) : `${g.yl[0].year} t/m ${g.yl[g.yl.length - 1].year}`;
+function impBlock(sc, adm){         // waarom kan dit niet (of niet door jou)? leeg = het kan
+  if (S._impSql === false) return 'Voer eerst 20-import-beheer.sql uit.';
+  if (sc.pub > 0) return 'Een deel is al gepubliceerd naar het jaaroverzicht en kan niet worden verwijderd.';
+  const f = (sc.yl || [sc]).filter(y => bkFinal(y.year)).map(y => y.year);
+  if (f.length && !adm) return `Boekjaar ${f.length > 3 ? f[0] + ' t/m ' + f[f.length - 1] : f.join(', ')} is definitief. Alleen Beheer kan dit verwijderen.`;
+  return '';
+}
+function impStatChips(sc, kind){
+  const c = [];
+  if (kind === 'bank'){ if (sc.alloc) c.push(`${sc.alloc} verdeeld`); if (sc.appr) c.push(`${sc.appr} goedgekeurd`); if (sc.booked) c.push(`${sc.booked} bevestigde ${sc.booked === 1 ? 'post' : 'posten'}`); }
+  else if (sc.link) c.push(`${sc.link} ${sc.link === 1 ? 'bankregel' : 'bankregels'} als dubbel gekoppeld`);
+  if (sc.pub) c.push(`${sc.pub} gepubliceerd`);
+  return c.map(t => `<span class="tag t-mute">${esc(t)}</span>`).join('');
+}
+function impCardHtml(g){
+  const adm = isAdmin(), blk = impBlock(g, adm), fin = g.finals.length;
+  const per = g.yl.length > 1 || fin ? `<details class="imp-yr"><summary>Per boekjaar bekijken of verwijderen (${g.yl.length})</summary>${g.yl.map(y => {
+      const b = impBlock(y, adm);
+      return `<div class="imp-y"><div class="imp-yt"><b>${y.year}</b>${bkFinal(y.year) ? `<span class="tag t-ok">${I('lock', 'xs')}Definitief</span>` : ''}<span class="small">${y.n} ${impNoun(g.kind, y.n)} \u00b7 ${bkNL(y.first)} t/m ${bkNL(y.last)}</span></div>
+        <div class="imp-chips">${impStatChips(y, g.kind)}</div>
+        <div class="imp-b">${b ? `<small class="muted">${esc(b)}</small>` : ''}<button type="button" class="btn danger-ghost sm" data-act="imp-del" data-k="${esc(g.key)}" data-y="${y.year}" aria-label="Verwijder boekjaar ${y.year} uit ${esc(impLabel(g.batch))}" ${b ? 'disabled' : ''}>${I('trash', 'sm')}Verwijder ${y.year}</button></div></div>`; }).join('')}</details>` : '';
+  return `<div class="imp-card"><div class="imp-h"><b>${esc(impLabel(g.batch))}</b>${g.kind === 'bank' ? `<span class="tag t-due">${g.account} ${esc(bkBankAccInfo(g.account).label)}</span>` : '<span class="tag t-due">Posten</span>'}${fin ? `<span class="tag t-ok">${I('lock', 'xs')}Definitief jaar</span>` : ''}</div>
+    <div class="small imp-m">${g.n} ${impNoun(g.kind, g.n)} \u00b7 ${bkNL(g.first)} t/m ${bkNL(g.last)} \u00b7 boekjaar ${impYears(g)}</div>
+    ${g.created ? `<div class="small muted">Ingeladen op ${bkDT(g.created)}</div>` : ''}
+    <div class="imp-chips">${impStatChips(g, g.kind)}</div>
+    <div class="imp-b">${blk ? `<small class="muted">${esc(blk)}</small>` : fin ? `<small class="muted">Definitief boekjaar: bij het verwijderen geef je een reden op. Het komt in het wijzigingslogboek.</small>` : ''}<button type="button" class="btn danger-ghost sm" data-act="imp-del" data-k="${esc(g.key)}" aria-label="Alles verwijderen: ${esc(impLabel(g.batch))}" ${blk ? 'disabled' : ''}>${I('trash', 'sm')}Alles verwijderen</button></div>${per}</div>`;
+}
+function impTrashHtml(){
+  const T = S._impTrash;
+  if (T === undefined) return `<div class="sk" style="height:90px"></div>`;
+  if (T && T.err) return `<div class="note warn" style="margin:0">${I('info')}<span>${esc(T.err)}</span></div>`;
+  const act = T.filter(t => !t.restored_at), old = T.filter(t => t.restored_at), adm = isAdmin();
+  const who = c => c ? (c === 'ADMIN' ? 'Beheer' : famName(c)) : '';
+  const row = t => { const fin = (t.years || []).filter(y => bkFinal(y)); const blk = !t.restored_at && fin.length && !adm ? `Boekjaar ${fin.join(', ')} is definitief. Alleen Beheer kan dit herstellen.` : '';
+    return `<div class="imp-card ${t.restored_at ? 'done' : ''}"><div class="imp-h"><b>${esc(impLabel(t.batch))}</b>${t.kind === 'bank' ? `<span class="tag t-due">${t.account} ${esc(bkBankAccInfo(t.account).label)}</span>` : '<span class="tag t-due">Posten</span>'}</div>
+      <div class="small imp-m">${t.n} ${impNoun(t.kind, t.n)} \u00b7 boekjaar ${(t.years || []).length > 1 ? t.years[0] + ' t/m ' + t.years[t.years.length - 1] : (t.years || [])[0] || '?'}</div>
+      <div class="small muted">Verwijderd op ${bkDT(t.deleted_at)}${t.deleted_by ? ' door ' + esc(who(t.deleted_by)) : ''}${t.reason ? ` \u00b7 reden: ${esc(t.reason)}` : ''}</div>
+      ${t.restored_at ? `<div class="small muted">Hersteld op ${bkDT(t.restored_at)}${t.restored_by ? ' door ' + esc(who(t.restored_by)) : ''}</div>` : `<div class="imp-b">${blk ? `<small class="muted">${esc(blk)}</small>` : ''}<button type="button" class="btn sm" data-act="imp-restore" data-id="${t.id}" aria-label="Herstellen: ${esc(impLabel(t.batch))}" ${blk ? 'disabled' : ''}>${I('refresh', 'sm')}Herstellen</button>${adm ? `<button type="button" class="btn ghost sm" data-act="imp-purge" data-id="${t.id}" aria-label="Definitief wissen: ${esc(impLabel(t.batch))}">${I('trash', 'sm')}Definitief wissen</button>` : ''}</div>`}</div>`; };
+  return `${act.length ? act.map(row).join('') : empty('check', 'De prullenbak is leeg. Verwijderde bestanden komen hier terecht en kun je herstellen.')}
+    ${old.length ? `<details class="imp-yr" style="margin-top:12px"><summary>Eerder hersteld (${old.length})</summary>${old.map(row).join('')}</details>` : ''}`;
+}
+function impHtml(){
+  const I2 = S._imp || {}, tab = I2.tab || 'bank', nTrash = S._impTrash && !S._impTrash.err ? S._impTrash.filter(t => !t.restored_at).length : 0;
+  const tabs = [['bank', 'Bankregels'], ['posten', 'Posten'], ['trash', 'Verwijderd']].map(([k, l]) => `<button type="button" class="${tab === k ? 'on' : ''}" data-act="imp-tab" data-t="${k}">${l}${k === 'trash' && nTrash ? ` <span class="cnt">${nTrash}</span>` : ''}</button>`).join('');
+  const note = I2.note ? `<div class="note ${I2.note.k === 'ok' ? 'ok' : 'warn'}" style="margin:0 0 12px">${I(I2.note.k === 'ok' ? 'checkc' : 'alert')}<span>${I2.note.text}${I2.note.undo ? ` <button type="button" class="btn sm imp-undo" data-act="imp-restore" data-id="${I2.note.undo}">${I('refresh', 'sm')}Ongedaan maken</button>` : ''}</span></div>` : '';
+  const sql = S._impSql === false ? `<div class="note warn" style="margin:0 0 12px">${I('info')}<span>${isAdmin() ? 'Verwijderen en herstellen staat nog niet aan. Voer <b>20-import-beheer.sql</b> \u00e9\u00e9n keer uit in Supabase (SQL Editor, via Beheer \u2192 Overdracht) en ververs de app.' : 'Verwijderen en herstellen staat nog niet aan. Vraag Beheer om <b>20-import-beheer.sql</b> uit te voeren.'}</span></div>` : '';
+  let body;
+  if (tab === 'trash') body = impTrashHtml();
+  else { const G = impGroups(tab);
+    body = G.length ? G.map(impCardHtml).join('') : empty('file', tab === 'bank' ? 'Er zijn nog geen bankregels ingeladen.' : 'Er zijn nog geen posten ingeladen via een Excel-bestand.'); }
+  return `<div class="bk-es"><p class="small" style="margin:0 0 10px;color:var(--ink2)">Hier staan alle ingeladen bestanden, de nieuwste bovenaan. Verwijder je er een, dan gaat het eerst naar <b>Verwijderd</b>. Daar kun je het altijd terugzetten, met dezelfde nummers en dezelfde verdeling.</p>
+    <div class="segctl imp-tabs" role="tablist" aria-label="Soort">${tabs}</div>${note}${sql}<div id="impBody">${body}</div>
+    <button type="button" class="btn ghost block" data-act="close" style="margin-top:12px">Sluiten</button></div>`;
+}
+function impOpen(tab, keepScroll){
+  if (!isTreasurer()) return;
+  const y = keepScroll && $('sheet') && !$('modal').classList.contains('hidden') ? $('sheet').scrollTop : 0;
+  S._imp = Object.assign(S._imp || {}, { tab:tab || (S._imp && S._imp.tab) || 'bank' });
+  if (S._impSql === undefined) impProbe();
+  if (S._impTrash === undefined && S._impSql !== false) impTrashLoad();
+  openModal('Ingeladen bestanden', impHtml(), 'wide');
+  if (y) $('sheet').scrollTop = y;
+}
+const impRefresh = () => { if (!$('modal').classList.contains('hidden') && $('impBody')) impOpen(null, true); };
+async function impProbe(){
+  S._impSql = null;
+  try{ const r = await sb.rpc('import_batch_restore', { p_trash:0 }); S._impSql = !(r.error && MISSRE.test(String(r.error.message || ''))); }catch(e){ S._impSql = !MISSRE.test(String((e && e.message) || '')); }
+  impRefresh();
+}
+async function impTrashLoad(){
+  if (S._impTrashBusy) return; S._impTrashBusy = true;
+  try{ const r = await sb.from('import_trash').select(IMP_COLS).order('id', { ascending:false }).limit(300);
+    S._impTrash = r.error ? { err:MISSRE.test(String(r.error.message || '')) ? 'De prullenbak staat nog niet aan. Voer 20-import-beheer.sql uit.' : bkErr(r.error) } : (r.data || []); if (r.error && MISSRE.test(String(r.error.message || ''))) S._impSql = false;
+  }catch(e){ S._impTrash = { err:bkErr(e) }; }
+  S._impTrashBusy = false; impRefresh();
+}
+const impErr = x => { const m = String((x && x.message) || x || '');
+  if (MISSRE.test(m)) return new Error('Voer eerst 20-import-beheer.sql uit (Beheer, Overdracht) en ververs de app.');
+  if (/^(Boekjaar|Een deel|Een of meer|Dit is al|Geef een reden|Er zijn geen|Kies rekening|Alleen Beheer|Deze verwijderde)/.test(m)) return new Error(m);
+  return new Error(bkErr(x)); };
+function impScope(g, y){
+  const s = y ? g.years[y] : g, yl = y ? [g.years[y]] : g.yl;
+  return { n:s.n, alloc:s.alloc, appr:s.appr, booked:s.booked, pub:s.pub, link:s.link, yl, finals:yl.filter(z => bkFinal(z.year)).map(z => z.year), label:y ? `${impLabel(g.batch)} (${y})` : impLabel(g.batch) };
+}
+async function impDelete(k, y){
+  if (!isTreasurer()) return; const kind = (S._imp && S._imp.tab) === 'posten' ? 'posten' : 'bank';
+  const g = impGroups(kind).find(x => x.key === k); if (!g || (y && !g.years[y])) return;
+  const sc = impScope(g, y), blk = impBlock(sc, isAdmin()); if (blk) return toast(blk, true);
+  const lines = [`${sc.n} ${impNoun(kind, sc.n)} uit \u201c${sc.label}\u201d worden verwijderd.`];
+  if (kind === 'bank' && sc.alloc) lines.push(`Daarbij verdwijnen ${sc.alloc} ${sc.alloc === 1 ? 'verdeling' : 'verdelingen'}${sc.booked ? ` en ${sc.booked} bevestigde ${sc.booked === 1 ? 'post' : 'posten'} bij Exploitatierekeningen` : ''}.`);
+  if (kind === 'posten' && sc.link) lines.push(`${sc.link} ${sc.link === 1 ? 'bankregel is' : 'bankregels zijn'} als dubbel afgekeurd op basis van deze posten. Dat blijft zo; kijk ze daarna na.`);
+  lines.push('Je kunt dit direct herstellen onder Verwijderd.');
+  if (sc.finals.length){
+    S._impDel = { kind, k, y:y || null };
+    return openModal('Definitief boekjaar', `<div class="bk-es"><div class="note warn" style="margin:0 0 12px">${I('lock')}<span><b>Boekjaar ${sc.finals.join(', ')} is definitief.</b> ${esc(lines.join(' '))}</span></div>
+      <label class="lbl" for="impReason">Reden (verplicht, komt in het wijzigingslogboek)</label><textarea class="inp" id="impReason" rows="2" maxlength="200" placeholder="Bijvoorbeeld: dump vervangen door nieuwe import"></textarea>
+      <button type="button" class="btn danger block lg" data-act="imp-del-go" style="margin-top:12px">${I('trash', 'sm')}Verwijderen</button>
+      <button type="button" class="btn ghost block" data-act="imp-back" style="margin-top:10px">Annuleren</button></div>`);
+  }
+  if (!await ask('Verwijderen?', lines.join(' '), 'Verwijderen', true)) return;
+  await impDoDelete(kind, g, y || null, '');
+}
+async function impDelGo(){
+  const d = S._impDel, reason = ($('impReason') && $('impReason').value || '').trim(); if (!d) return;
+  if (reason.length < 3) return toast('Geef een reden op (minimaal 3 tekens)', true);
+  const g = impGroups(d.kind).find(x => x.key === d.k); if (!g) return;
+  await impDoDelete(d.kind, g, d.y, reason);
+}
+async function impDoDelete(kind, g, y, reason){
+  const sc = impScope(g, y); busy(true);
+  try{
+    const r = await sb.rpc('import_batch_delete', { p_kind:kind, p_account:kind === 'bank' ? g.account : null, p_batch:g.batch || null, p_year:y, p_reason:reason || null });
+    if (r.error) throw r.error;
+    S._impDel = null; S._impTrash = undefined; S.changes = undefined; S._impSql = true;
+    await reload(kind === 'bank' ? ['bank', 'balloc', 'ledger', 'ledpubs'] : ['ledger', 'ledpubs', 'balloc']);
+    S._imp = Object.assign(S._imp || {}, { tab:kind, note:{ k:'ok', text:`${sc.n} ${impNoun(kind, sc.n)} verwijderd uit \u201c${esc(sc.label)}\u201d. Staat het niet goed? Zet het terug.`, undo:r.data } });
+    impOpen(kind); impTrashLoad();
+  }catch(x){ fail(impErr(x)); }
+}
+async function impRestore(id){
+  if (!isTreasurer()) return; busy(true);
+  const tr = Array.isArray(S._impTrash) ? S._impTrash.find(x => String(x.id) === String(id)) : null, bankKind = !tr || tr.kind === 'bank';
+  try{
+    const r = await sb.rpc('import_batch_restore', { p_trash:Number(id) }); if (r.error) throw r.error;
+    S._impTrash = undefined; S.changes = undefined;
+    await reload(['bank', 'balloc', 'ledger', 'ledpubs']);
+    S._imp = Object.assign(S._imp || {}, { tab:'trash', note:{ k:'ok', text:bankKind ? `Hersteld: ${r.data} ${r.data === 1 ? 'bankregel' : 'bankregels'} staan weer op hun plek, met dezelfde verdeling. Goedgekeurde verdelingen zijn opnieuw goedgekeurd.` : `Hersteld: ${r.data} ${r.data === 1 ? 'post' : 'posten'} staan weer op hun plek.` } });
+    impOpen('trash'); impTrashLoad();
+  }catch(x){ fail(impErr(x)); }
+}
+async function impPurge(id){
+  if (!isAdmin()) return;
+  if (!await ask('Definitief wissen?', 'Dit verwijderde bestand wordt voorgoed uit de prullenbak gehaald. Daarna kun je het niet meer herstellen.', 'Definitief wissen', true)) return;
+  busy(true);
+  try{ const r = await sb.rpc('import_trash_purge', { p_id:Number(id) }); if (r.error) throw r.error; S._impTrash = undefined; busy(false); S._imp = Object.assign(S._imp || {}, { tab:'trash', note:{ k:'ok', text:'Definitief gewist.' } }); impOpen('trash'); impTrashLoad(); }
+  catch(x){ fail(impErr(x)); }
 }
 
 /* ============================== BOEKJAREN BEHEREN: wijzigen, starten, archiveren, heropenen, verwijderen ============================== */
@@ -14365,6 +14891,7 @@ const INST = [   // [naam, hoe te controleren, scriptsleutel in SQL_PACK of leeg
   ['Dagelijkse database-heartbeat', ['t', 'db_heartbeat'], '17-heartbeat.sql'],
   ['Boekjaren beheren (penningmeesters)', ['t', 'ledger_years'], '14-boekjaren.sql'],
   ['Bankregels verdelen (penningmeesters)', ['t', 'bank_alloc'], '15-bankverdeling.sql'],
+  ['Ingeladen bestanden verwijderen en herstellen (penningmeesters)', ['r', 'import_batch_restore', { p_trash:0 }], '20-import-beheer.sql'],
   ['Bankregels al verwerkt koppelen (geen dubbele boeking)', ['r', 'bank_alloc_mark_booked', { p_rows:[], p_reason:'' }], '18-bank-al-verwerkt.sql'],
   ['Gastenboek', ['t', 'guestbook'], '10-prikbord-gastenboek.sql'],
   ['Tarieven en jaarcijfers', ['t', 'rates'], ''],
@@ -14518,6 +15045,14 @@ document.addEventListener('click', async e => {
       case 'bk-bank-template': bkBankTemplate(); break;
       case 'bk-bank-save': bkBankSave(); break;
       case 'bk-bank-undo': bkBankUndoOpen(); break;
+      case 'bk-sort': bkSortSet(el.dataset.l, el.dataset.v); render(); break;
+      case 'imp-open': S._imp = Object.assign(S._imp || {}, { note:null }); impOpen(el.dataset.t); break;
+      case 'imp-tab': S._imp = Object.assign(S._imp || {}, { tab:el.dataset.t, note:null }); impOpen(el.dataset.t); break;
+      case 'imp-del': impDelete(el.dataset.k, el.dataset.y ? Number(el.dataset.y) : null); break;
+      case 'imp-del-go': impDelGo(); break;
+      case 'imp-back': impOpen(); break;
+      case 'imp-restore': impRestore(el.dataset.id); break;
+      case 'imp-purge': impPurge(el.dataset.id); break;
       case 'bk-bank-undo-go': bkBankUndoGo(Number(el.dataset.i)); break;
       case 'bv-acct': S.bvAcct = Number(el.dataset.acc) || 0; render(); break;
       case 'bv-filter': S.bvFilter = el.dataset.v; render(); break;
@@ -14611,7 +15146,7 @@ document.addEventListener('click', async e => {
       if (el.dataset.swap && ACC.cur && ACC.cur.v === 'lines'){ ACC.cur = Object.assign({}, ACC.cur, { year:yr }); accShowLines(ac, kd, yr); }   // ander jaar kiezen: zelfde plek in het venster
       else accGo(ac === 'tot' ? { v:'tot', kind:kd, year:yr } : { v:'lines', account:ac, kind:kd, year:yr }); break; }
     case 'acc-back': accBack(); break;
-    case 'al-sort': S._al.sort = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); alRefresh(); break;
+    case 'al-sort': { const v = el.dataset.v, box = el.parentElement; if (v === 'datum' && S._al.sort === 'datum') S._al.dir = S._al.dir === 'desc' ? 'asc' : 'desc'; else S._al.sort = v; box.innerHTML = alSortInner(); alRefresh(); break; }
     case 'al-type': S._al.type = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); alRefresh(); break;
     case 'imp-save': impSave(); break;
     case 'xls-template': xlsTemplate(); break;
@@ -14934,9 +15469,9 @@ function dfEnhance(root){
 
 /* ============================== NAAR BENEDEN TREKKEN OM TE VERVERSEN (zoals op de iPhone) ============================== */
 /* VERSIEBEHEER: bij elke nieuwe versie hoger APP_VERSION en APP_BUILD zetten en bovenaan APP_CHANGES een regel toevoegen */
-const APP_VERSION = '1.4';
-const APP_BUILD = '20261218-1500';
-/*CHG-START*/const APP_CHANGES = [{"v":"1.4","d":"2026-12-18","nieuw":["Dubbelen controleren (bij Bank verdelen): de app zoekt bankregels die al bij Exploitatierekeningen staan, regels die dubbel meetellen, dezelfde bankregel twee keer en dubbele posten.","Dubbel afkeuren: een bankregel die al in de Exploitatierekeningen staat keur je af, dan komt hij er niet nog een keer bij. Per regel, per selectie of alle zekere in \u00e9\u00e9n keer.","Een bankbestand of Excel opnieuw inladen? Alleen wat er nog niet staat komt erbij. Twijfelgevallen kies je zelf."],"beter":["Slimmer vergelijken van een bankregel met de posten bij Exploitatierekeningen: bedrag, datum (Date en Date de valeur), referentienummer, woorden in de omschrijving en de som van meerdere posten. Je ziet waarom de app denkt dat het dezelfde betaling is.","Twee gelijke betalingen op \u00e9\u00e9n dag worden niet voor dubbel aangezien: referentienummer en saldo na de regel beslissen."],"fix":["Een bankbestand dat opnieuw werd ingeladen met net andere tekst in de omschrijving, of een aangepaste omschrijving, kon dubbele regels geven."]},{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
+const APP_VERSION = '1.5';
+const APP_BUILD = '20261218-1700';
+/*CHG-START*/const APP_CHANGES = [{"v":"1.5","d":"2026-12-18","nieuw":["Ingeladen bestanden: een overzicht van alles wat is ingeladen (bankregels en posten), de nieuwste bovenaan. Je ziet per bestand de periode, het aantal regels en wat al is verdeeld of goedgekeurd.","Verwijderen en herstellen: een ingeladen bestand verwijder je in \u00e9\u00e9n keer, of per boekjaar. Het gaat eerst naar Verwijderd en kan daar worden teruggezet, met dezelfde nummers en dezelfde verdeling.","Ook de eerdere dumps (zoals 1025 import en 1026 import) staan in de lijst. Voor een definitief boekjaar kan alleen Beheer dat verwijderen, met een reden.","Sorteren op datum: nieuwste of oudste eerst bij de bankregels, de exploitatieposten, elke rekening, Bank verdelen en de regels per rekening bij Cijfers. Je keuze wordt onthouden."],"beter":[],"fix":[]},{"v":"1.4","d":"2026-12-18","nieuw":["Dubbelen controleren (bij Bank verdelen): de app zoekt bankregels die al bij Exploitatierekeningen staan, regels die dubbel meetellen, dezelfde bankregel twee keer en dubbele posten.","Dubbel afkeuren: een bankregel die al in de Exploitatierekeningen staat keur je af, dan komt hij er niet nog een keer bij. Per regel, per selectie of alle zekere in \u00e9\u00e9n keer.","Een bankbestand of Excel opnieuw inladen? Alleen wat er nog niet staat komt erbij. Twijfelgevallen kies je zelf."],"beter":["Slimmer vergelijken van een bankregel met de posten bij Exploitatierekeningen: bedrag, datum (Date en Date de valeur), referentienummer, woorden in de omschrijving en de som van meerdere posten. Je ziet waarom de app denkt dat het dezelfde betaling is.","Twee gelijke betalingen op \u00e9\u00e9n dag worden niet voor dubbel aangezien: referentienummer en saldo na de regel beslissen."],"fix":["Een bankbestand dat opnieuw werd ingeladen met net andere tekst in de omschrijving, of een aangepaste omschrijving, kon dubbele regels geven."]},{"v":"1.3","d":"2026-12-17","nieuw":["Knijpen om in te zoomen werkt nu op telefoon en iPad."],"beter":["De app start sneller voor de penningmeesters: de boekhouding wordt pas geladen als je Boekhouding opent. De teller bij Boekhouding verschijnt daardoor pas nadat je die \u00e9\u00e9n keer hebt geopend.","De cijfers in de grafieken bij Cijfers zijn groter en beter leesbaar.","Grijze hulptekst heeft meer contrast.","Op een heel smalle telefoon passen alle menuknoppen en zijn ze groot genoeg om aan te tikken."],"fix":[]},{"v":"1.2","d":"2026-12-17","nieuw":["Geen verbinding? De app laat dat nu zien en ververst zichzelf zodra je weer online bent."],"beter":["Dubbel tikken op een opslaanknop kan geen dubbele boeking, bericht of declaratie meer maken.","\u20181 nacht\u2019 en \u20181 persoon\u2019 staan nu in het enkelvoud.","Pop-ups werken beter met het toetsenbord en met een schermlezer.","Betere leesbaarheid van de versielink en van de familiekleuren in de nachtmodus.","Een nieuw wachtwoord moet minimaal 10 tekens hebben."],"fix":["Op heel smalle telefoons liep de agenda aan de zijkant buiten beeld.","Het jaaroverzicht van \u00e9\u00e9n rekening kon onvolledig zijn bij meer dan 1000 regels."]},{"v":"1.1","d":"2026-12-17","nieuw":["Nieuw logo in de stijl van de moestuinvriendjes: een vrolijk huisje. Het staat op het inlogscherm en in het menu. Het app-icoon op je telefoon verandert na het vervangen van de map icons.","Bankrekeningen: onder elke bankregel staat nu subtiel bij welke exploitatierekening hij hoort, of dat hij nog niet is verdeeld. Ook overboekingen en al verwerkte regels zie je terug.","Bankregel wijzigen: bovenaan staat de exploitatierekening, de status en de uitleg, met een knop naar Bank verdelen.","Het versienummer staat nu onderin het menu. Er verschijnt een stipje als er een nieuwe versie is."],"beter":[],"fix":[]},
  {
   "v": "1.0",
   "d": "2026-12-17",
